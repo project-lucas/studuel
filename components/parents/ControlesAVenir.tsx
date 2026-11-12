@@ -28,8 +28,8 @@ export default function ControlesAVenir({
   childName: string
 }) {
   return (
-    <section className="mb-5">
-      <h4 className="titre-section mb-2">
+    <section>
+      <h4 className="mb-2 text-base font-black">
         Contrôles à venir
       </h4>
 

@@ -38,6 +38,8 @@ export type DuelCourseInput = {
   steps: ReplayStep[]
   /** Mes réponses, pour la file de révision. */
   answers: ReviewAnswer[]
+  /** Les instants (ms) où j'ai lancé mon super (12/11/2026) : le serveur les VALIDE contre mes pas (lib/duel/super). */
+  supers?: number[]
 }
 
 /**

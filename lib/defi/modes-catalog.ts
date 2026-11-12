@@ -28,6 +28,19 @@ import { gameBestKey } from '@/lib/jeux/records'
 import { LIEN_STUDUEL_PLUS, jeuLibre, jeuOuvert } from '@/lib/jeux/acces'
 import { programmeSlug } from '@/lib/jeux/programme'
 import { subjectVignette } from '@/lib/subject-style'
+import { CURSUS, type IdCursus } from '@/lib/superieur/cursus'
+
+const SALON_PAR_CURSUS: Record<IdCursus, string> = {
+  droit: 'Droit pénal',
+  eco: 'Macroéconomie',
+  psycho: 'Psychologie cognitive',
+  sante: 'Physiologie',
+  staps: 'Physiologie de l’exercice',
+}
+
+const CURSUS_PAR_SLUG_SUP = new Map<string, IdCursus>(
+  CURSUS.flatMap((c) => c.matieres.map((m) => [m.slug, c.id] as const)),
+)
 
 /**
  * La teinte d'un billet : son IDENTITÉ (la palette `data-teinte` de
@@ -100,6 +113,11 @@ export const TEINTE_MATIERE: Record<string, TeinteBillet> = {
   'Arts plastiques': 'rose',
   // Le supérieur (03/11/2026) : l'ambre de la boiserie du prétoire.
   'Institutions juridictionnelles': 'ambre',
+  'Droit pénal': 'corail',
+  Macroéconomie: 'ambre',
+  'Psychologie cognitive': 'violet',
+  Physiologie: 'turquoise',
+  'Physiologie de l’exercice': 'vert',
 }
 
 /** La teinte de chaque mode de l'Arène. */
@@ -193,11 +211,21 @@ const GAME_SCENE_V4 = new Set<string>([
   'quel-tribunal',
 ])
 
+const GAME_SCENE_ALIAS: Record<string, string> = {
+  'regles-francais': 'conjugaison-eclair',
+  'qualification-penale': 'quel-tribunal',
+  'choc-economique': 'calcul-mental',
+  'qui-a-theorise': 'qui-a-compose',
+  'diagnostic-express': 'anatomie-express',
+  'filiere-effort': 'muscles-express',
+}
+
 export function gameScene(id: string): string | undefined {
-  if (!GAME_SCENE_IDS.includes(id)) return undefined
-  return GAME_SCENE_V4.has(id)
-    ? `/images/defi/jeux/${id}-scene-v4.webp`
-    : `/images/defi/jeux/${id}-scene.webp`
+  const target = GAME_SCENE_ALIAS[id] ?? id
+  if (!GAME_SCENE_IDS.includes(target)) return undefined
+  return GAME_SCENE_V4.has(target)
+    ? `/images/defi/jeux/${target}-scene-v4.webp`
+    : `/images/defi/jeux/${target}-scene.webp`
 }
 
 // LES OBJETS DES TALONS des billets de jeux (12-13/10/2026, Lucas : « fais le
@@ -235,7 +263,8 @@ const GAME_TALON_IDS = [
 
 /** L'objet du talon d'un jeu de salon, quand il est dessiné. */
 export function gameTalon(id: string): string | undefined {
-  return GAME_TALON_IDS.includes(id) ? `/images/defi/jeux/${id}-talon.webp` : undefined
+  const target = GAME_SCENE_ALIAS[id] ?? id
+  return GAME_TALON_IDS.includes(target) ? `/images/defi/jeux/${target}-talon.webp` : undefined
 }
 
 /** Le talon de la dictée du français (lib/reviser/billets-matiere) : un casque. */
@@ -358,7 +387,10 @@ export function salonSubjectFor(subject: {
   const byName = SALONS.find((s) => s.subject === subject.name)
   if (byName) return byName.subject
   const slug = slugify(subject.slug || subject.name)
-  return SALONS.find((s) => slugify(s.subject) === slug)?.subject ?? null
+  const exact = SALONS.find((s) => programmeSlug(s.subject) === slug || slugify(s.subject) === slug)
+  if (exact) return exact.subject
+  const cursus = CURSUS_PAR_SLUG_SUP.get(subject.slug) ?? CURSUS_PAR_SLUG_SUP.get(slug)
+  return cursus ? SALON_PAR_CURSUS[cursus] : null
 }
 
 // Le billet « Boss » d'une matière a été SUPPRIMÉ d'ici (chantier La Traque,

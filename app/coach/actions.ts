@@ -62,6 +62,18 @@ export async function archiverGroupe(groupeId: string): Promise<ResultatCoach> {
   return { ok: true }
 }
 
+// 615 (10/11/2026) : supprimer un groupe — refusé tant qu’un élève y est actif.
+export async function supprimerGroupe(groupeId: string): Promise<ResultatCoach> {
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc('coach_supprimer_groupe', { p_groupe: groupeId })
+  if (error?.code === 'PGRST202') return { ok: false, erreur: 'La migration 615 n’est pas encore exécutée en base.' }
+  if (data === 'membres') return { ok: false, erreur: 'Des élèves sont encore dans ce groupe : retire-les d’abord.' }
+  if (error || data !== 'ok') return { ok: false, erreur: 'Le groupe n’a pas été supprimé.' }
+  revalidatePath('/coach/groupes')
+  revalidatePath('/coach')
+  return { ok: true }
+}
+
 export async function retirerEleve(groupeId: string, eleveId: string): Promise<ResultatCoach> {
   const supabase = await createClient()
   const { data, error } = await supabase.rpc('coach_retirer_eleve', { p_groupe: groupeId, p_eleve: eleveId })

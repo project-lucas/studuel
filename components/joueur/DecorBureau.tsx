@@ -39,8 +39,9 @@ import s from './DecorBureau.module.css'
 // fond de l'onglet Défi ») : un héros de `HEROS_AU_JOUR` (lib/joueur) a sa
 // chambre repeinte au trait et aux pastels de la fenêtre vivante, en plein
 // jour — UNE scène à toute heure, comme la fenêtre. La lampe est éteinte : à
-// sa place, le plan proche de la fenêtre du Défi (un rai de soleil qui
-// respire, trois grains de poussière dorée), opacité et transform seulement.
+// sa place, trois grains de poussière dorée qui montent, opacité et transform
+// seulement. Plus de rai de soleil (05/11 soir) : il passait en biais sur le héros
+// et le délavait.
 // -----------------------------------------------------------------------------
 
 type Props = {
@@ -58,7 +59,7 @@ const POUSSIERES: readonly { x: number; y: number; retard: number }[] = [
   { x: 28, y: 45, retard: -3.6 },
 ]
 
-/** La poussière dorée dans le rai de soleil (chambre au jour) : position en % de l'image, retard. */
+/** La poussière dorée de la chambre au jour : position en % de l'image, retard. */
 const GRAINS: readonly { x: number; y: number; retard: number }[] = [
   { x: 40, y: 44, retard: 0 },
   { x: 30, y: 52, retard: -3.2 },
@@ -132,7 +133,6 @@ export default function DecorBureau({ portrait, initiale, onErreur }: Props) {
       ))}
       {auJour ? (
         <>
-          <span className={s.rayon} />
           {GRAINS.map((g) => (
             <span
               key={g.retard}

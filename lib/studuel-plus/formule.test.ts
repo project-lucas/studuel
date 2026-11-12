@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { ANNALES_GRATUITES_PAR_MATIERE, PILIERS, avantagesStudueLPlus, pilier } from './formule'
 import { PLANS } from '@/lib/premium'
+import { RENTE_JOUR_GEMMES } from './rente-jour'
 
 describe('la formule Studuel+', () => {
   it('tient en cinq piliers, chacun avec ce que le gratuit en garde', () => {
@@ -15,7 +16,7 @@ describe('la formule Studuel+', () => {
     const avantages = avantagesStudueLPlus().join(' | ')
     expect(avantages).not.toMatch(/prépa du supérieur/i)
     expect(avantages).toMatch(/Marcel/)
-    expect(avantages).toMatch(/60 gemmes par semaine/)
+    expect(avantages).toContain(`${RENTE_JOUR_GEMMES} gemmes chaque jour`)
   })
 
   it('paie Marcel en cafés, plus en crédits', () => {

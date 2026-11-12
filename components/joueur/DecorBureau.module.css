@@ -155,33 +155,8 @@
 }
 
 /* ---------- la chambre au jour (05/11/2026) ---------- */
-/* Le plan proche de la fenêtre du Défi (FenetreVivante), dans la chambre : un
-   rai de soleil qui descend de la fenêtre et respire, trois grains de poussière
+/* Le plan proche de la fenêtre du Défi (FenetreVivante), dans la chambre : trois grains de poussière
    dorée qui montent dedans. La lampe est éteinte : ni halo ni cœur. */
-.rayon {
-  position: absolute;
-  inset: 0;
-  --soleil: color-mix(in oklch, var(--highlight), white 78%);
-  background: linear-gradient(
-    116deg,
-    transparent 30%,
-    color-mix(in oklch, var(--soleil) 30%, transparent) 42%,
-    color-mix(in oklch, var(--soleil) 9%, transparent) 52%,
-    transparent 62%
-  );
-  animation: bureau-rai 11s ease-in-out infinite;
-}
-@keyframes bureau-rai {
-  0% {
-    opacity: 0.55;
-  }
-  50% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0.55;
-  }
-}
 .grain {
   position: absolute;
   width: 1.2%;
@@ -218,8 +193,7 @@
 @media (prefers-reduced-motion: reduce) {
   .halo,
   .coeur,
-  .fondu,
-  .rayon {
+  .fondu {
     animation: none;
   }
   .poussiere,

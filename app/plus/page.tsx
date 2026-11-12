@@ -6,7 +6,7 @@ import { getUserTierFor } from '@/lib/subscription'
 import { isPremiumTier } from '@/lib/gems'
 import { readRowTolerant } from '@/lib/profile-read'
 import { toDayKey } from '@/lib/streak'
-import { lireRente } from '@/lib/studuel-plus/rente-server'
+import { lireRenteJour } from '@/lib/studuel-plus/rente-jour-server'
 import { etatsDesPiliers } from '@/lib/studuel-plus/etats'
 import { examenDe, joursAvantExamen } from '@/lib/examen/parcours'
 import { ANNALES_CORRIGEES } from '@/lib/annales-corrigees/registre'
@@ -26,7 +26,7 @@ export default async function PagePlus() {
   const [profil, tier, rente, { data: credits }, appPlay] = await Promise.all([
     readRowTolerant<{ grade_level: string | null }>(supabase, 'profiles', 'id', user.id, ['grade_level']),
     getUserTierFor(supabase, user.id),
-    lireRente(supabase),
+    lireRenteJour(supabase),
     supabase.rpc('credits_etat'),
     estAppPlay(),
   ])

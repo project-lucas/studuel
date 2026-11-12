@@ -1,0 +1,405 @@
+/*
+ * LA BOURSE DU RENTIER — la rente du jour de Studuel+ (11/11/2026).
+ * Maquettes : assets-sources/rente-du-jour/maquettes-flow/ (B · la bourse,
+ * B · le tap, A/B · Obtenu).
+ *
+ * Règle de la maison : une animation EN CONTINU n'anime que transform et
+ * opacity, en valeurs littérales (orbites, halo, balancement, étincelles,
+ * rayons). Les gestes uniques (tap, gerbe, carte) sont joués par le composant
+ * en Web Animations, transform et opacité aussi.
+ */
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: 85; /* au-dessus du bandeau (50) et du ruban (75), sous la volée (90) */
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  user-select: none;
+  background: var(--background);
+  animation: sceneEntre 420ms ease-out both;
+}
+.scene[data-sortie] {
+  animation: sceneSort 320ms ease-in both;
+  pointer-events: none;
+}
+
+/* Le décor : la cour d'honneur, floue, sous un voile lavande. */
+.decor {
+  position: absolute;
+  inset: -4%;
+  background: center / cover no-repeat url('/images/rente/cour-floue.webp');
+  transform: scale(1.04);
+}
+.voile {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 42%, color-mix(in oklab, var(--highlight) 22%, transparent), transparent 70%),
+    linear-gradient(180deg,
+      color-mix(in oklab, var(--secondary) 35%, transparent) 0%,
+      color-mix(in oklab, var(--primary) 18%, transparent) 50%,
+      color-mix(in oklab, var(--secondary-foreground) 62%, transparent) 100%);
+}
+
+/* L'éclair blanc du tap. */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 44%, var(--card) 0%, color-mix(in oklab, var(--accent) 80%, transparent) 40%, transparent 75%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ───────────────────────────────────────────── le cœur de la scène */
+
+.coeur {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: min(86vw, 370px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+}
+
+.halo {
+  position: absolute;
+  inset: 8%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--highlight) 70%, transparent) 0%, color-mix(in oklab, var(--highlight) 25%, transparent) 45%, transparent 70%);
+  animation: haloRespire 2.6s ease-in-out infinite;
+}
+
+/* Les deux orbites en pointillés, chacune avec ses petites gemmes. */
+.orbite {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dotted color-mix(in oklab, var(--card) 70%, transparent);
+  animation: tourne 38s linear infinite;
+}
+.orbite2 {
+  inset: 13%;
+  border-style: dashed;
+  border-width: 1.5px;
+  border-color: color-mix(in oklab, var(--highlight) 55%, transparent);
+  animation: tourneInverse 26s linear infinite;
+}
+.perle {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  margin: -8px 0 0 -8px;
+  background: center / contain no-repeat url('/images/monnaie/gemme-v2.webp');
+}
+.perleRond {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px 0 0 -4.5px;
+  border-radius: 50%;
+  background: var(--card);
+  opacity: 0.85;
+}
+
+/* La bourse : posée un peu bas, elle se balance. */
+.bourse {
+  position: absolute;
+  left: 50%;
+  bottom: 14%;
+  width: 70%;
+  aspect-ratio: 1;
+  margin-left: -35%;
+  animation: balance 3.4s ease-in-out infinite;
+  transform-origin: 50% 90%;
+}
+.bourse[data-ouverte] {
+  animation: none;
+}
+.bourseCorps {
+  position: absolute;
+  inset: 0;
+  transform-origin: 50% 92%;
+}
+.bourseImg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 14px color-mix(in oklab, var(--secondary-foreground) 45%, transparent));
+}
+.bourseOuverte {
+  opacity: 0;
+}
+.bourse[data-ouverte] .bourseOuverte {
+  opacity: 1;
+}
+.bourse[data-ouverte] .bourseFermee {
+  opacity: 0;
+}
+
+/* Les gemmes qui dépassent de la bourse fermée (maquette B). */
+/* Les étincelles qui scintillent autour. */
+.etincelle {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  color: var(--highlight);
+  animation: scintille 2.2s ease-in-out infinite;
+}
+.etincelle svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* L'onde de choc du tap. */
+.onde {
+  position: absolute;
+  left: 50%;
+  top: 56%;
+  width: 46%;
+  aspect-ratio: 1;
+  margin: -23% 0 0 -23%;
+  border-radius: 50%;
+  border: 6px solid var(--card);
+  box-shadow: 0 0 24px color-mix(in oklab, var(--highlight) 80%, transparent);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Les gemmes de la gerbe, parties de la bouche de la bourse. */
+.gerbe {
+  position: absolute;
+  left: 50%;
+  top: calc(44% - min(23vw, 100px));
+  width: 0;
+  height: 0;
+}
+.gemmeVol {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  margin: -23px 0 0 -23px;
+  background: center / contain no-repeat url('/images/monnaie/gemme-v2.webp');
+  opacity: 0;
+  filter: drop-shadow(0 3px 3px color-mix(in oklab, var(--secondary-foreground) 45%, transparent));
+}
+
+/* ───────────────────────────────────────────── les textes */
+
+.textes {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(44% + min(43vw, 185px) + 4px);
+  padding: 0 24px;
+  text-align: center;
+}
+.invite {
+  font-size: clamp(1.45rem, 6.6vw, 1.9rem);
+  line-height: 1.12;
+  color: var(--primary-foreground);
+  -webkit-text-stroke: 5px var(--secondary-foreground);
+  paint-order: stroke fill;
+  text-shadow:
+    0 3px 0 color-mix(in oklab, var(--secondary-foreground) 85%, transparent),
+    0 0 18px color-mix(in oklab, var(--secondary-foreground) 55%, transparent);
+  animation: invite 2.4s ease-in-out infinite;
+}
+/* ───────────────────────────────────────────── « Obtenu » */
+
+.obtenu {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+.rayons {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 190vmax;
+  height: 190vmax;
+  margin: -95vmax 0 0 -95vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in oklab, var(--accent) 55%, transparent) 0deg 4deg,
+    transparent 4deg 20deg
+  );
+  -webkit-mask: radial-gradient(circle, black 0%, transparent 34%);
+  mask: radial-gradient(circle, black 0%, transparent 34%);
+  opacity: 0;
+}
+.rayons[data-visible] {
+  animation:
+    rayonsEntre 500ms ease-out both,
+    tourne 24s linear infinite;
+}
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: color-mix(in oklab, var(--accent) 60%, transparent);
+  opacity: 0;
+}
+.bokeh[data-visible] {
+  animation: bokeh 3.2s ease-in-out infinite;
+}
+
+.carteBloc {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.titre {
+  font-size: clamp(2.6rem, 12vw, 3.4rem);
+  line-height: 1;
+  color: var(--primary-foreground);
+  -webkit-text-stroke: 6px var(--secondary-foreground);
+  paint-order: stroke fill;
+  text-shadow: 0 4px 0 color-mix(in oklab, var(--secondary-foreground) 60%, transparent);
+  opacity: 0;
+}
+.carte {
+  margin-top: 14px;
+  position: relative;
+  width: min(50vw, 200px);
+  aspect-ratio: 1;
+  border-radius: 26px;
+  border: 4px solid var(--secondary-foreground);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--primary) 45%, var(--card)) 0%, var(--accent) 62%, var(--card) 100%);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--card) 70%, transparent),
+    0 18px 30px color-mix(in oklab, var(--secondary-foreground) 40%, transparent);
+  opacity: 0;
+}
+.carteGemme {
+  position: absolute;
+  left: 50%;
+  top: 44%;
+  width: 66%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  background: center / contain no-repeat url('/images/monnaie/cristal.webp');
+}
+.carteEclat {
+  position: absolute;
+  inset: -18%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--card) 85%, transparent) 0%, transparent 60%);
+  opacity: 0;
+}
+.montant {
+  position: absolute;
+  left: 50%;
+  bottom: -18px;
+  transform: translateX(-50%);
+  min-width: 64%;
+  padding: 4px 14px 2px;
+  border-radius: 12px;
+  border: 3px solid var(--secondary-foreground);
+  background: var(--card);
+  color: var(--primary);
+  font-size: 1.8rem;
+  line-height: 1.1;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.suite {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 9vh);
+  text-align: center;
+  font-weight: 800;
+  font-size: 0.95rem;
+  color: var(--primary-foreground);
+  text-shadow: 0 1px 0 color-mix(in oklab, var(--secondary-foreground) 80%, transparent);
+  opacity: 0;
+}
+.suite[data-visible] {
+  animation:
+    suiteEntre 400ms ease-out both,
+    invite 2.4s ease-in-out 400ms infinite;
+}
+
+.masque {
+  opacity: 0;
+  transition: opacity 260ms ease-out;
+}
+
+/* ───────────────────────────────────────────── images-clés (littérales) */
+
+@keyframes sceneEntre {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sceneSort {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes tourne {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes tourneInverse {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(-360deg); }
+}
+@keyframes haloRespire {
+  0%, 100% { transform: scale(0.97); opacity: 0.8; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+@keyframes balance {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-4px) rotate(-1.2deg); }
+  50% { transform: translateY(-6px) rotate(0deg); }
+  75% { transform: translateY(-4px) rotate(1.2deg); }
+}
+@keyframes scintille {
+  0%, 100% { transform: scale(0.3) rotate(0deg); opacity: 0; }
+  45% { transform: scale(1) rotate(45deg); opacity: 1; }
+  70% { transform: scale(0.6) rotate(70deg); opacity: 0.6; }
+}
+@keyframes invite {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.72; }
+}
+@keyframes rayonsEntre {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes bokeh {
+  0%, 100% { transform: translateY(0) scale(0.8); opacity: 0.15; }
+  50% { transform: translateY(-8px) scale(1.04); opacity: 0.45; }
+}
+@keyframes suiteEntre {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbite,
+  .orbite2,
+  .halo,
+  .bourse,
+  .etincelle,
+  .invite,
+  .rayons[data-visible],
+  .bokeh[data-visible],
+  .suite[data-visible] {
+    animation: none;
+  }
+  .rayons[data-visible],
+  .suite[data-visible] {
+    opacity: 1;
+  }
+}

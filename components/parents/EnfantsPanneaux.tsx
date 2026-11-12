@@ -64,9 +64,9 @@ export default function EnfantsPanneaux({
               aria-controls={`enfant-panneau-${e.id}`}
               onClick={() => select(e.id)}
               className={cn(
-                'font-heading focus-visible:ring-primary/50 flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-extrabold transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                'focus-visible:ring-primary/50 flex min-h-11 cursor-pointer items-center gap-2 rounded-full border px-4 text-sm font-extrabold transition-colors focus-visible:ring-2 focus-visible:outline-none',
                 on
-                  ? 'border-primary bg-primary text-primary-foreground'
+                  ? 'border-foreground bg-foreground text-card'
                   : 'bg-card text-muted-foreground hover:border-primary/40 hover:text-foreground',
               )}
             >
@@ -74,7 +74,7 @@ export default function EnfantsPanneaux({
                 aria-hidden="true"
                 className={cn(
                   'flex size-6 items-center justify-center rounded-full text-[11px] font-extrabold',
-                  on ? 'bg-white/20' : 'bg-primary/10 text-primary',
+                  on ? 'bg-card/20' : 'bg-foreground/10 text-foreground',
                 )}
               >
                 {e.nom.trim().charAt(0).toUpperCase() || '?'}

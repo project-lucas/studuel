@@ -52,3 +52,18 @@ export async function lireMaPlace(supabase: SupabaseClient): Promise<MaPlaceLigu
   }
   return lireMaPlaceLigue(data)
 }
+
+/**
+ * La division d'un élève REJOUÉ (`ligue_echelon_du_rival`, 562), pour l'anneau
+ * de sa plaque pendant le duel ; null si illisible (migration absente, trace
+ * inconnue).
+ */
+export async function lireEchelonDuRival(supabase: SupabaseClient, replayId: string): Promise<number | null> {
+  const { data, error } = await supabase.rpc('ligue_echelon_du_rival', { p_replay: replayId })
+  if (error) {
+    if (!isMissingSchemaObject(error)) console.error('[ligue] échelon du rival illisible :', error.message)
+    return null
+  }
+  const n = Number(data)
+  return data !== null && Number.isFinite(n) ? Math.max(0, Math.trunc(n)) : null
+}

@@ -7,8 +7,7 @@ import type { OnboardingAnswers } from '@/lib/welcome'
 import { auMoinsUnePorteOAuth, type PortesOAuth } from '@/lib/auth-portes'
 import { signUpWelcome } from '@/app/bienvenue/actions'
 import BoutonsOAuth from '@/components/auth/BoutonsOAuth'
-import Image from 'next/image'
-import { POSES } from './MarcelParle'
+import MarcelParle from './MarcelParle'
 import OnbButton from './OnbButton'
 
 // Écran 13 — Créer un compte. Jusqu'à trois portes : Apple, Google (OAuth
@@ -59,23 +58,19 @@ export default function SignUpStep({
   }
 
   return (
-    <div className="flex flex-1 flex-col pt-2 text-center">
-      {/* Marcel garde la progression au chaud (13/10/2026) : le logo crayons,
-          « pas propre » (Lucas), est parti. */}
-      <Image src={POSES.cle} alt="" aria-hidden="true" priority sizes="120px" className="mx-auto h-[120px] w-auto" />
-      <h1 className="onb-title mt-1 text-[23px] leading-[1.18]">
-        {parent ? 'Créez votre espace parent' : 'Sauvegarde ta progression'}
-      </h1>
-      <p
-        className="mt-1.5 text-[14px] leading-[1.45] font-semibold"
-        style={{ color: 'var(--onb-mut)' }}
-      >
-        {parent
-          ? 'Un compte pour suivre les progrès de votre enfant, semaine après semaine.'
-          : 'Crée ton compte pour garder ta série, tes XP et retrouver tes duels partout.'}
-      </p>
+    <div className="flex flex-1 flex-col pt-1 text-center">
+      {/* Marcel garde la progression au chaud avec sa bulle signature */}
+      <MarcelParle
+        pose="cle"
+        titre={parent ? 'Créez votre espace parent' : 'Sauvegarde ta progression'}
+        sous={
+          parent
+            ? 'Un compte pour suivre les progrès de votre enfant, semaine après semaine.'
+            : 'Crée ton compte pour garder ta série, tes XP et retrouver tes duels partout.'
+        }
+      />
 
-      <div className="mt-4 flex flex-col gap-[11px] text-left">
+      <div className="mt-5 flex flex-col gap-[11px] text-left">
         {/* Apple / Google : OAuth réel via Server Action (redirection). Au
             retour, ?finish=1 applique le brouillon local au profil. */}
         <BoutonsOAuth

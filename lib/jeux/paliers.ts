@@ -56,6 +56,12 @@ export const PALIER_LEVELS: readonly PalierLevel[] = PALIERS.map((p) => p.level)
  */
 export const DEFAULT_PALIER: PalierLevel = 3
 
+/** Borne un numéro de palier dans l'intervalle [1, 5]. */
+export function clampPalier(tier: number): PalierLevel {
+  const n = Math.round(Number(tier) || DEFAULT_PALIER)
+  return Math.min(5, Math.max(1, n)) as PalierLevel
+}
+
 export const MAX_STARS = 3
 /** Étoiles à décrocher sur un palier pour ouvrir le suivant. */
 export const STARS_TO_UNLOCK = 2

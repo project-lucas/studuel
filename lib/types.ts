@@ -29,26 +29,39 @@ export const GRADE_LEVELS = [
   '1re techno',
   'Tle',
   'Tle techno',
-  // LE SUPÉRIEUR (03/11/2026) : une classe par cursus et par année, comme la
-  // voie techno — le cursus et ses matières vivent dans lib/superieur/cursus.ts,
-  // qui doit redonner exactement cette liste (un test le vérifie).
+  // LE SUPÉRIEUR (03/11/2026, étendu L1 → M2) : une classe par cursus et par
+  // année, comme la voie techno — le cursus et ses matières vivent dans
+  // lib/superieur/cursus.ts, qui doit redonner exactement cette liste (un test
+  // le vérifie).
   'L1 droit',
   'L2 droit',
   'L3 droit',
+  'M1 droit',
+  'M2 droit',
   'PASS',
+  'L2 sante',
+  'L3 sante',
+  'M1 sante',
+  'M2 sante',
   'L1 staps',
   'L2 staps',
   'L3 staps',
+  'M1 staps',
+  'M2 staps',
   'L1 psycho',
   'L2 psycho',
   'L3 psycho',
+  'M1 psycho',
+  'M2 psycho',
   'L1 eco',
   'L2 eco',
   'L3 eco',
+  'M1 eco',
+  'M2 eco',
 ] as const
 export type GradeLevel = (typeof GRADE_LEVELS)[number]
-/** Les classes du supérieur (« L1 droit », « PASS »…), sous-ensemble de GradeLevel. */
-export type ClasseSup = Extract<GradeLevel, 'PASS' | `L${1 | 2 | 3} ${string}`>
+/** Les classes du supérieur (« L1 droit », « M2 droit », « PASS »…), sous-ensemble de GradeLevel. */
+export type ClasseSup = Extract<GradeLevel, 'PASS' | `${'L' | 'M'}${1 | 2 | 3} ${string}`>
 
 // Réviser : matières → chapitres → leçons (migration 008).
 export type SubjectCategory =

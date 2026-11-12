@@ -4,7 +4,8 @@
 
 import { audioContexte, sortieEffets } from '@/lib/audio-contexte'
 import { getVolume } from '@/lib/volumes'
-import { demiTonsPerle, jouerSon } from '@/lib/sons-studuel'
+import { boucleSon, demiTonsCompte, demiTonsPerle, demiTonsTombe, jouerFichier, jouerSon, prechargerFichiers } from '@/lib/sons-studuel'
+import { adresseSonBoss, sonsDuBoss, type MomentSonBoss } from '@/lib/combat/boss-scene'
 import { comboSemitones, comboTier, transpose, buzzPattern } from '@/lib/juice'
 import {
   correctTones,
@@ -120,6 +121,8 @@ const ASSETS = {
 type AssetName = keyof typeof ASSETS
 
 const assetCache = new Map<AssetName, HTMLAudioElement>()
+let dernierPerleMs = -Infinity
+let dernierTombeMs = -Infinity
 
 function playAsset(name: AssetName, volume: number, fallback?: () => void) {
   if (typeof window === 'undefined') return
@@ -249,27 +252,28 @@ export const sfx = {
       note(1046.5, 0.3, 0.25) // do aigu
     })
   },
-  // Pièces gagnées ou dépensées : tintement brillant.
+  // Pièces ou récompenses encaissées : petit pop organique discret et chaleureux (Ocular Vector).
   coin() {
     if (!isSoundOn()) return
-    playAsset('coin', 0.35, () => {
-      note(1318.51, 0, 0.06, 'triangle', 0.04) // mi aigu
-      note(1567.98, 0.06, 0.12, 'triangle', 0.045) // sol aigu
+    playAsset('coin', 0.2, () => {
+      note(659.25, 0, 0.06, 'sine', 0.022) // mi doux
+      note(880, 0.055, 0.1, 'sine', 0.026) // la doux
     })
   },
   // UN ÉCLAIR QUI ATTERRIT sur la barre de niveau, dans une vague : une perle
-  // de son, chaque fois un cran plus haut (gamme pentatonique de do, qui ne
-  // sonne jamais faux quelle que soit la longueur de la vague). C'est la
-  // pluie de pièces de Clash Royale : la récompense s'ENTEND rentrer.
+  // de marimba feutrée (Ocular Vector), douce et agréable, espacée pour éviter
+  // toute saturation quand plusieurs éclairs arrivent ensemble.
   perle(rang: number) {
     if (!isSoundOn()) return
-    // Depuis le 05/11/2026 : le TIC enregistré (cristal), transposé note par
-    // note — même gamme, même montée, mais un vrai son plutôt qu'un bip.
-    jouerSon('tic', { volume: 0.55, demiTons: demiTonsPerle(rang) }, () => {
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now()
+    if (now - dernierPerleMs < 55) return
+    dernierPerleMs = now
+    const demiTonsDoux = Math.max(-3, Math.min(6, Math.round(demiTonsPerle(rang) * 0.4)))
+    jouerSon('tic', { volume: 0.22, demiTons: demiTonsDoux }, () => {
       const GAMME = [0, 2, 4, 7, 9]
       const r = Math.max(0, Math.min(14, Math.floor(rang)))
-      const demiTons = Math.floor(r / 5) * 12 + GAMME[r % 5]
-      note(880 * Math.pow(2, demiTons / 12), 0, 0.09, 'triangle', 0.035)
+      const demiTons = GAMME[r % 5]
+      note(523.25 * Math.pow(2, demiTons / 12), 0, 0.08, 'sine', 0.02)
     })
   },
   // Déblocage (badge, chapitre, mode) : notification satisfaisante.
@@ -300,12 +304,28 @@ export const sfx = {
   // Une récompense APPARAÎT (le ruban, une carte de gain) : un scintillement.
   scintillement() {
     if (!isSoundOn()) return
-    jouerSon('scintillement', { volume: 0.6, attenuer: true })
+    jouerSon('scintillement', { volume: 0.32, attenuer: true })
+  },
+  // LA RENTE DU JOUR (11/11/2026, banque Ocular) : une gemme qui retombe
+  // autour de la bourse, un tap de verre ; espacées pour qu'une gerbe ne
+  // fasse pas mitraillette.
+  gemmeTombe(rang: number) {
+    if (!isSoundOn()) return
+    const now = typeof performance !== 'undefined' ? performance.now() : Date.now()
+    if (now - dernierTombeMs < 45) return
+    dernierTombeMs = now
+    jouerSon('gemme-tombe', { volume: 0.32, demiTons: demiTonsTombe(rang) })
+  },
+  // … puis le compteur « +N » : une note de piano feutrée par gemme comptée,
+  // sur une gamme qui monte jusqu'au dernier chiffre.
+  gemmeCompte(rang: number, total: number) {
+    if (!isSoundOn()) return
+    jouerSon('gemme-note', { volume: 0.42, demiTons: demiTonsCompte(rang, total) })
   },
   // Une gemme ramassée.
   piece() {
     if (!isSoundOn()) return
-    jouerSon('piece', { volume: 0.6 })
+    jouerSon('piece', { volume: 0.25 })
   },
   // L'ENTRÉE EN COMBAT (EntreeCombat) : le stinger qui monte au tap, le
   // souffle des lignes de vitesse, l'éclat du blanc.
@@ -327,6 +347,43 @@ export const sfx = {
   impact(critique = false) {
     if (!isSoundOn()) return
     jouerSon(critique ? 'critique' : 'impact', { volume: critique ? 0.85 : 0.65 })
+  },
+  // L'ARÈNE DU DUEL (11/11/2026) — l'arc qui tire, le sifflet de Marcel, la foule.
+  arc() {
+    if (!isSoundOn()) return
+    jouerSon('arc-tir', { volume: 0.6 })
+  },
+  sifflet() {
+    if (!isSoundOn()) return
+    jouerSon('sifflet', { volume: 0.7 })
+    uiVibrate(30)
+  },
+  /** La tribune réagit à un coup qui porte (plus fort sur un critique ou un super). */
+  fouleAcclame(fort = false) {
+    if (!isSoundOn()) return
+    jouerSon('foule-acclame', { volume: fort ? 0.8 : 0.45 })
+  },
+  /** Le K.O. : toute l'arène explose. */
+  fouleOvation() {
+    if (!isSoundOn()) return
+    jouerSon('foule-ovation', { volume: 0.9, attenuer: true })
+  },
+  // LE COMBAT DE BOSS (12/11/2026) — la voix du prof-boss : cri d'entrée,
+  // attaque, super, K.O., rire de victoire (lib/combat/boss-scene).
+  boss(bossId: string, moment: MomentSonBoss) {
+    if (!isSoundOn()) return
+    const fort = moment === 'super' || moment === 'ko'
+    jouerFichier(adresseSonBoss(bossId, moment), { volume: fort ? 0.9 : 0.75, attenuer: moment !== 'attaque' })
+  },
+  /** Décode d'avance les bruitages d'un boss (pendant son entrée). */
+  prechargerBoss(bossId: string) {
+    if (!isSoundOn()) return
+    prechargerFichiers(sonsDuBoss(bossId))
+  },
+  /** Le brouhaha de la tribune, en boucle : rend la fonction qui l'arrête. */
+  fouleAmbiance(): () => void {
+    if (!isSoundOn()) return () => {}
+    return boucleSon('foule-ambiance', 0.32)
   },
   // Montée de niveau : envolée triomphante.
   levelUp() {
@@ -489,8 +546,10 @@ function uiVibrate(pattern: number | number[]): void {
   if (typeof window === 'undefined' || !isSoundOn()) return
   const nav = window.navigator as Navigator & {
     vibrate?: (p: number | number[]) => boolean
+    userActivation?: { hasBeenActive?: boolean }
   }
   if (typeof nav.vibrate !== 'function') return
+  if (nav.userActivation && !nav.userActivation.hasBeenActive) return
   try {
     nav.vibrate(pattern)
   } catch {

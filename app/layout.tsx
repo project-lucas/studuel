@@ -29,6 +29,7 @@ import HorsLigne from "@/components/HorsLigne";
 import RecompensesProvider from "@/components/recompenses/RecompensesProvider";
 import OngletsVivants from "@/components/OngletsVivants";
 import EntreeCombat from "@/components/combat/EntreeCombat";
+import MusiqueGlobale from "@/components/son/MusiqueGlobale";
 // Écran de chargement au lancement, façon jeu mobile (illustration + barre).
 import SplashScreen from "@/components/SplashScreen";
 import LigueVeille from "@/components/LigueVeille";
@@ -36,6 +37,7 @@ import AnnoncesVeille from "@/components/annonces/AnnoncesVeille";
 import QuetesGlobales from "@/components/quetes/QuetesGlobales";
 import BoutonQuetesFlottant from "@/components/quetes/BoutonQuetesFlottant";
 import BoutonCourrierFlottant from "@/components/courrier/BoutonCourrierFlottant";
+import RenteDuJour from "@/components/rente/RenteDuJour";
 import NavAmisBadge from "@/components/amis/ligue/NavAmisBadge";
 // Capteur « le premier écran est peint » : autorise le rideau à lever.
 import AppReadyBeacon from "@/components/AppReadyBeacon";
@@ -172,6 +174,10 @@ export default async function RootLayout({
         <div className="flex min-h-screen">
           <BackGuard />
           <ScrollEdgeSound />
+          {/* La musique de fond de toute l'app, réservée aux élèves connectés :
+              elle suit l'adresse, chaque écran sous l'interrupteur de son
+              onglet (lib/musique-zones). Ne rend rien. */}
+          {user ? <MusiqueGlobale /> : null}
           {/* Ne rend rien. Réservé aux élèves connectés : un visiteur n'a
               que des vitrines, inutile de les calculer d'avance. */}
           {user ? <PrechargeurOnglets /> : null}
@@ -241,6 +247,10 @@ export default async function RootLayout({
                 recevait un `celebrer` inerte — la quête était payée, mais
                 aucun éclair ne volait vers la barre de niveau. */}
             {user ? <QuetesGlobales /> : null}
+            {/* La rente du jour de Studuel+ : la bourse du rentier, après l'écran de
+                chargement, une fois par jour (616). DANS le fournisseur : sa
+                volée finale vers le bandeau passe par lui. */}
+            {user ? <RenteDuJour /> : null}
             <AppMain>
               <OngletsVivants
                 onglets={{

@@ -71,6 +71,7 @@ export default function MatchmakingOverlay({
   const annule = useRef(false)
 
   useEffect(() => {
+    annule.current = false
     // Le préchargement démarre à l'ouverture du rideau : c'est lui qui rend
     // l'attente utile plutôt que décorative. COMPLET : par défaut le routeur ne
     // précharge d'une page dynamique que son squelette (loading.tsx) — la
@@ -90,7 +91,9 @@ export default function MatchmakingOverlay({
           parti.current = true
           // Adversaire trouvé : l'entrée au flash blanc prend le relais, et
           // c'est elle qui navigue, sous le blanc (lib/entree-combat).
-          lancerEntreeCombat(cible)
+          if (!lancerEntreeCombat(cible)) {
+            router.push(cible)
+          }
         }
         return
       }

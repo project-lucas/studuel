@@ -1,10 +1,11 @@
-// Pool de questions d'une PARTIE RAPIDE (duel live lancé par QR code).
-// La page /defi/duel-rapide charge des questions de la classe de l'hôte ;
-// ici, la partie pure et testable : filtrer les lignes valides et les
-// convertir en ModeQuestion (options permutées de façon déterministe par
-// l'id — hôte et rival obtiennent le même ordre, cf. lib/quiz-shuffle).
+// Pool de questions d'une PARTIE RAPIDE (duel live lancé par QR code) et
+// calibrage PvP de tous les duels de l'arène.
 import { permuteQuizOptions } from '@/lib/quiz-shuffle'
 import type { ModeQuestion } from '@/lib/defi-modes'
+import {
+  estQuestionCalibreePvp,
+  questionsPvpPour,
+} from '@/lib/duel/questions-pvp'
 
 // Ligne brute de quiz_questions telle que lue par la page.
 export type QuickQuestionRow = {
@@ -49,4 +50,63 @@ export function toModeQuestions(
       },
     ]
   })
+}
+
+/**
+ * Calibre un pool de questions pour l'espace Duel PvP :
+ *   1. Priorise TOUJOURS la banque PvP dédiée (`questionsPvpPour`), calibrée au
+ *      niveau exact de l'élève (6e → Terminale & Supérieur) : calcul mental pur
+ *      en Maths et questions réflexes de 2 secondes dans toutes les matières ;
+ *   2. Filtre strictement les questions de la base (`estQuestionCalibreePvp`)
+ *      pour écarter tout énoncé long ou exercice calculatoire (ex. second degré)
+ *      et ne les utilise qu'en complément si `targetCount` dépasse la banque.
+ */
+export function preparerPoolPvp(
+  dbQuestions: readonly ModeQuestion[],
+  {
+    subject,
+    grade,
+    targetCount = 30,
+    seed = 'pvp',
+  }: {
+    subject?: string | null
+    grade?: string | null
+    targetCount?: number
+    seed?: string
+  },
+): ModeQuestion[] {
+  const banquePrioritaire = questionsPvpPour({
+    subject,
+    grade,
+    count: targetCount,
+    seed,
+  })
+
+  // Les questions sans suffixe de répétition (`#r2`) passent toujours devant,
+  // suivies des éventuelles questions courtes et simples de la base, puis du
+  // rebouclage de la banque si nécessaire.
+  const uniquesBanque = banquePrioritaire.filter((q) => !q.id.includes('#r'))
+  const calibreesBase = dbQuestions
+    .filter(estQuestionCalibreePvp)
+    .slice()
+    .sort((a, b) => a.prompt.length - b.prompt.length)
+  const rebouclageBanque = banquePrioritaire.filter((q) => q.id.includes('#r'))
+
+  const resultat: ModeQuestion[] = []
+  const promptsVus = new Set<string>()
+
+  for (const q of [...uniquesBanque, ...calibreesBase]) {
+    const cle = q.prompt.trim().toLowerCase()
+    if (promptsVus.has(cle)) continue
+    promptsVus.add(cle)
+    resultat.push(q)
+    if (resultat.length >= targetCount) return resultat
+  }
+
+  for (const q of rebouclageBanque) {
+    resultat.push(q)
+    if (resultat.length >= targetCount) break
+  }
+
+  return resultat
 }

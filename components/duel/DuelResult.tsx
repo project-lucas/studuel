@@ -4,6 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { RefreshCw, Shuffle, Swords } from 'lucide-react'
 import ArenaBackdrop from '@/components/ArenaBackdrop'
+import AreneRonde from '@/components/combat/AreneRonde'
 import AvatarRender from '@/components/avatar/AvatarRender'
 import AvatarRang from '@/components/AvatarRang'
 import { herosDeLAvatar, herosHumeurSrc } from '@/lib/heros/humeurs'
@@ -17,6 +18,7 @@ import type { DuelCourseOutcome } from '@/lib/duel/fin-course'
 import { enjeuLigue, ordinal, type LigueApresCourse } from '@/lib/duel/ligue-course'
 import { TITRE_DEFAITE, TITRE_VICTOIRE } from '@/lib/duel/titres'
 import { echelon } from '@/lib/ligue'
+import { blasonDeRang } from '@/lib/rang-visuel'
 import styles from './Course.module.css'
 
 export type ResultCamp = {
@@ -58,6 +60,8 @@ export default function DuelResult({
   me,
   rival,
   hrefs,
+  decor = 'cour',
+  visages,
 }: {
   outcome: CourseOutcome
   server: DuelCourseOutcome | null
@@ -69,6 +73,15 @@ export default function DuelResult({
   me: ResultCamp
   rival: ResultCamp
   hrefs: { revanche: string; nouveau: string; arene: string }
+  /**
+   * Ce qu'on voit derrière le verdict. `cour` : la cour d'honneur vivante.
+   * `arene` (pilote du 11/11/2026, Lucas : « il faut mettre un autre fond
+   * d'écran ici une fois le duel terminé ») : on RESTE dans l'arène ronde où
+   * le duel vient de se jouer — sa foule debout au milieu de l'écran.
+   */
+  decor?: 'cour' | 'arene'
+  /** Les visages DESSINÉS du héros du pilote (victoire, défaite), à la place des humeurs peintes. */
+  visages?: { victoire: string; defaite: string }
 }) {
   // Le verdict du SERVEUR ne remplace celui de l'écran que s'il l'a VÉRIFIÉ.
   // Un rival introuvable, une session expirée : le serveur n'en sait pas plus
@@ -88,10 +101,10 @@ export default function DuelResult({
       {/* La cour d'honneur, VIVANTE, repeinte sous l'écran (même geste que le
           rideau de recherche d'adversaire) ; `defi-arena-bg` fait socle le
           temps que l'illustration se décode. */}
-      <div aria-hidden="true" className={cn('defi-arena-bg', styles.finCour)}>
-        <ArenaBackdrop />
+      <div aria-hidden="true" className={cn(decor === 'cour' && 'defi-arena-bg', styles.finCour)}>
+        {decor === 'arene' ? <AreneRonde cadrage="tribune" /> : <ArenaBackdrop />}
       </div>
-      <div aria-hidden="true" className={styles.finVoile} />
+      <div aria-hidden="true" className={cn(styles.finVoile, decor === 'arene' && styles.finVoileJour)} />
 
       <div className={styles.verdict}>
         {won ? <Confettis /> : null}
@@ -119,8 +132,14 @@ export default function DuelResult({
       {/* Les deux combattants, sans plateau : le gagnant cerclé d'or, le
           perdant basculé — et sous chacun sa division de ligue. */}
       <div className={styles.combattants}>
-        <Combattant camp={me} label="Toi" gagnant={won} echelon={monEchelon} />
-        <Combattant camp={{ ...rival, score: rivalFinal.score }} label={rival.name} gagnant={!won} echelon={rivalEchelon} />
+        <Combattant camp={me} label="Toi" gagnant={won} echelon={monEchelon} visages={visages} />
+        <Combattant
+          camp={{ ...rival, score: rivalFinal.score }}
+          label={rival.name}
+          gagnant={!won}
+          echelon={rivalEchelon}
+          visages={visages}
+        />
       </div>
 
       <div className={styles.bilan}>
@@ -183,7 +202,7 @@ function LigneLigue({ ligue, gains }: { ligue: LigueApresCourse; gains: DuelCour
   const monte = ligue.rangAvant > ligue.rang
   return (
     <div className={styles.ligue}>
-      <Image src={division.rang.image} alt="" width={224} height={224} className={styles.ligueBlason} aria-hidden="true" />
+      <Image src={blasonDeRang(division.rang.id, division.division)} alt="" width={224} height={224} unoptimized className={styles.ligueBlason} aria-hidden="true" />
       <div className={styles.ligueTexte}>
         <span className={styles.ligueLib}>Ligue {division.nom}</span>
         <span className={styles.liguePlace}>
@@ -230,12 +249,14 @@ function Combattant({
   label,
   gagnant,
   echelon: index,
+  visages,
 }: {
   camp: ResultCamp
   label: string
   gagnant: boolean
   /** Sa division de ligue (null : inconnue, pas d'étiquette). */
   echelon: number | null
+  visages?: { victoire: string; defaite: string }
 }) {
   const division = index === null ? null : echelon(index)
   const heros = herosDeLAvatar(camp.avatar?.portrait)
@@ -249,7 +270,10 @@ function Combattant({
       <div className={cn(styles.sprite, gagnant ? styles.spriteTouche : styles.spriteKo)}>
         <AvatarRang
           photo={
-            heros ? (
+            visages ? (
+              // eslint-disable-next-line @next/next/no-img-element -- portrait dessiné du héros, servi tel quel
+              <img src={gagnant ? visages.victoire : visages.defaite} alt="" draggable={false} />
+            ) : heros ? (
               // eslint-disable-next-line @next/next/no-img-element -- visage servi tel quel (384 px)
               <img src={herosHumeurSrc(heros, gagnant ? 'victoire' : 'defaite')} alt="" draggable={false} />
             ) : (
@@ -265,7 +289,7 @@ function Combattant({
       <p className={cn(styles.score, gagnant && styles.scoreOr)}>{camp.score}</p>
       {division ? (
         <p className={styles.rang}>
-          <Image src={division.rang.image} alt="" width={224} height={224} aria-hidden="true" />
+          <Image src={blasonDeRang(division.rang.id, division.division)} alt="" width={224} height={224} unoptimized aria-hidden="true" />
           {division.nom}
           <span className="sr-only"> — division de ligue</span>
         </p>

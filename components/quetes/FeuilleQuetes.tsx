@@ -295,7 +295,7 @@ function CoffreDuJour({
             {libelleRenouvellement(minutes)}
           </p>
         </div>
-        <span className="font-heading bg-highlight text-foreground inline-flex shrink-0 items-center gap-1 rounded-full px-2 py-0.5 text-[13px] font-extrabold tabular-nums">
+        <span className="font-heading inline-flex shrink-0 items-center gap-1 rounded-full border border-amber-300/90 bg-gradient-to-b from-amber-100 to-amber-200/90 px-2.5 py-1 text-[13px] font-extrabold text-amber-950 shadow-[0_2px_0_rgba(217,119,6,0.22)] tabular-nums">
           <XpIcon className="size-4" />+{ALL_DONE_XP}
         </span>
       </div>
@@ -449,9 +449,14 @@ function LigneQuete({
   let droite: ReactNode
   if (encaissee) {
     droite = (
-      <span className="relative grid size-10 shrink-0 place-items-center">
-        <span className={cn('grid size-10 place-items-center rounded-full bg-success/15 text-success', dernier && s.cocheEclate)}>
-          <Check className="size-5" strokeWidth={3} aria-label="Encaissée" />
+      <span className="relative inline-flex shrink-0 items-center">
+        <span
+          className={cn(
+            'inline-flex h-8 items-center gap-1 rounded-full border border-emerald-300/90 bg-gradient-to-b from-emerald-50 to-emerald-100/90 px-2.5 text-xs font-extrabold text-emerald-700 shadow-[0_2px_0_rgba(16,185,129,0.2)]',
+            dernier && s.cocheEclate,
+          )}
+        >
+          <Check className="size-4" strokeWidth={3} aria-label="Encaissée" />
         </span>
         {dernier ? (
           <span key={dernier.cle} className={s.plusFlottant} aria-hidden="true">
@@ -472,17 +477,19 @@ function LigneQuete({
     )
   } else {
     droite = (
-      <>
-        <span className="font-heading inline-flex shrink-0 items-center gap-0.5 rounded-full bg-highlight px-2 py-0.5 text-sm font-extrabold text-foreground tabular-nums">
+      <span className="inline-flex shrink-0 items-center gap-1.5">
+        <span className="font-heading inline-flex items-center gap-1 rounded-full border border-amber-300/80 bg-gradient-to-b from-amber-50 to-amber-100/80 px-2.5 py-1 text-[13px] font-extrabold text-amber-950 shadow-[0_2px_0_rgba(217,119,6,0.16)] tabular-nums">
           <XpIcon className="size-4" />
-          {q.xp}
+          +{q.xp}
         </span>
-        <ChevronRight className="-ml-1 size-5 shrink-0 text-muted-foreground" aria-hidden="true" />
-      </>
+        <span className="grid size-6 place-items-center rounded-full bg-secondary/80 text-muted-foreground">
+          <ChevronRight className="size-4" aria-hidden="true" />
+        </span>
+      </span>
     )
   }
 
-  const rangee = 'flex items-center gap-3 px-3 py-2.5'
+  const rangee = 'flex items-center gap-3 px-3.5 py-3'
   if (!q.done && !encaissee) {
     return (
       <li>

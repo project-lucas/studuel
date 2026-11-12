@@ -25,13 +25,14 @@ export const dynamic = 'force-dynamic'
 //   /dev/duel?m=Maths&e=victoire  la fin, gagnée (14e → 11e, +8 trophées)
 //   /dev/duel?e=victoire&entree=1 ma première XP de la semaine : j'entre dans la ligue
 //   /dev/duel?e=victoire&ligue=0  sans ligue (migration 376 absente)
+//   /dev/duel?e=defaite&decor=arene  la fin dans l'arène ronde (pilote du 11/11/2026)
 export default async function ApercuDuel({
   searchParams,
 }: {
-  searchParams: Promise<{ m?: string; e?: string; entree?: string; ligue?: string }>
+  searchParams: Promise<{ m?: string; e?: string; entree?: string; ligue?: string; decor?: string }>
 }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { m = 'SVT', e = 'defaite', entree, ligue: avecLigue = '1' } = await searchParams
+  const { m = 'SVT', e = 'defaite', entree, ligue: avecLigue = '1', decor } = await searchParams
   const salon = SALONS.find((s) => s.subject === m) ?? SALONS[0]
   const vignette = subjectVignette(programmeSlug(salon.subject)) ?? null
   const teinte = TEINTE_MATIERE[salon.subject] ?? 'violet'
@@ -101,6 +102,7 @@ export default async function ApercuDuel({
           me={moi}
           rival={rival}
           hrefs={{ revanche: '/dev/duel', nouveau: '/dev/duel', arene: '/defi' }}
+          decor={decor === 'arene' ? 'arene' : 'cour'}
         />
       )}
     </div>

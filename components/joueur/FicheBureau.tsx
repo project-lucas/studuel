@@ -2,12 +2,12 @@
 
 import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
-import { Mail, NotebookPen, Users } from 'lucide-react'
+import { Mail, NotebookPen, Sparkles, Users } from 'lucide-react'
 import FlammeAnimee from '@/components/FlammeAnimee'
 import TropheeIcone from '@/components/ui/TropheeIcone'
 import XpIcon from '@/components/ui/XpIcon'
 import { compteCourt } from '@/lib/compte-court'
-import { chambreAuJour, feuilleBureau, ligneRang, tailleNom, type TailleNom } from '@/lib/joueur'
+import { feuilleBureau, ligneRang, tailleNom, type TailleNom } from '@/lib/joueur'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 import type { JoueurData } from './PageJoueur'
@@ -34,11 +34,13 @@ import s from './FicheBureau.module.css'
 // « Niveau 7 · Argent II », la jauge d'XP dans le niveau avec ses nombres, ce
 // qu'il reste ; les quatre chiffres (série, trophées, XP de la semaine, amis) ;
 // les deux portes (le carnet, le courrier) sur les sceaux — leur cible tactile
-// est le sceau, son ruban et son libellé (≥ 44 px).
+// est le sceau et ses rubans (≥ 44 px). Plus de libellé écrit sous les sceaux
+// (05/11/2026, Lucas : « retire le texte ici ») : le nom de la porte ne vit
+// plus que dans `aria-label`.
 //
 // AU JOUR (05/11/2026) : sur une chambre repeinte dans la DA de la fenêtre du
 // Défi (`chambreAuJour`, lib/joueur), la feuille est sa variante à l'ombre
-// courte (`feuilleBureau`) et les libellés des portes passent sur une plaque.
+// courte (`feuilleBureau`).
 //
 // Posée en % de la peinture du bureau (le calque a la géométrie de la scène,
 // comme DecorBureau), elle tient sur les 78 scènes, à toute heure, sur tout
@@ -54,11 +56,22 @@ export default function FicheBureau({ data }: { data: JoueurData }) {
   // Le blason a manqué : le niveau en or, jamais d'image cassée.
   const [blasonCasse, setBlasonCasse] = useState(false)
   const niveauSuivant = barre.level + 1
-  // Chambre au jour (DA de la fenêtre) : le sol est clair, les libellés des portes passent sur une plaque.
-  const auJour = chambreAuJour(data.bureau)
 
   return (
     <section aria-label="Mon profil" className={s.calque}>
+      {/* --- Zone interactive sur le personnage assis au bureau : permet de changer de personnage d'un toucher --- */}
+      <Link
+        href="/moi/avatar"
+        aria-label="Changer de personnage"
+        onClick={() => sfx.tap()}
+        className={s.zonePerso}
+      >
+        <span className={s.pastillePerso}>
+          <Sparkles className={s.pastillePersoIcone} strokeWidth={2.5} aria-hidden="true" />
+          <span>Changer de perso</span>
+        </span>
+      </Link>
+
       <div className={cn(s.feuille, s.pose)}>
         {/* eslint-disable-next-line @next/next/no-img-element -- la feuille peinte, servie telle quelle */}
         <img src={feuilleBureau(data.bureau)} alt="" width={1500} height={1008} draggable={false} className={s.papier} />
@@ -121,8 +134,8 @@ export default function FicheBureau({ data }: { data: JoueurData }) {
         </ul>
 
         {/* --- les deux sceaux : les portes ---------------------------------- */}
-        <Porte href="/moi" libelle="Mon carnet" icone={<NotebookPen aria-hidden="true" />} className={s.porteCarnet} auJour={auJour} />
-        <Porte href="/courrier" libelle="Courrier" icone={<Mail aria-hidden="true" />} className={s.porteCourrier} auJour={auJour} />
+        <Porte href="/moi" libelle="Mon carnet" icone={<NotebookPen aria-hidden="true" />} className={s.porteCarnet} />
+        <Porte href="/courrier" libelle="Courrier" icone={<Mail aria-hidden="true" />} className={s.porteCourrier} />
       </div>
     </section>
   )
@@ -139,17 +152,16 @@ function Case({ icone, valeur, libelle, titre }: { icone: ReactNode; valeur: num
   )
 }
 
-type PorteProps = { href: string; libelle: string; icone: ReactNode; className: string; auJour: boolean }
+type PorteProps = { href: string; libelle: string; icone: ReactNode; className: string }
 
 /**
- * Une porte sur un sceau : l'icône en crème sur le sceau peint, le libellé sous
- * ses rubans — en clair sur le sol sombre, sur une plaque dans la chambre au jour.
+ * Une porte sur un sceau : l'icône en crème sur le sceau peint ; son nom n'est
+ * pas écrit, il est dit au lecteur d'écran.
  */
-function Porte({ href, libelle, icone, className, auJour }: PorteProps) {
+function Porte({ href, libelle, icone, className }: PorteProps) {
   return (
-    <Link href={href} onClick={() => sfx.tap()} className={cn(s.porte, className)}>
+    <Link href={href} aria-label={libelle} onClick={() => sfx.tap()} className={cn(s.porte, className)}>
       <span className={s.sceau}>{icone}</span>
-      <span className={cn(s.porteLibelle, auJour && s.porteLibelleJour)}>{libelle}</span>
     </Link>
   )
 }

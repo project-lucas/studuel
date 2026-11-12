@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
 import { accorde } from '@/lib/bosses'
-import { contentLevelFor } from '@/lib/grades'
 import { PREMIUM_TIERS } from '@/lib/gems'
 import type { Tier } from '@/lib/subscription'
 import ModesSheet from '@/components/defi/ModesSheet'
@@ -20,10 +19,6 @@ import {
   type RosterSubject,
 } from '@/lib/defi/roster'
 import type { GameTrophyRow } from '@/lib/trophy-road'
-import {
-  MIN_PROGRAMME_QUIZZES,
-  programmeSlug,
-} from '@/lib/jeux/programme'
 import PremiumPill from '@/components/defi/PremiumPill'
 import ArenaHud, {
   type OrbItem,
@@ -31,7 +26,6 @@ import ArenaHud, {
 } from '@/components/defi/ArenaHud'
 import ArenaHero from '@/components/defi/ArenaHero'
 import FigerArene from '@/components/defi/FigerArene'
-import MusiqueDeFond from '@/components/son/MusiqueDeFond'
 import {
   buildSubjectLadders,
   defaultSubject,
@@ -42,6 +36,7 @@ import { getChapterMastery } from '@/lib/mastery-server'
 import { fetchAreneVague1 } from '@/lib/arene-vague1'
 import { reviewQueue } from '@/lib/srs'
 import DuelHistory from '@/components/defi/DuelHistory'
+import ParametresPopup from '@/components/defi/ParametresPopup'
 import { MOCK_TROPHIES } from '@/lib/defi/mock-data'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
@@ -61,7 +56,6 @@ import {
   getSubjectsCached,
   getGradeChaptersCached,
   getSubjectLevelsCached,
-  getQuizCountBySubjectCached,
 } from '@/lib/catalog'
 import { subjectsWithContentAt } from '@/lib/subject-visibility'
 import { normalizeRankedHistory } from '@/lib/defi/history'
@@ -75,30 +69,6 @@ import { resolveCurrentChapter } from '@/lib/chapitre-courant-server'
 import { reasonLabel } from '@/lib/chapitre-courant'
 import { fetchMyPalmares } from '@/lib/palmares/palmares-server'
 import type { LignePalmares } from '@/lib/palmares/palmares'
-
-
-
-/**
- * Quiz de la classe par matière (colonne brute `subject`) : cache serveur,
- * et lecture authentifiée si le cache froid revient vide (migration 026 absente).
- */
-async function quizParMatiere(
-  supabase: Awaited<ReturnType<typeof createClient>>,
-  grade: string,
-): Promise<[string, number][]> {
-  const enCache = await getQuizCountBySubjectCached(grade)
-  if (enCache.length > 0) return enCache
-  const { data } = await supabase
-    .from('quizzes')
-    .select('subject')
-    .eq('grade_level', contentLevelFor(grade))
-  const counts = new Map<string, number>()
-  for (const row of Array.isArray(data) ? data : []) {
-    const subject = String(row?.subject ?? '')
-    if (subject) counts.set(subject, (counts.get(subject) ?? 0) + 1)
-  }
-  return [...counts]
-}
 
 /**
  * Onglet Défi (route /defi) — l'écran d'arène VERSION FINALE, façon Clash
@@ -174,6 +144,10 @@ export default async function OngletDefi() {
   let isPremium = false
   // La classe de l'élève : les salons du supérieur ne vont qu'à leurs étudiants.
   let classeEleve: string | null = null
+  let nomComplet: string | null = null
+  let palierAbonnement = 'free'
+  let estAdmin = false
+  let estCoach = false
 
 
   if (user) {
@@ -219,11 +193,6 @@ export default async function OngletDefi() {
         p.grade_level
           ? resolveCurrentChapter(supabase, user.id, p.grade_level, todayKey, masteryP)
           : Promise.resolve(null),
-        // Quiz de la classe par matière, pour savoir lesquelles peuvent servir
-        // leur « Programme » : le proxy bon marché de MIN_PROGRAMME_QUIZZES, la
-        // route restant seule juge (cf. programme.ts). Cache serveur ; repli
-        // sur la lecture authentifiée si le cache est froid et vide.
-        p.grade_level ? quizParMatiere(supabase, p.grade_level) : Promise.resolve([]),
         // Chapitres de la classe (cache serveur, gratuit) : ils rattachent une
         // maîtrise de chapitre à SA matière, donc disent quelles matières sont
         // ouvertes au duel classé.
@@ -238,8 +207,9 @@ export default async function OngletDefi() {
       quizMastery,
       subjectLevels,
       palmaresRes,
-      [chapterRes, quizCounts, gradeChapters],
+      [chapterRes, gradeChapters],
       placeLigue,
+      adminRow,
     ] = await Promise.all([
       vague1P,
       getSubjectsCached(),
@@ -258,6 +228,11 @@ export default async function OngletDefi() {
       // légère : depuis le 13/10/2026 c'est LE rang de l'arène, les trophées
       // n'étant plus qu'un score. Null tant que la migration dort.
       lireMaPlace(supabase),
+      supabase
+        .from('profiles')
+        .select('is_admin')
+        .eq('id', user.id)
+        .maybeSingle<{ is_admin?: boolean }>(),
     ])
     maPlace = placeLigue
 
@@ -284,6 +259,10 @@ export default async function OngletDefi() {
     )
     trophies = Math.max(0, Number(profile.trophies) || 0)
     classeEleve = profile.grade_level ?? null
+    nomComplet = profile.full_name ?? null
+    palierAbonnement = profile.subscription_tier ?? 'free'
+    estAdmin = adminRow.data?.is_admin === true
+    estCoach = estAdmin || profile.profile_type === 'coach'
     const apercuAmis = mapFriendsOverview(
       Array.isArray(overviewRes.data) ? overviewRes.data : [],
     )
@@ -306,19 +285,7 @@ export default async function OngletDefi() {
       return [{ subject: String(subject), gameId: String(gameId), trophies: value }]
     })
 
-    const quizzesPerSubject = new Map<string, number>()
-    for (const [subject, count] of quizCounts) {
-      const slug = programmeSlug(subject)
-      if (!slug) continue
-      quizzesPerSubject.set(slug, (quizzesPerSubject.get(slug) ?? 0) + count)
-    }
-    const programmeReady = new Set(
-      [...quizzesPerSubject]
-        .filter(([, count]) => count >= MIN_PROGRAMME_QUIZZES)
-        .map(([slug]) => slug),
-    )
-
-    roster = buildRoster(trophyMap(trophyRows), { programmeReady, classe: classeEleve })
+    roster = buildRoster(trophyMap(trophyRows), { classe: classeEleve })
 
     // LE LADDER PAR MATIÈRE. Il se DÉDUIT des compteurs déjà lus : le total
     // d'une matière est la somme de ses jeux, et le rang n'est qu'une lecture
@@ -397,6 +364,7 @@ export default async function OngletDefi() {
       label: 'Historique',
       image: '/images/defi/icones/historique-v3.webp',
       sheetTitle: 'Mes derniers matchs',
+      sheetFormat: 'popup',
       sheetContent: (
         <DuelHistory
           entries={duelEntries}
@@ -433,12 +401,27 @@ export default async function OngletDefi() {
     },
     {
       // L'engrenage du bandeau a déménagé ici (lib/top-hud-routes) : sur
-      // l'arène, le haut de l'écran est rendu au jeu. Un visiteur y trouve la
-      // porte d'entrée plutôt qu'un réglage qui n'existe pas encore pour lui.
+      // l'arène, le haut de l'écran est rendu au jeu. S'ouvre désormais en
+      // pop-up compact façon Clash Royale par-dessus le fond d'écran de l'accueil.
       id: 'reglages',
       label: user ? 'Paramètres' : 'Se connecter',
       image: '/images/defi/icones/reglages-v3.webp',
-      href: user ? '/compte' : '/login',
+      ...(user
+        ? {
+            sheetTitle: 'Paramètres',
+            sheetFormat: 'popup' as const,
+            sheetContent: (
+              <ParametresPopup
+                fullName={nomComplet}
+                email={user.email ?? null}
+                tier={palierAbonnement}
+                gradeLevel={classeEleve}
+                isAdmin={estAdmin}
+                isCoach={estCoach}
+              />
+            ),
+          }
+        : { href: '/login' }),
     },
   ]
 
@@ -513,9 +496,6 @@ export default async function OngletDefi() {
     <div className="-mx-4 -mt-16 -mb-24 flex h-dvh flex-col overflow-hidden px-3 pt-14 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:mx-0 md:-my-10 md:pt-4 md:pb-4">
       {/* L'arène ne défile pas : le document est figé le temps de cet écran. */}
       <FigerArene />
-      {/* La musique de l'arène, douce (lib/musique) : elle se tait quand on
-          quitte l'onglet et cède la place au combat. */}
-      <MusiqueDeFond piste="arene" onglet="defi" />
       {/* Rythme vertical : gap-4 (2x) entre la scène/le podium et le groupe
           d'action du bas, qui règle son espacement interne sur gap-2 (x).
 
@@ -550,13 +530,14 @@ export default async function OngletDefi() {
               ) : null
             }
             // La plaque CLASSEMENT, sous Studuel+ : l'écran clair qui a absorbé
-            // la Route des trophées — moi, mes matières à la verticale, le barème.
+            // la Route des trophées — moi, mes matières, mes jeux, le barème.
             classementSlot={
               <ClassementSheet
                 key="classement"
                 trophees={user ? trophies : undefined}
                 classement={classementNational}
                 ligue={maPlace}
+                palmares={palmaresLignes}
               />
             }
           >

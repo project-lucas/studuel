@@ -33,6 +33,5 @@ export async function POST(request: Request): Promise<Response> {
   if (!input || typeof input !== 'object') return new Response(null, { status: 400 })
 
   const resultat = await enregistrerFinCourse(input)
-  if (resultat.statut === 'non_connecte') return new Response(null, { status: 401 })
   return Response.json(resultat, { headers: { 'Cache-Control': 'no-store' } })
 }

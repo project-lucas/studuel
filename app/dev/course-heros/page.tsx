@@ -1,3 +1,4 @@
+import { rangDeCombat } from '@/lib/ligue-place'
 import { notFound } from 'next/navigation'
 import DuelCourse from '@/components/duel/DuelCourse'
 import { DEFAULT_AVATAR } from '@/lib/avatar'
@@ -14,14 +15,14 @@ export const dynamic = 'force-dynamic'
 // les questions de démo. Seul l'envoi final échoue sans compte (« Réessayer ») :
 // la peau se juge ici, le verdict sur /dev/duel.
 //
-//   /dev/course-heros?heros=orc-chien&bot=malo
+//   /dev/course-heros?heros=orc-chien&bot=malo (&rival=elfe-rodeur pour forcer le héros d'en face)
 export default async function ApercuCourseHeros({
   searchParams,
 }: {
-  searchParams: Promise<{ heros?: string; bot?: string }>
+  searchParams: Promise<{ heros?: string; bot?: string; rival?: string }>
 }) {
   if (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview') notFound()
-  const { heros: herosParam, bot = 'malo' } = await searchParams
+  const { heros: herosParam, bot = 'malo', rival: rivalParam } = await searchParams
   const opponent = botOpponent(bot, 80) ?? botOpponent('malo', 80)
   if (!opponent) notFound()
   const monHeros = herosDuPortrait(isHerosKey(herosParam) ? herosParam : null)
@@ -39,15 +40,14 @@ export default async function ApercuCourseHeros({
       heros={{
         moi: {
           heros: monHeros,
-          joueur: { nom: 'Toi', photo: avatarAffiche(DEFAULT_AVATAR, 160), rang: null, rangLabel: '80 trophées' },
+          joueur: { nom: 'Toi', photo: avatarAffiche(DEFAULT_AVATAR, 160), ...rangDeCombat(5) },
         },
         rival: {
-          heros: herosDuRival(rival.avatar.portrait, `bot:${bot}`, monHeros),
+          heros: isHerosKey(rivalParam) ? rivalParam : herosDuRival(rival.avatar.portrait, `bot:${bot}`, monHeros),
           joueur: {
             nom: rival.name,
             photo: avatarAffiche(rival.avatar, 160),
-            rang: null,
-            rangLabel: `${rival.trophies} trophées`,
+            ...rangDeCombat(3),
           },
         },
       }}

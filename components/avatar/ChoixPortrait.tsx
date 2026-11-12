@@ -1,7 +1,7 @@
 'use client'
 
 import { useId, useState } from 'react'
-import { Check, Mars, Venus } from 'lucide-react'
+import { Check, Mars, Sparkles, Venus } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { useTablist } from '@/components/useTablist'
 import { OptionGroup } from '@/components/welcome/OnbBits'
@@ -50,25 +50,38 @@ const ONGLETS: readonly { id: GenrePortrait; label: string; Icone: typeof Mars }
 
 export default function ChoixPortrait({
   choisi: choisiBrut,
+  actuel: actuelBrut,
   onChoisir,
   onConfirmer,
-  libelleConfirmer = 'Confirmer',
+  onCreerAvatar,
+  abonne = false,
+  libelleConfirmer = 'Valider',
   enCours = false,
   className,
 }: {
-  /** Le portrait retenu (ou null : rien encore). */
+  /** Le portrait retenu en aperçu (ou null : rien encore). */
   choisi: PortraitKey | null
+  /** Le portrait déjà équipé sur le compte (optionnel, pour le vestiaire). */
+  actuel?: PortraitKey | null
   onChoisir: (key: PortraitKey) => void
   /** Rend le bouton « Confirmer » ; absent, l'écran parent porte le sien. */
   onConfirmer?: () => void
+  /** Ouvre l'atelier de création d'avatar sur mesure (Studuel+). */
+  onCreerAvatar?: () => void
+  /** Indique si l'élève est abonné Studuel+. */
+  abonne?: boolean
   libelleConfirmer?: string
   /** L'enregistrement est en route : le bouton attend. */
   enCours?: boolean
   className?: string
 }) {
   const id = useId()
-  const actuel = portraitActuel(choisiBrut)
-  const choisi = isHerosKey(actuel) ? actuel : null
+  const normalise = portraitActuel(choisiBrut)
+  const choisi = isHerosKey(normalise) ? normalise : null
+  const actuelNormalise = actuelBrut !== undefined ? portraitActuel(actuelBrut) : null
+  const equipe = actuelNormalise && isHerosKey(actuelNormalise) ? actuelNormalise : null
+  const [modeStuduelPlus, setModeStuduelPlus] = useState(false)
+  const dejaEquipe = Boolean(!modeStuduelPlus && choisi && equipe && choisi === equipe)
   const herosChoisi = choisi ? herosEleve(choisi) : null
   // L'onglet ouvert : celui du héros déjà choisi, puis au doigt.
   const [genre, setGenre] = useState<GenrePortrait>(() => herosChoisi?.genre ?? 'garcons')
@@ -77,39 +90,11 @@ export default function ChoixPortrait({
 
   return (
     <div className={className}>
-      {/* --- L'aperçu : le personnage en pied sur le mur crème ------------- */}
-      <div className={cn('tab-bg', s.scene)} aria-live="polite">
-        <span aria-hidden="true" className={s.halo} />
-        <span aria-hidden="true" className={s.socle} />
-        {herosChoisi ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element -- scène peinte servie telle quelle */}
-            <img key={herosChoisi.cle} src={herosSceneSrc(herosChoisi.cle as HerosKey)} alt="" draggable={false} className={s.sceneHeros} />
-            <span aria-hidden="true" className={s.voileHeros} />
-            <span className={s.plaqueHeros}>
-              <span className={s.peupleHeros}>{herosChoisi.peuple}</span>
-              <span className={cn('font-heading font-extrabold', s.nomHeros)}>{herosChoisi.titre}</span>
-              <span className={s.traitsHeros}>
-                {herosChoisi.qualites.join(' · ')} · <em>{herosChoisi.travers.toLowerCase()}</em>
-              </span>
-            </span>
-          </>
-        ) : (
-          <span role="img" aria-label="Aucun personnage choisi" className={s.vide}>
-            ?
-          </span>
-        )}
-        {herosChoisi ? null : (
-          <span aria-hidden="true" className={s.etiquette}>
-            Choisis ton héros
-          </span>
-        )}
-      </div>
-
-      {/* --- Garçons / Filles --------------------------------------------- */}
+      {/* --- 1. Garçons / Filles AU-DESSUS de l'image ---------------------- */}
       <div role="tablist" aria-label="Garçons ou filles" className={s.onglets}>
         {ONGLETS.map((o, i) => {
           const actif = o.id === genre
+          const nb = herosParGenre(o.id).length
           return (
             <button
               key={o.id}
@@ -126,21 +111,93 @@ export default function ChoixPortrait({
               }}
               className={cn(s.onglet, actif && s.ongletActif)}
             >
-              <o.Icone className="size-5" strokeWidth={2.6} aria-hidden="true" />
-              {o.label}
+              <o.Icone className="size-4.5" strokeWidth={2.6} aria-hidden="true" />
+              <span>{o.label}</span>
+              <span className={cn(s.ongletCompte, actif && s.ongletCompteActif)}>{nb}</span>
             </button>
           )
         })}
       </div>
 
-      {/* --- La grille des bustes ----------------------------------------- */}
+      {/* --- 2. La grande carte verticale du personnage (ou de l'atelier Studuel+) --- */}
+      <div className={cn('tab-bg', s.scene, modeStuduelPlus && s.sceneStuduelPlus)} aria-live="polite">
+        <span aria-hidden="true" className={s.halo} />
+        <span aria-hidden="true" className={s.socle} />
+        {modeStuduelPlus ? (
+          <div className={s.apercuStuduelPlus}>
+            <span className={cn(s.etiquette, s.etiquetteEquipe)}>✨ Studuel+</span>
+            <div className={s.iconeEtoileGeante} aria-hidden="true">
+              <Sparkles className="size-12 text-highlight" strokeWidth={2.2} />
+            </div>
+            <div className={s.plaqueHeros}>
+              <div className={s.plaqueTexte}>
+                <span className={s.peupleHeros}>AVATAR SUR MESURE · STUDUEL+</span>
+                <span className={cn('font-heading font-extrabold', s.nomHeros)}>Crée ton propre personnage</span>
+                <p className={s.texteStuduelPlus}>
+                  Décris ton héros idéal (peuple, tenue, accessoires, ambiance) et Marcel le dessine en exclusivité
+                  pour ton profil via <strong>Studuel+</strong>.
+                </p>
+                <div className={s.traitsHeros}>
+                  <span className={s.pillQualite}>100 % Unique</span>
+                  <span className={s.pillQualite}>Dessiné par Marcel</span>
+                  <span className={s.pillTravers}>{abonne ? 'Inclus dans ton abo' : 'Avantage Studuel+'}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        ) : herosChoisi ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element -- scène peinte servie telle quelle */}
+            <img
+              key={herosChoisi.cle}
+              src={herosSceneSrc(herosChoisi.cle as HerosKey)}
+              alt=""
+              draggable={false}
+              className={s.sceneHeros}
+              style={{ objectPosition: herosChoisi.cadrageScene }}
+            />
+            <span aria-hidden="true" className={s.voileHeros} />
+            <span className={cn(s.etiquette, dejaEquipe && s.etiquetteEquipe)}>
+              {dejaEquipe ? '✓ Personnage actuel' : 'Aperçu du héros'}
+            </span>
+            <div className={s.plaqueHeros}>
+              <div className={s.plaqueTexte}>
+                <span className={s.peupleHeros}>{herosChoisi.peuple}</span>
+                <span className={cn('font-heading font-extrabold', s.nomHeros)}>{herosChoisi.titre}</span>
+                <div className={s.traitsHeros}>
+                  {herosChoisi.qualites.map((q) => (
+                    <span key={q} className={s.pillQualite}>
+                      {q}
+                    </span>
+                  ))}
+                  <span className={s.pillTravers}>{herosChoisi.travers.toLowerCase()}</span>
+                </div>
+              </div>
+            </div>
+          </>
+        ) : (
+          <span role="img" aria-label="Aucun personnage choisi" className={s.vide}>
+            ?
+          </span>
+        )}
+        {!modeStuduelPlus && !herosChoisi ? (
+          <span aria-hidden="true" className={s.etiquette}>
+            Choisis ton héros
+          </span>
+        ) : null}
+      </div>
+
+      {/* --- 3. La grille compacte des personnages + la case étoile Studuel+ --- */}
       <div id={`${id}-grille`} role="tabpanel" aria-labelledby={`${id}-onglet-${genre}`}>
-        {/* `key={genre}` : la grille se remonte à chaque onglet, et rejoue
-            son entrée. OptionGroup porte le `radiogroup` et les flèches. */}
         <div key={genre} className={s.grille}>
-          <OptionGroup label={`Héros ${genre === 'garcons' ? 'garçons' : 'filles'}`} className="grid grid-cols-4 gap-3 px-1 pt-1">
+          <OptionGroup
+            label={`Héros ${genre === 'garcons' ? 'garçons' : 'filles'}`}
+            className="grid grid-cols-5 gap-2 pt-0.5"
+          >
             {heros.map((h) => {
-              const selected = h.cle === choisi
+              const selected = !modeStuduelPlus && h.cle === choisi
+              const estEquipe = h.cle === equipe
+              const titreCourt = h.titre.replace(/^(Le |La |L’|L')/i, '')
               return (
                 <button
                   key={h.cle}
@@ -149,36 +206,82 @@ export default function ChoixPortrait({
                   aria-checked={selected}
                   aria-label={`${h.titre}, ${h.peuple.toLowerCase()}`}
                   onClick={() => {
-                    if (selected) return
                     sfx.tap()
-                    onChoisir(h.cle as HerosKey)
+                    setModeStuduelPlus(false)
+                    if (h.cle !== choisi) onChoisir(h.cle as HerosKey)
                   }}
                   className={cn(s.case, selected && s.caseChoisie)}
                 >
-                  {/* eslint-disable-next-line @next/next/no-img-element -- visage recadré servi tel quel */}
-                  <img src={herosVisageSrc(h.cle as HerosKey)} alt="" width={384} height={384} loading="lazy" draggable={false} />
+                  <span className={s.casePortrait}>
+                    {/* eslint-disable-next-line @next/next/no-img-element -- visage recadré servi tel quel */}
+                    <img
+                      src={`${herosVisageSrc(h.cle as HerosKey)}?v=3`}
+                      alt=""
+                      width={384}
+                      height={384}
+                      loading="lazy"
+                      draggable={false}
+                    />
+                    {estEquipe ? <span className={s.badgeActuel}>Actuel</span> : null}
+                  </span>
+                  <span className={s.caseTitre}>{titreCourt}</span>
                   {selected ? (
                     <span aria-hidden="true" className={s.coche}>
-                      <Check className="size-3.5" strokeWidth={3.5} />
+                      <Check className="size-3" strokeWidth={3.5} />
                     </span>
                   ) : null}
                 </button>
               )
             })}
+
+            {/* Case spéciale avec l'icône étoile : créer son propre avatar via Studuel+ */}
+            {onCreerAvatar ? (
+              <button
+                type="button"
+                role="radio"
+                aria-checked={modeStuduelPlus}
+                aria-label="Créer mon propre avatar avec Studuel+"
+                onClick={() => {
+                  sfx.tap()
+                  if (modeStuduelPlus) {
+                    onCreerAvatar()
+                  } else {
+                    setModeStuduelPlus(true)
+                  }
+                }}
+                className={cn(s.case, s.caseEtoile, modeStuduelPlus && s.caseChoisie)}
+              >
+                <span className={cn(s.casePortrait, s.casePortraitEtoile)}>
+                  <Sparkles className="size-7 text-highlight drop-shadow" strokeWidth={2.3} aria-hidden="true" />
+                  <span className={s.badgeStuduelPlus}>Studuel+</span>
+                </span>
+                <span className={cn(s.caseTitre, s.caseTitreEtoile)}>Ton avatar</span>
+                {modeStuduelPlus ? (
+                  <span aria-hidden="true" className={s.coche}>
+                    <Check className="size-3" strokeWidth={3.5} />
+                  </span>
+                ) : null}
+              </button>
+            ) : null}
           </OptionGroup>
         </div>
       </div>
 
-      {/* --- Confirmer ------------------------------------------------------ */}
-      {onConfirmer ? (
+      {/* --- 4. Bouton Valider en bas -------------------------------------- */}
+      {modeStuduelPlus && onCreerAvatar ? (
+        <Button type="button" size="lg" className="mt-3 w-full gap-2" onClick={onCreerAvatar}>
+          <Sparkles className="size-4.5 text-highlight" strokeWidth={2.4} aria-hidden="true" />
+          <span>Créer mon avatar avec Studuel+</span>
+        </Button>
+      ) : onConfirmer ? (
         <Button
           type="button"
-          size="xl"
-          className="mt-5 w-full"
-          disabled={!choisi || enCours}
+          size="lg"
+          className="mt-3 w-full"
+          disabled={!choisi || enCours || dejaEquipe}
           onClick={onConfirmer}
         >
-          {enCours ? 'Un instant…' : libelleConfirmer}
+          {enCours ? 'Un instant…' : dejaEquipe ? '✓ Personnage équipé' : libelleConfirmer}
         </Button>
       ) : null}
     </div>

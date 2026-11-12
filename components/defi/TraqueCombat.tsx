@@ -7,6 +7,7 @@ import { Sparkles } from 'lucide-react'
 import PanneauRecompenses from '@/components/recompenses/PanneauRecompenses'
 import { useRecompenses } from '@/components/recompenses/RecompensesProvider'
 import BossMode from '@/components/BossMode'
+import DecorTraque from '@/components/defi/DecorTraque'
 import type { JoueurCombat } from '@/components/combat/ArenaCombat'
 import type { HerosKey } from '@/lib/heros/eleves'
 import { sfx } from '@/lib/sounds'
@@ -119,6 +120,8 @@ export default function TraqueCombat({
 
   return (
     <div className="mx-auto flex w-full max-w-xl flex-col gap-4">
+      {/* Le repaire du gardien derrière l'affiche et l'écran de fin (plus de voile violet). */}
+      <DecorTraque boss={boss} />
       {/* Le sablier de la traque : il reste À L'ÉCRAN pendant tout le combat.
           C'est la règle du jeu (« une heure, autant d'essais que tu veux »)
           rendue visible — sans lui, perdre ressemble à une porte qui se ferme. */}

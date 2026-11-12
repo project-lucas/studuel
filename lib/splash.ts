@@ -24,6 +24,60 @@ export const SPLASH_TIPS: readonly string[] = [
   'La série se garde en révisant, pas en ouvrant l’app.',
 ]
 
+export type SaisonSplash = 'hiver' | 'classique' | 'printemps' | 'automne'
+
+export type ConfigSaisonSplash = {
+  id: SaisonSplash
+  badge: string
+  image: string
+  sousTitre: string
+}
+
+export const SAISONS_SPLASH: Record<SaisonSplash, ConfigSaisonSplash> = {
+  hiver: {
+    id: 'hiver',
+    badge: '❄️ Saison d’Hiver · Édition de Noël',
+    image: '/images/splash-hiver.webp',
+    sousTitre: 'Héros de l’Académie vs Boss des Matières',
+  },
+  classique: {
+    id: 'classique',
+    badge: '⚔️ Arène de l’Académie',
+    image: '/images/splash-classique.webp',
+    sousTitre: 'Apprends · Teste-toi · Progresse',
+  },
+  printemps: {
+    id: 'printemps',
+    badge: '🏆 Saison des Examens · Brevet, Bac & Partiels',
+    image: '/images/splash-printemps.webp',
+    sousTitre: 'Fais tomber les Boss avant le jour J',
+  },
+  automne: {
+    id: 'automne',
+    badge: '🍂 Saison de la Rentrée',
+    image: '/images/splash-automne.webp',
+    sousTitre: 'Nouveau programme · Nouveaux duels',
+  },
+}
+
+/**
+ * Détermine la variante saisonnière de l'écran de chargement à partir de la
+ * clé UTC 'YYYY-MM-DD' :
+ *   - Nov, Déc, Janv, Févr (11, 12, 1, 2) → 'hiver' (Hiver & Noël)
+ *   - Mars, Avr, Mai, Juin (3, 4, 5, 6)   → 'printemps' (Examens)
+ *   - Juil, Août (7, 8)                   → 'classique'
+ *   - Sept, Oct (9, 10)                   → 'automne' (Rentrée)
+ */
+export function saisonSplashDuJour(dayKey: string): SaisonSplash {
+  const m = /^(\d{4})-(\d{2})-\d{2}$/.exec(dayKey)
+  if (!m) return 'hiver'
+  const month = Number(m[2])
+  if (month === 11 || month === 12 || month === 1 || month === 2) return 'hiver'
+  if (month >= 3 && month <= 6) return 'printemps'
+  if (month === 9 || month === 10) return 'automne'
+  return 'classique'
+}
+
 /**
  * Astuce du jour : déterministe sur la clé UTC 'YYYY-MM-DD' (même formule que
  * `featuredModeId`). Serveur et client affichent la même — sans quoi React

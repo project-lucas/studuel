@@ -15,6 +15,7 @@ import {
 } from './musique'
 
 const d = (id: number, piste: Demande['piste'], boucle = true): Demande => ({ id, piste, boucle })
+const fond = (id: number): Demande => ({ id, piste: 'arene', boucle: true, fond: true })
 const base = { silenceForce: false, reglage: true, visible: true }
 
 describe('cibleMusique — la dernière demande joue', () => {
@@ -26,8 +27,18 @@ describe('cibleMusique — la dernière demande joue', () => {
     expect(cibleMusique({ ...base, pile: [d(1, 'arene'), d(2, 'combat')] })?.piste).toBe('combat')
   })
 
-  it('une demande de silence (la défaite) tait tout', () => {
-    expect(cibleMusique({ ...base, pile: [d(1, 'combat'), d(2, null)] })).toBeNull()
+  it('une demande de silence (la défaite, une partie) tait le fond', () => {
+    expect(cibleMusique({ ...base, pile: [fond(1), d(2, null)] })).toBeNull()
+    expect(cibleMusique({ ...base, pile: [d(2, null), fond(3)] })).toBeNull()
+  })
+
+  it('le fond joue seul, et toute musique d’écran passe devant, même posée avant lui', () => {
+    expect(cibleMusique({ ...base, pile: [fond(1)] })?.piste).toBe('arene')
+    expect(cibleMusique({ ...base, pile: [d(1, 'combat'), fond(2)] })?.piste).toBe('combat')
+  })
+
+  it('le boss joué dans la scène d’un mode garde sa musique malgré le silence de la scène', () => {
+    expect(cibleMusique({ ...base, pile: [fond(1), d(2, 'combat'), d(3, null)] })?.piste).toBe('combat')
   })
 
   it('réglage coupé, app en arrière-plan ou blanc de l’entrée : silence', () => {
@@ -49,16 +60,16 @@ describe('les fichiers des musiques', () => {
 })
 
 describe('la musique onglet par onglet (05/11/2026)', () => {
-  it('joue par défaut partout sauf dans Réviser', () => {
-    expect(lireOngletsMusique(null)).toEqual(['tresor', 'defi', 'amis', 'moi'])
-    expect(ONGLETS_MUSIQUE_DEFAUT).not.toContain('reviser')
+  it('joue par défaut partout, Réviser compris (05/11/2026 soir)', () => {
+    expect(lireOngletsMusique(null)).toEqual(['tresor', 'reviser', 'defi', 'amis', 'moi'])
+    expect(ONGLETS_MUSIQUE_DEFAUT).toContain('reviser')
   })
 
   it('lit la liste réglée, ignore l’inconnu, et retombe sur le défaut si illisible', () => {
     expect(lireOngletsMusique('["moi","reviser","inconnu"]')).toEqual(['reviser', 'moi'])
     expect(lireOngletsMusique('[]')).toEqual([])
-    expect(lireOngletsMusique('{pas du json')).toEqual(['tresor', 'defi', 'amis', 'moi'])
-    expect(lireOngletsMusique('"defi"')).toEqual(['tresor', 'defi', 'amis', 'moi'])
+    expect(lireOngletsMusique('{pas du json')).toEqual(['tresor', 'reviser', 'defi', 'amis', 'moi'])
+    expect(lireOngletsMusique('"defi"')).toEqual(['tresor', 'reviser', 'defi', 'amis', 'moi'])
   })
 
   it('bascule un onglet sans toucher aux autres, dans l’ordre de la barre', () => {
@@ -77,10 +88,15 @@ describe('le thème de fond au choix (05/11/2026)', () => {
     expect(adressePiste('victoire', 'rempart')).toBe('/music/victoire.mp3')
   })
 
-  it('lit le thème réglé, et retombe sur la cour d’honneur sinon', () => {
+  it('lit le thème réglé, et retombe sur la taverne sinon (le défaut du 05/11/2026 soir)', () => {
     expect(lireTheme('rempart')).toBe('rempart')
-    expect(lireTheme(null)).toBe(THEME_DEFAUT)
-    expect(lireTheme('inconnu')).toBe(THEME_DEFAUT)
-    expect(THEME_DEFAUT).toBe('cour')
+    expect(lireTheme('cour')).toBe('cour')
+    expect(lireTheme(null)).toBe('taverne')
+    expect(lireTheme('inconnu')).toBe('taverne')
+    expect(THEME_DEFAUT).toBe('taverne')
+  })
+
+  it('le défaut sans thème joue la taverne', () => {
+    expect(adressePiste('arene')).toBe('/music/arene-taverne.mp3')
   })
 })

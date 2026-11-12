@@ -429,10 +429,11 @@ describe('le Classement', () => {
   function ouvrir(
     board: DuelSubject[],
     classement: { rank: number | null; total: number } | null = null,
+    palmares: React.ComponentProps<typeof ClassementSheet>['palmares'] = [],
   ) {
     return render(
       <DuelSubjectProvider board={board} initialSlug="maths">
-        <ClassementSheet classement={classement} />
+        <ClassementSheet classement={classement} palmares={palmares} />
       </DuelSubjectProvider>,
     )
   }
@@ -508,5 +509,57 @@ describe('le Classement', () => {
     expect(
       within(screen.getByRole('dialog')).getAllByText(/termine un chapitre/i).length,
     ).toBeGreaterThan(0)
+  })
+
+  it('bascule sur le filtre « Par jeu (% Top) » et affiche les classements en % (Top 1 %…)', async () => {
+    const user = userEvent.setup()
+    ouvrir(boardWith(MATHS, ['maths']), null, [
+      {
+        mode: 'blitz',
+        best: 420,
+        bestAt: '2026-10-01T10:00:00Z',
+        last: 420,
+        plays: 5,
+        weekBest: 420,
+        weekPlays: 3,
+        weekRank: 1,
+        weekTotal: 200,
+        allRank: 2,
+        allTotal: 500,
+      },
+      {
+        mode: 'calcul-mental',
+        best: 1850,
+        bestAt: '2026-10-01T10:00:00Z',
+        last: 1850,
+        plays: 8,
+        weekBest: 1850,
+        weekPlays: 5,
+        weekRank: 4,
+        weekTotal: 100,
+        allRank: 10,
+        allTotal: 400,
+      },
+    ])
+    await user.click(screen.getByRole('button', { name: /^classement/i }))
+
+    const dialog = screen.getByRole('dialog')
+    const btnJeux = within(dialog).getByRole('button', { name: /par jeu/i })
+    await user.click(btnJeux)
+
+    expect(btnJeux).toHaveAttribute('aria-pressed', 'true')
+    expect(within(dialog).getByText(/Jeux par matière/i)).toBeInTheDocument()
+    // 4e sur 100 -> Top 5 %
+    expect(within(dialog).getByText('Top 5 %')).toBeInTheDocument()
+    expect(within(dialog).getByText(/1 850 pts/)).toBeInTheDocument()
+
+    const btnArene = within(dialog).getByRole('button', { name: /modes arène/i })
+    await user.click(btnArene)
+
+    expect(btnArene).toHaveAttribute('aria-pressed', 'true')
+    expect(within(dialog).getByText(/Modes de l’Arène/i)).toBeInTheDocument()
+    // 1er sur 200 -> Top 1 %
+    expect(within(dialog).getByText('Top 1 %')).toBeInTheDocument()
+    expect(within(dialog).getByText(/420 pts/)).toBeInTheDocument()
   })
 })

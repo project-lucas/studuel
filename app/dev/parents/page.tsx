@@ -1,17 +1,17 @@
 import { Suspense } from 'react'
 import { notFound } from 'next/navigation'
 import BienvenueParent from '@/components/parents/BienvenueParent'
-import ChildReport from '@/components/parents/ChildReport'
-import ConseilsPanel from '@/components/parents/ConseilsPanel'
 import EnfantsPanneaux from '@/components/parents/EnfantsPanneaux'
 import EnteteParents from '@/components/parents/EnteteParents'
+import SuiviEnfant from '@/components/parents/SuiviEnfant'
 import OffrirStuduelPlus from '@/components/parents/OffrirStuduelPlus'
 import ParentsSpaces from '@/components/parents/ParentsSpaces'
 import ReglagesEnfant from '@/components/parents/ReglagesEnfant'
 import type { ChildDashboard } from '@/lib/parents'
 import { DEFAULT_PARENT_PREFS } from '@/lib/parents-suivi'
 import { sousTitreParents } from '@/lib/parents-entete'
-import { computeStreak, toDayKey, weekProgress } from '@/lib/streak'
+import { toDayKey } from '@/lib/streak'
+import { vueSuiviEnfant } from '@/lib/parents-recap'
 
 export const dynamic = 'force-dynamic'
 
@@ -111,26 +111,30 @@ export default async function ApercuParents({
     today,
   )
 
-  const suivi = (e: (typeof enfants)[number]) => {
-    const actifs = new Set(e.dashboard.active_days)
-    return (
-      <ChildReport
-        childId={e.id}
-        displayName={e.nom}
-        dashboard={e.dashboard}
-        streak={computeStreak(actifs, now)}
-        week={weekProgress(actifs, now)}
-        prefs={DEFAULT_PARENT_PREFS}
-        subjectNames={subjectNames}
-        today={today}
-        reglagesHref={`/dev/parents?volet=reglages&enfant=${e.id}`}
-        conseilsHref="/dev/parents?volet=conseils"
-      />
-    )
+  // L'historique de Léa tel que le servirait `child_semaines` (612) ; Tom
+  // n'en a pas : il montre le repli sur les 4 semaines de `child_dashboard`.
+  const FOCUS = ['Mathématiques', 'Mathématiques', 'Histoire-Géo', 'Anglais', 'Mathématiques', 'SVT']
+  const MINUTES = [82, 60, 50, 35, 74, 0, 41, 66, 58, 30, 45, 25]
+  const semainesLea = {
+    record_jour: { day: lundi(4), seconds: 58 * 60 },
+    semaines: MINUTES.map((m, i) => ({
+      start: lundi(i),
+      seconds: m * 60,
+      active_days: m === 0 ? 0 : Math.min(7, Math.max(1, Math.round(m / 18))),
+      meilleur_jour: m === 0 ? null : { day: lundi(i), seconds: Math.round(m * 0.45) * 60 },
+      focus: m === 0 ? null : { subject: FOCUS[i % FOCUS.length], quiz: 2 + (i % 4) },
+    })),
   }
 
+  const suivi = (e: (typeof enfants)[number]) => (
+    <SuiviEnfant
+      childName={e.nom}
+      {...vueSuiviEnfant(e.dashboard, e.id === 'lea' ? semainesLea : null, subjectNames, today)}
+    />
+  )
+
   return (
-    <div className="bg-background min-h-svh">
+    <div className="espace-parents bg-background min-h-svh">
       <EnteteParents prenom="Marie" sousTitre={sousTitre} />
       <div className="mx-auto w-full max-w-2xl px-4 py-6 md:px-8 md:py-8">
         <Suspense fallback={null}>
@@ -145,7 +149,6 @@ export default async function ApercuParents({
                 />
               )
             }
-            conseils={<ConseilsPanel videos={[]} />}
             reglages={
               <EnfantsPanneaux
                 enfants={enfants.map((e) => ({ id: e.id, nom: e.nom }))}

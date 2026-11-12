@@ -408,6 +408,40 @@ const WEEKDAY_NAMES = [
   'dimanche',
 ] as const
 
+export type JourSemaineTraque = {
+  /** 0 = Lundi … 6 = Dimanche (convention du projet). */
+  index: number
+  /** Nom complet avec majuscule (« Lundi »). */
+  nom: string
+  /** Nom court pour le filtre (« Lun »). */
+  court: string
+}
+
+/** Les 7 jours de la semaine pour le filtre de La Traque (Lundi → Dimanche). */
+export const JOURS_TRAQUE: readonly JourSemaineTraque[] = [
+  { index: 0, nom: 'Lundi', court: 'Lun' },
+  { index: 1, nom: 'Mardi', court: 'Mar' },
+  { index: 2, nom: 'Mercredi', court: 'Mer' },
+  { index: 3, nom: 'Jeudi', court: 'Jeu' },
+  { index: 4, nom: 'Vendredi', court: 'Ven' },
+  { index: 5, nom: 'Samedi', court: 'Sam' },
+  { index: 6, nom: 'Dimanche', court: 'Dim' },
+]
+
+/** L'index (0 = Lundi … 6 = Dimanche) du jour courant en UTC. */
+export function weekdayIndexFromMs(nowMs: number): number {
+  const d = new Date(nowMs).getUTCDay()
+  return (d + 6) % 7
+}
+
+/** Ce boss est-il disponible le jour `jourIndex` (0 = Lundi … 6 = Dimanche) ? */
+export function isEnChasseIndex(bossId: string, jourIndex: number): boolean {
+  const idx = ((Math.floor(jourIndex) % 7) + 7) % 7
+  if (bossId === NOX_BOSS_ID) return idx === 6
+  if (idx >= 5) return true
+  return CHASSE_BY_WEEKDAY[idx].includes(bossId)
+}
+
 /**
  * Boss en chasse par jour de semaine (ids du catalogue lib/bosses). Miroir :
  * `traque_en_chasse` (dernière définition : 607). Les gardiens du supérieur
@@ -641,6 +675,29 @@ export function sortCards(cards: readonly TraqueCard[], nowMs?: number): TraqueC
 /** Combien de boss sont sortis et attendent — la pastille de la tuile Boss. */
 export function readyCount(cards: readonly TraqueCard[]): number {
   return cards.filter((c) => c.status === 'debusque').length
+}
+
+/**
+ * Filtre les cartes de la feuille Boss pour un jour donné (`0` = Lundi … `6` = Dimanche).
+ * Si `jourIndex === jourAujourdHui`, les cartes déjà en chasse aujourd'hui (`enChasse`)
+ * ou débusquées (`status === 'debusque'`) sont aussi retenues, et si aucune carte
+ * ne correspond au jour d'aujourd'hui (ex. jeu de test isolé), on renvoie toutes les cartes.
+ */
+export function filterCardsByWeekday(
+  cards: readonly TraqueCard[],
+  jourIndex: number,
+  jourAujourdHui?: number,
+): TraqueCard[] {
+  const estAujourdHui = jourAujourdHui === undefined || jourIndex === jourAujourdHui
+  const filtrees = cards.filter((c) => {
+    if (isEnChasseIndex(c.boss.id, jourIndex)) return true
+    if (estAujourdHui && (c.enChasse || c.status === 'debusque')) return true
+    return false
+  })
+  if (filtrees.length === 0 && estAujourdHui) {
+    return [...cards]
+  }
+  return filtrees
 }
 
 /** La carte à mettre en avant dans le message éclair et sur l'île. */

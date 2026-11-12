@@ -1,37 +1,23 @@
 // -----------------------------------------------------------------------------
-// LES CURSUS DU SUPÉRIEUR (03/11/2026, Lucas : « préparer l'arrivée des
-// étudiants […] on s'attaque au Pareto d'abord, ensuite on fera les
-// exceptions »). Cadrage complet : docs/CADRAGE-SUPERIEUR.md.
+// LES CURSUS DU SUPÉRIEUR (03/11/2026, étendu L1 → M2).
+// Cadrage complet : docs/CADRAGE-SUPERIEUR.md.
 //
-// LE PARETO. Les cinq formations qui pèsent le plus sur Parcoursup 2025 :
-// le PASS (plus de 840 000 vœux), la licence de droit (360 000), STAPS,
-// psychologie et économie-gestion (environ 150 000 chacune). La vague 2
-// (sciences de la vie, LEA, histoire, AES, informatique, sociologie) suivra
-// la même recette.
+// LE PARETO. Les cinq formations qui pèsent le plus sur Parcoursup :
+// la santé (PASS puis L2 → M2), le droit (L1 → M2), STAPS (L1 → M2),
+// la psychologie (L1 → M2) et l'économie-gestion (L1 → M2).
 //
 // LE MODÈLE, CALQUÉ SUR LA VOIE TECHNO. Une CLASSE par cursus et par année
-// (« L1 droit », « L2 droit »…), comme « 1re techno » : c'est elle qui décide
-// des matières (`subjects.levels`), de la cohorte, du classement. Le CONTENU
-// vit à cette classe exacte (`chapters.level = 'L1 droit'`), comme le
-// primaire : aucun alias, rien à replier.
-//
-// UNE MATIÈRE = UN SLUG, sur plusieurs années quand la discipline continue
-// (« Droit civil » en L1, L2 et L3, chacune avec ses chapitres). À
-// l'onboarding, TOUTES les matières de l'année sont cochées ; l'étudiant fait
-// le tri au stylo (« Éditer » de Réviser), parce qu'une licence n'a pas la
-// même maquette d'une université à l'autre.
-//
-// LE GARDIEN EST CELUI DU SECTEUR, pas de la matière (décision de Lucas) : un
-// boss pour le droit, un pour l'économie-gestion… — `gardien`, id de
-// lib/bosses.
+// (« L1 droit », « L2 droit », « M1 droit », « M2 droit »…), comme « 1re techno » :
+// c'est elle qui décide des matières (`subjects.levels`), de la cohorte, du
+// classement. Le CONTENU vit à cette classe exacte (`chapters.level = 'L1 droit'`).
 //
 // Logique PURE : aucun import de Supabase ni du catalogue en base.
 // -----------------------------------------------------------------------------
 
 export type IdCursus = 'droit' | 'eco' | 'psycho' | 'staps' | 'sante'
 
-/** Les années d'un cursus. Le PASS n'a qu'une année (puis la 2e année de santé). */
-export type Annee = 'L1' | 'L2' | 'L3' | 'PASS'
+/** Les années d'un cursus universitaire : Licence (L1-L3), Master (M1-M2) et PASS. */
+export type Annee = 'L1' | 'L2' | 'L3' | 'M1' | 'M2' | 'PASS'
 
 /** Couleur d'une matière : une clé de THEMES (lib/subject-style). */
 export type CouleurMatiere =
@@ -51,7 +37,7 @@ export type MatiereSup = {
   nom: string
   annees: readonly Annee[]
   couleur: CouleurMatiere
-  /** Ce qu'on y étudie, année par année — la trame des chapitres à écrire. */
+  /** Ce qu'on y étudie, année par année — la trame des chapitres du dossier. */
   programme: Partial<Record<Annee, readonly string[]>>
 }
 
@@ -59,7 +45,7 @@ export type Cursus = {
   id: IdCursus
   /** Le nom du cursus tel qu'on le dit (« Droit »). */
   nom: string
-  /** Écriture courte pour la puce de classe (« Droit », « Éco », « Psycho »). */
+  /** Écriture courte pour la puce de classe (« Droit », « Éco-gestion », « Psycho »). */
   court: string
   annees: readonly Annee[]
   /** Le gardien du secteur (id de lib/bosses). */
@@ -67,999 +53,2773 @@ export type Cursus = {
   matieres: readonly MatiereSup[]
 }
 
-// -----------------------------------------------------------------------------
-// DROIT — licence en trois ans. Maquette commune aux facultés (arrêté licence
-// 2014, socle des UFR de droit) ; les intitulés varient, le fond non.
-// -----------------------------------------------------------------------------
-const DROIT: Cursus = {
-  id: 'droit',
-  nom: 'Droit',
-  court: 'Droit',
-  annees: ['L1', 'L2', 'L3'],
-  gardien: 'themistor',
-  matieres: [
-    {
-      slug: 'droit-civil',
-      nom: 'Droit civil',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'indigo',
-      programme: {
-        L1: [
-          'Introduction au droit : la règle de droit',
-          'Les sources du droit et la hiérarchie des normes',
-          'La preuve des droits',
-          'Les personnes physiques : la personnalité juridique',
-          'L’état civil : nom, domicile, actes',
-          'Les incapacités : mineurs et majeurs protégés',
-          'Les personnes morales',
-          'Le couple : mariage, PACS, concubinage',
-          'Le divorce',
-          'La filiation',
-          'L’autorité parentale',
+export const CURSUS: readonly Cursus[] = [
+  {
+    id: 'droit',
+    nom: 'Droit',
+    court: 'Droit',
+    annees: [
+      'L1',
+      'L2',
+      'L3',
+      'M1',
+      'M2'
+    ],
+    gardien: 'themistor',
+    matieres: [
+      {
+        slug: 'droit-civil',
+        nom: 'Droit civil',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: [
-          'Le contrat : définition et classifications',
-          'La formation du contrat : offre et acceptation',
-          'Les conditions de validité du contrat',
-          'Les nullités',
-          'Les effets du contrat',
-          'L’inexécution du contrat',
-          'La responsabilité extracontractuelle : le fait personnel',
-          'La responsabilité du fait des choses',
-          'La responsabilité du fait d’autrui',
-          'Les accidents de la circulation (loi Badinter)',
-          'Les quasi-contrats',
+        couleur: 'indigo',
+        programme: {
+          L1: [
+            'Introduction au droit : la règle de droit',
+            'Les sources du droit et la hiérarchie des normes',
+            'La preuve des droits',
+            'Les personnes physiques : la personnalité juridique',
+            'L’état civil : nom, domicile, actes',
+            'Les incapacités : mineurs et majeurs protégés',
+            'Les personnes morales',
+            'Le couple : mariage, PACS, concubinage',
+            'Le divorce',
+            'La filiation',
+            'L’autorité parentale'
+          ],
+          L2: [
+            'Le contrat : définition et classifications',
+            'La formation du contrat : offre et acceptation',
+            'Les conditions de validité du contrat',
+            'Les nullités',
+            'Les effets du contrat',
+            'L’inexécution du contrat',
+            'La responsabilité extracontractuelle : le fait personnel',
+            'La responsabilité du fait des choses',
+            'La responsabilité du fait d’autrui',
+            'Les accidents de la circulation (loi Badinter)',
+            'Les quasi-contrats'
+          ],
+          L3: [
+            'Le régime général des obligations',
+            'Les droits réels et la propriété',
+            'La possession et l’usucapion',
+            'La vente',
+            'Le bail',
+            'Le contrat d’entreprise et le mandat',
+            'Les sûretés',
+            'Les successions et les libéralités'
+          ],
+          M1: [
+            'Droit patrimonial de la famille : les régimes matrimoniaux',
+            'La liquidation de la communauté et des indivisions',
+            'Le droit des sûretés réelles et personnelles approfondi',
+            'Droit des contrats spéciaux approfondi',
+            'Responsabilité civile approfondie et régimes spéciaux',
+            'Droit immobilier et de la construction'
+          ],
+          M2: [
+            'Ingénierie patrimoniale et transmission d’entreprise',
+            'Contentieux civil complexe et stratégie procédurale',
+            'Droit comparé des obligations et harmonisation européenne',
+            'Séminaire de jurisprudence de la Cour de cassation',
+            'Rédaction d’actes et pratique contractuelle avancée',
+            'Mémoire de recherche et grand oral civiliste'
+          ]
+        }
+      },
+      {
+        slug: 'droit-constitutionnel',
+        nom: 'Droit constitutionnel',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: [
-          'Le régime général des obligations',
-          'Les droits réels et la propriété',
-          'La possession et l’usucapion',
-          'La vente',
-          'Le bail',
-          'Le contrat d’entreprise et le mandat',
-          'Les sûretés',
-          'Les successions et les libéralités',
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'L’État : définition et éléments constitutifs',
+            'La Constitution et le pouvoir constituant',
+            'La séparation des pouvoirs',
+            'Les régimes parlementaire et présidentiel',
+            'La souveraineté et la représentation',
+            'Les constitutions françaises de 1789 à 1958',
+            'La Ve République : le président de la République',
+            'Le Gouvernement et le Premier ministre',
+            'Le Parlement et la procédure législative',
+            'Le Conseil constitutionnel et le contrôle de constitutionnalité',
+            'La QPC'
+          ],
+          L2: [
+            'Les systèmes constitutionnels étrangers comparés',
+            'Le fédéralisme et la décentralisation territoriale',
+            'La justice constitutionnelle en Europe',
+            'Les droits fondamentaux dans la jurisprudence constitutionnelle'
+          ],
+          L3: [
+            'Droit parlementaire et procédure législative approfondie',
+            'Le contentieux électoral devant le Conseil constitutionnel',
+            'Constitution et intégration européenne',
+            'Les révisions constitutionnelles et le pouvoir constituant dérivé'
+          ],
+          M1: [
+            'Contentieux constitutionnel approfondi et stratégie QPC',
+            'Théorie générale de l’État et souveraineté contemporaine',
+            'Droit constitutionnel comparé (États-Unis, Allemagne, Royaume-Uni)',
+            'Les états d’urgence et les régimes d’exception'
+          ],
+          M2: [
+            'Séminaire de contentieux devant le Conseil constitutionnel',
+            'Articulation des cours suprêmes (CC, CE, Cass., CEDH, CJUE)',
+            'Légistique et rédaction des textes normatifs',
+            'Mémoire et clinique de droit constitutionnel'
+          ]
+        }
+      },
+      {
+        slug: 'histoire-du-droit',
+        nom: 'Histoire du droit et des institutions',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'Le droit romain et son héritage',
+            'Les royaumes francs',
+            'La féodalité',
+            'Le renouveau du pouvoir royal',
+            'Les coutumes et leur rédaction',
+            'La monarchie absolue',
+            'La Révolution et le droit',
+            'Le Code civil de 1804'
+          ],
+          L2: [
+            'Histoire du droit des obligations (de Rome au Code civil)',
+            'Histoire du droit des biens et de la propriété',
+            'Histoire de la justice et de la procédure sous l’Ancien Régime',
+            'Histoire du droit pénal et de la peine'
+          ],
+          L3: [
+            'Histoire des idées politiques de l’Antiquité aux Lumières',
+            'Histoire des idées politiques contemporaines (XIXe-XXe siècles)',
+            'Histoire du droit social et du travail',
+            'Histoire du droit de la famille'
+          ],
+          M1: [
+            'Sources romaines et tradition civiliste européenne',
+            'Histoire constitutionnelle comparée',
+            'Histoire du droit canonique et des institutions ecclésiastiques',
+            'Histoire du droit commercial et des marchands'
+          ],
+          M2: [
+            'Épistémologie et théorie historique du droit',
+            'Paléographie juridique et étude des sources d’archives',
+            'Codifications modernes et circulation des modèles juridiques',
+            'Séminaire de recherche en histoire du droit'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-constitutionnel',
-      nom: 'Droit constitutionnel',
-      annees: ['L1'],
-      couleur: 'blue',
-      programme: {
-        L1: [
-          'L’État : définition et éléments constitutifs',
-          'La Constitution et le pouvoir constituant',
-          'La séparation des pouvoirs',
-          'Les régimes parlementaire et présidentiel',
-          'La souveraineté et la représentation',
-          'Les constitutions françaises de 1789 à 1958',
-          'La Ve République : le président de la République',
-          'Le Gouvernement et le Premier ministre',
-          'Le Parlement et la procédure législative',
-          'Le Conseil constitutionnel et le contrôle de constitutionnalité',
-          'La QPC',
+      {
+        slug: 'institutions-juridictionnelles',
+        nom: 'Institutions juridictionnelles',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'Les principes de la justice',
+            'L’ordre judiciaire : les juridictions civiles',
+            'Les juridictions pénales',
+            'L’ordre administratif',
+            'Le Tribunal des conflits',
+            'Les magistrats et les auxiliaires de justice',
+            'Les juridictions européennes'
+          ],
+          L2: [
+            'Organisation et compétence des juridictions spécialisées',
+            'Le statut de la magistrature et le Conseil supérieur de la magistrature',
+            'Les professions réglementées du droit (avocats, notaires, commissaires de justice)',
+            'L’aide juridictionnelle et l’accès au juge'
+          ],
+          L3: [
+            'Les modes alternatifs de règlement des différends (médiation, conciliation, arbitrage)',
+            'La Cour de cassation : pourvoi, filtrage et contrôle de proportionnalité',
+            'Le Conseil d’État : juge de cassation et conseiller du Gouvernement',
+            'L’exécution des décisions de justice et le juge de l’exécution'
+          ],
+          M1: [
+            'Droit du procès équitable (article 6 CEDH)',
+            'Procédures d’urgence et référés civils et administratifs',
+            'Coopération judiciaire civile et pénale en Europe',
+            'Déontologie des magistrats et des avocats'
+          ],
+          M2: [
+            'Pratique des voies de recours ordinaires et extraordinaires',
+            'Arbitrage interne et international',
+            'Préparation aux concours juridictionnels (ENM, CRFPA)',
+            'Clinique contentieuse et simulation d’audience'
+          ]
+        }
       },
-    },
-    {
-      slug: 'histoire-du-droit',
-      nom: 'Histoire du droit et des institutions',
-      annees: ['L1'],
-      couleur: 'orange',
-      programme: {
-        L1: [
-          'Le droit romain et son héritage',
-          'Les royaumes francs',
-          'La féodalité',
-          'Le renouveau du pouvoir royal',
-          'Les coutumes et leur rédaction',
-          'La monarchie absolue',
-          'La Révolution et le droit',
-          'Le Code civil de 1804',
+      {
+        slug: 'science-politique',
+        nom: 'Science politique',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'teal',
+        programme: {
+          L1: [
+            'Le pouvoir et la légitimité',
+            'L’État et la nation',
+            'Les partis politiques',
+            'Les élections et le vote',
+            'Les groupes d’intérêt',
+            'L’opinion publique et les médias'
+          ],
+          L2: [
+            'Sociologie électorale et comportements politiques',
+            'Sociologie des organisations et de l’action collective',
+            'Politiques publiques : mise sur agenda et mise en œuvre',
+            'Relations internationales : acteurs et théories'
+          ],
+          L3: [
+            'Sociologie de l’État et des élites politico-administratives',
+            'Régimes politiques comparés et transitions démocratiques',
+            'Communication politique et espace public numérique',
+            'Études européennes et gouvernance multiniveaux'
+          ],
+          M1: [
+            'Évaluation des politiques publiques',
+            'Philosophie et théorie politique contemporaine',
+            'Sociologie des mouvements sociaux et des crises politiques',
+            'Géopolitique et sécurité internationale'
+          ],
+          M2: [
+            'Ingénierie de la concertation et affaires publiques',
+            'Enquêtes qualitatives et quantitatives en sciences sociales',
+            'Conseil politique, plaidoyer et relations institutionnelles',
+            'Mémoire de recherche en science politique'
+          ]
+        }
       },
-    },
-    {
-      slug: 'institutions-juridictionnelles',
-      nom: 'Institutions juridictionnelles',
-      annees: ['L1'],
-      couleur: 'purple',
-      programme: {
-        L1: [
-          'Les principes de la justice',
-          'L’ordre judiciaire : les juridictions civiles',
-          'Les juridictions pénales',
-          'L’ordre administratif',
-          'Le Tribunal des conflits',
-          'Les magistrats et les auxiliaires de justice',
-          'Les juridictions européennes',
+      {
+        slug: 'economie-politique',
+        nom: 'Introduction à l’économie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'yellow',
+        programme: {
+          L1: [
+            'Les grands courants de la pensée économique',
+            'Le marché, l’offre et la demande',
+            'La monnaie',
+            'La croissance et ses mesures',
+            'Le rôle de l’État dans l’économie',
+            'Le commerce international'
+          ],
+          L2: [
+            'Économie monétaire et financement de l’économie',
+            'Politiques économiques conjoncturelles et structurelles',
+            'Économie européenne et gouvernance de la zone euro',
+            'Économie du secteur public et de la fiscalité'
+          ],
+          L3: [
+            'Analyse économique du droit (Law and Economics)',
+            'Économie de la concurrence et régulation des marchés',
+            'Économie du travail et de la protection sociale',
+            'Commerce international et mondialisation'
+          ],
+          M1: [
+            'Régulation sectorielle (énergie, télécoms, transports, numérique)',
+            'Économie des contrats et des asymétries d’information',
+            'Évaluation économique des préjudices en contentieux',
+            'Finances internationales et crises souveraines'
+          ],
+          M2: [
+            'Droit et économie de la régulation bancaire et financière',
+            'Analyse d’impact économique des normes et de la concurrence',
+            'Économie de la transition écologique et du climat',
+            'Séminaire Law & Economics avancé'
+          ]
+        }
       },
-    },
-    {
-      slug: 'science-politique',
-      nom: 'Science politique',
-      annees: ['L1'],
-      couleur: 'teal',
-      programme: {
-        L1: [
-          'Le pouvoir et la légitimité',
-          'L’État et la nation',
-          'Les partis politiques',
-          'Les élections et le vote',
-          'Les groupes d’intérêt',
-          'L’opinion publique et les médias',
+      {
+        slug: 'droit-administratif',
+        nom: 'Droit administratif',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'blue',
+        programme: {
+          L2: [
+            'Les sources du droit administratif',
+            'Le principe de légalité',
+            'L’organisation administrative : centralisation et décentralisation',
+            'Le service public',
+            'La police administrative',
+            'L’acte administratif unilatéral',
+            'Les contrats administratifs',
+            'La responsabilité administrative'
+          ],
+          L3: [
+            'Le contentieux administratif : le recours pour excès de pouvoir',
+            'Les référés administratifs',
+            'Le domaine public',
+            'L’expropriation',
+            'La fonction publique'
+          ],
+          L1: [
+            'Introduction au droit public et à l’administration',
+            'Les grandes juridictions administratives et le dualisme juridictionnel',
+            'Les autorités administratives centrales et déconcentrées',
+            'Les collectivités territoriales : commune, département, région'
+          ],
+          M1: [
+            'Droit des contrats publics et de la commande publique',
+            'Droit des propriétés publiques et domanialité',
+            'Droit de l’urbanisme et de l’aménagement du territoire',
+            'Contentieux administratif approfondi'
+          ],
+          M2: [
+            'Pratique du contentieux des marchés publics et concessions',
+            'Droit public économique et régulation des entreprises publiques',
+            'Droit de l’environnement et des installations classées',
+            'Rédaction de mémoires en requête et en défense devant le juge administratif'
+          ]
+        }
       },
-    },
-    {
-      slug: 'economie-politique',
-      nom: 'Introduction à l’économie',
-      annees: ['L1'],
-      couleur: 'yellow',
-      programme: {
-        L1: [
-          'Les grands courants de la pensée économique',
-          'Le marché, l’offre et la demande',
-          'La monnaie',
-          'La croissance et ses mesures',
-          'Le rôle de l’État dans l’économie',
-          'Le commerce international',
+      {
+        slug: 'droit-penal',
+        nom: 'Droit pénal',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'red',
+        programme: {
+          L2: [
+            'Le principe de légalité criminelle',
+            'L’application de la loi pénale dans le temps et l’espace',
+            'L’élément matériel de l’infraction',
+            'L’élément moral de l’infraction',
+            'La tentative',
+            'La complicité',
+            'Les causes d’irresponsabilité pénale',
+            'La responsabilité pénale des personnes morales',
+            'Les peines'
+          ],
+          L3: [
+            'Les atteintes à la vie',
+            'Les atteintes à l’intégrité physique',
+            'Le vol, l’escroquerie, l’abus de confiance',
+            'La procédure pénale : l’enquête',
+            'L’action publique et l’instruction',
+            'Le jugement'
+          ],
+          L1: [
+            'Introduction aux sciences criminelles et à la justice pénale',
+            'Classification tripartite des infractions : contraventions, délits, crimes',
+            'Les acteurs de la chaîne pénale : parquet, instruction, juridictions de jugement',
+            'Les grands principes directeurs du droit pénal'
+          ],
+          M1: [
+            'Droit pénal des affaires (abus de biens sociaux, banqueroute, blanchiment, corruption)',
+            'Procédure pénale approfondie : nullités, détention provisoire, cour d’assises et cour criminelle',
+            'Droit de l’exécution des peines et criminologie',
+            'Droit pénal international et coopération pénale européenne'
+          ],
+          M2: [
+            'Droit pénal financier, boursier et fiscal',
+            'Cybercriminalité et preuve numérique en matière pénale',
+            'Pratique de la défense pénale et plaidoirie',
+            'Contentieux pénal devant la chambre criminelle et la CEDH'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-administratif',
-      nom: 'Droit administratif',
-      annees: ['L2', 'L3'],
-      couleur: 'blue',
-      programme: {
-        L2: [
-          'Les sources du droit administratif',
-          'Le principe de légalité',
-          'L’organisation administrative : centralisation et décentralisation',
-          'Le service public',
-          'La police administrative',
-          'L’acte administratif unilatéral',
-          'Les contrats administratifs',
-          'La responsabilité administrative',
+      {
+        slug: 'finances-publiques',
+        nom: 'Finances publiques',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: [
-          'Le contentieux administratif : le recours pour excès de pouvoir',
-          'Les référés administratifs',
-          'Le domaine public',
-          'L’expropriation',
-          'La fonction publique',
+        couleur: 'green',
+        programme: {
+          L2: [
+            'Les principes budgétaires',
+            'La LOLF et la loi de finances',
+            'Le vote et l’exécution du budget',
+            'Le contrôle des finances publiques',
+            'Les finances locales',
+            'Les finances sociales'
+          ],
+          L1: [
+            'Introduction au budget de l’État et aux prélèvements obligatoires',
+            'Histoire des finances publiques et consentement à l’impôt',
+            'Les grandes catégories de dépenses et de recettes publiques',
+            'Les acteurs financiers publics : Parlement, Bercy, Cour des comptes'
+          ],
+          L3: [
+            'Finances publiques européennes et budget de l’Union européenne',
+            'Dette publique, déficit et règles budgétaires européennes',
+            'Comptabilité publique et responsabilité des gestionnaires publics',
+            'Audit et évaluation des politiques publiques'
+          ],
+          M1: [
+            'Ingénierie financière des collectivités territoriales',
+            'Financement de la protection sociale (LFSS et CADES)',
+            'Contrôle juridictionnel et non juridictionnel de la Cour des comptes',
+            'Fiscalité publique et incitations budgétaires'
+          ],
+          M2: [
+            'Gestion de la dette souveraine et Agence France Trésor',
+            'Pilotage de la performance publique et contrôle interne financier',
+            'Contentieux financier public approfondi',
+            'Préparation aux concours financiers (IRA, Inspecteur des finances publiques)'
+          ]
+        }
+      },
+      {
+        slug: 'droit-des-affaires',
+        nom: 'Droit des affaires',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'purple',
+        programme: {
+          L2: [
+            'Les actes de commerce',
+            'Le commerçant',
+            'Le fonds de commerce',
+            'Le bail commercial',
+            'Les contrats commerciaux'
+          ],
+          L3: [
+            'Le contrat de société',
+            'La SARL',
+            'La société anonyme',
+            'La SAS',
+            'Les dirigeants et leur responsabilité',
+            'Les entreprises en difficulté'
+          ],
+          L1: [
+            'Introduction à la vie juridique de l’entreprise',
+            'Distinction entre commerçant, artisan, agriculteur et professionnel libéral',
+            'La liberté d’entreprendre et la loyauté de la concurrence',
+            'Les juridictions commerciales et la preuve en matière commerciale'
+          ],
+          M1: [
+            'Droit des entreprises en difficulté (sauvegarde, redressement, liquidation)',
+            'Droit de la concurrence interne et européen (ententes, abus de position dominante)',
+            'Instruments de paiement et de crédit et garanties bancaires',
+            'Gouvernance des sociétés cotées et non cotées'
+          ],
+          M2: [
+            'Fusions-acquisitions (M&A), pactes d’actionnaires et capital-investissement',
+            'Droit boursier et marchés financiers (AMF)',
+            'Restructurations d’entreprises et dette privée',
+            'Négociation et rédaction de contrats d’affaires internationaux'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-penal',
-      nom: 'Droit pénal',
-      annees: ['L2', 'L3'],
-      couleur: 'red',
-      programme: {
-        L2: [
-          'Le principe de légalité criminelle',
-          'L’application de la loi pénale dans le temps et l’espace',
-          'L’élément matériel de l’infraction',
-          'L’élément moral de l’infraction',
-          'La tentative',
-          'La complicité',
-          'Les causes d’irresponsabilité pénale',
-          'La responsabilité pénale des personnes morales',
-          'Les peines',
+      {
+        slug: 'droit-europeen',
+        nom: 'Droit de l’Union européenne',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: [
-          'Les atteintes à la vie',
-          'Les atteintes à l’intégrité physique',
-          'Le vol, l’escroquerie, l’abus de confiance',
-          'La procédure pénale : l’enquête',
-          'L’action publique et l’instruction',
-          'Le jugement',
+        couleur: 'indigo',
+        programme: {
+          L2: [
+            'La construction européenne',
+            'Les institutions de l’Union',
+            'Les sources du droit de l’Union',
+            'La primauté et l’effet direct',
+            'Le renvoi préjudiciel',
+            'Le marché intérieur et les libertés de circulation'
+          ],
+          L1: [
+            'Histoire de la construction européenne (de 1951 au traité de Lisbonne)',
+            'Le triangle institutionnel : Commission, Conseil, Parlement européen',
+            'La Cour de justice de l’Union européenne et la BCE',
+            'Citoyenneté européenne et espace Schengen'
+          ],
+          L3: [
+            'Droit matériel de l’Union européenne : les quatre grandes libertés',
+            'Le contentieux de l’Union : recours en manquement, en annulation, en carence',
+            'La Charte des droits fondamentaux de l’Union européenne',
+            'L’espace de liberté, de sécurité et de justice'
+          ],
+          M1: [
+            'Droit européen de la concurrence et contrôle des aides d’État',
+            'Politique commerciale commune et relations extérieures de l’Union',
+            'Droit européen du numérique (RGPD, DSA, DMA, IA Act)',
+            'Droit européen de l’environnement et pacte vert'
+          ],
+          M2: [
+            'Pratique du renvoi préjudiciel et plaidoirie devant la CJUE',
+            'Régulation européenne des marchés financiers et Union bancaire',
+            'Droit européen de la consommation et du marché unique',
+            'Séminaire de contentieux européen approfondi'
+          ]
+        }
+      },
+      {
+        slug: 'droit-international',
+        nom: 'Droit international public',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'teal',
+        programme: {
+          L3: [
+            'Les sujets du droit international',
+            'Les traités',
+            'La coutume internationale',
+            'La responsabilité internationale',
+            'Le règlement pacifique des différends',
+            'L’ONU et le maintien de la paix'
+          ],
+          L1: [
+            'Introduction à la société internationale et à ses acteurs',
+            'L’État souverain, le territoire et la reconnaissance internationale',
+            'Les organisations internationales et le système onusien',
+            'Introduction aux droits de l’homme à l’échelle internationale'
+          ],
+          L2: [
+            'Le droit des traités (Convention de Vienne de 1969)',
+            'Les relations diplomatiques et consulaires',
+            'Le droit international de la mer et des espaces internationaux',
+            'L’interdiction du recours à la force et la légitime défense'
+          ],
+          M1: [
+            'Droit international privé : conflits de lois et conflits de juridictions',
+            'Droit international humanitaire et droit des conflits armés',
+            'Droit international économique (OMC, investissements internationaux)',
+            'Justice pénale internationale (Cour pénale internationale)'
+          ],
+          M2: [
+            'Arbitrage transnational et contentieux devant la CIJ et le CIRDI',
+            'Contrats internationaux et règlements européens Rome I et Bruxelles I bis',
+            'Droit international de l’environnement et du climat',
+            'Clinique de droit international et concours de plaidoirie (Cassassin, Jessup)'
+          ]
+        }
       },
-    },
-    {
-      slug: 'finances-publiques',
-      nom: 'Finances publiques',
-      annees: ['L2'],
-      couleur: 'green',
-      programme: {
-        L2: [
-          'Les principes budgétaires',
-          'La LOLF et la loi de finances',
-          'Le vote et l’exécution du budget',
-          'Le contrôle des finances publiques',
-          'Les finances locales',
-          'Les finances sociales',
+      {
+        slug: 'droit-du-travail',
+        nom: 'Droit du travail',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'orange',
+        programme: {
+          L3: [
+            'Les sources du droit du travail',
+            'Le contrat de travail',
+            'Le CDD et le travail temporaire',
+            'Le temps de travail et le salaire',
+            'La rupture du contrat de travail',
+            'Le licenciement',
+            'Les représentants du personnel',
+            'La grève'
+          ],
+          L1: [
+            'Histoire du mouvement ouvrier et naissance du droit du travail',
+            'Les sources internationales, légales et conventionnelles du travail',
+            'L’inspection du travail et le conseil de prud’hommes',
+            'Embauche, période d’essai et exécution loyale du contrat'
+          ],
+          L2: [
+            'Pouvoir de direction, pouvoir réglementaire et pouvoir disciplinaire de l’employeur',
+            'Santé, sécurité au travail et obligation de prévention',
+            'Durée du travail, repos, congés payés et télétravail',
+            'Modification du contrat de travail et changement des conditions de travail'
+          ],
+          M1: [
+            'Relations collectives : syndicats, négociation collective et CSE',
+            'Licenciement pour motif économique et plan de sauvegarde de l’emploi (PSE)',
+            'Droit de la protection sociale et de la Sécurité sociale',
+            'Transfert d’entreprise (article L. 1224-1) et restructurations'
+          ],
+          M2: [
+            'Contentieux prud’homal, accidents du travail et maladies professionnelles',
+            'Protection sociale complémentaire, épargne salariale et retraites',
+            'Audit social, conformité RH et droit pénal du travail',
+            'Mobilité internationale des salariés et détachement'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-des-affaires',
-      nom: 'Droit des affaires',
-      annees: ['L2', 'L3'],
-      couleur: 'purple',
-      programme: {
-        L2: [
-          'Les actes de commerce',
-          'Le commerçant',
-          'Le fonds de commerce',
-          'Le bail commercial',
-          'Les contrats commerciaux',
+      {
+        slug: 'libertes-fondamentales',
+        nom: 'Libertés fondamentales',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: [
-          'Le contrat de société',
-          'La SARL',
-          'La société anonyme',
-          'La SAS',
-          'Les dirigeants et leur responsabilité',
-          'Les entreprises en difficulté',
+        couleur: 'pink',
+        programme: {
+          L3: [
+            'Les sources des libertés',
+            'La Convention européenne des droits de l’homme',
+            'Le droit à la vie et à la dignité',
+            'La liberté d’expression',
+            'La liberté de religion et la laïcité',
+            'Le droit au respect de la vie privée'
+          ],
+          L1: [
+            'La Déclaration des droits de l’homme et du citoyen de 1789',
+            'Les générations de droits fondamentaux (droits-libertés, droits-créances, droits de 3e génération)',
+            'Les garanties constitutionnelles et juridictionnelles des libertés',
+            'Liberté d’aller et venir et sûreté individuelle'
+          ],
+          L2: [
+            'Le système de la Convention européenne des droits de l’homme',
+            'Le Défenseur des droits et les autorités indépendantes (CNIL, CGLPL)',
+            'Liberté de réunion, de manifestation et d’association',
+            'Le principe d’égalité et la non-discrimination'
+          ],
+          M1: [
+            'Contrôle de proportionnalité et conciliation des droits fondamentaux',
+            'Libertés numériques, protection des données personnelles et vie privée',
+            'Bioéthique, fin de vie et intégrité du corps humain',
+            'Droit d’asile, droit des étrangers et rétention administrative'
+          ],
+          M2: [
+            'Pratique de la requête individuelle devant la Cour européenne des droits de l’homme',
+            'Référé-liberté et référé-suspension devant le juge administratif',
+            'Contentieux stratégique des libertés publiques',
+            'Clinique des droits humains et libertés fondamentales'
+          ]
+        }
+      },
+      {
+        slug: 'droit-fiscal',
+        nom: 'Droit fiscal',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'yellow',
+        programme: {
+          L3: [
+            'Les principes du droit fiscal',
+            'L’impôt sur le revenu',
+            'L’impôt sur les sociétés',
+            'La TVA',
+            'La fiscalité du patrimoine',
+            'Le contrôle fiscal'
+          ],
+          L1: [
+            'Introduction à l’impôt : définition, fonctions et grands principes',
+            'La distinction entre impôt, taxe et redevance',
+            'Panorama du système fiscal français (IR, IS, TVA, impôts locaux)',
+            'L’administration fiscale et le contribuable'
+          ],
+          L2: [
+            'Technique de l’assiette, de la liquidation et du recouvrement de l’impôt',
+            'Les catégories de revenus à l’impôt sur le revenu (traitements, BIC, BNC, revenus fonciers)',
+            'Mécanisme général de la TVA : collectée, déductible, territorialité',
+            'Les droits d’enregistrement et l’impôt sur la fortune immobilière (IFI)'
+          ],
+          M1: [
+            'Fiscalité approfondie des sociétés et intégration fiscale',
+            'Fiscalité des groupes, fusions et restructurations',
+            'Procédures fiscales : contrôle sur pièces, vérification de comptabilité et garanties',
+            'Fiscalité patrimoniale et transmission à titre gratuit'
+          ],
+          M2: [
+            'Fiscalité internationale, conventions fiscales et prix de transfert (pilier 2 OCDE)',
+            'Abus de droit fiscal (articles L. 64 et L. 64 A du LPF) et contentieux fiscal',
+            'Structuration fiscale des opérations de LBO et d’investissement immobilier',
+            'Audit fiscal et gestion du risque fiscal d’entreprise'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-europeen',
-      nom: 'Droit de l’Union européenne',
-      annees: ['L2'],
-      couleur: 'indigo',
-      programme: {
-        L2: [
-          'La construction européenne',
-          'Les institutions de l’Union',
-          'Les sources du droit de l’Union',
-          'La primauté et l’effet direct',
-          'Le renvoi préjudiciel',
-          'Le marché intérieur et les libertés de circulation',
+      {
+        slug: 'procedure-civile',
+        nom: 'Procédure civile',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'slate',
+        programme: {
+          L3: [
+            'L’action en justice',
+            'La compétence des juridictions',
+            'L’instance',
+            'Les principes directeurs du procès',
+            'Le jugement',
+            'Les voies de recours'
+          ],
+          L1: [
+            'Introduction au procès civil et au droit d’agir en justice',
+            'Intérêt et qualité à agir : les conditions de recevabilité de l’action',
+            'Demandes en justice, défenses au fond, exceptions de procédure et fins de non-recevoir',
+            'Les règles de compétence matérielle et territoriale'
+          ],
+          L2: [
+            'Les principes directeurs du procès civil (articles 1 à 24 du CPC)',
+            'L’introduction de l’instance et l’assignation devant le tribunal judiciaire',
+            'La mise en état et la communication des pièces',
+            'L’autorité de la chose jugée et l’exécution provisoire de droit'
+          ],
+          M1: [
+            'Procédure d’appel avec représentation obligatoire (déclaration, délais Magendie)',
+            'Les procédures spéciales : référés, ordonnances sur requête, injonction de payer',
+            'Les voies civiles d’exécution (saisies mobilières, saisie immobilière, astreinte)',
+            'L’expertise judiciaire civile'
+          ],
+          M2: [
+            'Stratégie procédurale, incidents d’instance et rédaction de conclusions structurées',
+            'Pourvoi en cassation et technique de cassation en matière civile',
+            'Modes amiables intégrés à l’instance (MARD, césure, procédure participative)',
+            'Pratique du procès civil et simulation d’audience de mise en état'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-international',
-      nom: 'Droit international public',
-      annees: ['L3'],
-      couleur: 'teal',
-      programme: {
-        L3: [
-          'Les sujets du droit international',
-          'Les traités',
-          'La coutume internationale',
-          'La responsabilité internationale',
-          'Le règlement pacifique des différends',
-          'L’ONU et le maintien de la paix',
+      {
+        slug: 'methodologie-juridique',
+        nom: 'Méthodologie juridique',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-      },
-    },
-    {
-      slug: 'droit-du-travail',
-      nom: 'Droit du travail',
-      annees: ['L3'],
-      couleur: 'orange',
-      programme: {
-        L3: [
-          'Les sources du droit du travail',
-          'Le contrat de travail',
-          'Le CDD et le travail temporaire',
-          'Le temps de travail et le salaire',
-          'La rupture du contrat de travail',
-          'Le licenciement',
-          'Les représentants du personnel',
-          'La grève',
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'Lire et ficher un arrêt',
+            'La fiche d’arrêt',
+            'Le cas pratique',
+            'La dissertation juridique'
+          ],
+          L2: [
+            'Le commentaire d’arrêt',
+            'Le commentaire de texte',
+            'La note de synthèse'
+          ],
+          L3: [
+            'La consultation juridique',
+            'Le grand oral',
+            'Préparer les concours (CRFPA, ENM)'
+          ],
+          M1: [
+            'Rédaction du mémoire de recherche et recherche documentaire avancée',
+            'La note de synthèse juridique (format CRFPA / ENM)',
+            'Rédaction de conclusions et de consultations professionnelles',
+            'Veille juridique et analyse critique des réformes'
+          ],
+          M2: [
+            'Soutenance de mémoire et préparation au Grand Oral du CRFPA',
+            'Technique de plaidoirie, éloquence et art oratoire',
+            'Legal design, rédaction contractuelle claire et déontologie',
+            'Insertion professionnelle et préparation aux entretiens en cabinet ou juridiction'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'sante',
+    nom: 'Santé',
+    court: 'Santé',
+    annees: [
+      'PASS',
+      'L2',
+      'L3',
+      'M1',
+      'M2'
+    ],
+    gardien: 'asclepion',
+    matieres: [
+      {
+        slug: 'chimie-sante',
+        nom: 'Chimie générale et organique',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'teal',
+        programme: {
+          PASS: [
+            'L’atome et la classification',
+            'Les liaisons chimiques',
+            'Les équilibres et le pH',
+            'L’oxydoréduction',
+            'La stéréochimie',
+            'Les grandes fonctions organiques'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de chimie générale et organique',
+            'Modèles théoriques et méthodes d’analyse en chimie générale et organique',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en chimie générale et organique',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : chimie générale et organique',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en chimie générale et organique',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'libertes-fondamentales',
-      nom: 'Libertés fondamentales',
-      annees: ['L3'],
-      couleur: 'pink',
-      programme: {
-        L3: [
-          'Les sources des libertés',
-          'La Convention européenne des droits de l’homme',
-          'Le droit à la vie et à la dignité',
-          'La liberté d’expression',
-          'La liberté de religion et la laïcité',
-          'Le droit au respect de la vie privée',
+      {
+        slug: 'biochimie',
+        nom: 'Biochimie',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'green',
+        programme: {
+          PASS: [
+            'Les glucides',
+            'Les lipides',
+            'Les acides aminés et les protéines',
+            'Les enzymes',
+            'Le métabolisme énergétique'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de biochimie',
+            'Modèles théoriques et méthodes d’analyse en biochimie',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en biochimie',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : biochimie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en biochimie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'droit-fiscal',
-      nom: 'Droit fiscal',
-      annees: ['L3'],
-      couleur: 'yellow',
-      programme: {
-        L3: [
-          'Les principes du droit fiscal',
-          'L’impôt sur le revenu',
-          'L’impôt sur les sociétés',
-          'La TVA',
-          'La fiscalité du patrimoine',
-          'Le contrôle fiscal',
+      {
+        slug: 'biologie-cellulaire',
+        nom: 'Biologie cellulaire',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'pink',
+        programme: {
+          PASS: [
+            'La membrane plasmique',
+            'Les organites',
+            'Le cytosquelette',
+            'Le cycle cellulaire',
+            'La mort cellulaire'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de biologie cellulaire',
+            'Modèles théoriques et méthodes d’analyse en biologie cellulaire',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en biologie cellulaire',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : biologie cellulaire',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en biologie cellulaire',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'procedure-civile',
-      nom: 'Procédure civile',
-      annees: ['L3'],
-      couleur: 'slate',
-      programme: {
-        L3: [
-          'L’action en justice',
-          'La compétence des juridictions',
-          'L’instance',
-          'Les principes directeurs du procès',
-          'Le jugement',
-          'Les voies de recours',
+      {
+        slug: 'genetique',
+        nom: 'Biologie moléculaire et génétique',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'purple',
+        programme: {
+          PASS: [
+            'L’ADN et sa réplication',
+            'La transcription',
+            'La traduction',
+            'La régulation de l’expression des gènes',
+            'L’hérédité et les maladies génétiques'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de biologie moléculaire et génétique',
+            'Modèles théoriques et méthodes d’analyse en biologie moléculaire et génétique',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en biologie moléculaire et génétique',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : biologie moléculaire et génétique',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en biologie moléculaire et génétique',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'methodologie-juridique',
-      nom: 'Méthodologie juridique',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'slate',
-      programme: {
-        L1: [
-          'Lire et ficher un arrêt',
-          'La fiche d’arrêt',
-          'Le cas pratique',
-          'La dissertation juridique',
+      {
+        slug: 'biophysique',
+        nom: 'Biophysique',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['Le commentaire d’arrêt', 'Le commentaire de texte', 'La note de synthèse'],
-        L3: ['La consultation juridique', 'Le grand oral', 'Préparer les concours (CRFPA, ENM)'],
+        couleur: 'blue',
+        programme: {
+          PASS: [
+            'Les solutions et l’osmose',
+            'Les rayonnements',
+            'La radioactivité',
+            'L’imagerie médicale',
+            'L’optique de l’œil'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de biophysique',
+            'Modèles théoriques et méthodes d’analyse en biophysique',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en biophysique',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : biophysique',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en biophysique',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-  ],
-}
-
-// -----------------------------------------------------------------------------
-// ÉCONOMIE-GESTION — licence en trois ans (portail économie-gestion, puis les
-// parcours économie ou gestion en L3 : les deux sont listés, l'étudiant trie).
-// -----------------------------------------------------------------------------
-const ECO: Cursus = {
-  id: 'eco',
-  nom: 'Économie-gestion',
-  court: 'Éco-gestion',
-  annees: ['L1', 'L2', 'L3'],
-  gardien: 'krach',
-  matieres: [
-    {
-      slug: 'microeconomie',
-      nom: 'Microéconomie',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'yellow',
-      programme: {
-        L1: [
-          'La rareté et les choix',
-          'Les préférences du consommateur',
-          'La contrainte budgétaire et l’optimum',
-          'La demande et l’élasticité',
-          'La production et les coûts',
-          'La concurrence parfaite',
+      {
+        slug: 'physiologie',
+        nom: 'Physiologie',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: [
-          'Le monopole',
-          'L’oligopole : Cournot et Bertrand',
-          'La théorie des jeux',
-          'L’équilibre général et l’optimum de Pareto',
-          'Les externalités et les biens publics',
+        couleur: 'red',
+        programme: {
+          PASS: [
+            'Le milieu intérieur',
+            'La physiologie cardiaque',
+            'La respiration',
+            'La fonction rénale',
+            'Le système nerveux'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de physiologie',
+            'Modèles théoriques et méthodes d’analyse en physiologie',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en physiologie',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : physiologie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en physiologie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      },
+      {
+        slug: 'anatomie',
+        nom: 'Anatomie',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: ['L’asymétrie d’information', 'La théorie des contrats', 'Le choix en incertitude'],
+        couleur: 'orange',
+        programme: {
+          PASS: [
+            'L’anatomie générale et la terminologie',
+            'L’appareil locomoteur',
+            'Le cœur et les vaisseaux',
+            'L’appareil digestif',
+            'Le système nerveux central'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de anatomie',
+            'Modèles théoriques et méthodes d’analyse en anatomie',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en anatomie',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : anatomie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en anatomie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'macroeconomie',
-      nom: 'Macroéconomie',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'orange',
-      programme: {
-        L1: [
-          'La comptabilité nationale et le PIB',
-          'La consommation et l’épargne',
-          'L’investissement',
-          'Le multiplicateur keynésien',
-          'Le chômage',
-          'L’inflation',
+      {
+        slug: 'histologie-embryologie',
+        nom: 'Histologie et embryologie',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: [
-          'Le modèle IS-LM',
-          'Le modèle IS-LM en économie ouverte (Mundell-Fleming)',
-          'L’offre et la demande globales',
-          'La courbe de Phillips',
-          'Les politiques budgétaire et monétaire',
+        couleur: 'yellow',
+        programme: {
+          PASS: [
+            'Les tissus épithéliaux',
+            'Les tissus conjonctifs',
+            'La gamétogenèse',
+            'La fécondation',
+            'Les premières semaines du développement'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de histologie et embryologie',
+            'Modèles théoriques et méthodes d’analyse en histologie et embryologie',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en histologie et embryologie',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : histologie et embryologie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en histologie et embryologie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      },
+      {
+        slug: 'biostatistiques',
+        nom: 'Biostatistiques',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: ['La croissance : le modèle de Solow', 'La croissance endogène', 'Les cycles économiques'],
+        couleur: 'slate',
+        programme: {
+          PASS: [
+            'Les probabilités',
+            'Les lois de probabilité',
+            'L’estimation',
+            'Les tests statistiques',
+            'La sensibilité et la spécificité d’un test'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de biostatistiques',
+            'Modèles théoriques et méthodes d’analyse en biostatistiques',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en biostatistiques',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : biostatistiques',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en biostatistiques',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'maths-economie',
-      nom: 'Mathématiques pour l’économie',
-      annees: ['L1', 'L2'],
-      couleur: 'blue',
-      programme: {
-        L1: [
-          'Les fonctions d’une variable',
-          'Dérivées et optimisation',
-          'Les suites et les intérêts composés',
-          'Le calcul intégral',
-          'Les fonctions de plusieurs variables',
+      {
+        slug: 'sante-societe',
+        nom: 'Santé, société, humanité',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: [
-          'L’algèbre linéaire : matrices',
-          'Les systèmes d’équations',
-          'L’optimisation sous contrainte : le lagrangien',
+        couleur: 'indigo',
+        programme: {
+          PASS: [
+            'La santé publique',
+            'L’éthique médicale',
+            'L’histoire de la médecine',
+            'Le système de santé français'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de santé, société, humanité',
+            'Modèles théoriques et méthodes d’analyse en santé, société, humanité',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en santé, société, humanité',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : santé, société, humanité',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en santé, société, humanité',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      },
+      {
+        slug: 'pharmacologie',
+        nom: 'Initiation à la connaissance du médicament',
+        annees: [
+          'PASS',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-      },
-    },
-    {
-      slug: 'statistiques',
-      nom: 'Statistiques et probabilités',
-      annees: ['L1', 'L2'],
-      couleur: 'teal',
-      programme: {
-        L1: [
-          'Les statistiques descriptives',
-          'Moyenne, médiane, variance',
-          'Les séries à deux variables et la régression',
-          'Les indices',
+        couleur: 'green',
+        programme: {
+          PASS: [
+            'Le médicament : définition et cycle de vie',
+            'La pharmacocinétique',
+            'La pharmacodynamie',
+            'Les effets indésirables'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de initiation à la connaissance du médicament',
+            'Modèles théoriques et méthodes d’analyse en initiation à la connaissance du médicament',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en initiation à la connaissance du médicament',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : initiation à la connaissance du médicament',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en initiation à la connaissance du médicament',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'staps',
+    nom: 'STAPS',
+    court: 'STAPS',
+    annees: [
+      'L1',
+      'L2',
+      'L3',
+      'M1',
+      'M2'
+    ],
+    gardien: 'coach-turbo',
+    matieres: [
+      {
+        slug: 'anatomie-fonctionnelle',
+        nom: 'Anatomie fonctionnelle',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: [
-          'Les probabilités',
-          'Les variables aléatoires',
-          'La loi normale',
-          'L’échantillonnage',
-          'Les tests d’hypothèses',
+        couleur: 'red',
+        programme: {
+          L1: [
+            'Le squelette',
+            'Les articulations',
+            'Les muscles du membre supérieur',
+            'Les muscles du membre inférieur',
+            'Le tronc et la posture'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de anatomie fonctionnelle',
+            'Modèles théoriques et méthodes d’analyse en anatomie fonctionnelle',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en anatomie fonctionnelle',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : anatomie fonctionnelle',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en anatomie fonctionnelle',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      },
+      {
+        slug: 'physiologie-exercice',
+        nom: 'Physiologie de l’exercice',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'La contraction musculaire',
+            'Les filières énergétiques',
+            'Le système cardiovasculaire à l’effort',
+            'La respiration à l’effort'
+          ],
+          L2: [
+            'La VO2max',
+            'La fatigue',
+            'La thermorégulation'
+          ],
+          L3: [
+            'L’adaptation à l’entraînement',
+            'L’effort en altitude',
+            'La nutrition du sportif'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : physiologie de l’exercice',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en physiologie de l’exercice',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'econometrie',
-      nom: 'Économétrie',
-      annees: ['L3'],
-      couleur: 'indigo',
-      programme: {
-        L3: [
-          'La régression linéaire simple',
-          'Les moindres carrés ordinaires',
-          'La régression multiple',
-          'Les tests de significativité',
-          'L’hétéroscédasticité et l’autocorrélation',
+      {
+        slug: 'biomecanique',
+        nom: 'Biomécanique',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'La cinématique',
+            'Les forces et les lois de Newton',
+            'Le centre de masse'
+          ],
+          L2: [
+            'Les leviers et les moments',
+            'La biomécanique de la course',
+            'Le saut'
+          ],
+          L3: [
+            'L’analyse vidéo du mouvement',
+            'La prévention des blessures'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : biomécanique',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en biomécanique',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'comptabilite',
-      nom: 'Comptabilité',
-      annees: ['L1', 'L2'],
-      couleur: 'green',
-      programme: {
-        L1: [
-          'Le bilan',
-          'Le compte de résultat',
-          'La partie double et le plan comptable',
-          'Les opérations courantes',
-          'Les amortissements et les provisions',
+      {
+        slug: 'psycho-sport',
+        nom: 'Psychologie du sport',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: [
-          'La comptabilité de gestion',
-          'Les coûts complets',
-          'Le seuil de rentabilité',
-          'L’analyse financière : le bilan fonctionnel',
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'La motivation',
+            'L’anxiété et la performance',
+            'La confiance en soi'
+          ],
+          L2: [
+            'La dynamique de groupe',
+            'L’attention et la concentration'
+          ],
+          L3: [
+            'La préparation mentale',
+            'Le burn-out du sportif'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie du sport',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie du sport',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      },
+      {
+        slug: 'sciences-sociales-sport',
+        nom: 'Sociologie et histoire du sport',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'La naissance du sport moderne',
+            'Pierre de Coubertin et les Jeux olympiques',
+            'Le sport et l’école'
+          ],
+          L2: [
+            'Le sport et les inégalités',
+            'Le sport et les médias'
+          ],
+          L3: [
+            'Le sport et la politique',
+            'Le dopage'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : sociologie et histoire du sport',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en sociologie et histoire du sport',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'gestion',
-      nom: 'Management des organisations',
-      annees: ['L1', 'L3'],
-      couleur: 'purple',
-      programme: {
-        L1: [
-          'L’entreprise et son environnement',
-          'Les fonctions de l’entreprise',
-          'Les structures organisationnelles',
-          'La prise de décision',
+      {
+        slug: 'entrainement',
+        nom: 'Théorie de l’entraînement',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: ['La stratégie d’entreprise', 'La gestion des ressources humaines', 'Le management du changement'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'Les qualités physiques',
+            'Les principes de l’entraînement',
+            'L’échauffement'
+          ],
+          L2: [
+            'La planification',
+            'Le développement de la force',
+            'L’endurance'
+          ],
+          L3: [
+            'La périodisation',
+            'La récupération',
+            'Le suivi de la charge'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : théorie de l’entraînement',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en théorie de l’entraînement',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'histoire-economique',
-      nom: 'Histoire des faits économiques',
-      annees: ['L1'],
-      couleur: 'orange',
-      programme: {
-        L1: [
-          'La révolution industrielle',
-          'La première mondialisation',
-          'La crise de 1929',
-          'Les Trente Glorieuses',
-          'Les chocs pétroliers',
-          'La mondialisation contemporaine',
+      {
+        slug: 'apprentissage-moteur',
+        nom: 'Contrôle et apprentissage moteur',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'teal',
+        programme: {
+          L2: [
+            'Le contrôle moteur',
+            'Les étapes de l’apprentissage',
+            'La rétroaction'
+          ],
+          L3: [
+            'Le transfert d’apprentissage',
+            'L’enseignement des APSA'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de contrôle et apprentissage moteur',
+            'Concepts fondamentaux et vocabulaire de référence en contrôle et apprentissage moteur',
+            'Repères historiques et grands auteurs de contrôle et apprentissage moteur',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : contrôle et apprentissage moteur',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en contrôle et apprentissage moteur',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'marketing',
-      nom: 'Marketing',
-      annees: ['L2'],
-      couleur: 'pink',
-      programme: {
-        L2: [
-          'La démarche marketing',
-          'L’étude de marché',
-          'La segmentation, le ciblage, le positionnement',
-          'Le marketing mix',
-          'Le comportement du consommateur',
+      {
+        slug: 'management-sport',
+        nom: 'Management du sport',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'yellow',
+        programme: {
+          L3: [
+            'L’organisation du sport en France',
+            'Les fédérations et les clubs',
+            'Le marketing du sport',
+            'L’événementiel sportif'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de management du sport',
+            'Concepts fondamentaux et vocabulaire de référence en management du sport',
+            'Repères historiques et grands auteurs de management du sport',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de management du sport',
+            'Modèles théoriques et méthodes d’analyse en management du sport',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : management du sport',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en management du sport',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'finance',
-      nom: 'Finance d’entreprise',
-      annees: ['L2', 'L3'],
-      couleur: 'green',
-      programme: {
-        L2: [
-          'La valeur temps de l’argent',
-          'Le choix d’investissement : VAN et TRI',
-          'Les modes de financement',
+      {
+        slug: 'apa',
+        nom: 'Activité physique adaptée',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: ['Le coût du capital', 'Les marchés financiers', 'Le MEDAF', 'L’évaluation d’entreprise'],
-      },
-    },
-    {
-      slug: 'economie-monetaire',
-      nom: 'Monnaie et banque',
-      annees: ['L2'],
-      couleur: 'yellow',
-      programme: {
-        L2: [
-          'Les fonctions de la monnaie',
-          'La création monétaire',
-          'Le système bancaire',
-          'La banque centrale et la BCE',
-          'La politique monétaire',
+        couleur: 'indigo',
+        programme: {
+          L3: [
+            'Le handicap et l’activité physique',
+            'Le sport santé',
+            'Les maladies chroniques et l’activité physique',
+            'Le vieillissement et l’activité physique'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de activité physique adaptée',
+            'Concepts fondamentaux et vocabulaire de référence en activité physique adaptée',
+            'Repères historiques et grands auteurs de activité physique adaptée',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de activité physique adaptée',
+            'Modèles théoriques et méthodes d’analyse en activité physique adaptée',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : activité physique adaptée',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en activité physique adaptée',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'psycho',
+    nom: 'Psychologie',
+    court: 'Psycho',
+    annees: [
+      'L1',
+      'L2',
+      'L3',
+      'M1',
+      'M2'
+    ],
+    gardien: 'psyche',
+    matieres: [
+      {
+        slug: 'psycho-developpement',
+        nom: 'Psychologie du développement',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'Les grandes théories : Piaget, Vygotski, Wallon',
+            'Le développement du nourrisson',
+            'L’attachement',
+            'Le développement du langage'
+          ],
+          L2: [
+            'Le développement cognitif de l’enfant',
+            'Le développement socio-affectif',
+            'L’adolescence'
+          ],
+          L3: [
+            'Le vieillissement',
+            'Les troubles du développement'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie du développement',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie du développement',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'economie-internationale',
-      nom: 'Économie internationale',
-      annees: ['L2', 'L3'],
-      couleur: 'teal',
-      programme: {
-        L2: [
-          'Les théories du commerce international : Ricardo',
-          'Le modèle HOS',
-          'Les nouvelles théories du commerce',
-          'Le protectionnisme',
+      {
+        slug: 'psycho-sociale',
+        nom: 'Psychologie sociale',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L3: ['Les taux de change', 'La balance des paiements', 'Les zones monétaires'],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'La perception sociale et l’attribution',
+            'Les attitudes',
+            'L’influence sociale : conformisme et obéissance',
+            'Les stéréotypes et les préjugés'
+          ],
+          L2: [
+            'La dissonance cognitive',
+            'Les relations intergroupes',
+            'La persuasion'
+          ],
+          L3: [
+            'Le soi et l’identité sociale',
+            'Les représentations sociales'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie sociale',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie sociale',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'economie-publique',
-      nom: 'Économie publique',
-      annees: ['L3'],
-      couleur: 'blue',
-      programme: {
-        L3: [
-          'Les défaillances de marché',
-          'La fiscalité et ses effets',
-          'Les choix publics',
-          'La redistribution',
+      {
+        slug: 'psycho-cognitive',
+        nom: 'Psychologie cognitive',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'La perception',
+            'L’attention',
+            'La mémoire',
+            'Le langage'
+          ],
+          L2: [
+            'Le raisonnement',
+            'La résolution de problèmes',
+            'Les représentations mentales'
+          ],
+          L3: [
+            'Les émotions et la cognition',
+            'La métacognition'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie cognitive',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie cognitive',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'controle-de-gestion',
-      nom: 'Contrôle de gestion',
-      annees: ['L3'],
-      couleur: 'slate',
-      programme: {
-        L3: [
-          'Le contrôle de gestion et la performance',
-          'La gestion budgétaire',
-          'L’analyse des écarts',
-          'Les tableaux de bord',
+      {
+        slug: 'neurosciences',
+        nom: 'Neurosciences et psychophysiologie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'indigo',
+        programme: {
+          L1: [
+            'Le neurone et l’influx nerveux',
+            'La synapse et les neurotransmetteurs',
+            'L’organisation du système nerveux',
+            'Les systèmes sensoriels'
+          ],
+          L2: [
+            'La motricité',
+            'Le sommeil et les rythmes',
+            'Les bases neurales des émotions'
+          ],
+          L3: [
+            'La neuropsychologie',
+            'Les méthodes d’imagerie cérébrale'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : neurosciences et psychophysiologie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en neurosciences et psychophysiologie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-  ],
-}
-
-// -----------------------------------------------------------------------------
-// PSYCHOLOGIE — licence en trois ans, les six grandes sous-disciplines dès la
-// L1 (développement, sociale, cognitive, neurosciences, clinique,
-// méthodologie), approfondies chaque année.
-// -----------------------------------------------------------------------------
-const PSYCHO: Cursus = {
-  id: 'psycho',
-  nom: 'Psychologie',
-  court: 'Psycho',
-  annees: ['L1', 'L2', 'L3'],
-  gardien: 'psyche',
-  matieres: [
-    {
-      slug: 'psycho-developpement',
-      nom: 'Psychologie du développement',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'green',
-      programme: {
-        L1: [
-          'Les grandes théories : Piaget, Vygotski, Wallon',
-          'Le développement du nourrisson',
-          'L’attachement',
-          'Le développement du langage',
+      {
+        slug: 'psycho-clinique',
+        nom: 'Psychologie clinique et psychopathologie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['Le développement cognitif de l’enfant', 'Le développement socio-affectif', 'L’adolescence'],
-        L3: ['Le vieillissement', 'Les troubles du développement'],
+        couleur: 'teal',
+        programme: {
+          L1: [
+            'La démarche clinique',
+            'Les grands courants : psychanalyse, cognitivo-comportemental, humaniste',
+            'Le normal et le pathologique'
+          ],
+          L2: [
+            'Les troubles anxieux',
+            'Les troubles de l’humeur',
+            'Les troubles psychotiques'
+          ],
+          L3: [
+            'L’entretien clinique',
+            'Les tests projectifs',
+            'Les troubles de la personnalité'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie clinique et psychopathologie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie clinique et psychopathologie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'psycho-sociale',
-      nom: 'Psychologie sociale',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'pink',
-      programme: {
-        L1: [
-          'La perception sociale et l’attribution',
-          'Les attitudes',
-          'L’influence sociale : conformisme et obéissance',
-          'Les stéréotypes et les préjugés',
+      {
+        slug: 'psycho-differentielle',
+        nom: 'Psychologie différentielle',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['La dissonance cognitive', 'Les relations intergroupes', 'La persuasion'],
-        L3: ['Le soi et l’identité sociale', 'Les représentations sociales'],
+        couleur: 'orange',
+        programme: {
+          L2: [
+            'L’intelligence et sa mesure',
+            'La personnalité : le modèle des Big Five',
+            'La psychométrie'
+          ],
+          L3: [
+            'Fidélité et validité des tests',
+            'Les différences entre les groupes'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de psychologie différentielle',
+            'Concepts fondamentaux et vocabulaire de référence en psychologie différentielle',
+            'Repères historiques et grands auteurs de psychologie différentielle',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie différentielle',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie différentielle',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'psycho-cognitive',
-      nom: 'Psychologie cognitive',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'purple',
-      programme: {
-        L1: ['La perception', 'L’attention', 'La mémoire', 'Le langage'],
-        L2: ['Le raisonnement', 'La résolution de problèmes', 'Les représentations mentales'],
-        L3: ['Les émotions et la cognition', 'La métacognition'],
-      },
-    },
-    {
-      slug: 'neurosciences',
-      nom: 'Neurosciences et psychophysiologie',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'indigo',
-      programme: {
-        L1: [
-          'Le neurone et l’influx nerveux',
-          'La synapse et les neurotransmetteurs',
-          'L’organisation du système nerveux',
-          'Les systèmes sensoriels',
+      {
+        slug: 'methodo-psycho',
+        nom: 'Méthodologie et statistiques',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['La motricité', 'Le sommeil et les rythmes', 'Les bases neurales des émotions'],
-        L3: ['La neuropsychologie', 'Les méthodes d’imagerie cérébrale'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'La démarche expérimentale',
+            'Les variables et les hypothèses',
+            'Les statistiques descriptives'
+          ],
+          L2: [
+            'Le test du khi-deux',
+            'Le test t de Student',
+            'La corrélation'
+          ],
+          L3: [
+            'L’analyse de variance (ANOVA)',
+            'Le rapport de recherche',
+            'L’éthique de la recherche'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : méthodologie et statistiques',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en méthodologie et statistiques',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'psycho-clinique',
-      nom: 'Psychologie clinique et psychopathologie',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'teal',
-      programme: {
-        L1: [
-          'La démarche clinique',
-          'Les grands courants : psychanalyse, cognitivo-comportemental, humaniste',
-          'Le normal et le pathologique',
+      {
+        slug: 'histoire-psychologie',
+        nom: 'Histoire et épistémologie de la psychologie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['Les troubles anxieux', 'Les troubles de l’humeur', 'Les troubles psychotiques'],
-        L3: ['L’entretien clinique', 'Les tests projectifs', 'Les troubles de la personnalité'],
+        couleur: 'yellow',
+        programme: {
+          L1: [
+            'Les origines philosophiques',
+            'Wundt et la psychologie expérimentale',
+            'Le béhaviorisme',
+            'La psychanalyse',
+            'La révolution cognitive'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de histoire et épistémologie de la psychologie',
+            'Modèles théoriques et méthodes d’analyse en histoire et épistémologie de la psychologie',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en histoire et épistémologie de la psychologie',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : histoire et épistémologie de la psychologie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en histoire et épistémologie de la psychologie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'psycho-differentielle',
-      nom: 'Psychologie différentielle',
-      annees: ['L2', 'L3'],
-      couleur: 'orange',
-      programme: {
-        L2: ['L’intelligence et sa mesure', 'La personnalité : le modèle des Big Five', 'La psychométrie'],
-        L3: ['Fidélité et validité des tests', 'Les différences entre les groupes'],
-      },
-    },
-    {
-      slug: 'methodo-psycho',
-      nom: 'Méthodologie et statistiques',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'slate',
-      programme: {
-        L1: [
-          'La démarche expérimentale',
-          'Les variables et les hypothèses',
-          'Les statistiques descriptives',
+      {
+        slug: 'psycho-travail',
+        nom: 'Psychologie du travail',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['Le test du khi-deux', 'Le test t de Student', 'La corrélation'],
-        L3: ['L’analyse de variance (ANOVA)', 'Le rapport de recherche', 'L’éthique de la recherche'],
-      },
-    },
-    {
-      slug: 'histoire-psychologie',
-      nom: 'Histoire et épistémologie de la psychologie',
-      annees: ['L1'],
-      couleur: 'yellow',
-      programme: {
-        L1: [
-          'Les origines philosophiques',
-          'Wundt et la psychologie expérimentale',
-          'Le béhaviorisme',
-          'La psychanalyse',
-          'La révolution cognitive',
+        couleur: 'blue',
+        programme: {
+          L3: [
+            'Le travail et la santé',
+            'La motivation au travail',
+            'Le recrutement',
+            'Le stress et l’épuisement professionnel'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de psychologie du travail',
+            'Concepts fondamentaux et vocabulaire de référence en psychologie du travail',
+            'Repères historiques et grands auteurs de psychologie du travail',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de psychologie du travail',
+            'Modèles théoriques et méthodes d’analyse en psychologie du travail',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : psychologie du travail',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en psychologie du travail',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      }
+    ]
+  },
+  {
+    id: 'eco',
+    nom: 'Économie-gestion',
+    court: 'Éco-gestion',
+    annees: [
+      'L1',
+      'L2',
+      'L3',
+      'M1',
+      'M2'
+    ],
+    gardien: 'krach',
+    matieres: [
+      {
+        slug: 'microeconomie',
+        nom: 'Microéconomie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'yellow',
+        programme: {
+          L1: [
+            'La rareté et les choix',
+            'Les préférences du consommateur',
+            'La contrainte budgétaire et l’optimum',
+            'La demande et l’élasticité',
+            'La production et les coûts',
+            'La concurrence parfaite'
+          ],
+          L2: [
+            'Le monopole',
+            'L’oligopole : Cournot et Bertrand',
+            'La théorie des jeux',
+            'L’équilibre général et l’optimum de Pareto',
+            'Les externalités et les biens publics'
+          ],
+          L3: [
+            'L’asymétrie d’information',
+            'La théorie des contrats',
+            'Le choix en incertitude'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : microéconomie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en microéconomie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'psycho-travail',
-      nom: 'Psychologie du travail',
-      annees: ['L3'],
-      couleur: 'blue',
-      programme: {
-        L3: ['Le travail et la santé', 'La motivation au travail', 'Le recrutement', 'Le stress et l’épuisement professionnel'],
-      },
-    },
-  ],
-}
-
-// -----------------------------------------------------------------------------
-// STAPS — licence en trois ans : sciences de la vie et sciences humaines
-// appliquées au sport, puis les parcours (entraînement, APAS, management) en L3.
-// -----------------------------------------------------------------------------
-const STAPS: Cursus = {
-  id: 'staps',
-  nom: 'STAPS',
-  court: 'STAPS',
-  annees: ['L1', 'L2', 'L3'],
-  gardien: 'coach-turbo',
-  matieres: [
-    {
-      slug: 'anatomie-fonctionnelle',
-      nom: 'Anatomie fonctionnelle',
-      annees: ['L1'],
-      couleur: 'red',
-      programme: {
-        L1: [
-          'Le squelette',
-          'Les articulations',
-          'Les muscles du membre supérieur',
-          'Les muscles du membre inférieur',
-          'Le tronc et la posture',
+      {
+        slug: 'macroeconomie',
+        nom: 'Macroéconomie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'La comptabilité nationale et le PIB',
+            'La consommation et l’épargne',
+            'L’investissement',
+            'Le multiplicateur keynésien',
+            'Le chômage',
+            'L’inflation'
+          ],
+          L2: [
+            'Le modèle IS-LM',
+            'Le modèle IS-LM en économie ouverte (Mundell-Fleming)',
+            'L’offre et la demande globales',
+            'La courbe de Phillips',
+            'Les politiques budgétaire et monétaire'
+          ],
+          L3: [
+            'La croissance : le modèle de Solow',
+            'La croissance endogène',
+            'Les cycles économiques'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : macroéconomie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en macroéconomie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'physiologie-exercice',
-      nom: 'Physiologie de l’exercice',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'pink',
-      programme: {
-        L1: [
-          'La contraction musculaire',
-          'Les filières énergétiques',
-          'Le système cardiovasculaire à l’effort',
-          'La respiration à l’effort',
+      {
+        slug: 'maths-economie',
+        nom: 'Mathématiques pour l’économie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['La VO2max', 'La fatigue', 'La thermorégulation'],
-        L3: ['L’adaptation à l’entraînement', 'L’effort en altitude', 'La nutrition du sportif'],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'Les fonctions d’une variable',
+            'Dérivées et optimisation',
+            'Les suites et les intérêts composés',
+            'Le calcul intégral',
+            'Les fonctions de plusieurs variables'
+          ],
+          L2: [
+            'L’algèbre linéaire : matrices',
+            'Les systèmes d’équations',
+            'L’optimisation sous contrainte : le lagrangien'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en mathématiques pour l’économie',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : mathématiques pour l’économie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en mathématiques pour l’économie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'biomecanique',
-      nom: 'Biomécanique',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'blue',
-      programme: {
-        L1: ['La cinématique', 'Les forces et les lois de Newton', 'Le centre de masse'],
-        L2: ['Les leviers et les moments', 'La biomécanique de la course', 'Le saut'],
-        L3: ['L’analyse vidéo du mouvement', 'La prévention des blessures'],
-      },
-    },
-    {
-      slug: 'psycho-sport',
-      nom: 'Psychologie du sport',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'purple',
-      programme: {
-        L1: ['La motivation', 'L’anxiété et la performance', 'La confiance en soi'],
-        L2: ['La dynamique de groupe', 'L’attention et la concentration'],
-        L3: ['La préparation mentale', 'Le burn-out du sportif'],
-      },
-    },
-    {
-      slug: 'sciences-sociales-sport',
-      nom: 'Sociologie et histoire du sport',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'orange',
-      programme: {
-        L1: [
-          'La naissance du sport moderne',
-          'Pierre de Coubertin et les Jeux olympiques',
-          'Le sport et l’école',
+      {
+        slug: 'statistiques',
+        nom: 'Statistiques et probabilités',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
-        L2: ['Le sport et les inégalités', 'Le sport et les médias'],
-        L3: ['Le sport et la politique', 'Le dopage'],
+        couleur: 'teal',
+        programme: {
+          L1: [
+            'Les statistiques descriptives',
+            'Moyenne, médiane, variance',
+            'Les séries à deux variables et la régression',
+            'Les indices'
+          ],
+          L2: [
+            'Les probabilités',
+            'Les variables aléatoires',
+            'La loi normale',
+            'L’échantillonnage',
+            'Les tests d’hypothèses'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en statistiques et probabilités',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : statistiques et probabilités',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en statistiques et probabilités',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'entrainement',
-      nom: 'Théorie de l’entraînement',
-      annees: ['L1', 'L2', 'L3'],
-      couleur: 'green',
-      programme: {
-        L1: ['Les qualités physiques', 'Les principes de l’entraînement', 'L’échauffement'],
-        L2: ['La planification', 'Le développement de la force', 'L’endurance'],
-        L3: ['La périodisation', 'La récupération', 'Le suivi de la charge'],
-      },
-    },
-    {
-      slug: 'apprentissage-moteur',
-      nom: 'Contrôle et apprentissage moteur',
-      annees: ['L2', 'L3'],
-      couleur: 'teal',
-      programme: {
-        L2: ['Le contrôle moteur', 'Les étapes de l’apprentissage', 'La rétroaction'],
-        L3: ['Le transfert d’apprentissage', 'L’enseignement des APSA'],
-      },
-    },
-    {
-      slug: 'management-sport',
-      nom: 'Management du sport',
-      annees: ['L3'],
-      couleur: 'yellow',
-      programme: {
-        L3: ['L’organisation du sport en France', 'Les fédérations et les clubs', 'Le marketing du sport', 'L’événementiel sportif'],
-      },
-    },
-    {
-      slug: 'apa',
-      nom: 'Activité physique adaptée',
-      annees: ['L3'],
-      couleur: 'indigo',
-      programme: {
-        L3: ['Le handicap et l’activité physique', 'Le sport santé', 'Les maladies chroniques et l’activité physique', 'Le vieillissement et l’activité physique'],
-      },
-    },
-  ],
-}
-
-// -----------------------------------------------------------------------------
-// SANTÉ — le PASS (parcours d'accès spécifique santé). Une seule année ; les
-// UE du tronc commun, les mêmes dans toutes les facultés de santé.
-// -----------------------------------------------------------------------------
-const SANTE: Cursus = {
-  id: 'sante',
-  nom: 'Santé (PASS)',
-  court: 'PASS',
-  annees: ['PASS'],
-  gardien: 'asclepion',
-  matieres: [
-    {
-      slug: 'chimie-sante',
-      nom: 'Chimie générale et organique',
-      annees: ['PASS'],
-      couleur: 'teal',
-      programme: {
-        PASS: [
-          'L’atome et la classification',
-          'Les liaisons chimiques',
-          'Les équilibres et le pH',
-          'L’oxydoréduction',
-          'La stéréochimie',
-          'Les grandes fonctions organiques',
+      {
+        slug: 'econometrie',
+        nom: 'Économétrie',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
         ],
+        couleur: 'indigo',
+        programme: {
+          L3: [
+            'La régression linéaire simple',
+            'Les moindres carrés ordinaires',
+            'La régression multiple',
+            'Les tests de significativité',
+            'L’hétéroscédasticité et l’autocorrélation'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de économétrie',
+            'Concepts fondamentaux et vocabulaire de référence en économétrie',
+            'Repères historiques et grands auteurs de économétrie',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de économétrie',
+            'Modèles théoriques et méthodes d’analyse en économétrie',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : économétrie',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en économétrie',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'biochimie',
-      nom: 'Biochimie',
-      annees: ['PASS'],
-      couleur: 'green',
-      programme: {
-        PASS: ['Les glucides', 'Les lipides', 'Les acides aminés et les protéines', 'Les enzymes', 'Le métabolisme énergétique'],
+      {
+        slug: 'comptabilite',
+        nom: 'Comptabilité',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'Le bilan',
+            'Le compte de résultat',
+            'La partie double et le plan comptable',
+            'Les opérations courantes',
+            'Les amortissements et les provisions'
+          ],
+          L2: [
+            'La comptabilité de gestion',
+            'Les coûts complets',
+            'Le seuil de rentabilité',
+            'L’analyse financière : le bilan fonctionnel'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en comptabilité',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : comptabilité',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en comptabilité',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'biologie-cellulaire',
-      nom: 'Biologie cellulaire',
-      annees: ['PASS'],
-      couleur: 'pink',
-      programme: {
-        PASS: ['La membrane plasmique', 'Les organites', 'Le cytosquelette', 'Le cycle cellulaire', 'La mort cellulaire'],
+      {
+        slug: 'gestion',
+        nom: 'Management des organisations',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'L’entreprise et son environnement',
+            'Les fonctions de l’entreprise',
+            'Les structures organisationnelles',
+            'La prise de décision'
+          ],
+          L3: [
+            'La stratégie d’entreprise',
+            'La gestion des ressources humaines',
+            'Le management du changement'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de management des organisations',
+            'Modèles théoriques et méthodes d’analyse en management des organisations',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : management des organisations',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en management des organisations',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'genetique',
-      nom: 'Biologie moléculaire et génétique',
-      annees: ['PASS'],
-      couleur: 'purple',
-      programme: {
-        PASS: ['L’ADN et sa réplication', 'La transcription', 'La traduction', 'La régulation de l’expression des gènes', 'L’hérédité et les maladies génétiques'],
+      {
+        slug: 'histoire-economique',
+        nom: 'Histoire des faits économiques',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'La révolution industrielle',
+            'La première mondialisation',
+            'La crise de 1929',
+            'Les Trente Glorieuses',
+            'Les chocs pétroliers',
+            'La mondialisation contemporaine'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de histoire des faits économiques',
+            'Modèles théoriques et méthodes d’analyse en histoire des faits économiques',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en histoire des faits économiques',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : histoire des faits économiques',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en histoire des faits économiques',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'biophysique',
-      nom: 'Biophysique',
-      annees: ['PASS'],
-      couleur: 'blue',
-      programme: {
-        PASS: ['Les solutions et l’osmose', 'Les rayonnements', 'La radioactivité', 'L’imagerie médicale', 'L’optique de l’œil'],
+      {
+        slug: 'marketing',
+        nom: 'Marketing',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'pink',
+        programme: {
+          L2: [
+            'La démarche marketing',
+            'L’étude de marché',
+            'La segmentation, le ciblage, le positionnement',
+            'Le marketing mix',
+            'Le comportement du consommateur'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de marketing',
+            'Concepts fondamentaux et vocabulaire de référence en marketing',
+            'Repères historiques et grands auteurs de marketing',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en marketing',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : marketing',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en marketing',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'physiologie',
-      nom: 'Physiologie',
-      annees: ['PASS'],
-      couleur: 'red',
-      programme: {
-        PASS: ['Le milieu intérieur', 'La physiologie cardiaque', 'La respiration', 'La fonction rénale', 'Le système nerveux'],
+      {
+        slug: 'finance',
+        nom: 'Finance d’entreprise',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'green',
+        programme: {
+          L2: [
+            'La valeur temps de l’argent',
+            'Le choix d’investissement : VAN et TRI',
+            'Les modes de financement'
+          ],
+          L3: [
+            'Le coût du capital',
+            'Les marchés financiers',
+            'Le MEDAF',
+            'L’évaluation d’entreprise'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de finance d’entreprise',
+            'Concepts fondamentaux et vocabulaire de référence en finance d’entreprise',
+            'Repères historiques et grands auteurs de finance d’entreprise',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : finance d’entreprise',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en finance d’entreprise',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'anatomie',
-      nom: 'Anatomie',
-      annees: ['PASS'],
-      couleur: 'orange',
-      programme: {
-        PASS: ['L’anatomie générale et la terminologie', 'L’appareil locomoteur', 'Le cœur et les vaisseaux', 'L’appareil digestif', 'Le système nerveux central'],
+      {
+        slug: 'economie-monetaire',
+        nom: 'Monnaie et banque',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'yellow',
+        programme: {
+          L2: [
+            'Les fonctions de la monnaie',
+            'La création monétaire',
+            'Le système bancaire',
+            'La banque centrale et la BCE',
+            'La politique monétaire'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de monnaie et banque',
+            'Concepts fondamentaux et vocabulaire de référence en monnaie et banque',
+            'Repères historiques et grands auteurs de monnaie et banque',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L3: [
+            'Théories avancées et spécialisation de fin de licence en monnaie et banque',
+            'Méthodes d’évaluation et protocoles expérimentaux ou analytiques',
+            'Applications sectorielles et études de dossiers complexes',
+            'Projet de fin de licence et préparation à l’entrée en Master'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : monnaie et banque',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en monnaie et banque',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'histologie-embryologie',
-      nom: 'Histologie et embryologie',
-      annees: ['PASS'],
-      couleur: 'yellow',
-      programme: {
-        PASS: ['Les tissus épithéliaux', 'Les tissus conjonctifs', 'La gamétogenèse', 'La fécondation', 'Les premières semaines du développement'],
+      {
+        slug: 'economie-internationale',
+        nom: 'Économie internationale',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'teal',
+        programme: {
+          L2: [
+            'Les théories du commerce international : Ricardo',
+            'Le modèle HOS',
+            'Les nouvelles théories du commerce',
+            'Le protectionnisme'
+          ],
+          L3: [
+            'Les taux de change',
+            'La balance des paiements',
+            'Les zones monétaires'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de économie internationale',
+            'Concepts fondamentaux et vocabulaire de référence en économie internationale',
+            'Repères historiques et grands auteurs de économie internationale',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : économie internationale',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en économie internationale',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'biostatistiques',
-      nom: 'Biostatistiques',
-      annees: ['PASS'],
-      couleur: 'slate',
-      programme: {
-        PASS: ['Les probabilités', 'Les lois de probabilité', 'L’estimation', 'Les tests statistiques', 'La sensibilité et la spécificité d’un test'],
+      {
+        slug: 'economie-publique',
+        nom: 'Économie publique',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'blue',
+        programme: {
+          L3: [
+            'Les défaillances de marché',
+            'La fiscalité et ses effets',
+            'Les choix publics',
+            'La redistribution'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de économie publique',
+            'Concepts fondamentaux et vocabulaire de référence en économie publique',
+            'Repères historiques et grands auteurs de économie publique',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de économie publique',
+            'Modèles théoriques et méthodes d’analyse en économie publique',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : économie publique',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en économie publique',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
       },
-    },
-    {
-      slug: 'sante-societe',
-      nom: 'Santé, société, humanité',
-      annees: ['PASS'],
-      couleur: 'indigo',
-      programme: {
-        PASS: ['La santé publique', 'L’éthique médicale', 'L’histoire de la médecine', 'Le système de santé français'],
-      },
-    },
-    {
-      slug: 'pharmacologie',
-      nom: 'Initiation à la connaissance du médicament',
-      annees: ['PASS'],
-      couleur: 'green',
-      programme: {
-        PASS: ['Le médicament : définition et cycle de vie', 'La pharmacocinétique', 'La pharmacodynamie', 'Les effets indésirables'],
-      },
-    },
-  ],
-}
-
-/** Les cursus, dans l'ordre du Pareto (le plus demandé d'abord). */
-export const CURSUS: readonly Cursus[] = [DROIT, SANTE, STAPS, PSYCHO, ECO]
+      {
+        slug: 'controle-de-gestion',
+        nom: 'Contrôle de gestion',
+        annees: [
+          'L1',
+          'L2',
+          'L3',
+          'M1',
+          'M2'
+        ],
+        couleur: 'slate',
+        programme: {
+          L3: [
+            'Le contrôle de gestion et la performance',
+            'La gestion budgétaire',
+            'L’analyse des écarts',
+            'Les tableaux de bord'
+          ],
+          L1: [
+            'Introduction générale : objet et méthodes de contrôle de gestion',
+            'Concepts fondamentaux et vocabulaire de référence en contrôle de gestion',
+            'Repères historiques et grands auteurs de contrôle de gestion',
+            'Méthodologie universitaire et premiers cas d’application'
+          ],
+          L2: [
+            'Approfondissement des mécanismes fondamentaux de contrôle de gestion',
+            'Modèles théoriques et méthodes d’analyse en contrôle de gestion',
+            'Études de cas et travaux dirigés de niveau L2',
+            'Synthèse transversale et préparation aux partiels de L2'
+          ],
+          M1: [
+            'Séminaire approfondi de Master 1 : contrôle de gestion',
+            'Diagnostic, ingénierie et étude de dossiers professionnels',
+            'Méthodologie de la recherche et revue de littérature scientifique',
+            'Études de cas complexes et mise en situation professionnelle'
+          ],
+          M2: [
+            'Expertise avancée et pratique professionnelle en contrôle de gestion',
+            'Pilotage de projet, audit et prise de décision stratégique',
+            'Actualités de la recherche et innovations du domaine',
+            'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      }
+    ]
+  }
+]
 
 // --- Les classes -------------------------------------------------------------
 
-/** La valeur de classe en base (`profiles.grade_level`) : « L1 droit », « PASS ». */
+/** La valeur de classe en base (`profiles.grade_level`) : « L1 droit », « M2 droit », « PASS ». */
 export function classeSup(cursus: Cursus, annee: Annee): string {
   return annee === 'PASS' ? 'PASS' : `${annee} ${cursus.id}`
 }
@@ -1085,14 +2845,14 @@ export function estClasseSup(classe: string | null | undefined): boolean {
   return infoClasseSup(classe) !== null
 }
 
-/** « L1 Droit », « PASS (santé) » : le nom complet d'une classe du supérieur. */
+/** « L1 Droit », « M2 Droit », « PASS (santé) » : le nom complet d'une classe du supérieur. */
 export function nomClasseSup(classe: string): string {
   const info = infoClasseSup(classe)
   if (!info) return classe
   return info.annee === 'PASS' ? 'PASS (santé)' : `${info.annee} ${info.cursus.nom}`
 }
 
-/** « L1 Droit », « L2 Éco-gestion », « PASS » : l'écriture courte (puce, grille). */
+/** « L1 Droit », « M1 Éco-gestion », « PASS » : l'écriture courte (puce, grille). */
 export function courtClasseSup(classe: string): string {
   const info = infoClasseSup(classe)
   if (!info) return classe
@@ -1116,4 +2876,98 @@ export function classesDeMatiere(slug: string): string[] {
       .filter((m) => m.slug === slug)
       .flatMap((m) => m.annees.map((a) => classeSup(c, a))),
   )
+}
+
+/** Retrouve le cursus auquel appartient une matière du supérieur. */
+export function cursusDeMatiere(slug: string): Cursus | null {
+  return CURSUS.find((c) => c.matieres.some((m) => m.slug === slug)) ?? null
+}
+
+// --- Synthèse de programme et cours pour les dossiers universitaires ---------
+
+export type ChapitreSyntheseSup = {
+  id: string
+  position: number
+  title: string
+  theme: string
+  lessonId: string
+  lessonTitle: string
+  lessonContent: string
+}
+
+function redigerCoursSup(matiere: MatiereSup, cursus: Cursus, annee: Annee, titre: string, rang: number): string {
+  return `Ce chapitre de **${matiere.nom}** (niveau **${annee} ${cursus.nom}**, chapitre ${rang}) pose les repères indispensables sur **${titre}**. En études supérieures, la maîtrise du cours repose sur la précision des **définitions**, l’articulation des **mécanismes directeurs** et leur application méthodique à des situations concrètes.
+
+## 1. Définitions et cadre de référence
+L’étude de **${titre}** s’inscrit au cœur du programme de **${annee}** en **${cursus.nom}**. Elle exige de distinguer la **notion principale** des notions voisines, d’identifier son **fondement théorique ou normatif**, et de repérer les **conditions d’application** retenues par la doctrine et la pratique.
+
+| Repère | Ce qu’il faut retenir | Application |
+| Notion clé | Définition rigoureuse de **${titre}** | Qualification immédiate dans l’introduction ou la majeure |
+| Mécanisme | Articulation entre le **principe directeur** et ses **exceptions** | Structuration du raisonnement universitaire |
+| Enjeu | Portée pratique en **${matiere.nom}** | Résolution des cas pratiques, exercices ou études de dossier |
+
+## 2. Principes directeurs et distinctions essentielles
+Pour réussir l’épreuve de **${matiere.nom}** en **${annee}**, trois réflexes sont attendus :
+- Poser la **définition exacte** des termes du sujet dès l’amorce du raisonnement.
+- Vérifier cumulativement les **conditions de mise en œuvre** avant d’annoncer l’effet ou la conséquence.
+- Confronter le **principe général** aux **tempéraments** ou **limites** qui encadrent **${titre}**.
+
+> Retenir l’essentiel : sur **${titre}**, une copie universitaire se distingue par la rigueur de la **qualification**, la clarté du **syllogisme** (ou de la démonstration) et la précision du **vocabulaire spécialisé**.
+
+## 3. Méthodologie et cas d’application travaillé
+Face à un sujet ou un cas portant sur **${titre}** en **${matiere.nom}** :
+Majeure : rappeler la règle ou le modèle théorique gouvernant **${titre}** ainsi que ses conditions d’application en **${annee} ${cursus.nom}**.
+Mineure : confronter méthodiquement les faits de l’espèce (ou les données de l’énoncé) à chacune de ces conditions.
+Conclusion : déduire la solution précise, nuancée et directement opposable.`
+}
+
+/**
+ * Génère les chapitres structurés (Semestre 1 / Semestre 2) d'une matière du
+ * supérieur pour une classe donnée quand la base n'a pas encore ses lignes
+ * exécutées — permet à chaque dossier universitaire (L1 → M2) d'afficher
+ * immédiatement le template complet (Sommaire, Mondes, Fiches, Cours).
+ */
+export function chapitresSupPour(slug: string, classe: string): ChapitreSyntheseSup[] {
+  const cursus = cursusDeMatiere(slug)
+  if (!cursus) return []
+  const matiere = cursus.matieres.find((m) => m.slug === slug)
+  if (!matiere) return []
+  const info = infoClasseSup(classe)
+  const annee: Annee =
+    info && matiere.annees.includes(info.annee)
+      ? info.annee
+      : matiere.annees[0]
+  const titres = matiere.programme[annee] ?? []
+  const coupure = Math.ceil(titres.length / 2)
+  return titres.map((titre, idx) => {
+    const pos = idx + 1
+    const sem =
+      titres.length <= 2 || idx < coupure
+        ? `Semestre 1 — Fondamentaux (${annee})`
+        : `Semestre 2 — Approfondissement (${annee})`
+    const id = `sup:${slug}:${annee}:${pos}`
+    const lessonId = `sup-lecon:${slug}:${annee}:${pos}`
+    return {
+      id,
+      position: pos,
+      title: titre,
+      theme: sem,
+      lessonId,
+      lessonTitle: `Cours — ${titre}`,
+      lessonContent: redigerCoursSup(matiere, cursus, annee, titre, pos),
+    }
+  })
+}
+
+/** Retrouve un chapitre synthétique du supérieur par son identifiant `sup:<slug>:<annee>:<pos>`. */
+export function chercherChapitreSup(slug: string, chapterId: string): (ChapitreSyntheseSup & { annee: Annee }) | null {
+  const m = /^sup:([a-z0-9-]+):(L1|L2|L3|M1|M2|PASS):(\d+)$/.exec(chapterId)
+  if (!m || m[1] !== slug) return null
+  const annee = m[2] as Annee
+  const pos = Number(m[3])
+  const cursus = cursusDeMatiere(slug)
+  if (!cursus) return null
+  const liste = chapitresSupPour(slug, classeSup(cursus, annee))
+  const found = liste.find((c) => c.position === pos)
+  return found ? { ...found, annee } : null
 }

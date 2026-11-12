@@ -11,6 +11,7 @@ import { fichesParMatiere, matieresDesFiches, type FicheAchetee } from '@/lib/bi
 import { sfx } from '@/lib/sounds'
 import { subjectVignette } from '@/lib/subject-style'
 import { cn } from '@/lib/utils'
+import { FICHES_PAR_SEMAINE_JOUR, RENTE_JOUR_GEMMES } from '@/lib/studuel-plus/rente-jour'
 
 // -----------------------------------------------------------------------------
 // LES FICHES DE RÉVISION ACHETÉES — un chapitre débloqué en gemmes (183) : sa
@@ -75,7 +76,7 @@ function InvitationFiches({ premium }: { premium: boolean }) {
       href="/reviser"
       icone={FileText}
       titre="Ta rente paie tes fiches"
-      texte="60 gemmes par semaine, soit 2 fiches : dans un chapitre de Réviser, touche « Fiche »."
+      texte={`${RENTE_JOUR_GEMMES} gemmes chaque jour, soit ${FICHES_PAR_SEMAINE_JOUR} fiches par semaine : dans un chapitre de Réviser, touche « Fiche ».`}
     />
   ) : (
     <Invitation

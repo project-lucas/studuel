@@ -167,6 +167,13 @@ export type GameTheme =
   | 'musee'
   /** Le supérieur (03/11/2026) : Quel tribunal ?, la boiserie du prétoire. */
   | 'tribunal'
+  /** Règles de français (Projet Voltaire) + 5 modes du supérieur (L1 → M2). */
+  | 'voltaire'
+  | 'penal'
+  | 'bilan'
+  | 'synapse'
+  | 'clinique'
+  | 'effort'
   /** Le jeu « Programme » (lib/jeux/programme.ts) — hors catalogue des salons. */
   | 'programme'
 
@@ -648,6 +655,131 @@ export const GAME_FORMATS: Record<SalonGameId, GameFormat> = {
       lose: 'Incompétence soulevée',
     },
     params: { mechanic: 'expedition', expedition: { stops: 9, questionSeconds: 15 } },
+  },
+
+  // --- Règles de français (inspiré du Projet Voltaire, toutes classes) -------
+  'regles-francais': {
+    id: 'regles-francais',
+    theme: 'voltaire',
+    timbre: 'bois',
+    layout: 'liste',
+    rule: 'Grimpe les 8 degrés de la plume sans tomber dans le piège d’accord ou de conjugaison.',
+    emoji: '✒️',
+    lexicon: {
+      verb: 'Applique la règle d’or',
+      step: 'degré',
+      steps: 'degrés',
+      hit: 'règle maîtrisée',
+      win: 'Plume d’or décrochée !',
+      lose: 'La règle t’a échappé',
+    },
+    params: {
+      mechanic: 'ascension',
+      ascension: { floors: 8, fall: 1, questionSeconds: 12, attempts: 22 },
+    },
+  },
+
+  // --- Modes de jeu du supérieur (L1 → M2) -----------------------------------
+  'qualification-penale': {
+    id: 'qualification-penale',
+    theme: 'penal',
+    timbre: 'cuivre',
+    layout: 'liste',
+    rule: '10 dossiers juridiques à qualifier exactement, 14 secondes chacun. 3 erreurs de droit max.',
+    emoji: '🔨',
+    lexicon: {
+      verb: 'Qualifie les faits',
+      step: 'dossier',
+      steps: 'dossiers',
+      hit: 'qualification exacte',
+      win: 'Qualification irréprochable !',
+      lose: 'Cassation encourue',
+    },
+    params: {
+      mechanic: 'vies',
+      vies: { lives: 3, questionSeconds: 14, target: 10 },
+    },
+  },
+
+  'choc-economique': {
+    id: 'choc-economique',
+    theme: 'bilan',
+    timbre: 'metal',
+    layout: 'liste',
+    rule: '3 vagues de 5 chocs économiques. Anticipe la réaction des marchés avant la clôture.',
+    emoji: '📈',
+    lexicon: {
+      verb: 'Anticipe l’effet du choc',
+      step: 'cycle',
+      steps: 'cycles',
+      hit: 'choc anticipé',
+      win: 'Équilibre macroéconomique tenu !',
+      lose: 'Krach sur le marché',
+    },
+    params: {
+      mechanic: 'paliers',
+      paliers: { waves: 3, waveSize: 5, startSeconds: 12, stepSeconds: 2, lives: 3 },
+    },
+  },
+
+  'qui-a-theorise': {
+    id: 'qui-a-theorise',
+    theme: 'synapse',
+    timbre: 'cristal',
+    layout: 'liste',
+    rule: '9 expériences et concepts de psychologie à attribuer, 12 secondes chacun — sans élimination.',
+    emoji: '🧠',
+    lexicon: {
+      verb: 'Qui a théorisé ce concept ?',
+      step: 'étude',
+      steps: 'études',
+      hit: 'théorie attribuée',
+      win: 'Chaire de psychologie validée !',
+      lose: 'Retour au laboratoire',
+    },
+    params: { mechanic: 'expedition', expedition: { stops: 9, questionSeconds: 12 } },
+  },
+
+  'diagnostic-express': {
+    id: 'diagnostic-express',
+    theme: 'clinique',
+    timbre: 'cristal',
+    layout: 'liste',
+    rule: '10 bilans cliniques et cellulaires à trancher, 12 secondes chacun. 3 erreurs médicales max.',
+    emoji: '🩺',
+    lexicon: {
+      verb: 'Pose le bon diagnostic',
+      step: 'cas',
+      steps: 'cas',
+      hit: 'diagnostic posé',
+      win: 'Garde clinique maîtrisée !',
+      lose: 'Pronostic engagé',
+    },
+    params: {
+      mechanic: 'vies',
+      vies: { lives: 3, questionSeconds: 12, target: 10 },
+    },
+  },
+
+  'filiere-effort': {
+    id: 'filiere-effort',
+    theme: 'effort',
+    timbre: 'cuivre',
+    layout: 'liste',
+    rule: 'Grimpe les 7 paliers d’intensité physiologique et biomécanique en 10 secondes par effort.',
+    emoji: '🏅',
+    lexicon: {
+      verb: 'Identifie la filière ou le mécanisme',
+      step: 'palier',
+      steps: 'paliers',
+      hit: 'effort optimisé',
+      win: 'Pic de forme atteint !',
+      lose: 'Acide lactique au maximum',
+    },
+    params: {
+      mechanic: 'ascension',
+      ascension: { floors: 7, fall: 1, questionSeconds: 10, attempts: 20 },
+    },
   },
 }
 

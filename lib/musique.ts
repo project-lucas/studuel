@@ -1,11 +1,21 @@
 // LA MUSIQUE DE STUDUEL (05/11/2026, docs/CADRAGE-DOPAMINE.md § 1).
 //
-// TROIS PISTES SEULEMENT : l'arène (fond doux), le combat (duel classé et
-// gardiens), la victoire. Rien dans Réviser : on y lit, on y réfléchit.
+// QUATRE PISTES SEULEMENT : le fond (`arene`, au thème choisi), le combat (duel
+// classé), le BOSS (les gardiens de la Traque, 12/11/2026 : plus épique, même
+// univers — scripts/sons-boss.mjs) et la victoire.
+//
+// LE FOND PARTOUT (05/11/2026 soir, Lucas : « la musique par défaut sera
+// taverne et doit être présente partout ») : UNE demande de fond, posée une
+// fois pour toute l'app (`MusiqueGlobale`, components/son), qui suit l'adresse
+// — chaque écran appartient à un onglet et l'interrupteur de cet onglet
+// décide (lib/musique-zones). Pas de fond en duel, contre un boss ni dans un
+// mode de jeu.
 //
 // UNE PILE DE DEMANDES. Chaque écran qui veut une musique la demande en se
 // montant et la rend en se démontant (`MusiqueDeFond`) ; c'est la DERNIÈRE
-// demande qui joue. Une demande peut être le silence (`null`) : la défaite.
+// demande qui joue — mais une demande d'ÉCRAN (combat, victoire, silence d'un
+// mode de jeu, aperçu d'un thème) passe toujours devant la demande de FOND.
+// Une demande peut être le silence (`null`) : la défaite, une partie.
 // Avec les onglets gardés vivants, un onglet masqué démonte ses effets — sa
 // musique s'arrête toute seule.
 //
@@ -18,16 +28,17 @@ import { aDejaInteragi, audioContexte } from '@/lib/audio-contexte'
 import { getVolume, subscribeVolume } from '@/lib/volumes'
 import type { NavIconName } from '@/lib/nav-tabs'
 
-export const PISTES = ['arene', 'combat', 'victoire'] as const
+export const PISTES = ['arene', 'combat', 'boss', 'victoire'] as const
 export type Piste = (typeof PISTES)[number]
 
 // ------------------------------------------------------------------ thèmes
 //
 // LE THÈME DE FOND AU CHOIX (05/11/2026, Lucas : « avoir la possibilité de
 // changer de musique, même si celle-ci est très bien »). Il ne change que la
-// piste de FOND (`arene` : Défi, Amis, Moi, Boutique) ; le combat et la
-// victoire restent les mêmes pour tous. Les morceaux sont composés par
-// scripts/musiques-themes.mjs, dans le même univers que la cour d'honneur.
+// piste de FOND ; le combat et la victoire restent les mêmes pour tous. Les
+// morceaux sont composés par scripts/musiques-themes.mjs, dans le même univers
+// que la cour d'honneur. Depuis le 05/11/2026 au soir, le défaut est la
+// TAVERNE (choix de Lucas) ; un thème déjà choisi par l'élève est gardé.
 
 export const THEMES = [
   { id: 'cour', titre: 'La cour d’honneur', court: 'Académie' },
@@ -35,7 +46,7 @@ export const THEMES = [
   { id: 'taverne', titre: 'La taverne', court: 'Taverne' },
 ] as const
 export type Theme = (typeof THEMES)[number]['id']
-export const THEME_DEFAUT: Theme = 'cour'
+export const THEME_DEFAUT: Theme = 'taverne'
 
 /** Le thème lu du stockage ; le défaut si absent ou inconnu. Pure. */
 export function lireTheme(brut: string | null): Theme {
@@ -46,12 +57,14 @@ export function lireTheme(brut: string | null): Theme {
 //
 // LA MUSIQUE ONGLET PAR ONGLET (05/11/2026, Lucas : « les icônes des onglets :
 // il clique, l'icône a une couleur, la musique est écoutable dans l'onglet ;
-// s'il rappuie, elle devient grise »). Par défaut partout SAUF Réviser (on y
-// lit) ; l'élève en allume ou en coupe un, deux… les cinq.
+// s'il rappuie, elle devient grise »). Par défaut PARTOUT, Réviser compris
+// depuis le 05/11/2026 au soir (« doit être présente partout ») ; l'élève en
+// coupe un, deux… les cinq. Chaque interrupteur gouverne aussi les écrans
+// rattachés à son onglet (lib/musique-zones).
 
 export type OngletMusique = NavIconName
 const ONGLETS: readonly OngletMusique[] = ['tresor', 'reviser', 'defi', 'amis', 'moi']
-export const ONGLETS_MUSIQUE_DEFAUT: readonly OngletMusique[] = ['tresor', 'defi', 'amis', 'moi']
+export const ONGLETS_MUSIQUE_DEFAUT: readonly OngletMusique[] = ['tresor', 'reviser', 'defi', 'amis', 'moi']
 
 /** Les onglets où la musique joue, lus du stockage ; le défaut si absent ou illisible. Pure. */
 export function lireOngletsMusique(brut: string | null): OngletMusique[] {
@@ -72,7 +85,8 @@ export function basculerOngletMusique(liste: readonly OngletMusique[], onglet: O
 }
 
 export function adressePiste(piste: Piste, theme: Theme = THEME_DEFAUT): string {
-  if (piste === 'arene' && theme !== THEME_DEFAUT) return `/music/arene-${theme}.mp3`
+  // La cour d'honneur est le premier morceau composé : `arene.mp3`, sans suffixe.
+  if (piste === 'arene' && theme !== 'cour') return `/music/arene-${theme}.mp3`
   return `/music/${piste}.mp3`
 }
 
@@ -168,9 +182,17 @@ export function getMusiqueOnServer(): boolean {
 
 // ------------------------------------------------------------------ la pile
 
-export type Demande = { id: number; piste: Piste | null; boucle: boolean }
+/** `fond` : la musique de fond de l'app ; toute demande d'écran passe devant. */
+export type Demande = { id: number; piste: Piste | null; boucle: boolean; fond?: boolean }
 
-/** Ce qui doit jouer, ou `null` pour le silence. Pure, testée. */
+/**
+ * Ce qui doit jouer, ou `null` pour le silence. Pure, testée.
+ *  1. une MUSIQUE d'écran (la dernière) : le combat d'un boss joué dans la
+ *     scène d'un mode passe devant le silence que cette scène demande ;
+ *  2. sinon un SILENCE d'écran (une partie, une défaite — le duel et le boss
+ *     REMPLACENT leur propre demande par le silence) ;
+ *  3. sinon la musique de FOND.
+ */
 export function cibleMusique(etat: {
   pile: readonly Demande[]
   silenceForce: boolean
@@ -178,8 +200,12 @@ export function cibleMusique(etat: {
   visible: boolean
 }): Demande | null {
   if (etat.silenceForce || !etat.reglage || !etat.visible) return null
-  const tete = etat.pile[etat.pile.length - 1]
-  return tete && tete.piste ? tete : null
+  const ecrans = etat.pile.filter((d) => !d.fond)
+  const musiques = ecrans.filter((d) => d.piste !== null)
+  if (musiques.length > 0) return musiques[musiques.length - 1]
+  if (ecrans.length > 0) return null
+  const fond = etat.pile[etat.pile.length - 1]
+  return fond && fond.piste ? fond : null
 }
 
 let pile: Demande[] = []
@@ -190,8 +216,8 @@ let silenceForce = false
  * Demande une piste (ou le silence) ; rend la fonction qui la retire. Une
  * nouvelle demande lève le silence imposé par l'entrée en combat.
  */
-export function demanderMusique(piste: Piste | null, options: { boucle?: boolean } = {}): () => void {
-  const demande: Demande = { id: prochainId++, piste, boucle: options.boucle ?? true }
+export function demanderMusique(piste: Piste | null, options: { boucle?: boolean; fond?: boolean } = {}): () => void {
+  const demande: Demande = { id: prochainId++, piste, boucle: options.boucle ?? true, fond: options.fond ?? false }
   pile = [...pile, demande]
   silenceForce = false
   installerEcoutes()

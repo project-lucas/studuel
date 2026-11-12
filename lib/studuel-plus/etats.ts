@@ -4,7 +4,7 @@
 import { compteARebours, phaseDe } from '@/lib/examen/parcours'
 import { prepaPourClasse } from '@/lib/prepa-sup/catalogue'
 import type { PilierId } from './formule'
-import { promesseRente } from './rente'
+import { promesseRenteJour } from './rente-jour'
 
 export function etatsDesPiliers({
   abonne,
@@ -30,7 +30,7 @@ export function etatsDesPiliers({
         ? `${examen.nom} · ${compteARebours(examen.jours)} · ${phaseDe(examen.jours).titre.toLowerCase()}`
         : 'Pour la 3e, la 1re et la Terminale',
     annales: abonne ? `${annales} sujets, tous ouverts pour toi` : `${annales} sujets tombés`,
-    rente: promesseRente(),
+    rente: promesseRenteJour(),
     prepa: prepaPourClasse(classe) ? 'Bientôt : dis-nous quelle filière t’intéresse' : 'Pour la 1re et la Terminale, bientôt',
   }
 }

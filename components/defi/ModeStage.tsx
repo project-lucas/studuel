@@ -6,6 +6,7 @@ import { ArrowLeft, type LucideIcon } from 'lucide-react'
 import WorldBackdrop from '@/components/WorldBackdrop'
 import { usePathname } from 'next/navigation'
 import { useHudAuDefilement } from '@/components/useHudAuDefilement'
+import { useMusique } from '@/components/son/MusiqueDeFond'
 import { estPleinEcran } from '@/lib/quiz-chrome'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
@@ -92,6 +93,10 @@ export default function ModeStage({
   // Le bandeau du haut s'efface dès qu'on défile, revient en haut de page ;
   // l'en-tête du mode monte alors à sa place (classes `[html.hud-replie_&]`).
   useHudAuDefilement()
+  // PAS DE MUSIQUE DE FOND PENDANT UNE PARTIE (05/11/2026, Lucas : « sauf pour
+  // mode de jeu ou duel, évidemment ») : la scène demande le silence, qui passe
+  // devant le fond de l'app (lib/musique) ; la musique revient en la quittant.
+  useMusique(null)
   // EN PLEIN ÉCRAN (une partie de jeu de salon, 05/11/2026 — lib/quiz-chrome) :
   // ni bandeau ni barre d'onglets, et <main> ne pose plus ses marges. Les
   // marges négatives qui couvraient le gabarit, le décalage sous le bandeau et

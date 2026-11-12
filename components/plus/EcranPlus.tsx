@@ -1,23 +1,27 @@
+'use client'
+
+import { useState } from 'react'
 import Link from 'next/link'
+import { useRouter } from 'next/navigation'
 import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Landmark, Sparkles } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
 import EnTetePage from '@/components/reviser/EnTetePage'
-import CoffreRente from '@/components/plus/CoffreRente'
+import CarteRenteJour from '@/components/plus/CarteRenteJour'
+import { PaywallStuduelPlus } from '@/components/plus/PaywallConversion'
 import { Button } from '@/components/ui/button'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { PILIERS, type PilierId } from '@/lib/studuel-plus/formule'
-import { promesseRente } from '@/lib/studuel-plus/rente'
+import { promesseRenteJour, type EtatRenteJour } from '@/lib/studuel-plus/rente-jour'
+import { sfx } from '@/lib/sounds'
 
 /**
  * STUDUEL+ — L'ÉCRAN DE L'ABONNEMENT (15/10/2026, Lucas : « les gens veulent
  * être suivis, guidés, que l'on pense pour eux, avant eux »).
  *
  * Deux visages : l'ABONNÉ y trouve ce que son abonnement lui rapporte
- * AUJOURD'HUI (sa rente à récolter, les cafés de Marcel, son jour J), le
- * GRATUIT y lit les cinq piliers et ce qu'il en garde sans payer — jamais un
- * mur nu. Les piliers viennent de lib/studuel-plus/formule : la carte de la
- * Boutique et cet écran disent la même chose. Écran sans lecture : la page
- * (app/plus) et l'aperçu (/dev/plus) lui passent ses données.
+ * AUJOURD'HUI (sa rente du jour, les cafés de Marcel, son jour J), le
+ * GRATUIT y lit les cinq piliers et peut ouvrir directement le Paywall
+ * d'essai 7 jours (avec l'offre secrète -42 % s'il referme).
  */
 
 const ICONES: Record<PilierId, LucideIcon> = {
@@ -32,30 +36,39 @@ export type DonneesEcranPlus = {
   abonne: boolean
   /** Ce que chaque pilier dit à CET élève, aujourd'hui (abonné). */
   etatDe: Record<PilierId, string>
-  /** La rente lue en base (580) ; `null` : pas encore là. */
-  rente: { depuisMs: number; maintenantMs: number; total: number } | null
+  /** La rente du jour lue en base (616) ; `null` : la migration n'est pas passée. */
+  rente: EtatRenteJour | null
+  /** Aperçu `/dev/plus` seulement : la bourse verse pour de faux. */
+  renteApercu?: boolean
   /** L'app Android du Play Store ne vend pas Studuel+ (lib/canal). */
   achatPossible: boolean
 }
 
-export default function EcranPlus({ abonne, etatDe, rente, achatPossible }: DonneesEcranPlus) {
+export default function EcranPlus({ abonne, etatDe, rente, renteApercu = false, achatPossible }: DonneesEcranPlus) {
+  const [paywallOuvert, setPaywallOuvert] = useState(false)
+  const router = useRouter()
+
   return (
     <div className="pb-10">
       <EnTetePage
         retour={{ fallback: '/tresor' }}
         titre="Studuel+"
-        sousTitre={abonne ? 'Ce que ton abonnement fait pour toi' : 'Un guide qui pense pour toi, avant toi.'}
+        sousTitre={
+          abonne
+            ? 'Ce que ton abonnement fait pour toi'
+            : 'Ton prof particulier 24h/24 · Gratuit pendant 7 jours.'
+        }
       />
 
       <div className="mx-auto flex w-full max-w-md flex-col gap-4 px-4 pt-3">
         {abonne ? (
           rente ? (
-            <CoffreRente depuisMs={rente.depuisMs} maintenantMs={rente.maintenantMs} total={rente.total} />
+            <CarteRenteJour etat={rente} apercu={renteApercu} />
           ) : (
             <section className="carte flex items-center gap-3 p-4">
               <CristalIcon className="size-10 shrink-0" />
               <p className="text-sm font-semibold text-balance">
-                Ta rente de gemmes arrive très bientôt : {promesseRente()}.
+                Ta rente de gemmes arrive très bientôt : {promesseRenteJour()}.
               </p>
             </section>
           )
@@ -66,8 +79,6 @@ export default function EcranPlus({ abonne, etatDe, rente, achatPossible }: Donn
             {abonne ? 'Ton abonnement' : 'Ce que comprend Studuel+'}
           </h2>
           <ul className="flex flex-col gap-2.5">
-            {/* L'abonné a SON coffre juste au-dessus : le pilier de la rente
-                ne le lui répète pas. */}
             {PILIERS.filter((p) => !(abonne && p.id === 'rente')).map((p) => {
               const Icone = ICONES[p.id]
               return (
@@ -105,14 +116,45 @@ export default function EcranPlus({ abonne, etatDe, rente, achatPossible }: Donn
         </section>
 
         {!abonne && achatPossible ? (
-          <Button asChild size="xl" shine className="w-full">
-            <Link href="/tresor">
+          <div className="flex flex-col gap-2">
+            <Button
+              size="xl"
+              shine
+              className="w-full"
+              onClick={() => {
+                sfx.correct()
+                setPaywallOuvert(true)
+              }}
+            >
               <Crown aria-hidden="true" />
-              Passer à Studuel+
-            </Link>
-          </Button>
+              Essayer 7 jours gratuitement (dès 0,92 €/sem)
+            </Button>
+            <p className="text-muted-foreground text-center text-xs font-bold">
+              ✓ 0 € aujourd&apos;hui · ✓ Rappel envoyé au Jour 5 · ✓ Annulable en 1 clic
+            </p>
+          </div>
         ) : null}
       </div>
+
+      {paywallOuvert ? (
+        <div className="onb fixed inset-0 z-50 overflow-y-auto px-4 py-4">
+          <div className="mx-auto flex min-h-full max-w-md flex-col">
+            <PaywallStuduelPlus
+              answers={{
+                age: '14-15',
+                grade: '2de',
+                goal: 'moyenne',
+                frustration: 'procrastination',
+              }}
+              onCloseFinal={() => {
+                setPaywallOuvert(false)
+                router.refresh()
+              }}
+              ctaGratuitLabel="Revenir sur Studuel+"
+            />
+          </div>
+        </div>
+      ) : null}
     </div>
   )
 }

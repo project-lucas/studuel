@@ -60,6 +60,11 @@ import {
   LESSON_COLUMNS,
   type Subject,
 } from '@/lib/types'
+import {
+  MATIERES_SUP,
+  chapitresSupPour,
+  classesDeMatiere,
+} from '@/lib/superieur/cursus'
 
 export const dynamic = 'force-dynamic'
 
@@ -118,6 +123,23 @@ export default async function SubjectPage({
       .eq('slug', slug)
       .maybeSingle<Subject>()
     subject = data
+  }
+  const matiereSup = MATIERES_SUP.find((m) => m.slug === slug) ?? null
+  if (!subject && matiereSup) {
+    subject = {
+      id: `sup-subj:${matiereSup.slug}`,
+      slug: matiereSup.slug,
+      name: matiereSup.nom,
+      icon: '🎓',
+      color: matiereSup.couleur,
+      category: 'tronc_commun',
+      levels: classesDeMatiere(matiereSup.slug),
+    }
+  } else if (subject && matiereSup) {
+    subject = {
+      ...subject,
+      levels: [...new Set([...subject.levels, ...classesDeMatiere(matiereSup.slug)])],
+    }
   }
   if (!subject) notFound()
   const grade = profile?.grade_level
@@ -404,6 +426,42 @@ export default async function SubjectPage({
     } else {
       const vivants = new Set(chapterMeta.map((r) => r.id))
       catalog = catalog.filter((c) => vivants.has(c.id))
+    }
+  }
+
+  // Repli structuré pour les dossiers universitaires (L1 → M2 / PASS) : quand
+  // la base n'a pas encore les chapitres exécutés pour cette matière et cette
+  // année, on déploie le programme officiel du cursus (Semestre 1 / Semestre 2)
+  // avec ses fiches et ses cours pour que le template complet s'affiche.
+  if (catalog.length === 0 && matiereSup) {
+    const synthese = chapitresSupPour(subject.slug, level)
+    if (synthese.length > 0) {
+      catalog = synthese.map((ch) => ({
+        id: ch.id,
+        subject_id: subject.id,
+        level,
+        title: ch.title,
+        position: ch.position,
+        has_mind_map: false,
+        lessons: [
+          {
+            id: ch.lessonId,
+            chapter_id: ch.id,
+            title: ch.lessonTitle,
+            thumbnail_url: null,
+            content: ch.lessonContent,
+            position: 1,
+            studygram_url: null,
+            has_revision_sheet: false,
+            quizzes: [],
+          },
+        ],
+      }))
+      chapterMeta = synthese.map((ch) => ({
+        id: ch.id,
+        theme: ch.theme,
+        discipline: null,
+      }))
     }
   }
 

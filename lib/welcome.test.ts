@@ -30,6 +30,7 @@ import {
   subjectsForGrade,
   sectionsMatieres,
   selectionPourClasse,
+  toRevenueCatAttributes,
   type OnboardingAnswers,
   type WelcomeStep,
 } from '@/lib/welcome'
@@ -53,6 +54,8 @@ const SUBJECTS: Subject[] = [
 const FILLED: OnboardingAnswers = {
   profileType: 'eleve',
   source: 'tiktok',
+  age: '14-15',
+  frustration: 'procrastination',
   goal: 'moyenne',
   grade: '3e',
   subjects: ['maths'],
@@ -167,6 +170,8 @@ describe('canAdvance', () => {
   it('bloque tant que la question n’est pas répondue', () => {
     expect(canAdvance('profil', EMPTY_ANSWERS)).toBe(false)
     expect(canAdvance('source', EMPTY_ANSWERS)).toBe(false)
+    expect(canAdvance('age', EMPTY_ANSWERS)).toBe(false)
+    expect(canAdvance('frustration', EMPTY_ANSWERS)).toBe(false)
     expect(canAdvance('goal', EMPTY_ANSWERS)).toBe(false)
     expect(canAdvance('grade', EMPTY_ANSWERS)).toBe(false)
     expect(canAdvance('subjects', EMPTY_ANSWERS)).toBe(false)
@@ -175,6 +180,8 @@ describe('canAdvance', () => {
   it('laisse passer une fois répondu', () => {
     expect(canAdvance('profil', FILLED)).toBe(true)
     expect(canAdvance('source', FILLED)).toBe(true)
+    expect(canAdvance('age', FILLED)).toBe(true)
+    expect(canAdvance('frustration', FILLED)).toBe(true)
     expect(canAdvance('goal', FILLED)).toBe(true)
     expect(canAdvance('grade', FILLED)).toBe(true)
     expect(canAdvance('subjects', FILLED)).toBe(true)
@@ -199,12 +206,14 @@ describe('canAdvance', () => {
 
 describe('stepProgress', () => {
   it('suit le chemin réellement parcouru', () => {
-    // Recalé sur le nouvel ordre : le jeu arrive tôt, le compte au milieu,
-    // le confort ensuite. Une barre calée sur l'ancien ordre mentirait.
-    expect(stepProgress('grade')).toBeCloseTo(0.25)
-    expect(stepProgress('avatar')).toBeCloseTo(0.5)
-    expect(stepProgress('dailyGoal')).toBeCloseTo(0.75)
-    expect(stepProgress('signup')).toBeCloseTo(0.92)
+    expect(stepProgress('grade')).toBeCloseTo(0.14)
+    expect(stepProgress('source')).toBeCloseTo(0.26)
+    expect(stepProgress('age')).toBeCloseTo(0.38)
+    expect(stepProgress('frustration')).toBeCloseTo(0.50)
+    expect(stepProgress('goal')).toBeCloseTo(0.62)
+    expect(stepProgress('avatar')).toBeCloseTo(0.74)
+    expect(stepProgress('dailyGoal')).toBeCloseTo(0.86)
+    expect(stepProgress('signup')).toBeCloseTo(0.95)
   })
 
   it('masque la barre sur accueil, tuto, profil, motivation et plan', () => {
@@ -333,12 +342,21 @@ describe('chemin par défaut', () => {
     expect(STEPS_BEFORE_PLAY).toEqual(['intro', 'tuto', 'grade'])
   })
 
-  it('ne pose AUCUNE question (13/10/2026) : la classe, l’avatar, le rythme, le compte, la bienvenue', () => {
-    // Lucas : « pas de question pendant l'onboarding, ça représente une
-    // friction ». Le quiz de placement, l'objectif, l'école, les notifications
-    // et le profil parent/élève ne sont plus sur le chemin.
-    expect(FAST_PATH).toEqual(['intro', 'tuto', 'grade', 'avatar', 'dailyGoal', 'signup', 'plan'])
-    for (const s of ['profil', 'placementIntro', 'placementQuiz', 'goal', 'school', 'notifications', 'source', 'subjects'] as WelcomeStep[]) {
+  it('qualifie la classe, le canal, l’âge, la frustration, l’objectif, l’avatar et le rythme avant le compte et le plan', () => {
+    expect(FAST_PATH).toEqual([
+      'intro',
+      'tuto',
+      'grade',
+      'source',
+      'age',
+      'frustration',
+      'goal',
+      'avatar',
+      'dailyGoal',
+      'signup',
+      'plan',
+    ])
+    for (const s of ['profil', 'placementIntro', 'placementQuiz', 'school', 'notifications', 'subjects'] as WelcomeStep[]) {
       expect(FAST_PATH).not.toContain(s)
     }
   })
@@ -395,7 +413,11 @@ describe('nextStep', () => {
     const a = answers({ profileType: 'eleve' })
     expect(nextStep('intro', a)).toBe('tuto')
     expect(nextStep('tuto', a)).toBe('grade')
-    expect(nextStep('grade', a)).toBe('avatar')
+    expect(nextStep('grade', a)).toBe('source')
+    expect(nextStep('source', a)).toBe('age')
+    expect(nextStep('age', a)).toBe('frustration')
+    expect(nextStep('frustration', a)).toBe('goal')
+    expect(nextStep('goal', a)).toBe('avatar')
     expect(nextStep('avatar', a)).toBe('dailyGoal')
     expect(nextStep('dailyGoal', a)).toBe('signup')
     expect(nextStep('signup', a)).toBe('plan')
@@ -507,6 +529,9 @@ describe('resumeStep — reprendre là où on s’était arrêté', () => {
 
   it('reprend sur les écrans d’avant le compte', () => {
     expect(resumeStep('grade', eleve)).toBe('grade')
+    expect(resumeStep('age', eleve)).toBe('age')
+    expect(resumeStep('frustration', eleve)).toBe('frustration')
+    expect(resumeStep('goal', eleve)).toBe('goal')
     expect(resumeStep('avatar', eleve)).toBe('avatar')
     expect(resumeStep('signup', eleve)).toBe('signup')
   })
@@ -517,7 +542,7 @@ describe('resumeStep — reprendre là où on s’était arrêté', () => {
 
   it('ne reprend JAMAIS après le compte', () => {
     // Après le compte l'élève est connecté : la page le renvoie dans l'app.
-    for (const s of ['goal', 'school', 'notifications', 'plan'] as const) {
+    for (const s of ['school', 'notifications', 'plan'] as const) {
       expect(resumeStep(s, eleve)).toBeNull()
     }
   })
@@ -542,9 +567,30 @@ describe('resumeStep — reprendre là où on s’était arrêté', () => {
   })
 
   it('reconstruit l’historique du bouton retour', () => {
-    expect(pathTo('avatar', eleve)).toEqual(['intro', 'tuto', 'grade'])
+    expect(pathTo('avatar', eleve)).toEqual([
+      'intro',
+      'tuto',
+      'grade',
+      'source',
+      'age',
+      'frustration',
+      'goal',
+    ])
     expect(pathTo('intro', eleve)).toEqual([])
     expect(pathTo('signup', answers({ profileType: 'parent' }))).toEqual(['intro', 'parentIntro'])
+  })
+})
+
+describe('toRevenueCatAttributes', () => {
+  it('produit les attributs de segmentation RevenueCat complets', () => {
+    const attrs = toRevenueCatAttributes(FILLED)
+    expect(attrs.tutor_persona).toBe('marcel_prof_particulier')
+    expect(attrs.age_range).toBe('14-15')
+    expect(attrs.is_adult_payer).toBe('false')
+    expect(attrs.main_frustration).toBe('procrastination')
+    expect(attrs.main_goal).toBe('moyenne')
+    expect(attrs.grade).toBe('3e')
+    expect(attrs.paywall_segment).toBe('coaching_anti_procrastination')
   })
 })
 

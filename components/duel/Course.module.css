@@ -107,6 +107,16 @@
     rgb(43 22 80 / 0.7) 100%
   );
 }
+/* Sur l'arène ronde, en plein jour : le voile s'allège en haut (le ciel porte
+   le verdict et les deux joueurs), il ne s'épaissit que derrière la carte. */
+.finVoileJour {
+  background: linear-gradient(
+    180deg,
+    rgb(43 22 80 / 0.2) 0%,
+    rgb(43 22 80 / 0.12) 50%,
+    rgb(43 22 80 / 0.5) 100%
+  );
+}
 
 /* Le cerne des textes posés sur l'image : seul un contour tient le contraste
    au-dessus d'une lanterne comme au-dessus du ciel. */
@@ -129,7 +139,7 @@
 .legende {
   margin-top: 2px;
   font-family: var(--font-heading), 'Baloo 2', sans-serif;
-  font-size: 15px;
+  font-size: 16px;
   font-weight: 800;
   color: #fff;
   text-shadow:
@@ -145,8 +155,8 @@
 .combattants {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 8px 10px 0;
+  gap: 8px;
+  margin: 14px 6px 0;
 }
 .combattant {
   display: flex;
@@ -156,10 +166,13 @@
 }
 /* Le joueur dans l'anneau de son rang (AvatarRang), au visage de son issue
    (05/11/2026) : plus de carré cerné — le cadre de rang dit qui il est. */
+/* 11/11/2026, Lucas : « ça devrait être un peu plus grand » — l'anneau, le
+   nom, le score et la bannière grandissent avec la hauteur de l'écran (un petit
+   téléphone garde les cotes d'avant : tout tient toujours sans défiler). */
 .sprite {
   position: relative;
-  width: 116px;
-  height: 116px;
+  width: clamp(116px, 17.6dvh, 150px);
+  height: clamp(116px, 17.6dvh, 150px);
   filter: drop-shadow(0 10px 12px rgb(0 0 0 / 0.45));
 }
 /* Le gagnant : un peu plus grand, auréolé d'or. Le filtre est POSÉ, jamais animé. */
@@ -180,7 +193,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   font-family: var(--font-heading), 'Baloo 2', sans-serif;
-  font-size: 14px;
+  font-size: clamp(14px, 2.1dvh, 18px);
   font-weight: 800;
   color: #fff;
   text-shadow:
@@ -192,7 +205,7 @@
 }
 .score {
   font-family: var(--font-heading), 'Baloo 2', sans-serif;
-  font-size: 28px;
+  font-size: clamp(28px, 4.4dvh, 38px);
   font-weight: 800;
   line-height: 1;
   color: #fff;
@@ -213,14 +226,14 @@
   margin-top: 6px;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  height: 28px;
-  padding: 0 10px 0 6px;
+  gap: 6px;
+  height: clamp(28px, 4dvh, 34px);
+  padding: 0 12px 0 7px;
   border-radius: 9999px;
   background: #fff;
   color: var(--foreground);
   font-family: var(--font-heading), 'Baloo 2', sans-serif;
-  font-size: 12px;
+  font-size: clamp(12px, 1.7dvh, 14px);
   font-weight: 800;
   white-space: nowrap;
   box-shadow:
@@ -228,8 +241,8 @@
     0 3px 0 color-mix(in oklch, var(--primary), white 70%);
 }
 .rang img {
-  width: 20px;
-  height: 20px;
+  width: clamp(20px, 2.9dvh, 25px);
+  height: clamp(20px, 2.9dvh, 25px);
   object-fit: contain;
 }
 

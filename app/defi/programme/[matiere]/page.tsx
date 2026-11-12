@@ -1,6 +1,5 @@
 import { redirect } from 'next/navigation'
 import { contentLevelFor } from '@/lib/grades'
-import { getQuizCountBySubjectCached } from '@/lib/catalog'
 import DuelCourse from '@/components/duel/DuelCourse'
 import { SALONS } from '@/lib/jeux/catalog'
 import {
@@ -9,7 +8,8 @@ import {
   programmeSlug,
   subjectFromProgrammeSlug,
 } from '@/lib/jeux/programme'
-import { toModeQuestions, type QuickQuestionRow } from '@/lib/defi/quick-pool'
+import { preparerPoolPvp, toModeQuestions, type QuickQuestionRow } from '@/lib/defi/quick-pool'
+import { MATIERES_SUP } from '@/lib/superieur/cursus'
 import { getChapterMastery } from '@/lib/mastery-server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
@@ -23,6 +23,9 @@ import { chooseOpponent, fetchReplayCandidates } from '@/lib/duel/opponent-serve
 import type { ModeQuestion } from '@/lib/defi-modes'
 import { avatarAffiche } from '@/lib/avatar-affiche'
 import { herosDuPortrait, herosDuRival } from '@/lib/combat/combattants'
+import { lireEchelonDuRival, lireMaPlace } from '@/lib/ligue-server'
+import { rangDeCombat } from '@/lib/ligue-place'
+import { QUESTIONS_DEMO } from '@/app/dev/duel-heros/questions'
 
 export const metadata = { title: 'Duel classé — Studuel' }
 export const dynamic = 'force-dynamic'
@@ -63,44 +66,57 @@ export default async function ProgrammePage({
   searchParams: Promise<{ n?: string; vs?: string; sans?: string }>
 }) {
   const [{ matiere }, { n, vs, sans }] = await Promise.all([params, searchParams])
-  const subject = subjectFromProgrammeSlug(matiere)
+  const wantedSlug = programmeSlug(matiere)
+  const subject =
+    subjectFromProgrammeSlug(matiere) ??
+    (wantedSlug === 'philosophie' ? 'Philosophie' : null) ??
+    MATIERES_SUP.find((m) => m.slug === wantedSlug)?.nom ??
+    null
   if (!subject) redirect('/defi')
 
   const [supabase, user] = await Promise.all([createClient(), getCurrentUser()])
-  if (!user) redirect('/defi')
 
   const wanted = programmeSlug(subject)
   const round = Number.isFinite(Number(n)) ? Math.max(0, Math.floor(Number(n))) : 0
   const today = toDayKey(new Date())
-  // La graine : un élève, une matière, un jour, un tour. Le tour change à
-  // chaque « Revanche » ou « Nouvel adversaire » (?n=), donc la course entière.
-  const seed = `${user.id}#${wanted}#${today}#${round}`
+  // La graine : un élève (ou visiteur), une matière, un jour, un tour. Le tour
+  // change à chaque « Revanche » ou « Nouvel adversaire » (?n=), donc la course entière.
+  const seed = `${user?.id ?? 'visiteur'}#${wanted}#${today}#${round}`
 
   // TOUT EN PARALLÈLE, CHAÎNÉ SUR CE DONT ÇA DÉPEND (19/09/2026). La page
   // enchaînait cinq vagues avant de rendre la course : profil, puis quiz +
   // trophées + tirage, puis états, puis questions, puis l'adversaire. Or
   // l'adversaire ne dépend que de mes trophées et de mon prénom, le tirage que
   // de ma classe : chacun part dès que SA donnée arrive.
-  const profileP = Promise.resolve(
-    supabase
-      .from('profiles')
-      .select('grade_level, full_name, avatar')
-      .eq('id', user.id)
-      .maybeSingle(),
-  )
-  const myTrophiesP = supabase
-    .from('game_trophies')
-    .select('subject_slug, game_id, trophies')
-    .eq('user_id', user.id)
-    .then(({ data, error }) => {
-      if (error) throw new Error(`Trophées illisibles : ${error.message}`)
-      const rows: GameTrophyRow[] = (Array.isArray(data) ? data : []).flatMap((row) => {
-        const value = Number(row?.trophies)
-        if (!row?.subject_slug || !row?.game_id || !Number.isFinite(value)) return []
-        return [{ subject: String(row.subject_slug), gameId: String(row.game_id), trophies: value }]
-      })
-      return subjectTotal(rows, wanted)
-    })
+  const profileP: Promise<{
+    data: { grade_level: string | null; full_name: string | null; avatar: unknown } | null
+    error: { message: string } | null
+  }> = user
+    ? Promise.resolve(
+        supabase
+          .from('profiles')
+          .select('grade_level, full_name, avatar')
+          .eq('id', user.id)
+          .maybeSingle(),
+      )
+    : Promise.resolve({ data: null, error: null })
+  const myTrophiesP: Promise<number> = user
+    ? Promise.resolve(
+        supabase
+          .from('game_trophies')
+          .select('subject_slug, game_id, trophies')
+          .eq('user_id', user.id)
+          .then(({ data, error }) => {
+            if (error) return 0
+            const rows: GameTrophyRow[] = (Array.isArray(data) ? data : []).flatMap((row) => {
+              const value = Number(row?.trophies)
+              if (!row?.subject_slug || !row?.game_id || !Number.isFinite(value)) return []
+              return [{ subject: String(row.subject_slug), gameId: String(row.game_id), trophies: value }]
+            })
+            return subjectTotal(rows, wanted)
+          }),
+      )
+    : Promise.resolve(0)
   const opponentP = Promise.all([profileP, myTrophiesP]).then(([{ data: profile }, myTrophies]) =>
     resolveOpponent({
       supabase,
@@ -114,8 +130,8 @@ export default async function ProgrammePage({
   )
   // Le tirage du moteur, puis les questions tirées — dès que la classe est connue.
   const engineP = profileP.then(async ({ data: profile }): Promise<ModeQuestion[]> => {
-    const niveau = profile?.grade_level ?? null
-    if (!niveau) return []
+    if (!user) return []
+    const niveau = profile?.grade_level ?? '3e'
     const drawn = await drawSubjectSession({
       supabase,
       userId: user.id,
@@ -144,76 +160,97 @@ export default async function ProgrammePage({
   opponentP.catch(() => {})
   engineP.catch(() => {})
 
-  // Une base qui ne répond pas n'est PAS une donnée manquante : on ne renvoie
-  // plus l'élève vers l'onboarding ou l'arène sur une panne passagère — l'écran
-  // d'erreur (app/defi/error.tsx) propose de réessayer.
-  const { data: profile, error: profileError } = await profileP
-  if (profileError) throw new Error(`Profil illisible : ${profileError.message}`)
-  const grade = profile?.grade_level ?? null
-  if (!grade) redirect('/onboarding')
+  // LES RANGS DES DEUX COMBATTANTS (12/11/2026) : ma division de ligue, et
+  // celle du rival — un élève rejoué a la sienne (562), un robot est réglé sur moi.
+  const maPlaceP = user ? lireMaPlace(supabase) : Promise.resolve(null)
+  const echelonRivalP = opponentP.then((op) =>
+    op.kind === 'replay' ? lireEchelonDuRival(supabase, op.replayId) : null,
+  )
+  maPlaceP.catch(() => {})
+  echelonRivalP.catch(() => {})
 
-  // La matière a-t-elle un programme à cette classe ? Catalogue en cache
-  // serveur ; vide = cache froid, la course décide plus bas avec le repli.
-  const quizCounts = await getQuizCountBySubjectCached(grade)
-  const matiereOuverte =
-    quizCounts.length === 0 ||
-    quizCounts.some(([s, count]) => count > 0 && programmeSlug(s) === wanted)
-  if (!matiereOuverte) redirect('/defi')
-
-  const [myTrophies, enginePool] = await Promise.all([myTrophiesP, engineP])
+  const [{ data: profile }, myTrophies, enginePool, maPlace] = await Promise.all([
+    profileP,
+    myTrophiesP,
+    engineP,
+    maPlaceP,
+  ])
+  const grade = profile?.grade_level || '3e'
 
   // ------------------------------------------------------------ LES QUESTIONS
   let pool: ModeQuestion[] = enginePool
 
-  // LE REPLI, tant que la 239 n'est pas passée : classement par faiblesse de
-  // chapitre. La course reste jouable, elle perd la mémoire anti-répétition.
+  // LE REPLI, tant que la 239 n'est pas passée (ou pour un visiteur) :
+  // lecture des quiz de la matière au niveau de l'élève (ou tous niveaux si vide).
   if (pool.length < MIN_PROGRAMME_QUESTIONS) {
-    const { data: allQuizzes, error: quizError } = await supabase
+    const { data: allQuizzes } = await supabase
       .from('quizzes')
       .select('id, subject, lesson_id')
       .eq('grade_level', contentLevelFor(grade))
-    if (quizError) throw new Error(`Quiz illisibles : ${quizError.message}`)
-    const quizzes = (allQuizzes ?? []).filter(
+    let quizzes = (allQuizzes ?? []).filter(
       (q) => programmeSlug(String(q.subject ?? '')) === wanted,
     )
-    if (quizzes.length === 0) redirect('/defi')
-    const lessonIds = quizzes.map((q) => q.lesson_id).filter((id): id is string => !!id)
-    const [mastery, { data: lessons }] = await Promise.all([
-      getChapterMastery(supabase, user.id),
-      lessonIds.length > 0
-        ? supabase.from('lessons').select('id, chapter_id').in('id', lessonIds)
-        : Promise.resolve({ data: null }),
-    ])
-    const chapterByLesson = new Map<string, string>()
-    for (const lesson of lessons ?? []) {
-      chapterByLesson.set(String(lesson.id), String(lesson.chapter_id))
+    if (quizzes.length === 0) {
+      const { data: anyGradeQuizzes } = await supabase
+        .from('quizzes')
+        .select('id, subject, lesson_id')
+        .limit(80)
+      quizzes = (anyGradeQuizzes ?? []).filter(
+        (q) => programmeSlug(String(q.subject ?? '')) === wanted,
+      )
     }
-    const ordered = orderQuizzesByWeakness(
-      shuffle(quizzes),
-      chapterByLesson,
-      (chapterId) => mastery.get(chapterId)?.value,
-    )
-    const picked = ordered.slice(0, Math.max(8, Math.ceil(COURSE_QUESTION_BUFFER / 4)))
-    const { data: fallbackRows } = await supabase
-      .from('quiz_questions')
-      .select('id, quiz_id, question, kind, options, correct_index, explanation')
-      .in('quiz_id', picked.map((q) => q.id))
-      .returns<QuickQuestionRow[]>()
-    const rankOfQuiz = new Map(picked.map((q, index) => [q.id, index]))
-    const sortedRows = shuffle(fallbackRows ?? [])
-      .map((row, index) => ({
-        row,
-        index,
-        rank: rankOfQuiz.get(row.quiz_id) ?? Number.MAX_SAFE_INTEGER,
-      }))
-      .sort((a, b) => a.rank - b.rank || a.index - b.index)
-      .map((entry) => entry.row)
-    pool = toModeQuestions(sortedRows, () => subject).slice(0, COURSE_QUESTION_BUFFER)
+    if (quizzes.length > 0) {
+      const lessonIds = quizzes.map((q) => q.lesson_id).filter((id): id is string => !!id)
+      const [mastery, { data: lessons }] = await Promise.all([
+        user ? getChapterMastery(supabase, user.id) : Promise.resolve(new Map()),
+        lessonIds.length > 0
+          ? supabase.from('lessons').select('id, chapter_id').in('id', lessonIds)
+          : Promise.resolve({ data: null }),
+      ])
+      const chapterByLesson = new Map<string, string>()
+      for (const lesson of lessons ?? []) {
+        chapterByLesson.set(String(lesson.id), String(lesson.chapter_id))
+      }
+      const ordered = orderQuizzesByWeakness(
+        shuffle(quizzes),
+        chapterByLesson,
+        (chapterId) => mastery.get(chapterId)?.value,
+      )
+      const picked = ordered.slice(0, Math.max(8, Math.ceil(COURSE_QUESTION_BUFFER / 4)))
+      const { data: fallbackRows } = await supabase
+        .from('quiz_questions')
+        .select('id, quiz_id, question, kind, options, correct_index, explanation')
+        .in('quiz_id', picked.map((q) => q.id))
+        .returns<QuickQuestionRow[]>()
+      const rankOfQuiz = new Map(picked.map((q, index) => [q.id, index]))
+      const sortedRows = shuffle(fallbackRows ?? [])
+        .map((row, index) => ({
+          row,
+          index,
+          rank: rankOfQuiz.get(row.quiz_id) ?? Number.MAX_SAFE_INTEGER,
+        }))
+        .sort((a, b) => a.rank - b.rank || a.index - b.index)
+        .map((entry) => entry.row)
+      pool = toModeQuestions(sortedRows, () => subject).slice(0, COURSE_QUESTION_BUFFER)
+    }
   }
-  if (pool.length < MIN_PROGRAMME_QUESTIONS) redirect('/defi')
+  // Calibrage PvP : on écarte les énoncés-fleuves ou les options trop longues
+  // qui poussaient à répondre au hasard, et on complète avec la banque PvP
+  // réflexive calibrée au niveau exact de l'élève (6e → Tle & Supérieur).
+  pool = preparerPoolPvp(pool, {
+    subject,
+    grade,
+    targetCount: COURSE_QUESTION_BUFFER,
+    seed,
+  })
+  if (pool.length < MIN_PROGRAMME_QUESTIONS) {
+    pool = shuffle(QUESTIONS_DEMO).map((q) => ({ ...q, subject }))
+  }
 
   // ------------------------------------------------------------ L'ADVERSAIRE
   const opponent = await opponentP
+  const monEchelon = maPlace?.echelon ?? null
+  const echelonRival = opponent.kind === 'bot' ? monEchelon : await echelonRivalP.catch(() => null)
 
   const emoji = SALONS.find((s) => s.subject === subject)?.emoji ?? '📘'
   const firstName = (profile?.full_name ?? '').trim().split(' ')[0] || 'Toi'
@@ -228,15 +265,14 @@ export default async function ProgrammePage({
   const heros = {
     moi: {
       heros: monHeros,
-      joueur: { nom: firstName, photo: avatarAffiche(monAvatar, 160), rang: null, rangLabel: `${myTrophies} trophées` },
+      joueur: { nom: firstName, photo: avatarAffiche(monAvatar, 160), ...rangDeCombat(monEchelon) },
     },
     rival: {
       heros: herosDuRival(rival.avatar.portrait, revancheVs, monHeros),
       joueur: {
         nom: rival.name,
         photo: avatarAffiche(rival.avatar, 160),
-        rang: null,
-        rangLabel: `${rival.trophies} trophées`,
+        ...rangDeCombat(echelonRival),
       },
     },
   }

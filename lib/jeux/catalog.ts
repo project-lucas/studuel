@@ -33,6 +33,14 @@ export type SalonGameId =
   | 'muscles-express'
   // Le supérieur (03/11/2026) : le premier jeu des étudiants, en droit.
   | 'quel-tribunal'
+  // Règles de français façon Projet Voltaire (ouvert à toutes les classes) +
+  // modes de jeu des cursus universitaires (droit pénal, éco, psycho, santé, STAPS).
+  | 'regles-francais'
+  | 'qualification-penale'
+  | 'choc-economique'
+  | 'qui-a-theorise'
+  | 'diagnostic-express'
+  | 'filiere-effort'
 
 export type SalonGame = {
   id: string
@@ -87,6 +95,13 @@ export const SALONS: Salon[] = [
         name: 'Conjugaison éclair',
         emoji: '⚡',
         tagline: '« prendre, subjonctif présent, 3e personne » — chrono court',
+        implemented: true,
+      },
+      {
+        id: 'regles-francais',
+        name: 'Règles de français',
+        emoji: '✒️',
+        tagline: 'Conjugaison, accords et pièges façon Projet Voltaire : maîtrise la règle d’or',
         implemented: true,
       },
     ],
@@ -257,6 +272,71 @@ export const SALONS: Salon[] = [
         name: 'Quel tribunal ?',
         emoji: '⚖️',
         tagline: 'Une affaire, quatre juridictions : qui est compétent ?',
+        implemented: true,
+      },
+    ],
+  },
+  {
+    subject: 'Droit pénal',
+    emoji: '⚖️',
+    games: [
+      {
+        id: 'qualification-penale',
+        name: 'Qualification juridique',
+        emoji: '🔨',
+        tagline: 'Un cas concret : qualifie l’infraction, le contrat ou le recours (L1 → M2)',
+        implemented: true,
+      },
+    ],
+  },
+  {
+    subject: 'Macroéconomie',
+    emoji: '📈',
+    games: [
+      {
+        id: 'choc-economique',
+        name: 'Choc économique',
+        emoji: '📈',
+        tagline: 'Hausse des taux, relance, élasticité, VAN : anticipe l’effet du choc (L1 → M2)',
+        implemented: true,
+      },
+    ],
+  },
+  {
+    subject: 'Psychologie cognitive',
+    emoji: '🧠',
+    games: [
+      {
+        id: 'qui-a-theorise',
+        name: 'Qui a théorisé ?',
+        emoji: '🧠',
+        tagline: 'Une expérience ou un concept clé : retrouve son auteur ou son modèle (L1 → M2)',
+        implemented: true,
+      },
+    ],
+  },
+  {
+    subject: 'Physiologie',
+    emoji: '🩺',
+    games: [
+      {
+        id: 'diagnostic-express',
+        name: 'Diagnostic & Physiologie',
+        emoji: '🩺',
+        tagline: 'Bilan clinique ou mécanisme cellulaire : pose le bon diagnostic (PASS → M2)',
+        implemented: true,
+      },
+    ],
+  },
+  {
+    subject: 'Physiologie de l’exercice',
+    emoji: '🏃',
+    games: [
+      {
+        id: 'filiere-effort',
+        name: 'Filière de l’effort',
+        emoji: '🏅',
+        tagline: 'Filière énergétique, biomécanique et planification sportive (L1 → M2)',
         implemented: true,
       },
     ],

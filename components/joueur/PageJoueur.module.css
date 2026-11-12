@@ -68,14 +68,41 @@
   padding: calc(env(safe-area-inset-top) + 10px) 16px calc(env(safe-area-inset-bottom) + 16px);
 }
 
-/* ---------- la barre du haut : retour à gauche, Paramètres à droite ---------- */
+/* ---------- la barre du haut : retour à gauche, Changer de perso + Paramètres à droite ---------- */
 .barreHaut {
   position: relative;
-  z-index: 2;
+  z-index: 3;
   display: flex;
   flex: none;
   align-items: center;
   justify-content: space-between;
+}
+.barreDroite {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pilulePerso {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--foreground);
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 800;
+  font-size: 13.5px;
+  line-height: 1;
+  text-decoration: none;
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--primary), white 62%),
+    0 3px 0 2px color-mix(in oklch, var(--primary), white 48%);
+  transition: transform 120ms ease-out;
+}
+.pilulePerso:active {
+  transform: scale(0.94);
 }
 .rond {
   display: grid;

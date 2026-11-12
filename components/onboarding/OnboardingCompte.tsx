@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation'
 import type { Subject } from '@/lib/types'
 import {
   EMPTY_ANSWERS,
+  STORAGE_RC_KEY,
   canAdvance,
   defaultSelectedForGrade,
   isDailyGoalMinutes,
+  toRevenueCatAttributes,
   type OnboardingAnswers,
   type WelcomeStep,
 } from '@/lib/welcome'
@@ -16,21 +18,34 @@ import OnbButton from '@/components/welcome/OnbButton'
 import { ProgressHeader } from '@/components/welcome/OnbBits'
 import PencilLogo from '@/components/welcome/PencilLogo'
 import {
+  AgeStep,
   DailyGoalStep,
+  FrustrationStep,
+  GoalStep,
   GradeStep,
+  SourceStep,
   SubjectsStep,
 } from '@/components/welcome/WelcomeSteps'
 
-// Les trois écrans, dans l'ordre. Ce sont CEUX du parcours d'accueil
-// (`components/welcome/WelcomeSteps`) : mêmes cartes, mêmes sons, même barre.
-const ETAPES = ['grade', 'subjects', 'dailyGoal'] as const satisfies readonly WelcomeStep[]
-type Etape = (typeof ETAPES)[number]
+// En première inscription : profilage complet façon Duolingo avec Marcel (prof
+// particulier). En modification de classe depuis /compte : chemin direct.
+const ETAPES_COMPLETES = [
+  'grade',
+  'source',
+  'age',
+  'frustration',
+  'goal',
+  'subjects',
+  'dailyGoal',
+] as const satisfies readonly WelcomeStep[]
 
-const PROGRESSION: Record<Etape, number> = {
-  grade: 0.34,
-  subjects: 0.67,
-  dailyGoal: 1,
-}
+const ETAPES_MODIFICATION = [
+  'grade',
+  'subjects',
+  'dailyGoal',
+] as const satisfies readonly WelcomeStep[]
+
+type Etape = (typeof ETAPES_COMPLETES)[number]
 
 /**
  * L'onboarding d'un compte DÉJÀ CONNECTÉ — trois questions (classe, matières,
@@ -80,28 +95,42 @@ export default function OnboardingCompte({
   const [pending, startTransition] = useTransition()
   const [erreur, setErreur] = useState<string | null>(null)
 
-  const index = ETAPES.indexOf(etape)
-  const derniere = index === ETAPES.length - 1
+  const etapes: readonly Etape[] = modification ? ETAPES_MODIFICATION : ETAPES_COMPLETES
+  const index = etapes.indexOf(etape)
+  const derniere = index === etapes.length - 1
+  const progression = (index + 1) / etapes.length
 
   function back() {
-    if (index === 0) {
+    if (index <= 0) {
       // Premier écran : « retour » quitte l'onboarding — vers le compte pour
       // une modification, vers l'app sinon (l'élève reviendra par un lien).
       router.push(modification ? '/compte' : '/defi')
       return
     }
-    setEtape(ETAPES[index - 1])
+    setEtape(etapes[index - 1])
   }
 
   function next() {
     if (!derniere) {
-      setEtape(ETAPES[index + 1])
+      setEtape(etapes[index + 1])
       return
     }
     setErreur(null)
+    try {
+      window.localStorage.setItem(
+        STORAGE_RC_KEY,
+        JSON.stringify(toRevenueCatAttributes(answers)),
+      )
+    } catch {
+      // Stockage indisponible
+    }
     const form = new FormData()
     form.set('grade_level', answers.grade ?? '')
     form.set('daily_goal_minutes', String(answers.dailyGoalMinutes))
+    if (answers.source) form.set('acquisition_source', answers.source)
+    if (answers.age) form.set('age_range', answers.age)
+    if (answers.frustration) form.set('main_frustration', answers.frustration)
+    if (answers.goal) form.set('main_goal', answers.goal)
     for (const slug of answers.subjects) form.append('subjects', slug)
     startTransition(async () => {
       try {
@@ -117,7 +146,7 @@ export default function OnboardingCompte({
 
   return (
     <div className="onb fixed inset-0 z-50 flex flex-col pb-[env(safe-area-inset-bottom)]">
-      <ProgressHeader progress={PROGRESSION[etape]} onBack={back} />
+      <ProgressHeader progress={progression} onBack={back} />
       <main className="min-h-0 flex-1 overflow-y-auto">
         <div className="mx-auto flex min-h-full w-full max-w-md flex-col px-[22px] pt-2 pb-[22px]">
           {etape === 'grade' && !modification ? (
@@ -126,7 +155,7 @@ export default function OnboardingCompte({
               <p className="text-[14px] leading-[1.35] font-extrabold">
                 {firstName ? `Bienvenue, ${firstName} !` : 'Bienvenue !'}
                 <span className="block text-[13px] font-semibold" style={{ color: 'var(--onb-mut)' }}>
-                  Trois questions pour personnaliser ton espace.
+                  Moi c’est Marcel, ton prof particulier. Créons ton programme sur-mesure.
                 </span>
               </p>
             </div>
@@ -154,6 +183,26 @@ export default function OnboardingCompte({
                     grade === a.grade ? a.subjects : defaultSelectedForGrade(subjects, grade),
                 }))
               }
+            />
+          ) : etape === 'source' ? (
+            <SourceStep
+              answers={answers}
+              onPick={(source) => setAnswers((a) => ({ ...a, source }))}
+            />
+          ) : etape === 'age' ? (
+            <AgeStep
+              answers={answers}
+              onPick={(age) => setAnswers((a) => ({ ...a, age }))}
+            />
+          ) : etape === 'frustration' ? (
+            <FrustrationStep
+              answers={answers}
+              onPick={(frustration) => setAnswers((a) => ({ ...a, frustration }))}
+            />
+          ) : etape === 'goal' ? (
+            <GoalStep
+              answers={answers}
+              onPick={(goal) => setAnswers((a) => ({ ...a, goal }))}
             />
           ) : etape === 'subjects' ? (
             <SubjectsStep

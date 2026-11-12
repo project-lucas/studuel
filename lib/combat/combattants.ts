@@ -19,6 +19,8 @@
 // jamais plus fort.
 // -----------------------------------------------------------------------------
 import { isHerosKey, type HerosKey } from '@/lib/heros/eleves'
+import type { AnimeCombattant } from './anime'
+import rodeur3d from './rodeur-3d.json'
 
 export type Sens = 'gauche' | 'droite'
 
@@ -33,6 +35,12 @@ export type PosesCombat = {
   attaqueDos?: string
   /** Le coup reçu, de dos. Absent : la pose de repos qui recule et blanchit. */
   toucheDos?: string
+  /** Le coup reçu, de face (poses de combat refaites, 12/11/2026). Absent : le flash blanc. */
+  toucheFace?: string
+  /** LE SUPER d'un boss (12/11/2026, lib/combat/boss-scene) : sa pose quand il frappe en grand. Absent : sa pose d'attaque. */
+  superFace?: string
+  /** La VICTOIRE d'un boss : l'élève est K.O., il triomphe. Absent : il garde sa garde. */
+  victoireFace?: string
 }
 
 export type CleDePose = keyof PosesCombat
@@ -62,7 +70,24 @@ export type Combattant = {
    *  celles qui tournent le dos à l'adversaire. */
   regards: Partial<Record<CleDePose, Sens>>
   attaque: AttaqueFetiche
+  /** SON SUPER (un boss refait, 12/11/2026) : un autre nom, un autre cri, un effet plus gros.
+   *  Absent : le super rejoue l'attaque fétiche en grand. */
+  superAttaque?: AttaqueFetiche
+  /** Le personnage animé par Blender (pilote du 11/11/2026, lib/combat/anime.ts) :
+   *  présent, l'arène joue ses clips à la place des poses peintes. */
+  anime?: AnimeCombattant
+  /** Ses portraits DESSINÉS (héros redessiné au trait) : la plaque du combat et
+   *  l'écran de fin les montrent selon l'humeur du moment. */
+  portraits?: PortraitsCombattant
+  /** Sa pose de VICTOIRE dessinée, de dos (moi) et de face (rival) : son cadre
+   *  depuis l'ancre, en hauteurs de personnage, comme un clip. */
+  victoire?: Record<'moi' | 'rival', PoseLibre>
 }
+
+export type PoseLibre = { src: string; x: number; y: number; l: number; h: number }
+
+export type HumeurPortrait = 'garde' | 'victoire' | 'defaite'
+export type PortraitsCombattant = Record<HumeurPortrait, string>
 
 const DOSSIER = '/images/combat'
 const VFX = `${DOSSIER}/vfx`
@@ -79,7 +104,8 @@ export const IMAGES_COEUR = {
 } as const
 
 function posesDeHeros(cle: string): PosesCombat {
-  const d = `${DOSSIER}/heros/${cle}`
+  const refaites = POSES_DE_COMBAT[cle as HerosKey]
+  const d = `${DOSSIER}/heros/${refaites ?? cle}`
   return {
     dos: `${d}/dos.webp`,
     attaqueDos: `${d}/attaque-dos.webp`,
@@ -87,8 +113,39 @@ function posesDeHeros(cle: string): PosesCombat {
     face: `${d}/face.webp`,
     attaqueFace: `${d}/attaque-face.webp`,
     ko: `${d}/ko.webp`,
+    ...(refaites ? { toucheFace: `${d}/touche-face.webp` } : {}),
   }
 }
+
+/**
+ * LES POSES DE COMBAT REFAITES (12/11/2026, Lucas : « mon perso est en position
+ * de combat, l'elfe regarde vers l'extérieur ») : dessinées dans Google Flow
+ * (projet « Studuel - Poses de combat »), dans le style peint, DIRIGÉES vers
+ * l'adversaire — de face en garde vers le bas-gauche, de dos vers le haut-droite
+ * — avec un « touché » de face en plus. Sources :
+ * assets-sources/heros/combat/<clé>/v2/ ; servies sous une NOUVELLE adresse.
+ * Le Rôdeur est le modèle ; les autres suivront après validation.
+ */
+const POSES_DE_COMBAT: Partial<Record<HerosKey, string>> = {
+  'elfe-rodeur': 'elfe-rodeur-v2',
+  'elfe-ombre': 'elfe-ombre-v2',
+  'troll-pont': 'troll-pont-v2',
+  'orc-classe': 'orc-classe-v2',
+  'naine-poney': 'naine-poney-v2',
+  'humaine-luth': 'humaine-luth-v2',
+  'gobeline-mur': 'gobeline-mur-v2',
+  'gobeline-lectrice': 'gobeline-lectrice-v2',
+  'elfe-harpon': 'elfe-harpon-v2',
+  'elfe-course': 'elfe-course-v2',
+  'elfe-cerf-volant': 'elfe-cerf-volant-v2',
+  'demi-elfe-orage': 'demi-elfe-orage-v2',
+  'demi-elfe-mage': 'demi-elfe-mage-v2',
+  'nain-forge': 'nain-forge-v2',
+  'orc-chien': 'orc-chien-v2',
+}
+
+/** Les regards des poses refaites : de face tout regarde à gauche (vers le joueur), de dos à droite. */
+const REGARDS_REFAITS = { face: 'gauche', attaqueFace: 'gauche', toucheFace: 'gauche' } as const
 
 function posesDeBoss(dossier: string): PosesCombat {
   const d = `${DOSSIER}/boss/${dossier}`
@@ -115,10 +172,31 @@ const DOS_A_DROITE = { dos: 'droite', attaqueDos: 'droite', toucheDos: 'droite' 
 function heros(
   cle: HerosKey,
   nom: string,
-  face: Partial<Record<'face' | 'attaqueFace' | 'ko', Sens>>,
+  face: Partial<Record<'face' | 'attaqueFace' | 'toucheFace' | 'ko', Sens>>,
   attaque: AttaqueFetiche,
 ): Combattant {
-  return { id: cle, nom, famille: 'heros', poses: posesDeHeros(cle), regards: { ...DOS_A_DROITE, ...face }, attaque }
+  // Poses refaites : leurs regards sont fixés par la recette, pas par l'ancien dessin.
+  const regards = POSES_DE_COMBAT[cle] ? { ...DOS_A_DROITE, ...REGARDS_REFAITS } : { ...DOS_A_DROITE, ...face }
+  return { id: cle, nom, famille: 'heros', poses: posesDeHeros(cle), regards, attaque }
+}
+
+/**
+ * LES BOSS REFAITS « À LA MANIÈRE DU DUEL » (12/11/2026, lib/combat/boss-scene) :
+ * six poses dessinées dans Google Flow (projet « Studuel - Combat des boss »),
+ * toutes posées sur le MÊME cadre par scripts/boss-combat-poses.py (même
+ * taille de personnage, pieds sur la même ligne) — garde, attaque, super,
+ * touché, K.O., victoire — sous une nouvelle adresse `<id>-v2`.
+ */
+function posesDeBossRefait(dossier: string): PosesCombat {
+  const d = `${DOSSIER}/boss/${dossier}-v2`
+  return {
+    face: `${d}/garde.webp`,
+    attaqueFace: `${d}/attaque.webp`,
+    superFace: `${d}/super.webp`,
+    toucheFace: `${d}/touche.webp`,
+    ko: `${d}/ko.webp`,
+    victoireFace: `${d}/victoire.webp`,
+  }
 }
 
 /** Un prof-boss : en face, à droite — seule son attaque regarde nettement d'un côté. */
@@ -180,6 +258,29 @@ export function herosDuPortrait(portrait: unknown): HerosKey {
   return isHerosKey(portrait) && COMBATTANTS_HEROS[portrait] ? portrait : HEROS_DE_REPLI
 }
 
+/**
+ * LE RÔDEUR EN 3D (pilote du 11/11/2026) : le Rôdeur des neiges modélisé, animé
+ * et rendu par Blender (scripts/combat-3d.mjs). Il n'est PAS au catalogue des
+ * héros : seul l'aperçu /dev/duel-3d le joue, des deux côtés de la lice.
+ */
+export function rodeurEn3d(): Combattant {
+  return {
+    ...combattantHeros('elfe-rodeur'),
+    id: 'elfe-rodeur-3d',
+    anime: rodeur3d as AnimeCombattant,
+    portraits: {
+      garde: '/images/combat3d/elfe-rodeur/portrait-garde.webp',
+      victoire: '/images/combat3d/elfe-rodeur/portrait-victoire.webp',
+      defaite: '/images/combat3d/elfe-rodeur/portrait-defaite.webp',
+    },
+    // Mesurées sur les dessins (assets-sources/heros/3d/elfe-rodeur/dessins/*-victoire-detoure.png).
+    victoire: {
+      moi: { src: '/images/combat3d/elfe-rodeur/moi-victoire.webp', x: -0.244, y: -1.224, l: 0.7933, h: 1.2293 },
+      rival: { src: '/images/combat3d/elfe-rodeur/rival-victoire.webp', x: -0.5276, y: -1.1583, l: 0.8049, h: 1.1669 },
+    },
+  }
+}
+
 /** Les héros jouables en combat (ceux dont les poses existent). */
 export function herosJouables(): HerosKey[] {
   return Object.keys(COMBATTANTS_HEROS) as HerosKey[]
@@ -209,12 +310,21 @@ export const COMBATTANTS_BOSS: Record<string, Combattant> = {
     id: 'grammatork',
     nom: 'Grammatork',
     famille: 'boss',
-    poses: posesDeBoss('grammatork'),
-    regards: { face: 'gauche', attaqueFace: 'droite', ko: 'droite' },
+    poses: posesDeBossRefait('grammatork'),
+    // La garde et le touché sont dessinés tournés vers la droite : on les retourne.
+    regards: { face: 'droite', toucheFace: 'droite', attaqueFace: 'gauche', ko: 'droite' },
+    // Il se bat à la PLUME (12/11/2026, Lucas : « Grammatork se bat avec sa
+    // plume, il envoie de l'encre ») : un revers de poignet de bretteur, un
+    // jet d'encre qui file et éclabousse. Le super garde ses lettres.
     attaque: {
-      nom: 'Dictée infernale',
+      nom: 'Jet d’encre',
       cri: 'Accorde-moi ça !',
-      effet: { projectile: `${VFX}/lettres-projectile.webp`, projectileVers: 'gauche', impact: `${VFX}/encre-impact.webp` },
+      effet: { projectile: `${VFX}/encre-projectile.webp`, projectileVers: 'gauche', impact: `${VFX}/encre-impact.webp` },
+    },
+    superAttaque: {
+      nom: 'Dictée infernale',
+      cri: 'Zéro faute, ou zéro tout court !',
+      effet: { projectile: `${VFX}/lettres-projectile.webp`, projectileVers: 'gauche', impact: `${DOSSIER}/boss/grammatork-v2/super-impact.webp` },
     },
   },
   delta: boss('delta', 'Mme Guerre', 'droite', fetiche('delta', 'Règle de glace', 'Au tableau !')),
@@ -243,8 +353,9 @@ export function combattantBoss(id: string): Combattant | null {
 /** Toutes les images d'un combattant : ce qu'on précharge pendant l'attente. */
 export function imagesDe(c: Combattant): string[] {
   const poses = Object.values(c.poses).filter((v): v is string => typeof v === 'string')
-  const { projectile, impact } = c.attaque.effet
-  return [...poses, ...(projectile ? [projectile] : []), impact]
+  const effets = [c.attaque.effet, ...(c.superAttaque ? [c.superAttaque.effet] : [])]
+  const vfx = effets.flatMap(({ projectile, impact }) => [...(projectile ? [projectile] : []), impact])
+  return [...new Set([...poses, ...vfx])]
 }
 
 /** Les images d'un combat entier (les deux camps, les cœurs, l'éclat critique), sans doublon. */

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { existsSync } from 'node:fs'
 import { join } from 'node:path'
-import { adresseSon, demiTonsPerle, NOMS_SONS, tauxDeLecture, TIC_HZ } from './sons-studuel'
+import { adresseSon, demiTonsCompte, demiTonsPerle, demiTonsTombe, NOMS_SONS, tauxDeLecture, TIC_HZ } from './sons-studuel'
 
 describe('demiTonsPerle — la vague de tics monte en pentatonique de do', () => {
   it('la première perle sonne en sol (G6)', () => {
@@ -26,6 +26,22 @@ describe('demiTonsPerle — la vague de tics monte en pentatonique de do', () =>
   it('un rang absurde reste sur la première perle', () => {
     expect(demiTonsPerle(-3)).toBe(demiTonsPerle(0))
     expect(demiTonsPerle(Number.NaN)).toBe(demiTonsPerle(0))
+  })
+})
+
+describe('les gemmes de la rente du jour (sons Ocular)', () => {
+  it('le compteur monte note après note et finit en haut de la gamme', () => {
+    const notes = Array.from({ length: 9 }, (_, i) => demiTonsCompte(i + 1, 9))
+    for (let i = 1; i < notes.length; i++) expect(notes[i]).toBeGreaterThan(notes[i - 1])
+    expect(notes[0]).toBe(0)
+    expect(notes[8]).toBe(19)
+    expect(demiTonsCompte(40, 40)).toBe(24)
+    expect(demiTonsCompte(1, 1)).toBe(0)
+    expect(demiTonsCompte(Number.NaN, 9)).toBe(0)
+  })
+
+  it('deux gemmes qui retombent l’une après l’autre ne sonnent jamais pareil', () => {
+    for (let i = 0; i < 20; i++) expect(demiTonsTombe(i)).not.toBe(demiTonsTombe(i + 1))
   })
 })
 

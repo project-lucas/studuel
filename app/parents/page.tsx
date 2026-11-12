@@ -3,11 +3,8 @@ import { redirect } from 'next/navigation'
 import { Suspense } from 'react'
 import { HeartHandshake } from 'lucide-react'
 import BienvenueParent from '@/components/parents/BienvenueParent'
-import ChildReport from '@/components/parents/ChildReport'
-import ConseilsPanel, {
-  type ParentVideo,
-} from '@/components/parents/ConseilsPanel'
 import EnfantsPanneaux from '@/components/parents/EnfantsPanneaux'
+import SuiviEnfant from '@/components/parents/SuiviEnfant'
 import EnteteParents from '@/components/parents/EnteteParents'
 import LinkChildForm from '@/components/parents/LinkChildForm'
 import OffrirStuduelPlus from '@/components/parents/OffrirStuduelPlus'
@@ -16,7 +13,8 @@ import ReglagesEnfant from '@/components/parents/ReglagesEnfant'
 import { getSubjectsCached } from '@/lib/catalog'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
-import { computeStreak, toDayKey, weekProgress } from '@/lib/streak'
+import { toDayKey } from '@/lib/streak'
+import { vueSuiviEnfant } from '@/lib/parents-recap'
 import { childDisplayNames, type ChildDashboard } from '@/lib/parents'
 import {
   clampParentPrefs,
@@ -91,12 +89,18 @@ export default async function ParentsPage() {
   // Le catalogue (slug → nom de matière), les vidéos et les réglages se
   // chargent EN PARALLÈLE des tableaux de bord : ce sont trois lectures
   // indépendantes, les enchaîner n'ajoutait que de l'attente.
-  const [reports, subjects, videosResult, prefsResult, appPlay] = await Promise.all([
+  const [reports, subjects, prefsResult, appPlay] = await Promise.all([
     Promise.all(
       children.map(async (child, i) => {
-        const { data, error } = await supabase.rpc('child_dashboard', {
-          p_child: child.child_id,
-        })
+        // L'historique (612) part EN MÊME TEMPS que le tableau de bord ;
+        // absent (PGRST202), l'écran se replie sur les 4 semaines de 319.
+        const [{ data, error }, semaines] = await Promise.all([
+          supabase.rpc('child_dashboard', { p_child: child.child_id }),
+          supabase.rpc('child_semaines', { p_child: child.child_id, p_nb: 12 }),
+        ])
+        if (semaines.error && semaines.error.code !== 'PGRST202') {
+          console.error('[parents] historique enfant:', semaines.error.message)
+        }
         // Même règle : une carte qui DISPARAÎT sans un mot laisse croire au
         // parent que le lien a sauté. On garde l'entrée et on le dit.
         if (error) {
@@ -106,19 +110,11 @@ export default async function ParentsPage() {
           childId: child.child_id,
           displayName: displayNames[i],
           dashboard: (data as ChildDashboard | null) ?? null,
+          semaines: semaines.error ? null : (semaines.data as unknown),
         }
       }),
     ),
     getSubjectsCached(),
-    // Vidéos du coach (tolère une base sans la migration 029). Bornée : le
-    // programme est une liste éditoriale — au-delà de 50 entrées, c'est le
-    // contenu qu'il faut trier.
-    supabase
-      .from('parent_videos')
-      .select('id, title, description, url, theme, duration, position')
-      .order('position', { ascending: true })
-      .limit(50)
-      .returns<ParentVideo[]>(),
     // Réglages du parent (migration 319). Absente = la table n'existe pas
     // encore : on tombe sur les valeurs par défaut, et le volet Réglages le
     // dit plutôt que d'offrir un formulaire qui ne mènerait nulle part.
@@ -130,7 +126,6 @@ export default async function ParentsPage() {
     estAppPlay(),
   ])
 
-  const videos = videosResult.data ?? []
   const prefsDisponibles = !prefsResult.error
   if (prefsResult.error) {
     console.error('[parents] réglages:', prefsResult.error.message)
@@ -177,20 +172,10 @@ export default async function ParentsPage() {
         </div>
       )
     }
-    const activeDays = new Set(r.dashboard.active_days)
-    const enfantQuery = enfants.length > 1 ? `&enfant=${r.childId}` : ''
     return (
-      <ChildReport
-        childId={r.childId}
-        displayName={r.displayName}
-        dashboard={r.dashboard}
-        streak={computeStreak(activeDays, now)}
-        week={weekProgress(activeDays, now)}
-        prefs={prefsByChild.get(r.childId) ?? DEFAULT_PARENT_PREFS}
-        subjectNames={subjectNames}
-        today={today}
-        reglagesHref={`/parents?volet=reglages${enfantQuery}`}
-        conseilsHref="/parents?volet=conseils"
+      <SuiviEnfant
+        childName={r.displayName}
+        {...vueSuiviEnfant(r.dashboard, r.semaines, subjectNames, today)}
       />
     )
   }
@@ -209,7 +194,7 @@ export default async function ParentsPage() {
   )
 
   return (
-    <div className="bg-background min-h-svh">
+    <div className="espace-parents bg-background min-h-svh">
       <EnteteParents prenom={prenomParent} sousTitre={sousTitre} />
 
       <div className="mx-auto w-full max-w-2xl px-4 py-6 md:px-8 md:py-8">
@@ -247,7 +232,6 @@ export default async function ParentsPage() {
                 ) : null}
               </section>
             }
-            conseils={<ConseilsPanel videos={videos} />}
             reglages={
               <div className="flex flex-col gap-4">
                 {reports.length > 0 ? (

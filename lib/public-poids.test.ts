@@ -153,7 +153,27 @@ describe('poids de public/', () => {
   // 50 Mo le 05/11/2026 : LA FENÊTRE VIVANTE de l'arène (lib/arena-fenetre.ts) —
   // la boucle vidéo de la vue (1,7 Mo), son affiche (0,22 Mo), le cadre de
   // pierre détouré (0,12 Mo) et trois nuages (0,04 Mo) ; public/ était à 46,7 Mo.
-  const TOTAL_MAX_MO = 50
+  // 52 Mo le 11/11/2026 : LE PILOTE DU DUEL EN 3D (/dev/duel-3d, scripts/combat-3d.mjs) —
+  // le Rôdeur animé par Blender (8 planches, 1,3 Mo) et la lice vivante (décor,
+  // ciel, boucles des bannières et des flammes, nuages : 0,25 Mo). Un pilote :
+  // si Lucas ne le retient pas, public/images/combat3d/ se supprime et le
+  // plafond redescend à 50.
+  // 54 Mo le 12/11/2026 : LE COMBAT DE BOSS À LA MANIÈRE DU DUEL (lib/combat/boss-scene) —
+  // la musique de boss (45 s, 0,53 Mo) et le modèle Grammatork : son repaire
+  // (1170 × 2096, 0,21 Mo), six poses (0,26 Mo), l'impact du super (0,07 Mo),
+  // cinq bruitages (0,1 Mo) ; ses anciennes poses rangées dans assets-sources/.
+  // Un combat ne charge que SON boss. La série des seize autres (~0,65 Mo
+  // chacun) demandera de relever encore ce plafond, ou d'alléger les repaires.
+  // 61 Mo le 12/11/2026 au soir : LA SÉRIE DES BOSS — les seize autres profs
+  // ont leur repaire et leurs trois tableaux (768 × 1376, ~0,4 Mo par boss,
+  // 6,5 Mo en tout, assets-sources/heros/boss/combat/convertir-tableaux.py) et
+  // Grammatork ses tableaux du thé (0,2 Mo). Un combat ne charge toujours que
+  // SON boss : quatre images.
+  // 63 Mo le même soir : LES SCÈNES DE FIN — la carte de l'onglet Boss de
+  // chaque prof repeinte gagnée et perdue (1280 × 720, ~90 Ko l'une, 2,8 Mo
+  // pour les seize, assets-sources/heros/boss/combat/convertir-scenes-fin.py).
+  // L'écran de fin n'en charge qu'UNE.
+  const TOTAL_MAX_MO = 63
 
   it(`garde public/ sous ${TOTAL_MAX_MO} Mo au total`, () => {
     const totalMo = fichiers.reduce((s, f) => s + f.ko, 0) / 1024

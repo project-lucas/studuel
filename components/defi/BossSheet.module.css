@@ -18,6 +18,65 @@
    Tout en tokens (parchemin = l'accent, or = le highlight, encre = leurs
    contreparties), aucune animation. */
 
+/* ─────────────────────────────── barre des 7 jours de la semaine */
+
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.28rem;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: var(--secondary);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary), transparent 82%);
+}
+
+.jourBtn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.35rem 0.15rem 0.4rem;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  font-size: 0.65rem;
+  line-height: 1;
+}
+
+.jourBtn[data-actif] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), black 55%);
+}
+
+.jourIcone {
+  display: inline-grid;
+  place-items: center;
+  width: 1.45rem;
+  height: 1.45rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--card), transparent 30%);
+  color: var(--primary);
+}
+
+.jourBtn[data-actif] .jourIcone {
+  background: color-mix(in oklch, var(--highlight), white 18%);
+  color: var(--foreground);
+}
+
+.jourNom {
+  letter-spacing: 0.02em;
+}
+
+.jourPoint {
+  width: 0.32rem;
+  height: 0.32rem;
+  border-radius: 999px;
+  background: var(--highlight);
+}
+
 .taniere {
   --contour: color-mix(in oklch, var(--foreground), black 50%);
   --prune: color-mix(in oklch, var(--primary), black 70%);

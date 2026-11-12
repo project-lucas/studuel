@@ -11,7 +11,7 @@
 //      lacunes, ses contrôles, son examen) et qui pense avant lui ;
 //   2. LE MODE EXAMEN — brevet, bac de français (écrit et oral), bac ;
 //   3. LES ANNALES CORRIGÉES — deux par matière en gratuit, toutes avec Studuel+ ;
-//   4. LA RENTE DE GEMMES — 60 par semaine, soit 2 fiches de révision ;
+//   4. LA RENTE DE GEMMES — reçue CHAQUE JOUR depuis le 11/11/2026 (616), ~2 fiches par semaine ;
 //   5. LA PRÉPA DU SUPÉRIEUR — droit, économie, santé… pour devancer la L1.
 //
 // ⚠️ RÈGLE (celle de lib/premium) : un pilier n'est annoncé comme ACQUIS que
@@ -23,7 +23,7 @@
 
 import { CAFES_MENSUELS } from '@/lib/coach/credits'
 import { GEM_COST_CHAPTER } from '@/lib/gems'
-import { FICHES_PAR_SEMAINE, RENTE_GEMMES_SEMAINE } from './rente'
+import { FICHES_PAR_SEMAINE_JOUR, RENTE_JOUR_GEMMES } from './rente-jour'
 
 /** Annales corrigées lisibles sans Studuel+, par matière et par classe. */
 export const ANNALES_GRATUITES_PAR_MATIERE = 2
@@ -81,9 +81,9 @@ export const PILIERS: readonly Pilier[] = [
   {
     id: 'rente',
     titre: 'Ta rente de gemmes',
-    promesse: `${RENTE_GEMMES_SEMAINE} gemmes par semaine, soit ${FICHES_PAR_SEMAINE} fiches offertes`,
+    promesse: `${RENTE_JOUR_GEMMES} gemmes chaque jour, soit ${FICHES_PAR_SEMAINE_JOUR} fiches par semaine`,
     detail:
-      'Ton coffre se remplit tout seul, une gemme toutes les 2 h 48. Récolte-le au moins une fois par semaine : plein, il ne pousse plus.',
+      'Chaque jour, à la première ouverture de l’app, ta bourse t’attend : un tap et tes gemmes sont à toi. Un jour sans venir est un jour perdu.',
     href: '/plus#rente',
     statut: 'ouvert',
     gratuit: 'Les gemmes des épreuves, des gardiens et des amis',

@@ -156,6 +156,8 @@ export default function FenetreVivante({ anime = true }: { anime?: boolean }) {
                     <img
                       className={styles.hibouBande}
                       src={HIBOU.src}
+                      width={HIBOU.caseL * HIBOU.poses}
+                      height={HIBOU.caseH}
                       alt=""
                       decoding="async"
                       style={{

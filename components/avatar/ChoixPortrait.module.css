@@ -10,17 +10,52 @@
  * et durent moins de 300 ms ; sous mouvement réduit, rien ne bouge.
  */
 
-/* ---------- la scène de l'aperçu ---------- */
+/* ---------- la scène de l'aperçu (agrandie verticalement) ---------- */
 .scene {
   position: relative;
-  /* Assez haut pour que le personnage se lise en pied, assez bas pour que la
-     deuxième rangée de la grille reste visible sous les onglets. */
-  height: clamp(220px, 34dvh, 300px);
+  margin-top: 8px;
+  height: clamp(300px, 44dvh, 410px);
   overflow: hidden;
   border-radius: var(--carte-rayon);
   box-shadow:
     inset 0 0 0 2px color-mix(in oklch, var(--primary), white 68%),
     var(--carte-ombre);
+}
+.sceneStuduelPlus {
+  background: radial-gradient(
+    circle at 50% 34%,
+    color-mix(in oklch, var(--primary), white 12%) 0%,
+    var(--primary) 48%,
+    color-mix(in oklch, var(--primary), black 42%) 100%
+  );
+}
+.apercuStuduelPlus {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.iconeEtoileGeante {
+  display: grid;
+  place-items: center;
+  width: 84px;
+  height: 84px;
+  margin-bottom: 58px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--highlight), transparent 35%),
+    0 10px 28px rgb(0 0 0 / 0.35);
+}
+.texteStuduelPlus {
+  margin: 2px 0 4px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: rgb(255 255 255 / 0.9);
 }
 /* Le halo violet doux derrière le personnage : il le détache du mur. */
 .halo {
@@ -99,28 +134,34 @@
   font-weight: 800;
   font-size: 44px;
 }
-/* L'étiquette du coin : « Ton personnage ». */
+/* L'étiquette du coin : « Aperçu du héros » ou « ✓ Personnage actuel ». */
 .etiquette {
   position: absolute;
-  left: 12px;
-  top: 12px;
+  left: 10px;
+  top: 10px;
+  z-index: 2;
   padding: 4px 10px;
   border-radius: 99px;
-  background: var(--card);
-  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), white 62%);
+  background: rgb(16 12 34 / 0.72);
+  backdrop-filter: blur(6px);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.22);
   font-family: var(--font-heading), sans-serif;
   font-weight: 800;
-  font-size: 12px;
+  font-size: 11px;
   line-height: 1.2;
-  color: var(--primary);
+  color: var(--ink-on-dark);
+}
+.etiquetteEquipe {
+  background: color-mix(in oklch, var(--highlight), black 8%);
+  color: var(--foreground);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--highlight), black 35%);
 }
 
-/* ---------- les deux onglets ---------- */
+/* ---------- les deux onglets (placés au-dessus de l'image) ---------- */
 .onglets {
   display: flex;
   gap: 6px;
-  margin-top: 14px;
-  padding: 4px;
+  padding: 3px;
   border-radius: 99px;
   background: var(--secondary);
 }
@@ -129,12 +170,12 @@
   flex: 1;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  min-height: 44px;
+  gap: 5px;
+  min-height: 36px;
   border-radius: 99px;
   font-family: var(--font-heading), sans-serif;
   font-weight: 800;
-  font-size: 15px;
+  font-size: 13.5px;
   color: var(--secondary-foreground);
   transition:
     background-color 140ms ease,
@@ -149,10 +190,27 @@
   color: var(--primary-foreground);
   box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), black 28%);
 }
+.ongletCompte {
+  display: inline-grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary), transparent 84%);
+  font-size: 10.5px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--primary);
+}
+.ongletCompteActif {
+  background: rgb(255 255 255 / 0.22);
+  color: var(--primary-foreground);
+}
 
-/* ---------- la grille des bustes ---------- */
+/* ---------- la grille compacte des personnages (5 par ligne) ---------- */
 .grille {
-  margin-top: 12px;
+  margin-top: 8px;
   animation: choix-grille 180ms ease-out both;
 }
 @keyframes choix-grille {
@@ -167,51 +225,141 @@
 }
 .case {
   position: relative;
-  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   width: 100%;
+  padding: 3px 3px 5px;
   overflow: visible;
-  border-radius: 18px;
+  border-radius: 14px;
   background: var(--card);
+  text-align: center;
   box-shadow:
-    0 0 0 2px color-mix(in oklch, var(--primary), white 72%),
-    0 3px 0 2px color-mix(in oklch, var(--primary), white 58%);
+    0 0 0 1.5px color-mix(in oklch, var(--primary), white 74%),
+    0 2px 0 1.5px color-mix(in oklch, var(--primary), white 60%);
   transition:
     transform 100ms ease,
-    box-shadow 120ms ease;
+    box-shadow 120ms ease,
+    background-color 120ms ease;
 }
 .case:active {
   transform: scale(0.94);
 }
-.case img {
+.casePortrait {
+  position: relative;
+  display: block;
+  aspect-ratio: 1;
+  width: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--secondary);
+}
+.casePortrait img {
   display: block;
   width: 100%;
   height: 100%;
-  border-radius: 16px;
   object-fit: cover;
 }
+.badgeActuel {
+  position: absolute;
+  left: 3px;
+  bottom: 3px;
+  padding: 1.5px 4.5px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--highlight), black 6%);
+  color: var(--foreground);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 8px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.caseTitre {
+  display: block;
+  width: 100%;
+  margin-top: 3px;
+  padding: 0 1px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 800;
+  font-size: 9.5px;
+  line-height: 1.15;
+  color: var(--foreground);
+}
 .caseChoisie {
+  background: color-mix(in oklch, var(--primary), white 92%);
   box-shadow:
-    0 0 0 3px var(--primary),
-    0 3px 0 3px color-mix(in oklch, var(--primary), black 28%);
+    0 0 0 2px var(--primary),
+    0 2.5px 0 2px color-mix(in oklch, var(--primary), black 28%);
+}
+.caseChoisie .caseTitre {
+  color: var(--primary);
 }
 .coche {
   position: absolute;
-  top: -7px;
-  right: -7px;
+  top: -5px;
+  right: -5px;
+  z-index: 2;
   display: grid;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 50%;
   background: var(--primary);
   color: var(--primary-foreground);
   box-shadow:
-    0 0 0 2px var(--card),
-    0 2px 0 2px color-mix(in oklch, var(--primary), black 28%);
+    0 0 0 1.5px var(--card),
+    0 1.5px 0 1.5px color-mix(in oklch, var(--primary), black 28%);
+}
+.caseEtoile {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--primary), white 92%) 0%,
+    color-mix(in oklch, var(--highlight), white 86%) 100%
+  );
+  box-shadow:
+    0 0 0 1.5px color-mix(in oklch, var(--primary), white 45%),
+    0 2px 0 1.5px color-mix(in oklch, var(--primary), white 30%);
+}
+.casePortraitEtoile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+    circle at 50% 38%,
+    color-mix(in oklch, var(--primary), white 14%) 0%,
+    var(--primary) 60%,
+    color-mix(in oklch, var(--primary), black 32%) 100%
+  );
+}
+.badgeStuduelPlus {
+  position: absolute;
+  inset-inline: 3px;
+  bottom: 3px;
+  padding: 1.5px 3px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--highlight), black 6%);
+  color: var(--foreground);
+  font-family: var(--font-heading), sans-serif;
+  font-size: 7.5px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.35);
+}
+.caseTitreEtoile {
+  color: var(--primary);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .heros,
+  .sceneHeros,
   .grille {
     animation: none;
   }
@@ -224,49 +372,89 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 50% 30%;
+  object-position: 50% 56%;
   animation: choix-entre 260ms ease-out both;
 }
 .voileHeros {
   position: absolute;
-  inset: 45% 0 0;
-  background: linear-gradient(to bottom, rgb(10 8 24 / 0), rgb(10 8 24 / 0.82));
+  inset: 25% 0 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(10 8 24 / 0) 0%,
+    rgb(10 8 24 / 0.55) 48%,
+    rgb(10 8 24 / 0.9) 100%
+  );
   pointer-events: none;
 }
 .plaqueHeros {
   position: absolute;
   inset-inline: 12px;
-  bottom: 12px;
+  bottom: 10px;
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-  text-align: center;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
   color: white;
 }
+.plaqueTexte {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+  text-align: left;
+}
 .peupleHeros {
-  padding: 2px 10px;
+  padding: 2px 8px;
   border-radius: 999px;
-  font-size: 0.66rem;
+  font-size: 0.62rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  background: rgb(255 255 255 / 0.16);
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+  background: rgb(255 255 255 / 0.18);
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.28);
 }
 .nomHeros {
-  font-size: 1.45rem;
+  font-size: 1.35rem;
   line-height: 1.05;
-  text-shadow: 0 2px 10px rgb(0 0 0 / 0.55);
+  text-shadow: 0 2px 10px rgb(0 0 0 / 0.65);
 }
 .traitsHeros {
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: rgb(255 255 255 / 0.88);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
 }
-.traitsHeros em {
-  font-style: normal;
-  color: rgb(255 255 255 / 0.66);
+.pillQualite {
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--highlight), transparent 78%);
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--highlight), transparent 45%);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--highlight);
+}
+.pillTravers {
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px dashed rgb(255 255 255 / 0.38);
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: rgb(255 255 255 / 0.82);
+}
+.boutonApercu {
+  flex: none;
+  height: 38px;
+  padding-inline: 14px;
+  border-radius: 999px;
+  font-family: var(--font-heading), sans-serif;
+  font-weight: 800;
+  font-size: 13px;
+  box-shadow: 0 3px 10px rgb(0 0 0 / 0.4);
 }
 .rubrique {
   margin: 14px 4px 6px;

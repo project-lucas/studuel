@@ -1,0 +1,163 @@
+/* LE SUIVI DU PARENT EN UN CLIC (10/11/2026) — l'écran d'un adulte : une
+   seule police droite (Nunito), l'encre marine en carte de tête, l'or
+   seulement pour ce qui a été gagné cette semaine. Tokens seulement. */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--carte-rayon);
+  background-color: var(--foreground);
+  background-image: radial-gradient(
+    circle at 100% 0%,
+    color-mix(in oklch, var(--highlight) 26%, transparent),
+    transparent 58%
+  );
+  color: var(--card);
+  box-shadow: var(--carte-ombre);
+  padding: 1.25rem 1.25rem 1.1rem;
+}
+
+.surtitre {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+
+.total {
+  margin-top: 0.15rem;
+  font-size: 2.6rem;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.ajout {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+  border-radius: 999px;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 800;
+  background: color-mix(in oklch, var(--highlight) 22%, transparent);
+  color: var(--highlight);
+}
+
+.semaine {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid color-mix(in oklch, var(--card) 16%, transparent);
+}
+
+.etiquette {
+  font-size: 0.75rem;
+  font-weight: 700;
+  opacity: 0.72;
+}
+
+.valeur {
+  margin-top: 0.1rem;
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+.points {
+  display: flex;
+  gap: 0.3rem;
+  margin-top: 0.45rem;
+}
+
+.point {
+  display: grid;
+  place-items: center;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  font-size: 0.6rem;
+  font-weight: 800;
+  border: 1.5px solid color-mix(in oklch, var(--card) 35%, transparent);
+  color: color-mix(in oklch, var(--card) 70%, transparent);
+}
+
+.pointActif {
+  border-color: var(--highlight);
+  background: var(--highlight);
+  color: var(--foreground);
+}
+
+.pointFutur {
+  opacity: 0.35;
+}
+
+.pointAujourdhui {
+  outline: 2px solid color-mix(in oklch, var(--card) 55%, transparent);
+  outline-offset: 1.5px;
+}
+
+.tuiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.tuile {
+  min-width: 0;
+  padding: 0.9rem 1rem;
+}
+
+.tuileValeur {
+  margin-top: 0.15rem;
+  font-size: 1.1rem;
+  font-weight: 900;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+  font-variant-numeric: tabular-nums;
+}
+
+.titre {
+  font-size: 1rem;
+  font-weight: 900;
+}
+
+.ligne {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.5rem;
+  padding: 0.65rem 1rem;
+}
+
+.ligneEnCours {
+  background: color-mix(in oklch, var(--highlight) 10%, transparent);
+}
+
+.ligneVide {
+  color: var(--muted-foreground);
+}
+
+.duree {
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.plus {
+  cursor: pointer;
+  list-style: none;
+  padding: 0.8rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.plus::-webkit-details-marker {
+  display: none;
+}

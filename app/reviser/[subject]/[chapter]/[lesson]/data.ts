@@ -8,26 +8,63 @@ import {
   type Chapter,
   type Lesson,
 } from '@/lib/types'
+import {
+  MATIERES_SUP,
+  chercherChapitreSup,
+  classesDeMatiere,
+  cursusDeMatiere,
+  classeSup,
+} from '@/lib/superieur/cursus'
 
 // Contexte commun du hub de leçon et de ses supports (cours, révision,
 // studygram) : élève connecté + triplet matière/chapitre/leçon cohérent.
-// Une seule requête : le chapitre et la matière sont embarqués dans la leçon
-// (jointures PostgREST), le slug est vérifié côté serveur.
 export async function loadLessonContext(
   slug: string,
-  chapterId: string,
-  lessonId: string,
+  rawChapterId: string,
+  rawLessonId: string,
 ) {
+  const chapterId = decodeURIComponent(rawChapterId)
+  const lessonId = decodeURIComponent(rawLessonId)
   const supabase = await createClient()
   const user = await getCurrentUser()
   if (!user) redirect('/login')
 
-  // Colonnes explicites des DEUX côtés : un `*` sur la leçon inclurait
-  // `revision_sheet` (fiche = contenu payant, révoquée par la migration 185) et
-  // un `*` sur le chapitre inclurait `mind_map` (révoquée par la 182) — dans
-  // les deux cas PostgREST répondrait « permission denied » et casserait tout
-  // le hub de leçon. Le contenu de la fiche se lit à part, par la RPC gardée
-  // (`lib/revision-access.ts`).
+  const sup = chercherChapitreSup(slug, chapterId)
+  if (sup && sup.lessonId === lessonId) {
+    const matiereSup = MATIERES_SUP.find((m) => m.slug === slug)
+    const cursus = cursusDeMatiere(slug)
+    if (!matiereSup || !cursus) notFound()
+    const subject: Subject = {
+      id: `sup-subj:${matiereSup.slug}`,
+      slug: matiereSup.slug,
+      name: matiereSup.nom,
+      icon: '🎓',
+      color: matiereSup.couleur,
+      category: 'tronc_commun',
+      levels: classesDeMatiere(matiereSup.slug),
+    }
+    const chapter: Chapter = {
+      id: sup.id,
+      subject_id: subject.id,
+      level: classeSup(cursus, sup.annee),
+      title: sup.title,
+      position: sup.position,
+      theme: sup.theme,
+      has_mind_map: false,
+    }
+    const lesson: Lesson = {
+      id: sup.lessonId,
+      chapter_id: sup.id,
+      title: sup.lessonTitle,
+      thumbnail_url: null,
+      content: sup.lessonContent,
+      position: 1,
+      studygram_url: null,
+      has_revision_sheet: false,
+    }
+    return { supabase, user, subject, chapter, lesson }
+  }
+
   type Row = Lesson & { chapter: (Chapter & { subject: Subject }) | null }
   const { data: row } = await supabase
     .from('lessons')

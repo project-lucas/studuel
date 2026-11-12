@@ -75,3 +75,17 @@ export function libellePlace(p: MaPlaceLigue): string | null {
   if (!p.inscrit || p.rang === null || p.taille === null) return null
   return `${p.rang === 1 ? '1er' : `${p.rang}e`} sur ${p.taille}`
 }
+
+/**
+ * Le rang d'un combattant du duel (12/11/2026, Lucas : « il manque le rang ») :
+ * l'anneau de sa division autour de l'avatar et son nom (« Bronze II »).
+ * `null` (rang inconnu) : l'anneau blanc, sans libellé.
+ */
+export function rangDeCombat(index: number | null): {
+  rang: { id: RankTier['id']; division: number | null } | null
+  rangLabel: string | null
+} {
+  if (index === null || !Number.isFinite(index)) return { rang: null, rangLabel: null }
+  const e = echelon(index)
+  return { rang: { id: e.rang.id, division: e.division }, rangLabel: e.nom }
+}

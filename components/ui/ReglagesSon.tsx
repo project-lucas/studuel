@@ -25,6 +25,7 @@ import {
   type OngletMusique,
   type Theme,
 } from '@/lib/musique'
+import { COUVERTURE_ONGLETS } from '@/lib/musique-zones'
 import { getVolume, getVolumeServer, pourcentVolume, setVolume, subscribeVolume, type Canal } from '@/lib/volumes'
 import { cn } from '@/lib/utils'
 
@@ -144,6 +145,11 @@ function LigneSon({
 /**
  * La musique ONGLET PAR ONGLET : les cinq icônes de la barre, dans son ordre.
  * En couleur, la musique y joue ; grise, elle s'y tait. Un tap bascule.
+ *
+ * « CARRÉ » (05/11/2026 soir, Lucas : « s'il coupe la musique sur l'écran Défi,
+ * alors l'espace d'ici [sa page de joueur] pas de musique non plus ») : chaque
+ * interrupteur gouverne aussi les écrans rattachés à son onglet
+ * (lib/musique-zones), et la carte le DIT, ligne par ligne, sous les icônes.
  */
 function OngletsMusique({ actif }: { actif: boolean }) {
   return (
@@ -154,12 +160,28 @@ function OngletsMusique({ actif }: { actif: boolean }) {
           <IconeOnglet key={t.icon} onglet={t.icon} nom={t.name} actif={actif} />
         ))}
       </div>
+      <ul className="mt-1 flex flex-col gap-0.5 text-xs leading-snug text-muted-foreground">
+        {NAV_TABS.map((t) => (
+          <LigneCouverture key={t.icon} onglet={t.icon} nom={t.name} />
+        ))}
+        <li className="pt-1">Jamais de musique de fond en duel, contre un boss, pendant une partie, une dictée ou un oral.</li>
+      </ul>
     </div>
   )
 }
 
+/** Ce que couvre un interrupteur ; barré quand la musique y est coupée. */
+function LigneCouverture({ onglet, nom }: { onglet: OngletMusique; nom: string }) {
+  const on = useSyncExternalStore(subscribeMusique, () => musiqueDansOnglet(onglet), () => true)
+  return (
+    <li className={cn(!on && 'line-through opacity-60')}>
+      <span className="font-bold text-foreground">{nom}</span> : {COUVERTURE_ONGLETS[onglet]}
+    </li>
+  )
+}
+
 function IconeOnglet({ onglet, nom, actif }: { onglet: OngletMusique; nom: string; actif: boolean }) {
-  const on = useSyncExternalStore(subscribeMusique, () => musiqueDansOnglet(onglet), () => onglet !== 'reviser')
+  const on = useSyncExternalStore(subscribeMusique, () => musiqueDansOnglet(onglet), () => true)
   return (
     <button
       type="button"

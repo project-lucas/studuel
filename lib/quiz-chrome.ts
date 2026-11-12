@@ -79,6 +79,9 @@ const PREFIXES_PLEIN_ECRAN = [
   // L'APERÇU DE LA VRAIE COURSE EN COMBAT DE HÉROS (02/11/2026) : DuelCourse
   // de production contre un robot — plein écran comme la course elle-même.
   '/dev/course-heros',
+  // LE PILOTE DU DUEL EN 3D (11/11/2026) : la même course, dans la lice et avec
+  // le Rôdeur fabriqués dans Blender — plein écran comme la course elle-même.
+  '/dev/duel-3d',
   // L'APERÇU DE « MES ERREURS » (05/11/2026) : plein écran comme la session.
   '/dev/erreurs',
   // L'APERÇU D'UNE PARTIE DE SALON (05/11/2026) : plein écran comme la partie.
@@ -166,7 +169,12 @@ export function estOnboardingCompte(pathname: string): boolean {
 export function estEspaceParents(pathname: string): boolean {
   const p = typeof pathname === 'string' ? pathname : ''
   const chemin = p.split('?')[0]
-  return chemin === '/parents' || chemin.startsWith('/parents/')
+  return (
+    chemin === '/parents' ||
+    chemin.startsWith('/parents/') ||
+    // son aperçu de développement, rendu dans le même chrome
+    chemin === '/dev/parents'
+  )
 }
 
 /**

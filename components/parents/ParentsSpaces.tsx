@@ -2,11 +2,11 @@
 
 import { type KeyboardEvent, type ReactNode } from 'react'
 import { useSearchParams } from 'next/navigation'
-import { BookOpenCheck, LineChart, Settings2 } from 'lucide-react'
+import { LineChart, Settings2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
 
-export type ParentSpaceId = 'suivi' | 'conseils' | 'reglages'
+export type ParentSpaceId = 'suivi' | 'reglages'
 
 const SPACES: {
   id: ParentSpaceId
@@ -14,16 +14,18 @@ const SPACES: {
   icon: typeof LineChart
 }[] = [
   { id: 'suivi', label: 'Suivi', icon: LineChart },
-  { id: 'conseils', label: 'Conseils', icon: BookOpenCheck },
   { id: 'reglages', label: 'Réglages', icon: Settings2 },
 ]
 
 function parseSpace(value: string | null): ParentSpaceId {
-  return value === 'conseils' || value === 'reglages' ? value : 'suivi'
+  // « conseils » (volet retiré le 10/11/2026) retombe sur le suivi.
+  return value === 'reglages' ? value : 'suivi'
 }
 
 /**
- * L'espace parents en trois volets.
+ * L'espace parents en deux volets (le troisième, « Conseils », a été retiré
+ * le 10/11/2026 : Lucas le jugeait hors sujet — le parent vient lire des
+ * chiffres, pas des vidéos).
  *
  * POURQUOI DES VOLETS. L'écran était un seul rouleau où le suivi de l'enfant,
  * une liste de vidéos et un formulaire de liaison se succédaient sans lien.
@@ -44,16 +46,14 @@ function parseSpace(value: string | null): ParentSpaceId {
  */
 export default function ParentsSpaces({
   suivi,
-  conseils,
   reglages,
 }: {
   suivi: ReactNode
-  conseils: ReactNode
   reglages: ReactNode
 }) {
   const params = useSearchParams()
   const space = parseSpace(params.get('volet'))
-  const panels: Record<ParentSpaceId, ReactNode> = { suivi, conseils, reglages }
+  const panels: Record<ParentSpaceId, ReactNode> = { suivi, reglages }
 
   const select = (id: ParentSpaceId) => {
     if (id === space) return
@@ -81,7 +81,7 @@ export default function ParentsSpaces({
         role="tablist"
         aria-label="Espaces du suivi parental"
         onKeyDown={onKeyDown}
-        className="grid grid-cols-3 gap-1 rounded-full bg-white p-1 shadow-sm ring-1 ring-black/5"
+        className="bg-card grid grid-cols-2 gap-1 rounded-full p-1 shadow-sm ring-1 ring-border"
       >
         {SPACES.map(({ id, label, icon: Icon }) => {
           const active = id === space
@@ -96,9 +96,9 @@ export default function ParentsSpaces({
               tabIndex={active ? 0 : -1}
               onClick={() => select(id)}
               className={cn(
-                'font-heading focus-visible:ring-primary/50 flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-extrabold transition-colors focus-visible:ring-2 focus-visible:outline-none',
+                'focus-visible:ring-primary/50 flex cursor-pointer items-center justify-center gap-1.5 rounded-full py-2.5 text-sm font-extrabold transition-colors focus-visible:ring-2 focus-visible:outline-none',
                 active
-                  ? 'bg-primary text-primary-foreground shadow-[0_6px_14px_-6px_color-mix(in_oklch,var(--primary),transparent_30%)]'
+                  ? 'bg-foreground text-card'
                   : 'text-muted-foreground hover:text-foreground',
               )}
             >

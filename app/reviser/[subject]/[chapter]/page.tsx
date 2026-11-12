@@ -4,35 +4,79 @@ import SupportChips from '@/components/reviser/SupportChips'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { CHAPTER_COLUMNS, type Chapter, type Subject } from '@/lib/types'
+import { BIENTOT_LABEL, SUPPORT_LABELS, type SupportChip } from '@/lib/subject-template'
+import { MATIERES_SUP, chercherChapitreSup } from '@/lib/superieur/cursus'
 import { loadChapterSupports } from './supports'
 
 export const dynamic = 'force-dynamic'
 
-// L'écran de chapitre : on choisit AVANT d'entrer.
-//
-// Ouvrir un chapitre menait droit au cours, sans rien demander. C'était rapide
-// pour qui venait lire, et fermé pour tous les autres — celui qui voulait son
-// quiz tombait sur trois écrans de leçon rédigée et devait repartir en
-// arrière. L'écran rend le choix, et le RANGE (16/09/2026) sous des verbes :
-// Apprendre (Cours, Fiche) · Se tester (Quiz, Exercice, Mes erreurs, Moi vs
-// IA). Les flashcards — et « Mémoriser » avec elles — en sont parties le
-// 01/10/2026 : elles rejouaient les questions du quiz (cf. lib/subject-template).
-//
-// Plus de lavis bleu ciel ni de « Chapitre N » en surtitre (audit du
-// 23/09/2026, docs/template-matiere.md) : l'en-tête est celui de toutes les
-// pages de Réviser, sur le mur crème de l'app, et la matière se dit dessous.
 export default async function ChapterPage({
   params,
 }: {
   params: Promise<{ subject: string; chapter: string }>
 }) {
-  const { subject: slug, chapter: chapterId } = await params
+  const { subject: slug, chapter: rawChapterId } = await params
+  const chapterId = decodeURIComponent(rawChapterId)
   const supabase = await createClient()
   const user = await getCurrentUser()
   if (!user) redirect('/login')
 
-  // Slug vérifié par la jointure : un chapitre atteint sous la mauvaise matière
-  // n'existe pas.
+  const sup = chercherChapitreSup(slug, chapterId)
+  if (sup) {
+    const matiereSup = MATIERES_SUP.find((m) => m.slug === slug)
+    const supports: SupportChip[] = [
+      {
+        kind: 'cours',
+        label: SUPPORT_LABELS.cours,
+        meta: sup.title,
+        badge: null,
+        href: `/reviser/${slug}/${encodeURIComponent(sup.id)}/${encodeURIComponent(sup.lessonId)}/cours`,
+        done: false,
+      },
+      {
+        kind: 'quiz',
+        label: SUPPORT_LABELS.quiz,
+        meta: 'Duel PvP',
+        badge: 'PvP',
+        href: `/defi/programme/${slug}`,
+        done: false,
+      },
+      {
+        kind: 'ia',
+        label: SUPPORT_LABELS.ia,
+        meta: BIENTOT_LABEL,
+        badge: BIENTOT_LABEL,
+        href: '',
+        done: false,
+        premium: true,
+        bientot: true,
+      },
+    ]
+    return (
+      <div className="mx-auto w-full max-w-2xl">
+        <EnTetePage
+          retour={{ fallback: `/reviser/${slug}` }}
+          titre={sup.title}
+          sousTitre={matiereSup?.nom ?? slug}
+        />
+
+        <div className="mt-6">
+          <h2 className="titre-section text-center">
+            Par quoi tu commences ?
+          </h2>
+          <p className="mt-0.5 mb-5 text-center text-sm text-muted-foreground">
+            Tout ce chapitre, dans le format qui te va.
+          </p>
+          <SupportChips
+            chips={supports}
+            layout="grid"
+            label={`Travailler ${sup.title}`}
+          />
+        </div>
+      </div>
+    )
+  }
+
   type Row = Chapter & { subject: Subject | null }
   const { data: row } = await supabase
     .from('chapters')
@@ -50,8 +94,6 @@ export default async function ChapterPage({
     chapter as Chapter,
   )
 
-  // Chapitre encore vide (ni leçon, ni quiz) : retour à la matière plutôt qu'un
-  // écran de choix qui n'en propose aucun.
   if (supports.length === 0) redirect(`/reviser/${slug}`)
 
   return (

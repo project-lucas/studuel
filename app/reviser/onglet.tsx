@@ -66,6 +66,12 @@ import {
 import { examHeroUrgency, type SubjectExamHint } from '@/lib/next-exam'
 import type { Subject } from '@/lib/types'
 import { estDansLaClasse } from '@/lib/programme-classes'
+import {
+  MATIERES_SUP,
+  chapitresSupPour,
+  classesDeMatiere,
+  estClasseSup,
+} from '@/lib/superieur/cursus'
 
 
 // Les colonnes du profil dont cet écran a besoin, toutes migrations confondues.
@@ -353,7 +359,30 @@ export default async function OngletReviser() {
   const selected = Array.isArray(profile?.selected_subjects)
     ? (profile.selected_subjects as string[])
     : null
-  const allSubjects = subjects ?? []
+  const bySlug = new Map<string, Subject>(
+    (subjects ?? []).map((s) => [s.slug, s]),
+  )
+  for (const m of MATIERES_SUP) {
+    const niveaux = classesDeMatiere(m.slug)
+    const existant = bySlug.get(m.slug)
+    if (existant) {
+      bySlug.set(m.slug, {
+        ...existant,
+        levels: [...new Set([...existant.levels, ...niveaux])],
+      })
+    } else {
+      bySlug.set(m.slug, {
+        id: `sup-subj:${m.slug}`,
+        slug: m.slug,
+        name: m.nom,
+        icon: '🎓',
+        color: m.couleur,
+        category: 'tronc_commun',
+        levels: niveaux,
+      })
+    }
+  }
+  const allSubjects = [...bySlug.values()]
   // TOUTES les matières du niveau, y compris celles qui n'ont pas encore de
   // chapitre. On les masquait (elles menaient à une page vide, un cul-de-sac
   // cliquable) — décision de Lucas le 02/08 : chaque classe doit montrer son
@@ -379,9 +408,33 @@ export default async function OngletReviser() {
   // raisonne MATIÈRE PAR MATIÈRE — contrairement au plateau de l'arène, qui
   // n'affiche qu'une carte par gardien (voir son avertissement).
   const gardiens = gardiensSortis(jauges, ofLevel)
-  const withContent = new Set(
-    subjectsWithContentAt(ofLevel, subjectLevels, grade).map((s) => s.slug),
-  )
+  const slugsSupSet = new Set(MATIERES_SUP.map((m) => m.slug))
+  const withContent = new Set([
+    ...subjectsWithContentAt(ofLevel, subjectLevels, grade).map((s) => s.slug),
+    ...ofLevel
+      .filter((s) => slugsSupSet.has(s.slug) && chapitresSupPour(s.slug, grade).length > 0)
+      .map((s) => s.slug),
+  ])
+  if (estClasseSup(grade)) {
+    const idsAvecChapitres = new Set((levelChapters ?? []).map((c) => c.subject_id))
+    const ajouts: typeof levelChapters = []
+    for (const s of ofLevel) {
+      if (!slugsSupSet.has(s.slug) || idsAvecChapitres.has(s.id)) continue
+      for (const ch of chapitresSupPour(s.slug, grade)) {
+        ajouts.push({
+          id: ch.id,
+          subject_id: s.id,
+          level: grade,
+          title: ch.title,
+          position: ch.position,
+          theme: ch.theme,
+        })
+      }
+    }
+    if (ajouts.length > 0) {
+      levelChapters = [...(levelChapters ?? []), ...ajouts]
+    }
+  }
   const emptySlugs = new Set(
     ofLevel.map((s) => s.slug).filter((slug) => !withContent.has(slug)),
   )

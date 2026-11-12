@@ -100,6 +100,17 @@ export default function Cinematique({
         </div>
       ))}
 
+      {/* Lucioles / étincelles dorées flottantes de l'Académie */}
+      {!reduit ? (
+        <div className={s.lucioles} aria-hidden="true">
+          <span className={s.luciole} style={{ left: '14%', bottom: '28%', animationDelay: '0s', animationDuration: '4.2s' }} />
+          <span className={s.luciole} style={{ left: '32%', bottom: '36%', animationDelay: '1.1s', animationDuration: '5.1s' }} />
+          <span className={s.luciole} style={{ left: '54%', bottom: '24%', animationDelay: '0.5s', animationDuration: '4.6s' }} />
+          <span className={s.luciole} style={{ left: '72%', bottom: '38%', animationDelay: '1.8s', animationDuration: '5.4s' }} />
+          <span className={s.luciole} style={{ left: '86%', bottom: '30%', animationDelay: '0.9s', animationDuration: '4.8s' }} />
+        </div>
+      ) : null}
+
       {/* La phrase entière pour le lecteur d'écran — la version visible,
           écrite mot à mot, lui est cachée. */}
       <p className="sr-only" aria-live="polite">
@@ -203,9 +214,14 @@ function Scene({
 
       <div className={s.panneau}>
         <div className={s.voix}>
-          <div className={s.medaillon} aria-hidden="true">
-            <Image src={POSES.salut} alt="" sizes="108px" className={s.portrait} />
-          </div>
+          {/* Sur les tableaux 'marcel' (02) et 'grilles' (05), Marcel est déjà
+              peint en grand au centre de l'écran : on n'affiche pas un 2e Marcel
+              en médaillon en bas à gauche. */}
+          {tableau.id !== 'marcel' && tableau.id !== 'grilles' ? (
+            <div className={s.medaillon} aria-hidden="true">
+              <Image src={POSES.salut} alt="" sizes="108px" className={s.portrait} />
+            </div>
+          ) : null}
           <p className={cn(s.texte, texteFini && s.fini)} aria-hidden="true">
             {lesMots.map((mot, i) => (
               <span key={`${i}-${mot}`}>

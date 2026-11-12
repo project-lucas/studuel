@@ -1,0 +1,235 @@
+/* LE REPAIRE D'UN PROF-BOSS (12/11/2026) — components/combat/RepaireBoss.tsx.
+   Même géométrie que l'arène ronde. La vue est fixe ; les animations en
+   continu n'animent que transform et opacity, en valeurs littérales. */
+
+.plaque {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: var(--foreground);
+}
+
+.cadre {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100cqw, calc(100cqh * 1170 / 2096));
+  aspect-ratio: 1170 / 2096;
+  transform: translateX(-50%);
+  container-type: inline-size;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+}
+
+/* LES LUEURS : un halo posé sur la source peinte, qui respire. */
+.lueur {
+  position: absolute;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  /* Pas de mix-blend-mode : sur un calque qui s'anime au-dessus (la caméra du
+     combat), il laissait un rectangle rosé à chaque coup. */
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--highlight) 42%, transparent) 0%,
+    color-mix(in oklab, var(--highlight) 16%, transparent) 38%,
+    transparent 70%
+  );
+  animation: lueur_lampe 3.6s ease-in-out infinite;
+}
+.lueur[data-sorte='feu'] {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--highlight) 46%, transparent) 0%,
+    color-mix(in oklab, var(--destructive) 18%, transparent) 40%,
+    transparent 70%
+  );
+  animation-name: lueur_feu;
+  animation-timing-function: steps(1, end);
+}
+.lueur[data-sorte='magie'] {
+  background: radial-gradient(
+    circle,
+    color-mix(in oklab, var(--primary) 50%, transparent) 0%,
+    color-mix(in oklab, var(--primary) 18%, transparent) 40%,
+    transparent 70%
+  );
+  animation-name: lueur_magie;
+}
+
+@keyframes lueur_lampe {
+  0%, 100% { opacity: 0.55; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 0.85; transform: translate(-50%, -50%) scale(1.06); }
+}
+/* Le feu vacille par à-coups (steps) : jamais le même éclat deux fois de suite. */
+@keyframes lueur_feu {
+  0% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+  12% { opacity: 0.9; transform: translate(-50%, -51%) scale(1.04); }
+  27% { opacity: 0.62; transform: translate(-50%, -50%) scale(0.98); }
+  41% { opacity: 0.95; transform: translate(-50%, -51%) scale(1.06); }
+  58% { opacity: 0.74; transform: translate(-50%, -50%) scale(1.01); }
+  73% { opacity: 0.88; transform: translate(-50%, -51%) scale(1.03); }
+  88% { opacity: 0.66; transform: translate(-50%, -50%) scale(0.99); }
+  100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1); }
+}
+@keyframes lueur_magie {
+  0%, 100% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.94); }
+  50% { opacity: 0.9; transform: translate(-50%, -50%) scale(1.08); }
+}
+
+/* LES LETTRES qui flottent : elles montent lentement, tournent, s'effacent. */
+.glyphe {
+  position: absolute;
+  font-family: var(--font-heading, serif);
+  font-weight: 800;
+  line-height: 1;
+  color: var(--accent);
+  opacity: 0;
+  pointer-events: none;
+  animation: glyphe_a 12s linear infinite;
+}
+.glyphe[data-variante='b'] {
+  animation-name: glyphe_b;
+}
+@keyframes glyphe_a {
+  0% { opacity: 0; transform: translate(0, 0) rotate(-8deg); }
+  15% { opacity: 0.55; }
+  70% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate(18px, -120px) rotate(14deg); }
+}
+@keyframes glyphe_b {
+  0% { opacity: 0; transform: translate(0, 0) rotate(10deg); }
+  15% { opacity: 0.5; }
+  70% { opacity: 0.35; }
+  100% { opacity: 0; transform: translate(-22px, -130px) rotate(-12deg); }
+}
+
+/* LES BRAISES ou la POUSSIÈRE : un grain qui monte. */
+.braise {
+  position: absolute;
+  width: 0.6em;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--highlight);
+  opacity: 0;
+  pointer-events: none;
+  animation: glyphe_a 12s linear infinite;
+}
+.braise[data-sorte='poussiere'] {
+  background: var(--accent);
+}
+.braise[data-variante='b'] {
+  animation-name: glyphe_b;
+}
+
+/* LA SECOUSSE — calée sur l'instant de l'impact (440 ms), comme l'arène ronde. */
+.plaque[data-secousse='a'] .cadre {
+  animation: repaire_secousse_a 320ms ease-out 440ms;
+}
+.plaque[data-secousse='b'] .cadre {
+  animation: repaire_secousse_b 320ms ease-out 440ms;
+}
+.plaque[data-secousse='a'][data-fort='true'] .cadre {
+  animation: repaire_secousse_fort_a 460ms ease-out 440ms;
+}
+.plaque[data-secousse='b'][data-fort='true'] .cadre {
+  animation: repaire_secousse_fort_b 460ms ease-out 440ms;
+}
+
+@keyframes repaire_secousse_a {
+  0%, 100% { transform: translateX(-50%) translate(0, 0); }
+  25% { transform: translateX(-50%) translate(3px, -2px); }
+  50% { transform: translateX(-50%) translate(-3px, 2px); }
+  75% { transform: translateX(-50%) translate(1px, -1px); }
+}
+@keyframes repaire_secousse_b {
+  0%, 100% { transform: translateX(-50%) translate(0, 0); }
+  25% { transform: translateX(-50%) translate(3px, -2px); }
+  50% { transform: translateX(-50%) translate(-3px, 2px); }
+  75% { transform: translateX(-50%) translate(1px, -1px); }
+}
+@keyframes repaire_secousse_fort_a {
+  0%, 100% { transform: translateX(-50%) translate(0, 0) scale(1); }
+  15% { transform: translateX(-50%) translate(7px, -4px) scale(1.02); }
+  35% { transform: translateX(-50%) translate(-6px, 4px) scale(1.02); }
+  55% { transform: translateX(-50%) translate(4px, -2px) scale(1.01); }
+  75% { transform: translateX(-50%) translate(-2px, 1px) scale(1); }
+}
+@keyframes repaire_secousse_fort_b {
+  0%, 100% { transform: translateX(-50%) translate(0, 0) scale(1); }
+  15% { transform: translateX(-50%) translate(7px, -4px) scale(1.02); }
+  35% { transform: translateX(-50%) translate(-6px, 4px) scale(1.02); }
+  55% { transform: translateX(-50%) translate(4px, -2px) scale(1.01); }
+  75% { transform: translateX(-50%) translate(-2px, 1px) scale(1); }
+}
+
+/* LE K.O. : le décor suit le gros plan de la caméra (mêmes temps que `camera_ko`). */
+.plaque[data-ko='rival'][data-ko] .cadre {
+  transform-origin: 80% 55%;
+  animation: repaire_ko 1900ms cubic-bezier(0.2, 0.8, 0.3, 1) 440ms both;
+}
+.plaque[data-ko='moi'][data-ko] .cadre {
+  transform-origin: 26% 64%;
+  animation: repaire_ko 1900ms cubic-bezier(0.2, 0.8, 0.3, 1) 440ms both;
+}
+@keyframes repaire_ko {
+  0% { transform: translateX(-50%) scale(1); }
+  6% { transform: translateX(-50%) scale(1.04) translate(5px, -3px); }
+  12% { transform: translateX(-50%) scale(1.1) translate(-4px, 3px); }
+  30% { transform: translateX(-50%) scale(1.24); }
+  78% { transform: translateX(-50%) scale(1.24); }
+  100% { transform: translateX(-50%) scale(1.1); }
+}
+
+/* LA RAGE : le voile rouge des bords, qui bat comme un cœur. */
+.rage {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse at 50% 55%,
+    transparent 45%,
+    color-mix(in oklab, var(--destructive) 34%, transparent) 78%,
+    color-mix(in oklab, var(--destructive) 55%, transparent) 100%
+  );
+  transition: opacity 600ms ease;
+}
+.plaque[data-rage='true'] .rage {
+  animation: rage_bat 1.1s ease-in-out infinite;
+}
+.plaque[data-rage='true'] .lueur[data-sorte='feu'] {
+  animation-duration: 0.8s;
+}
+@keyframes rage_bat {
+  0%, 100% { opacity: 0.45; }
+  18% { opacity: 0.95; }
+  36% { opacity: 0.55; }
+  52% { opacity: 0.85; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plaque[data-secousse] .cadre,
+  .plaque[data-ko][data-ko] .cadre,
+  .lueur,
+  .glyphe,
+  .braise {
+    animation: none;
+  }
+  .lueur {
+    opacity: 0.7;
+  }
+  .plaque[data-rage='true'] .rage {
+    animation: none;
+    opacity: 0.7;
+  }
+}

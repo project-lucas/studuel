@@ -16,10 +16,13 @@ import {
   type PlacementQuestion,
 } from '@/lib/placement'
 import {
+  AGES,
+  FRUSTRATIONS,
   GOALS,
   SOURCES,
   isDailyGoalMinutes,
   minutesToSessions,
+  toRevenueCatAttributes,
   type OnboardingAnswers,
 } from '@/lib/welcome'
 
@@ -102,6 +105,10 @@ export async function signUpWelcome(input: {
       : null
   const minutes = isDailyGoalMinutes(a.dailyGoalMinutes) ? a.dailyGoalMinutes : 10
   const source = SOURCES.some((s) => s.value === a.source) ? a.source : null
+  const age = AGES.some((item) => item.value === a.age) ? a.age : null
+  const frustration = FRUSTRATIONS.some((item) => item.value === a.frustration)
+    ? a.frustration
+    : null
   const goal = GOALS.some((g) => g.value === a.goal) ? a.goal : null
   const subjects = Array.isArray(a.subjects)
     ? a.subjects.filter((s) => typeof s === 'string' && s.length > 0 && s.length < 64)
@@ -115,7 +122,10 @@ export async function signUpWelcome(input: {
     selected_subjects: subjects,
     profile_type: a.profileType ?? 'eleve',
     acquisition_source: source,
+    age_range: age,
+    main_frustration: frustration,
     main_goal: goal,
+    rc_attributes: toRevenueCatAttributes(a),
     placement_level: a.placement?.level ?? null,
     notify_opt_in: a.notificationsEnabled === true,
     onboarded: true,

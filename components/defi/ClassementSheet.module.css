@@ -19,8 +19,8 @@
 .plaqueMoi {
   position: relative;
   overflow: hidden;
-  border-radius: 1.5rem;
-  padding: 1rem;
+  border-radius: 1.15rem;
+  padding: 0.7rem 0.85rem;
   color: #fff;
   background:
     radial-gradient(circle at 18% 30%, rgb(255 255 255 / 0.22) 0%, transparent 42%),
@@ -29,11 +29,11 @@
       color-mix(in oklch, var(--primary), white 8%) 0%,
       color-mix(in oklch, var(--primary), black 30%) 100%
     );
-  border: 3px solid color-mix(in oklch, var(--primary), black 55%);
+  border: 2.5px solid color-mix(in oklch, var(--primary), black 55%);
   box-shadow:
     inset 0 2px 0 rgb(255 255 255 / 0.3),
-    0 5px 0 color-mix(in oklch, var(--primary), black 55%),
-    0 10px 20px color-mix(in oklch, var(--primary), transparent 70%);
+    0 4px 0 color-mix(in oklch, var(--primary), black 55%),
+    0 8px 16px color-mix(in oklch, var(--primary), transparent 72%);
 }
 /* Les rayons derrière le blason : statiques, ils posent la scène. */
 .rayons {
@@ -48,13 +48,25 @@
   pointer-events: none;
 }
 
+.blocTropheesMoi {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.35rem 0.6rem;
+  border-radius: 0.85rem;
+  background: rgb(20 10 40 / 0.36);
+  border: 1.5px solid rgb(255 255 255 / 0.18);
+  box-shadow: inset 0 1.5px 3px rgb(0 0 0 / 0.28);
+}
+
 /* La gorge sombre et l'or qui la remplit. */
 .gorge {
   position: relative;
-  height: 1rem;
+  height: 0.65rem;
   border-radius: 9999px;
   background: rgb(0 0 0 / 0.32);
-  box-shadow: inset 0 2px 3px rgb(0 0 0 / 0.35);
+  box-shadow: inset 0 1.5px 2px rgb(0 0 0 / 0.35);
   overflow: hidden;
 }
 .or {
@@ -62,51 +74,110 @@
   inset: 0 auto 0 0;
   border-radius: 9999px;
   background: linear-gradient(180deg, #ffe58a 0%, var(--highlight) 55%, color-mix(in oklch, var(--highlight), black 18%) 100%);
-  box-shadow: inset 0 2px 0 rgb(255 255 255 / 0.55);
+  box-shadow: inset 0 1.5px 0 rgb(255 255 255 / 0.55);
   transition: width 0.6s cubic-bezier(0.22, 0.61, 0.36, 1);
 }
 
-/* --- Une carte de matière, en relief ------------------------------------------ */
-.carteMatiere {
-  border-radius: 1.25rem;
-  padding: 0.85rem;
+/* --- Barre de filtres principaux : Par matière | Par jeu (% Top) | Modes Arène */
+.barreFiltres {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 0.9rem;
+  background: var(--secondary);
+  border: 1.5px solid color-mix(in oklch, var(--primary), transparent 82%);
+}
+
+.filtreBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.35rem;
+  border-radius: 0.65rem;
+  font-size: 0.7rem;
+  line-height: 1.1;
+  color: var(--muted-foreground);
+  background: transparent;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.12s ease;
+}
+
+.filtreBtn:hover {
+  color: var(--foreground);
+}
+
+.filtreBtn[data-actif] {
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.25),
+    0 2px 0 color-mix(in oklch, var(--primary), black 40%);
+}
+
+/* --- Grille 2 colonnes de matières (Option A, façon Brawl Stars) ------------- */
+.grilleMatieres {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.45rem;
+}
+
+.tuileMatiere {
+  border-radius: 0.85rem;
   background: var(--card);
   border: 2px solid color-mix(in oklch, var(--foreground), transparent 88%);
-  box-shadow: 0 4px 0 color-mix(in oklch, var(--foreground), transparent 88%);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--foreground), transparent 90%);
+  overflow: hidden;
+  transition: transform 0.12s ease, border-color 0.15s ease;
 }
-.carteMatiere[data-active] {
+.tuileMatiere:active {
+  transform: translateY(1px);
+}
+.tuileMatiere[data-active] {
   border-color: var(--primary);
-  box-shadow: 0 4px 0 color-mix(in oklch, var(--primary), black 30%);
+  background: color-mix(in oklch, var(--primary), var(--card) 93%);
+  box-shadow: 0 2.5px 0 color-mix(in oklch, var(--primary), black 30%);
 }
+
+.panneauSelection {
+  border-radius: 1rem;
+  padding: 0.65rem 0.75rem;
+  background: var(--card);
+  border: 2px solid color-mix(in oklch, var(--primary), transparent 72%);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--primary), transparent 82%);
+}
+
 .medaillon {
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  width: 2rem;
+  height: 2rem;
   flex-shrink: 0;
-  border-radius: 1rem;
-  border: 2px solid color-mix(in oklch, var(--foreground), transparent 85%);
-  box-shadow: inset 0 -3px 0 rgb(0 0 0 / 0.08);
+  border-radius: 0.55rem;
+  border: 1.5px solid color-mix(in oklch, var(--foreground), transparent 85%);
+  box-shadow: inset 0 -1.5px 0 rgb(0 0 0 / 0.08);
 }
 .pastilleTrophees {
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.18rem;
   border-radius: 9999px;
-  padding: 0.2rem 0.6rem 0.2rem 0.35rem;
+  padding: 0.12rem 0.4rem 0.12rem 0.25rem;
   background: linear-gradient(
     180deg,
     color-mix(in oklch, var(--primary), black 20%),
     color-mix(in oklch, var(--primary), black 45%)
   );
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 2px 0 color-mix(in oklch, var(--primary), black 60%);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.2), 0 1.5px 0 color-mix(in oklch, var(--primary), black 60%);
 }
 .gorgeClaire {
   position: relative;
-  height: 0.6rem;
+  height: 0.34rem;
   border-radius: 9999px;
   background: var(--muted);
-  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.15);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.12);
   overflow: hidden;
 }
 .violet {
@@ -196,3 +267,248 @@
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
+
+/* --- Vue « Par jeu (% Top) » : rail de matières illustré (sans fond blanc autour) */
+.railMatieresJeux {
+  display: flex;
+  align-items: stretch;
+  gap: 0.25rem;
+  overflow-x: auto;
+  padding: 0.25rem;
+  border-radius: 1rem;
+  background: color-mix(in oklch, var(--primary), transparent 92%);
+  border: 1.5px solid color-mix(in oklch, var(--primary), transparent 84%);
+  scrollbar-width: none;
+}
+.railMatieresJeux::-webkit-scrollbar {
+  display: none;
+}
+
+.puceMatiereJeu {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.2rem;
+  min-width: 3.45rem;
+  padding: 0.32rem 0.35rem 0.28rem;
+  border-radius: 0.75rem;
+  background: transparent;
+  color: var(--muted-foreground);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: transform 0.12s ease, border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.puceMatiereJeu:hover {
+  background: color-mix(in oklch, var(--primary), transparent 88%);
+  color: var(--foreground);
+}
+
+.puceMatiereJeu[data-actif] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--primary), white 10%) 0%,
+    var(--primary) 100%
+  );
+  color: var(--primary-foreground);
+  border-color: color-mix(in oklch, var(--primary), black 40%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.3),
+    0 2.5px 0 color-mix(in oklch, var(--primary), black 45%);
+}
+
+.iconePuceMatiere {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+}
+
+.nomPuceMatiere {
+  font-size: 0.62rem;
+  line-height: 1.05;
+  max-width: 4.2rem;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.puceCompte {
+  position: absolute;
+  top: -0.28rem;
+  right: -0.28rem;
+  display: inline-grid;
+  place-items: center;
+  min-width: 1rem;
+  height: 1rem;
+  padding: 0 0.22rem;
+  border-radius: 9999px;
+  font-size: 0.58rem;
+  background: var(--highlight);
+  color: color-mix(in oklch, var(--primary), black 65%);
+  border: 1.5px solid #fff;
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.25);
+}
+
+/* Carte de jeu/mode illustrée plein-cadre */
+.carteJeuClasse {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 5.5rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    color-mix(in oklch, var(--primary), black 18%) 0%,
+    color-mix(in oklch, var(--primary), black 48%) 100%
+  );
+  border: 2.5px solid color-mix(in oklch, var(--primary), black 52%);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.28),
+    0 3px 0 color-mix(in oklch, var(--primary), black 58%);
+  transition: transform 0.12s ease, border-color 0.15s ease;
+}
+
+.carteJeuClasse[data-grand] {
+  min-height: 6.1rem;
+  padding: 0.65rem 0.8rem;
+}
+
+.carteJeuClasse:active {
+  transform: translateY(2px);
+}
+
+.sceneJeuClasse {
+  object-fit: cover;
+  object-position: 65% 42%;
+  opacity: 0.92;
+  transition: transform 0.25s ease;
+}
+
+.carteJeuClasse:hover .sceneJeuClasse {
+  transform: scale(1.03);
+}
+
+.voileJeuClasse {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 85% 50%, transparent 10%, rgb(16 8 34 / 0.42) 70%),
+    linear-gradient(
+      180deg,
+      rgb(16 8 34 / 0.22) 0%,
+      rgb(16 8 34 / 0.45) 45%,
+      rgb(16 8 34 / 0.88) 100%
+    );
+  pointer-events: none;
+}
+
+.talonJeuClasse {
+  position: absolute;
+  right: 0.35rem;
+  bottom: 0.28rem;
+  width: 2.85rem;
+  height: 2.85rem;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.carteJeuClasse[data-grand] .talonJeuClasse {
+  right: 0.55rem;
+  bottom: 0.35rem;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.nomJeuClasse {
+  font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 0.84rem;
+  line-height: 1.08;
+  color: #fff;
+  -webkit-text-stroke: 3px rgb(16 8 34 / 0.9);
+  paint-order: stroke fill;
+  text-shadow: 0 1.5px 0 rgb(16 8 34 / 0.8);
+}
+
+.carteJeuClasse[data-grand] .nomJeuClasse {
+  font-size: 0.96rem;
+}
+
+.recordJeuClasse {
+  margin-top: 0.15rem;
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: rgb(255 255 255 / 0.9);
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.8);
+  font-variant-numeric: tabular-nums;
+}
+
+.pastillePartiesJeu {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.1rem 0.42rem;
+  border-radius: 9999px;
+  font-size: 0.58rem;
+  font-weight: 800;
+  color: #fff;
+  background: rgb(16 8 34 / 0.68);
+  border: 1px solid rgb(255 255 255 / 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.metal_or {
+  border-color: var(--highlight);
+  box-shadow:
+    inset 0 1.5px 0 rgb(255 255 255 / 0.45),
+    0 3.5px 0 color-mix(in oklch, var(--highlight), black 32%);
+}
+
+.metal_argent {
+  border-color: color-mix(in oklch, var(--primary), white 55%);
+}
+
+.metal_bronze {
+  border-color: color-mix(in oklch, var(--highlight), black 15%);
+}
+
+.badgePctJeu {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.14rem 0.52rem;
+  border-radius: 9999px;
+  font-size: 0.64rem;
+  line-height: 1.2;
+}
+
+.badgePctJeu[data-ton="or"] {
+  background: linear-gradient(180deg, #ffe88a 0%, var(--highlight) 100%);
+  color: color-mix(in oklch, var(--primary), black 65%);
+  border: 1.5px solid rgb(255 255 255 / 0.65);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--highlight), black 35%);
+}
+
+.badgePctJeu[data-ton="violet"] {
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--primary), white 18%) 0%,
+    var(--primary) 100%
+  );
+  color: #fff;
+  border: 1.5px solid rgb(255 255 255 / 0.35);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), black 45%);
+}
+
+.badgePctJeu[data-ton="neutre"] {
+  background: rgb(16 8 34 / 0.68);
+  color: rgb(255 255 255 / 0.88);
+  border: 1px solid rgb(255 255 255 / 0.24);
+}
+

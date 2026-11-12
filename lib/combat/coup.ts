@@ -88,6 +88,8 @@ export function coupDuGardien(input: {
   bonne: boolean
   serieApres: number
   atMs: number
+  /** Le boss frappe en grand (lib/combat/boss-scene : superDuGardien). Ne change rien aux cœurs. */
+  superBoss?: boolean
 }): Coup {
   return {
     id: input.id,
@@ -95,7 +97,7 @@ export function coupDuGardien(input: {
     degats: null,
     quartsPerdus: input.bonne ? 2 : 4,
     critique: false,
-    super: input.bonne && estSuper(input.serieApres),
+    super: input.bonne ? estSuper(input.serieApres) : Boolean(input.superBoss),
     rate: false,
     atMs: input.atMs,
   }
@@ -117,7 +119,8 @@ export function coeursAvant(apres: Coeurs, coup: Coup): Coeurs {
 
 /** Ce que l'arène retient de la course d'un instant à l'autre (useCourse). */
 export type InstantCourse = {
-  moi: { score: number; answered: number; combo: number }
+  /** `supers` : combien de supers j'ai lancés (le bouton du duel classé, 12/11/2026). */
+  moi: { score: number; answered: number; combo: number; supers?: number }
   rival: { total: number; answered: number; combo: number }
   /** La question que je viens de jouer était-elle la dorée ? */
   golden: boolean
@@ -131,10 +134,24 @@ export type InstantCourse = {
  * joue — c'est moi qui viens de toucher l'écran.
  */
 export function coupDeLaCourse(avant: InstantCourse, apres: InstantCourse, id: number, atMs: number): Coup | null {
+  // LE SUPER (12/11/2026) : lancé du bouton, il passe avant tout — c'est lui
+  // qui vient de faire bouger mon score. La série de trois ne le déclenche plus.
+  if ((apres.moi.supers ?? 0) > (avant.moi.supers ?? 0)) {
+    const coup = coupDuDuel({
+      id,
+      camp: 'moi',
+      points: apres.moi.score - avant.moi.score,
+      pvCible: PV_DUEL - avant.moi.score,
+      golden: false,
+      serieApres: 0,
+      atMs,
+    })
+    return coup ? { ...coup, super: true } : null
+  }
   if (apres.moi.answered > avant.moi.answered) {
     const points = apres.moi.score - avant.moi.score
     if (points <= 0) return coupRate({ id, camp: 'moi', atMs })
-    return coupDuDuel({
+    const coup = coupDuDuel({
       id,
       camp: 'moi',
       points,
@@ -143,6 +160,8 @@ export function coupDeLaCourse(avant: InstantCourse, apres: InstantCourse, id: n
       serieApres: apres.moi.combo,
       atMs,
     })
+    // La série charge le bouton du super ; elle ne frappe plus en grand d'elle-même.
+    return coup ? { ...coup, super: false } : null
   }
   if (apres.rival.answered > avant.rival.answered) {
     const points = apres.rival.total - avant.rival.total

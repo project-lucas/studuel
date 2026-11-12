@@ -34,6 +34,7 @@ import {
   type RivalMood,
 } from '@/lib/duel/commentaire'
 import { stepsFromEvents } from '@/lib/duel/replay'
+import { ETOURDI_MS, SUPER_DEGATS, SUPER_SERIE, etourdir } from '@/lib/duel/super'
 import { opponentTemperament, opponentTimeline, type Opponent } from '@/lib/duel/opponent'
 import type {
   DuelCourseInput,
@@ -126,6 +127,14 @@ export type CourseView = {
   /** Renvoie la même course (même identifiant : jamais payée deux fois). */
   reessayer: () => void
   answer: (index: number) => void
+  /** LE SUPER (12/11/2026, lib/duel/super) : chargé par trois bonnes réponses d'affilée. */
+  superPret: boolean
+  /** Combien de supers j'ai lancés (clé d'animation du coup). */
+  supers: number
+  /** Jusqu'à quand (horloge de la course, ms) le rival est étourdi ; null sinon. */
+  etourdiJusqua: number | null
+  /** Lance le super : dégâts, et le rival étourdi ETOURDI_MS. */
+  lancerSuper: () => void
 }
 
 export function useCourse(input: {
@@ -139,10 +148,13 @@ export function useCourse(input: {
   // La course sonne CUIVRE — la fanfare, le seul timbre qui dise « compétition ».
   const audio = useMemo(() => gameSfx('cuivre'), [])
   const duel = useMemo(() => duelSfx(), [])
-  const timeline = useMemo<RivalTimeline>(
+  const timelineBase = useMemo<RivalTimeline>(
     () => opponentTimeline(opponent, seed) ?? { events: [], finalScore: 0, goalAtMs: null },
     [opponent, seed],
   )
+  // Mes supers lancés : chacun repousse les frappes à venir du rival (étourdi).
+  const [supersLances, setSupersLances] = useState<number[]>([])
+  const timeline = useMemo(() => etourdir(timelineBase, supersLances), [timelineBase, supersLances])
   const temperament = useMemo(() => opponentTemperament(opponent), [opponent])
   const golden = useMemo(() => goldenIndex(seed), [seed])
 
@@ -173,6 +185,10 @@ export function useCourse(input: {
   const [server, setServer] = useState<DuelCourseOutcome | null>(null)
   const [recorded, setRecorded] = useState(false)
   const [envoiEchoue, setEnvoiEchoue] = useState(false)
+  const [superPret, setSuperPret] = useState(false)
+  const [etourdiJusqua, setEtourdiJusqua] = useState<number | null>(null)
+  const superPretRef = useRef(false)
+  const supersRef = useRef<number[]>([])
   // L'identifiant de CETTE course : il suit l'envoi et ses relances.
   const [courseId] = useState(nouvelIdCourse)
   // Le dernier envoi préparé, gardé pour « Réessayer ».
@@ -288,7 +304,9 @@ export function useCourse(input: {
       const mine = { ...meRef.current, goalAtMs: meGoalAtMs }
       meRef.current = mine
       setMe(mine)
-      const theirs = rivalFinal(timeline)
+      // Le rival tel que mes supers l'ont laissé (lu au ref : un super qui
+      // termine la course vient de changer la frise).
+      const theirs = rivalFinal(etourdir(timelineBase, supersRef.current))
       const verdict = courseOutcome({ score: mine.score, goalAtMs: mine.goalAtMs }, theirs)
       setOutcome(verdict)
       setPhase('finish')
@@ -315,10 +333,11 @@ export function useCourse(input: {
         stats,
         steps: stepsFromEvents(eventsRef.current),
         answers: answersRef.current,
+        supers: supersRef.current,
       }
       envoyer()
     },
-    [audio, duel, later, opponent, seed, subjectSlug, timeline, courseId, envoyer],
+    [audio, duel, later, opponent, seed, subjectSlug, timelineBase, courseId, envoyer],
   )
 
   // ------------------------------------------------------------- l'écran VS
@@ -509,6 +528,11 @@ export function useCourse(input: {
         buzz(true, combo)
         setFloater({ id: nextId(), points })
         later(() => setFloater(null), FLOATER_MS)
+        // Chaque troisième d'affilée charge le super (une charge au plus).
+        if (combo % SUPER_SERIE === 0 && !superPretRef.current) {
+          superPretRef.current = true
+          setSuperPret(true)
+        }
         if (combo === 3) showBandeau(commentaire('serie-3', rivalName))
         else if (combo === 6) showBandeau(commentaire('serie-6', rivalName))
       } else {
@@ -547,6 +571,35 @@ export function useCourse(input: {
     [question, phase, isGolden, subjectSlug, audio, duel, later, showBandeau, showFlash, rivalName, rivalSays, finish],
   )
 
+  // ------------------------------------------------------------- mon super
+  const lancerSuper = useCallback(() => {
+    if (phase !== 'playing' || finishedRef.current || !superPretRef.current) return
+    superPretRef.current = false
+    setSuperPret(false)
+    const elapsed = nowMs() - startedAtRef.current
+    supersRef.current = [...supersRef.current, elapsed]
+    setSupersLances(supersRef.current)
+    setEtourdiJusqua(elapsed + ETOURDI_MS)
+    const prev = meRef.current
+    const next: MeState = { ...prev, score: prev.score + SUPER_DEGATS }
+    meRef.current = next
+    setMe(next)
+    duel.fill(fillRatio(next.score))
+    buzz(true, SUPER_SERIE)
+    setFloater({ id: nextId(), points: SUPER_DEGATS })
+    later(() => setFloater(null), FLOATER_MS)
+    const theirs = rivalRef.current.total
+    if (overtake({ me: prev.score, rival: theirs }, { me: next.score, rival: theirs }) === 'moi') {
+      duel.overtake(true)
+      showFlash('moi')
+      showBandeau(commentaire('me-double', rivalName))
+    }
+    if (hasReachedGoal(next.score)) {
+      showBandeau(commentaire('me-arrivee', rivalName))
+      later(() => finish(elapsed), 250)
+    }
+  }, [phase, duel, later, showBandeau, showFlash, rivalName, finish])
+
   // Le premier tap sur l'écran VS réveille l'audio (autoplay) : un `sfx.tap`
   // vaut un geste utilisateur pour le navigateur.
   useEffect(() => {
@@ -581,5 +634,9 @@ export function useCourse(input: {
     envoiEchoue,
     reessayer: envoyer,
     answer,
+    superPret,
+    supers: supersLances.length,
+    etourdiJusqua,
+    lancerSuper,
   }
 }

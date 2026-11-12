@@ -2,19 +2,12 @@ import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { CHAPTER_COLUMNS, type Chapter, type Subject } from '@/lib/types'
 import { loadChapterSupports } from '@/app/reviser/[subject]/[chapter]/supports'
+import { chercherChapitreSup } from '@/lib/superieur/cursus'
+import { BIENTOT_LABEL, SUPPORT_LABELS, type SupportChip } from '@/lib/subject-template'
 
 // LES SUPPORTS D'UNE FICHE (Cours · Fiche · Quiz · Exercice · Mes erreurs),
 // lus quand l'élève déplie sa ligne dans le sommaire — ou juste AVANT, quand
 // son doigt se pose (components/reviser/useSupportsDeFiche).
-//
-// Une route GET et plus une Server Action (12/10/2026, Lucas : « la fluidité
-// d'ouverture des blocs est un peu lente ») : Next exécute les actions UNE PAR
-// UNE, et celle-ci faisait la queue derrière la moindre écriture en cours ;
-// une route répond en parallèle, et se précharge à l'intention.
-//
-// Le slug est revérifié par la jointure : un chapitre demandé sous la mauvaise
-// matière n'existe pas. Rend [] plutôt qu'une erreur — la ligne affiche alors
-// « pas encore de contenu », elle ne casse pas la liste.
 export async function GET(request: Request): Promise<Response> {
   const url = new URL(request.url)
   const subjectSlug = url.searchParams.get('matiere')
@@ -23,6 +16,39 @@ export async function GET(request: Request): Promise<Response> {
 
   const user = await getCurrentUser()
   if (!user) return new Response(null, { status: 401 })
+
+  const sup = chercherChapitreSup(subjectSlug, decodeURIComponent(chapterId))
+  if (sup) {
+    const chips: SupportChip[] = [
+      {
+        kind: 'cours',
+        label: SUPPORT_LABELS.cours,
+        meta: sup.title,
+        badge: null,
+        href: `/reviser/${subjectSlug}/${encodeURIComponent(sup.id)}/${encodeURIComponent(sup.lessonId)}/cours`,
+        done: false,
+      },
+      {
+        kind: 'quiz',
+        label: SUPPORT_LABELS.quiz,
+        meta: 'Duel PvP',
+        badge: 'PvP',
+        href: `/defi/programme/${subjectSlug}`,
+        done: false,
+      },
+      {
+        kind: 'ia',
+        label: SUPPORT_LABELS.ia,
+        meta: BIENTOT_LABEL,
+        badge: BIENTOT_LABEL,
+        href: '',
+        done: false,
+        premium: true,
+        bientot: true,
+      },
+    ]
+    return Response.json(chips, { headers: { 'Cache-Control': 'no-store' } })
+  }
 
   const supabase = await createClient()
   type Row = Chapter & { subject: Subject | null }

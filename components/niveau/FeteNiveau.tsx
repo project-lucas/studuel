@@ -3,7 +3,9 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
+import { Sparkles } from 'lucide-react'
 import coffrePalier from '@/public/images/niveau/coffre-palier-ferme.webp'
+import blasonNiveau from '@/public/images/moi/banniere/blason-niveau.webp'
 import ConfettiRain from '@/components/ConfettiRain'
 import { Button } from '@/components/ui/button'
 import XpIcon from '@/components/ui/XpIcon'
@@ -15,6 +17,7 @@ import type { OuverturePalier } from '@/app/niveau-actions'
 import { gainsDuPassage } from '@/lib/niveau-recompenses'
 import { estPalier, gemmesPalier, niveauxAFeter, paliersAOuvrir, prochainPalier } from '@/lib/niveaux'
 import { buzz, sfx } from '@/lib/sounds'
+import { cn } from '@/lib/utils'
 import s from './FeteNiveau.module.css'
 
 export { CoffresPalier } from '@/components/niveau/CoffrePalier'
@@ -28,8 +31,8 @@ export { CoffresPalier } from '@/components/niveau/CoffrePalier'
 // le bandeau en affiche un plus haut — juste après que les éclairs d'une fin de
 // partie y ont atterri —, l'écran entier devient la fête :
 //   · le ruban d'or « Niveau 7 ! » se pose et ondule ;
-//   · le BADGE du niveau arrive en tournant et en grossissant, sur ses rayons,
-//     une onde, une couronne d'étincelles ;
+//   · le BLASON ROYAL du niveau arrive en tournant et en grossissant, sur ses
+//     rayons, une onde, une couronne d'étincelles ;
 //   · « avant → après » : Niv. 6, la barre qui se remplit, Niv. 7 ;
 //   · les RÉCOMPENSES (29/10/2026, Lucas : « on ne voit pas les récompenses du
 //     gain de niveau ») : une carte par gain — l'écran ouvert (avec son bouton
@@ -37,10 +40,6 @@ export { CoffresPalier } from '@/components/niveau/CoffrePalier'
 //     (lib/niveau-recompenses) ;
 //   · le coffre de palier à ouvrir (tous les 5 niveaux : la pluie de gemmes,
 //     puis le ruban de récompenses), ou la distance au prochain.
-// Depuis la 557, un niveau ne verse plus de gemme : le coffre de palier est la
-// rareté. Depuis le 29/10/2026 la fête s'ouvre À L'ÉCLAIR qui remplit la barre
-// (lib/niveau-en-direct), partout sauf pendant un duel (TopHud, estDuel). La première fois, rien : on retient le
-// niveau sans fêter ce qui a été gagné avant cette version.
 // -----------------------------------------------------------------------------
 
 const CLE_VU = 'studuel-niveau-fete'
@@ -66,7 +65,6 @@ function ecrireVu(niveau: number): void {
   for (const f of abonnes) f()
 }
 
-/** Un magasin qui ne change jamais : seul compte « serveur ou navigateur ». */
 function abonnerRien(): () => void {
   return () => {}
 }
@@ -91,7 +89,6 @@ export default function FeteNiveau({
   const brut = useSyncExternalStore(abonner, lireVu, () => 'serveur')
   const vu = brut === '' ? null : Number(brut)
 
-  // Première visite : on retient le niveau sans fête (système extérieur).
   useEffect(() => {
     if (brut === '') ecrireVu(level)
   }, [brut, level])
@@ -130,8 +127,6 @@ export function FeteNiveauScene({
   const sauts = level - depuis
   const auNavigateur = useSyncExternalStore(abonnerRien, () => true, () => false)
 
-  // Le son et la vibration partent avec le badge, une seule fois ; le bouton
-  // prend le focus pour qu'Entrée referme la fête.
   useEffect(() => {
     const t = setTimeout(() => {
       sfx.levelUp()
@@ -141,7 +136,6 @@ export function FeteNiveauScene({
     return () => clearTimeout(t)
   }, [])
 
-  // Échap referme, comme une feuille.
   useEffect(() => {
     const surTouche = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onFermer()
@@ -150,8 +144,6 @@ export function FeteNiveauScene({
     return () => window.removeEventListener('keydown', surTouche)
   }, [onFermer])
 
-  // Le portail ne se monte qu'au navigateur — sans désaccord d'hydratation
-  // (l'aperçu /dev/niveau la rend dès le premier rendu).
   if (!auNavigateur) return null
 
   const palierAtteint = paliersAOuvrir(level, paliersOuverts).length > 0
@@ -165,18 +157,24 @@ export function FeteNiveauScene({
 
   return createPortal(
     <div className={s.voile} role="dialog" aria-modal="true" aria-label={`Niveau ${level} atteint`}>
+      <div className={s.lumiere} aria-hidden="true" />
       <div className={s.confettis}>
         <ConfettiRain />
       </div>
-      <div className={s.lumiere} aria-hidden="true" />
 
       <div className={s.scene}>
+        <p className={s.surtitre} aria-hidden="true">
+          <Sparkles className="size-3.5 text-highlight" strokeWidth={2.6} />
+          Niveau supérieur
+          <Sparkles className="size-3.5 text-highlight" strokeWidth={2.6} />
+        </p>
+
         <div className={s.ruban}>
           <RubanOr ondule>{sauts > 1 ? `+${sauts} niveaux !` : `Niveau ${level} !`}</RubanOr>
         </div>
         <h2 className="sr-only">Niveau {level} atteint</h2>
 
-        {/* LE BADGE : il arrive en tournant et en grossissant, sur ses rayons. */}
+        {/* LE BLASON ROYAL DU NIVEAU : il arrive en tournant et en grossissant, sur ses rayons. */}
         <div className={s.embleme} aria-hidden="true">
           <div className={s.halo} />
           <div className={s.rayonsCadre}>
@@ -189,7 +187,17 @@ export function FeteNiveauScene({
               <span className={s.etincelle} data-loin={i % 2} />
             </div>
           ))}
+          <div className={s.socleBlason} />
           <div className={s.medaille}>
+            <Image
+              src={blasonNiveau}
+              alt=""
+              width={240}
+              height={288}
+              loading="eager"
+              unoptimized
+              className={s.blasonImage}
+            />
             <span className={s.chiffre}>{level}</span>
             <XpIcon className={s.fermoir} />
           </div>
@@ -211,14 +219,23 @@ export function FeteNiveauScene({
             <CoffresPalier niveau={level} ouverts={paliersOuverts} sombre ouvrir={ouvrirPalier} />
           ) : (
             <div className={s.prochain}>
-              <Image src={coffrePalier} alt="" aria-hidden="true" width={256} height={256} loading="eager" unoptimized className="size-12 shrink-0 object-contain opacity-90" />
+              <div className={s.prochainCoffreCadre} aria-hidden="true">
+                <Image
+                  src={coffrePalier}
+                  alt=""
+                  width={256}
+                  height={256}
+                  loading="eager"
+                  unoptimized
+                  className="size-12 shrink-0 object-contain drop-shadow-[0_4px_8px_rgba(0,0,0,0.4)]"
+                />
+              </div>
               <div className="min-w-0 flex-1">
-                <p>
+                <p className={s.prochainTitre}>
                   Prochain coffre au <strong>niveau {suivant}</strong>
                   {estPalier(suivant) ? (
-                    <span className="ml-1 inline-flex items-center gap-0.5 align-middle">
-                      · <CristalIcon className="size-4" />
-                      {gemmesPalier(suivant)}
+                    <span className={s.prochainGemmes}>
+                      <CristalIcon className="size-3.5" />+{gemmesPalier(suivant)}
                     </span>
                   ) : null}
                 </p>
@@ -227,8 +244,8 @@ export function FeteNiveauScene({
                     <div className={s.barre} aria-hidden="true">
                       <i style={{ transform: `scaleX(${part})` }} />
                     </div>
-                    <p className="mt-1 flex items-center gap-1 text-xs opacity-80">
-                      <XpIcon className="size-3.5" />
+                    <p className="mt-1.5 flex items-center gap-1 text-xs font-bold text-white/80">
+                      <XpIcon className="size-3.5 shrink-0" />
                       Encore {reste.toLocaleString('fr-FR')} XP pour le niveau {level + 1}
                     </p>
                   </>
@@ -237,7 +254,13 @@ export function FeteNiveauScene({
             </div>
           )}
 
-          <Button ref={bouton} size="xl" shine className="w-full" onClick={onFermer}>
+          <Button
+            ref={bouton}
+            size="xl"
+            shine
+            className={cn('w-full', !palierAtteint && 'olympe-gold olympe-press border-0 text-base font-extrabold')}
+            onClick={onFermer}
+          >
             Continuer
           </Button>
         </div>

@@ -215,12 +215,15 @@ export type CourseStats = {
 
 export const MAX_COURSE_ANSWERS = 50
 
+/** La place des supers dans la borne : 16 supers au plus × 150 points (lib/duel/super, MAX_SUPERS × SUPER_DEGATS). */
+export const SUPER_MARGE_SCORE = 16 * 150
+
 /**
  * Le score maximal que 50 réponses peuvent physiquement produire — la borne
  * du serveur, comme `MAX_SCORE` du Duel 90 s. Une réponse au tarif plein vaut
  * 150 × 3, la dorée le double.
  */
-export const MAX_COURSE_SCORE = MAX_COURSE_ANSWERS * 150 * 3 + 150 * 3
+export const MAX_COURSE_SCORE = MAX_COURSE_ANSWERS * 150 * 3 + 150 * 3 + SUPER_MARGE_SCORE
 
 /** Ramène des statistiques annoncées dans le domaine du possible. */
 export function sanitizeStats(input: Partial<CourseStats>): CourseStats {

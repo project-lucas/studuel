@@ -74,9 +74,9 @@ describe('qui voit le salon du droit', () => {
   })
 
   it('laisse les salons du collège et du lycée à tout le monde, comme avant', () => {
-    const scolaires = SALONS.filter((s) => s.subject !== MATIERE_QUEL_TRIBUNAL)
+    const scolaires = SALONS.filter((s) => salonVisiblePour(s.subject, '4e'))
     expect(salonsPour('4e')).toEqual(scolaires)
     expect(salonsPour(null)).toEqual(scolaires)
-    expect(salonsPour('L1 droit')).toEqual(SALONS)
+    expect(salonsPour('L1 droit').map((s) => s.subject)).toContain(MATIERE_QUEL_TRIBUNAL)
   })
 })

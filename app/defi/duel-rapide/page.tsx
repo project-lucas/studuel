@@ -12,7 +12,11 @@ import { Button } from '@/components/ui/button'
 import QuickMatch from '@/components/defi/QuickMatch'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
-import { toModeQuestions, type QuickQuestionRow } from '@/lib/defi/quick-pool'
+import {
+  preparerPoolPvp,
+  toModeQuestions,
+  type QuickQuestionRow,
+} from '@/lib/defi/quick-pool'
 import { ROUND_SIZE, ROUNDS_TO_WIN, type ModeQuestion } from '@/lib/defi-modes'
 
 export const metadata = { title: 'Duel en direct — Studuel' }
@@ -125,9 +129,22 @@ export default async function DuelRapidePage({
         .in('quiz_id', picked.map((q) => q.id))
         .returns<QuickQuestionRow[]>()
       const subjectByQuiz = new Map(picked.map((q) => [q.id, q.subject]))
-      pool = shuffle(
+      const brutes = shuffle(
         toModeQuestions(questions, (id) => subjectByQuiz.get(id) ?? null),
-      ).slice(0, MAX_QUESTIONS)
+      )
+      pool = preparerPoolPvp(brutes, {
+        subject: 'Duel en direct',
+        grade,
+        targetCount: MAX_QUESTIONS,
+        seed: user.id,
+      }).slice(0, MAX_QUESTIONS)
+    } else {
+      pool = preparerPoolPvp([], {
+        subject: 'Duel en direct',
+        grade,
+        targetCount: MAX_QUESTIONS,
+        seed: user.id,
+      }).slice(0, MAX_QUESTIONS)
     }
 
     if (pool.length < ROUND_SIZE) {

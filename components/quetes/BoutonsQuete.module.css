@@ -1,16 +1,19 @@
-/* LE BOUTON D'UNE QUÊTE (03/10/2026) — « Encaisser » (« Y aller » est parti le 14/10/2026).
+/* LE BOUTON D'UNE QUÊTE — « Encaisser » : capsule 3D dorée façon Duolingo / Supercell.
    Animations en transform et opacité seulement, valeurs littérales (règle du
    projet : rien d'autre ne tourne en continu). */
 
-/* --- Encaisser : le cristal qui saute ----------------------------------------- */
+/* --- Encaisser : la capsule d'or 3D ------------------------------------------- */
 .cristal {
   position: relative;
-  display: grid;
+  display: inline-grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
+  min-width: 4.4rem;
+  height: 2.35rem;
+  padding: 2px;
   flex-shrink: 0;
   cursor: pointer;
+  background: transparent;
+  border: 0;
 }
 .cristal:disabled {
   cursor: default;
@@ -21,100 +24,152 @@
   outline-offset: 2px;
   border-radius: 9999px;
 }
+
+/* Halo doré discret derrière la capsule prête à être encaissée */
 .cristalRayons {
   position: absolute;
-  inset: -0.6rem;
+  inset: -4px;
   border-radius: 9999px;
-  background: repeating-conic-gradient(
-    color-mix(in oklch, var(--highlight), white 20%) 0deg 12deg,
-    transparent 12deg 30deg
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 200, 0, 0.42) 0%,
+    rgba(245, 158, 11, 0.14) 55%,
+    transparent 76%
   );
-  mask-image: radial-gradient(circle, black 30%, transparent 70%);
-  animation: tourne 6s linear infinite;
+  pointer-events: none;
+  animation: respire 1.8s ease-in-out infinite;
 }
+
 .cristalDisque {
   position: relative;
-  display: grid;
-  place-items: center;
-  width: 3.25rem;
-  height: 3.25rem;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  height: 2.15rem;
+  padding: 0 0.72rem 0 0.55rem;
   border-radius: 9999px;
-  animation: saute 1.4s ease-in-out infinite;
+  border: 2px solid #d97706;
+  background: linear-gradient(180deg, #ffe875 0%, #ffc800 55%, #f59e0b 100%);
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.75),
+    0 3px 0 #b45309,
+    0 6px 12px -2px rgba(217, 119, 6, 0.38);
+  animation: saute 1.5s ease-in-out infinite;
+  transition: transform 120ms ease, box-shadow 120ms ease;
 }
+
+/* Reflet brillant en biseau sur le haut de la capsule */
+.cristalDisque::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 10%;
+  right: 10%;
+  height: 36%;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0) 100%);
+  pointer-events: none;
+}
+
 .cristal:active .cristalDisque {
-  transform: scale(0.92);
+  transform: translateY(2px) scale(0.96);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 1px 0 #b45309,
+    0 2px 6px rgba(217, 119, 6, 0.28);
   animation: none;
 }
+
+.cristalIcone {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  filter: drop-shadow(0 1px 1px rgba(120, 53, 15, 0.28));
+}
+
 .cristalEtiquette {
-  position: absolute;
-  bottom: -0.45rem;
-  left: 50%;
-  transform: translateX(-50%);
-  border-radius: 9999px;
-  padding: 0 0.4rem;
-  font-size: 0.7rem;
-  font-weight: 800;
-  background: var(--card);
-  color: var(--foreground);
-  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-heading), inherit;
+  font-size: 0.85rem;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: #451a03;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.65);
+  font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-@keyframes tourne {
-  to { transform: rotate(360deg); }
+
+@keyframes respire {
+  0%, 100% { transform: scale(0.96); opacity: 0.65; }
+  50% { transform: scale(1.08); opacity: 1; }
 }
 @keyframes saute {
   0%, 100% { transform: translateY(0) scale(1); }
-  40% { transform: translateY(-4px) scale(1.05); }
-  55% { transform: translateY(0) scale(0.97, 1.03); }
+  40% { transform: translateY(-2.5px) scale(1.03); }
+  60% { transform: translateY(0) scale(0.99, 1.01); }
 }
 
-/* --- Les trois humeurs de la pièce (14/10/2026 : une quête à la fois) -------- */
-/* L'onde d'or qui bat autour de la prochaine pièce à toucher. */
+/* --- Les trois humeurs de la pièce (une quête à la fois) ---------------------- */
+/* L'onde d'or qui bat autour de la prochaine récompense à toucher. */
 .cristalOnde {
   position: absolute;
-  inset: -0.2rem;
+  inset: 0;
   border-radius: 9999px;
-  border: 3px solid var(--highlight);
+  border: 2px solid #fbbf24;
   opacity: 0;
   pointer-events: none;
 }
 .cristal[data-humeur='appel'] .cristalOnde {
-  animation: onde 1.4s ease-out infinite;
+  animation: onde 1.5s ease-out infinite;
 }
-/* Les suivantes attendent leur tour : ni saut ni rayons qui tournent. */
+/* Les suivantes attendent leur tour : repos calme mais doré. */
 .cristal[data-humeur='repos'] .cristalDisque {
   animation: none;
 }
 .cristal[data-humeur='repos'] .cristalRayons {
   animation: none;
-  opacity: 0.45;
+  opacity: 0.35;
 }
-/* Le temps de la réponse : la pièce se ramasse, ses rayons s'emballent. */
+/* Le temps de la réponse : la capsule se ramasse. */
 .cristal[data-humeur='charge'] .cristalDisque {
   animation: charge 0.32s ease-in-out infinite alternate;
 }
 .cristal[data-humeur='charge'] .cristalRayons {
-  animation-duration: 0.7s;
+  animation-duration: 0.6s;
 }
 .cristal[data-humeur='charge']:disabled {
   opacity: 1;
 }
-/* La grande pièce du coffre. */
+
+/* La grande capsule sous le coffre du jour. */
 .grande {
-  width: 4.5rem;
-  height: 4.5rem;
+  min-width: 6.2rem;
+  height: 2.9rem;
 }
 .grande .cristalDisque {
-  width: 4.25rem;
-  height: 4.25rem;
+  height: 2.65rem;
+  padding: 0 1.05rem 0 0.85rem;
+  gap: 0.35rem;
+  box-shadow:
+    inset 0 2px 0 rgba(255, 255, 255, 0.8),
+    0 4px 0 #b45309,
+    0 8px 18px -2px rgba(217, 119, 6, 0.45);
 }
+.grande .cristalEtiquette {
+  font-size: 1.05rem;
+}
+
 @keyframes onde {
-  0% { transform: scale(0.85); opacity: 0.9; }
-  100% { transform: scale(1.55); opacity: 0; }
+  0% { transform: scale(0.94); opacity: 0.85; }
+  100% { transform: scale(1.26, 1.42); opacity: 0; }
 }
 @keyframes charge {
-  from { transform: scale(0.9); }
-  to { transform: scale(1.08); }
+  from { transform: scale(0.94); }
+  to { transform: scale(1.04); }
 }
 
 @media (prefers-reduced-motion: reduce) {

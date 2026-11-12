@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { blasonDeLigue, libellePlace, lireMaPlaceLigue } from './ligue-place'
+import { blasonDeLigue, libellePlace, lireMaPlaceLigue, rangDeCombat } from './ligue-place'
 
 describe('blasonDeLigue', () => {
   it('dessine la division sur le bouclier de son rang', () => {
@@ -51,5 +51,12 @@ describe('libellePlace', () => {
     expect(libellePlace({ echelon: 3, inscrit: true, rang: 1, taille: 30 })).toBe('1er sur 30')
     expect(libellePlace({ echelon: 3, inscrit: true, rang: 9, taille: 30 })).toBe('9e sur 30')
     expect(libellePlace({ echelon: 3, inscrit: false, rang: null, taille: null })).toBeNull()
+  })
+})
+
+describe('rangDeCombat', () => {
+  it('Bronze IV au premier échelon, rien sans rang', () => {
+    expect(rangDeCombat(0)).toEqual({ rang: { id: 'bronze', division: 4 }, rangLabel: 'Bronze IV' })
+    expect(rangDeCombat(null)).toEqual({ rang: null, rangLabel: null })
   })
 })

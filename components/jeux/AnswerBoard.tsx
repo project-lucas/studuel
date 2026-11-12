@@ -15,12 +15,12 @@ import type { GameLayout } from '@/lib/jeux/formats'
  *
  * Trois dispositions, parce que trois façons de LIRE :
  *
- * - `grille` : 2×2, réponses courtes (une capitale, un résultat, un symbole) —
+ * - `grille` : 2×2 façon Pokémon (haut-gauche, haut-droite, bas-gauche, bas-droite) —
  *   le regard balaye les quatre cases d'un coup ;
  * - `liste`  : pleine largeur, réponses longues (une phrase, une définition) —
  *   on lit ligne par ligne, sans coupure ;
- * - `duo`    : deux grandes plaques, choix binaire — on tranche, on ne compare
- *   pas quatre options.
+ * - `duo`    : deux grandes plaques côte à côte, choix binaire — on tranche, on
+ *   ne compare pas quatre options.
  *
  * La ROBE vient du thème du jeu (`--jeu-accent`), mais le verdict garde les
  * couleurs de l'app : vert = juste, corail = faux, partout et pour toujours.
@@ -55,13 +55,14 @@ export default function AnswerBoard({
 }) {
   const grid = layout === 'grille'
   const duo = layout === 'duo'
+  const texteLongEnGrille = grid && options.some((o) => o.length > 20)
 
   return (
     <div
       className={cn(
         'grid gap-2.5',
         grid && 'grid-cols-2',
-        duo && 'grid-cols-1 gap-3 sm:grid-cols-2',
+        duo && 'grid-cols-2 gap-3',
         layout === 'liste' && 'grid-cols-1',
       )}
     >
@@ -81,31 +82,23 @@ export default function AnswerBoard({
             className={cn(
               'relative flex items-center gap-2 rounded-2xl border-2 bg-card font-semibold transition-all',
               // Rythme propre à la disposition.
-              grid && 'min-h-20 justify-center px-3 py-4 text-center text-base',
+              grid &&
+                cn(
+                  'min-h-16 justify-center px-3 py-3 text-center leading-snug',
+                  texteLongEnGrille ? 'text-xs sm:text-sm' : 'text-sm sm:text-base',
+                ),
               duo &&
-                'min-h-28 justify-center px-4 py-6 text-center text-xl sm:min-h-32 sm:text-2xl',
+                'min-h-24 justify-center px-4 py-5 text-center text-lg sm:min-h-28 sm:text-xl',
               layout === 'liste' &&
                 'min-h-14 justify-between px-4 py-3 text-left text-sm',
               // REPOS : la plaque a une ÉPAISSEUR.
-              // Le liseré était `--jeu-accent` à 25 % d'opacité, avec une ombre
-              // douce : sur un fond clair et un accent pâle, il devenait
-              // invisible. Les réponses se lisaient alors comme de simples
-              // cartes blanches — la même surface que l'énoncé posé au-dessus,
-              // et rien qui dise « touche-moi ».
-              //
-              // C'est le même remède que sur les plaques de l'arène et les
-              // pilules de fin de quiz : un contour net, et une tranche pleine
-              // sous le bouton. Elle s'enfonce au tap, ce qui donne le retour
-              // tactile que `scale` seul ne donnait pas.
               !revealed &&
                 selected === null && [
                   'border-black/10 shadow-[0_4px_0_0_rgba(0,0,0,0.07)]',
                   'hover:border-[color:var(--jeu-accent)]/60',
                   'active:translate-y-[3px] active:shadow-[0_1px_0_0_rgba(0,0,0,0.07)]',
                 ],
-              // CHOISIE, pas encore corrigée : le brouillon de l'élève. Sans
-              // cet état, appuyer sur « Valider » se ferait à l'aveugle — rien
-              // à l'écran ne disait ce qui allait être validé.
+              // CHOISIE, pas encore corrigée : le brouillon de l'élève.
               !revealed &&
                 isSelected &&
                 'border-[color:var(--jeu-accent)] bg-[color:var(--jeu-accent)]/10 shadow-[0_4px_0_0_color-mix(in_oklab,var(--jeu-accent),black_18%)]',

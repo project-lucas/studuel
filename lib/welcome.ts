@@ -14,15 +14,30 @@ import { isPortraitKey, type PortraitKey } from '@/lib/portraits'
 export type ProfileType = 'eleve' | 'parent'
 
 export type Source =
-  | 'tiktok'
   | 'instagram'
+  | 'tiktok'
+  | 'facebook'
   | 'youtube'
+  | 'ia'
   | 'ami'
   | 'app_store'
   | 'autre'
 
-// Objectif n°1 de l'élève (écran 5) — sert à personnaliser le plan final.
+// Objectif n°1 de l'élève (écran 5) — sert à personnaliser le plan final et RevenueCat.
 export type Goal = 'controles' | 'moyenne' | 'examen' | 'avance' | 'defi'
+
+// Tranche d'âge de l'élève — essentielle pour adapter le ton de Marcel (prof
+// particulier) et segmenter les paywalls RevenueCat (collégien, lycéen, étudiant majeur).
+export type AgeRange = '11-13' | '14-15' | '16-17' | '18-20' | '21+'
+
+// Frustration / blocage principal dans les révisions — permet à Marcel de
+// formuler un diagnostic de prof particulier ultra-ciblé et d'adapter l'offre.
+export type Frustration =
+  | 'procrastination'
+  | 'oubli'
+  | 'stress'
+  | 'methode'
+  | 'temps'
 
 // Objectif quotidien exprimé en minutes (écran 8), façon Duolingo.
 export type DailyGoalMinutes = 3 | 10 | 15 | 30
@@ -40,6 +55,8 @@ export type PlacementResult = {
 export type OnboardingAnswers = {
   profileType: ProfileType | null
   source: Source | null
+  age: AgeRange | null
+  frustration: Frustration | null
   goal: Goal | null
   grade: string | null
   subjects: string[]
@@ -66,6 +83,8 @@ export type OnboardingAnswers = {
 export const EMPTY_ANSWERS: OnboardingAnswers = {
   profileType: null,
   source: null,
+  age: null,
+  frustration: null,
   goal: null,
   grade: null,
   subjects: [],
@@ -82,25 +101,27 @@ export const EMPTY_ANSWERS: OnboardingAnswers = {
 
 // Ordre des écrans (numérotation du design handoff en commentaire).
 export const WELCOME_STEPS = [
-  'intro', //           1. Bienvenue (l'académie plein écran)
-  'tuto', //            1bis. Le tuto : trois diapos illustrées (ajouté le 13/10/2026)
-  'profil', //          2. Parent ou élève (hors chemin depuis le 13/10/2026 : « Je suis parent » est un lien de l'accueil)
-  'parentIntro', //     2bis. Ce que le parent va trouver (parcours parent — ajouté le 22/09/2026)
-  'motivation', //      3. Motivation (le crayon te parle)
+  'intro', //           1. Bienvenue (Marcel, ton prof particulier)
+  'tuto', //            1bis. Le tuto : trois diapos illustrées
+  'profil', //          2. Parent ou élève
+  'parentIntro', //     2bis. Ce que le parent va trouver
+  'motivation', //      3. Motivation
   'source', //          4. Comment tu nous as connu ?
-  'goal', //            5. Objectif n°1
-  'grade', //           6. Ta classe
-  'school', //          6bis. Ton établissement = ton clan
-  'subjects', //        7. Matières (choix multiple)
-  'dailyGoal', //       8. Objectif quotidien (minutes)
-  'placementIntro', //  9. Placement — intro
-  'placementQuiz', //  10. Mini-quiz de placement
-  'placementResult', // 10ter. Le résultat du placement (ajouté le 22/09/2026)
-  'avatar', //         10bis. Ton avatar (blason de joueur — ajouté le 16/09/2026)
-  'friends', //        11. Défie tes amis
-  'notifications', //  12. Notifications
-  'signup', //         13. Créer un compte
-  'plan', //           14. Plan personnalisé (récap)
+  'grade', //           5. Ta classe
+  'age', //             6. Ton âge (profilage pédagogique & RevenueCat)
+  'frustration', //     7. Ton blocage n°1 (diagnostic prof particulier)
+  'goal', //            8. Ton objectif n°1 cette année
+  'school', //          8bis. Ton établissement = ton clan
+  'subjects', //        9. Matières (choix multiple)
+  'dailyGoal', //       10. Objectif quotidien (minutes)
+  'placementIntro', //  11. Placement — intro
+  'placementQuiz', //   12. Mini-quiz de placement
+  'placementResult', // 12ter. Le résultat du placement
+  'avatar', //          12bis. Ton avatar (héros)
+  'friends', //         13. Défie tes amis
+  'notifications', //   14. Notifications
+  'signup', //          15. Créer un compte
+  'plan', //            16. Diagnostic & Plan personnalisé de Marcel
 ] as const
 
 export type WelcomeStep = (typeof WELCOME_STEPS)[number]
@@ -118,11 +139,15 @@ export function isWelcomeStep(value: unknown): value is WelcomeStep {
 // le chemin réellement parcouru, sinon elle ment. Elle avance vite jusqu'au jeu
 // — c'est la promesse « on y est presque » qui fait franchir les trois écrans.
 const STEP_PROGRESS: Partial<Record<WelcomeStep, number>> = {
-  // LE CHEMIN SANS QUESTION (13/10/2026) : classe, avatar, rythme, compte.
-  grade: 0.25,
-  avatar: 0.5,
-  dailyGoal: 0.75,
-  signup: 0.92,
+  // Parcours Duolingo/Shinobi enrichi : classe, source, âge, frustration, objectif, avatar, rythme, compte.
+  grade: 0.14,
+  source: 0.26,
+  age: 0.38,
+  frustration: 0.50,
+  goal: 0.62,
+  avatar: 0.74,
+  dailyGoal: 0.86,
+  signup: 0.95,
   // Le parcours PARENT n'a qu'un écran avant le compte : la barre y fait la
   // moitié du chemin à l'intro, et rejoint le compte.
   parentIntro: 0.5,
@@ -131,10 +156,8 @@ const STEP_PROGRESS: Partial<Record<WelcomeStep, number>> = {
   placementIntro: 0.3,
   placementQuiz: 0.4,
   placementResult: 0.44,
-  goal: 0.7,
   school: 0.88,
   notifications: 0.94,
-  source: 0.6,
   subjects: 0.75,
   friends: 0.9,
 }
@@ -143,55 +166,28 @@ export function stepProgress(step: WelcomeStep): number | null {
   return STEP_PROGRESS[step] ?? null
 }
 
-// --- Ordre du parcours : « jouer d'abord, questionner ensuite » --------------
-//
-// Les écrans ci-dessus décrivent le design complet. L'ORDRE dans lequel on
-// les enchaîne, lui, est une décision produit — et c'est elle qu'on a changée.
-//
-// Le parcours d'origine posait DOUZE écrans de questions avant que l'élève ne
-// touche à une seule question de son programme. Or l'écran qui vend l'app n'est
-// aucun de ces douze : c'est le mini-quiz. Chaque écran placé avant lui est un
-// péage devant la démonstration.
-//
-// Nouvel ordre : le strict nécessaire (qui es-tu, quelle classe) puis LE JEU,
-// et tout le reste APRÈS la création du compte — quand l'élève est investi et
-// qu'un abandon ne coûte plus l'acquisition.
-//
-// Rien n'est supprimé : les écrans écartés du chemin par défaut existent
-// toujours (composants et logique intacts). Les remettre = les rajouter ici.
-// Ce qui n'est pas demandé prend une valeur par défaut saine — les matières
-// découlent déjà de la classe (defaultSelectedForGrade), l'objectif quotidien a
-// son défaut.
-
-// LE CHEMIN SANS QUESTION (13/10/2026, Lucas : « pas de question pendant
-// l'onboarding, ça représente une friction ; on fait au plus simple, mais on
-// améliore le design, l'app doit montrer qu'elle promet de belles choses ; il
-// doit y avoir le choix de l'avatar et le rythme par jour ; un tuto de bien
-// meilleure qualité »). L'accueil est l'académie plein écran, le tuto trois
-// diapos illustrées ; puis UN choix administratif (la classe, sans lequel il
-// n'y a pas de programme), l'avatar, le rythme, le compte, et la bienvenue.
-// Le quiz de placement, l'objectif, l'école, les notifications et le profil
-// parent/élève ont quitté le chemin (les composants existent toujours ; le
-// parent entre par un lien de l'accueil).
-
-/** Les écrans posés AVANT le premier choix de l'élève (son avatar) : rien
- *  d'autre que ce qui montre l'app et ce sans quoi il n'y a pas de programme. */
+/** Les écrans posés AVANT le profilage de l'élève : l'accueil, la cinématique
+ *  avec Marcel (prof particulier) et le choix de la classe. */
 export const STEPS_BEFORE_PLAY: readonly WelcomeStep[] = [
-  'intro', // l'académie, un tap
+  'intro', // l'académie + Marcel prof particulier, un tap
   'tuto', // ce que l'app promet, en trois diapos (« Passer » possible)
   'grade', // sans la classe, impossible de servir le bon programme
 ]
 
-/** Le chemin par défaut, dans l'ordre. */
+/** Le chemin par défaut façon Duolingo/Shinobi : on qualifie la classe, le canal
+ *  d'acquisition (« Comment as-tu connu Studuel ? »), l'âge, la frustration et
+ *  l'objectif n°1 (pour le diagnostic de Marcel et RevenueCat), puis le héros,
+ *  le rythme, la création de compte et le plan sur-mesure. */
 export const FAST_PATH: readonly WelcomeStep[] = [
   ...STEPS_BEFORE_PLAY,
-  // Le blason de joueur, AVANT le compte : c'est ce visage qu'on lui demande
-  // d'enregistrer à l'écran suivant, et il part dans le metadata d'inscription
-  // (le chemin « confirme ton e-mail » n'a aucune session pour l'écrire après).
-  'avatar',
-  'dailyGoal', // le rythme : un tap, et on avance
-  'signup', // on demande le compte une fois la valeur montrée
-  'plan', // « Bienvenue à l'académie », la première mission
+  'source', // canal d'acquisition (Instagram, TikTok, Facebook, YouTube, IA, Ami, Autre)
+  'age', // tranche d'âge (adaptation pédagogique & segmentation RevenueCat)
+  'frustration', // point de blocage n°1 (diagnostic du prof particulier)
+  'goal', // objectif n°1 de l'année
+  'avatar', // le héros de l'élève
+  'dailyGoal', // le rythme quotidien avec Marcel
+  'signup', // création du compte une fois le profil qualifié
+  'plan', // bilan & plan sur-mesure de Marcel, première mission
 ]
 
 /**
@@ -208,20 +204,15 @@ export const PARENT_PATH: readonly WelcomeStep[] = [
   'signup',
 ]
 
-/** Écrans conservés dans le code mais retirés du chemin par défaut :
- *  `motivation` (pur habillage), `source` (attribution marketing),
- *  `subjects` (déduit de la classe), `friends` (le clan le remplace). */
+/** Écrans conservés dans le code mais retirés du chemin par défaut : */
 export const OFF_PATH: readonly WelcomeStep[] = [
   'motivation',
-  'source',
   'subjects',
   'friends',
-  // Sortis du chemin le 13/10/2026 (« pas de question pendant l'onboarding »).
   'profil',
   'placementIntro',
   'placementQuiz',
   'placementResult',
-  'goal',
   'school',
   'notifications',
 ]
@@ -274,6 +265,10 @@ export const STORAGE_STEP_KEY = 'studuel:onboarding:etape'
 /** Les écrans où un parcours peut REPRENDRE, et vers quel écran. */
 const RESUME_TARGET: Partial<Record<WelcomeStep, WelcomeStep>> = {
   grade: 'grade',
+  source: 'source',
+  age: 'age',
+  frustration: 'frustration',
+  goal: 'goal',
   avatar: 'avatar',
   dailyGoal: 'dailyGoal',
   signup: 'signup',
@@ -326,20 +321,71 @@ export function pathTo(step: WelcomeStep, answers: OnboardingAnswers): WelcomeSt
 // --- Catalogues d'options ---------------------------------------------------
 
 export const SOURCES: { value: Source; label: string }[] = [
-  { value: 'tiktok', label: 'TikTok' },
   { value: 'instagram', label: 'Instagram' },
+  { value: 'tiktok', label: 'TikTok' },
+  { value: 'facebook', label: 'Facebook' },
   { value: 'youtube', label: 'YouTube' },
-  { value: 'ami', label: 'Un ami / la famille' },
-  { value: 'app_store', label: 'App Store' },
+  { value: 'ia', label: 'Une IA (ChatGPT…)' },
+  { value: 'ami', label: 'Un ami' },
   { value: 'autre', label: 'Autre' },
 ]
 
-export const GOALS: { value: Goal; label: string }[] = [
-  { value: 'controles', label: 'Réussir mes contrôles' },
-  { value: 'moyenne', label: 'Remonter ma moyenne' },
-  { value: 'examen', label: 'Préparer le brevet / le bac' },
-  { value: 'avance', label: "Prendre de l'avance" },
-  { value: 'defi', label: 'Défier mes amis' },
+export const AGES: {
+  value: AgeRange
+  label: string
+  hint: string
+}[] = [
+  { value: '11-13', label: '11 – 13 ans', hint: 'Collège · consolider mes bases' },
+  { value: '14-15', label: '14 – 15 ans', hint: 'Brevet & entrée au lycée' },
+  { value: '16-17', label: '16 – 17 ans', hint: 'Lycée · contrôle continu & Bac' },
+  { value: '18-20', label: '18 – 20 ans', hint: 'Terminale & Études supérieures (Licence, PASS)' },
+  { value: '21+', label: '21 ans et plus', hint: 'Université (L3, Master, Concours)' },
+]
+
+export const FRUSTRATIONS: {
+  value: Frustration
+  label: string
+  hint: string
+  solutionMarcel: string
+}[] = [
+  {
+    value: 'procrastination',
+    label: 'J’ai du mal à m’y mettre',
+    hint: 'Je repousse souvent mes révisions au dernier moment',
+    solutionMarcel: 'Des sessions courtes de 3 à 10 min en duel pour déclencher l’envie sans effort.',
+  },
+  {
+    value: 'oubli',
+    label: 'J’oublie vite ce que j’apprends',
+    hint: 'Je relis mes cours mais j’ai des trous de mémoire au contrôle',
+    solutionMarcel: 'Ancrage mémoriel actif par flashcards et rappels intelligents avant l’oubli.',
+  },
+  {
+    value: 'stress',
+    label: 'Je stresse devant les contrôles',
+    hint: 'Je perds mes moyens face à ma copie ou aux examens',
+    solutionMarcel: 'Entraînement chronométré progressif pour transformer le stress en réflexes.',
+  },
+  {
+    value: 'methode',
+    label: 'Les cours sont trop longs et flous',
+    hint: 'Je ne sais jamais par quoi commencer ni quoi retenir',
+    solutionMarcel: 'Fiches synthétiques et explications pas-à-pas par Marcel, ton prof particulier.',
+  },
+  {
+    value: 'temps',
+    label: 'Je manque de temps et d’organisation',
+    hint: 'Mes semaines sont chargées, je révise dans l’urgence',
+    solutionMarcel: 'Un plan quotidien découpé jour par jour jusqu’à la date de ton contrôle.',
+  },
+]
+
+export const GOALS: { value: Goal; label: string; hint?: string }[] = [
+  { value: 'controles', label: 'Réussir mon prochain contrôle', hint: 'Avoir une super note dès cette semaine' },
+  { value: 'moyenne', label: 'Remonter ma moyenne générale', hint: 'Gagner +2 à +4 points ce trimestre' },
+  { value: 'examen', label: 'Décrocher mon examen (Brevet, Bac, Partiels)', hint: 'Arriver prêt et serein le jour J' },
+  { value: 'avance', label: "Prendre de l'avance sur le cours", hint: 'Comprendre les chapitres avant tout le monde' },
+  { value: 'defi', label: 'Progresser en défiant mes amis', hint: 'Apprendre par le jeu et la compétition' },
 ]
 
 // Titre du plan final (écran 14), personnalisé selon l'objectif n°1.
@@ -654,6 +700,10 @@ export function canAdvance(
       return answers.profileType !== null
     case 'source':
       return answers.source !== null
+    case 'age':
+      return answers.age !== null
+    case 'frustration':
+      return answers.frustration !== null
     case 'goal':
       return answers.goal !== null
     case 'grade':
@@ -672,9 +722,49 @@ export function canAdvance(
 // --- Persistance locale (reprise du parcours après un rafraîchissement) -----
 
 export const STORAGE_KEY = 'studuel:onboarding'
+export const STORAGE_RC_KEY = 'studuel:rc_attributes'
 
 export function serializeAnswers(answers: OnboardingAnswers): string {
   return JSON.stringify(answers)
+}
+
+/**
+ * Construit les attributs de segmentation RevenueCat à partir du profilage
+ * d'onboarding. Permet de cibler les paywalls et offerings (collégien, lycéen,
+ * étudiant majeur, parent, préparation examen, lutte contre la procrastination…).
+ */
+export function toRevenueCatAttributes(
+  answers: OnboardingAnswers,
+): Record<string, string> {
+  const attrs: Record<string, string> = {
+    tutor_persona: 'marcel_prof_particulier',
+    daily_minutes: String(answers.dailyGoalMinutes),
+  }
+  if (answers.profileType) attrs.profile_type = answers.profileType
+  if (answers.grade) attrs.grade = answers.grade
+  if (answers.age) {
+    attrs.age_range = answers.age
+    attrs.is_adult_payer =
+      answers.age === '18-20' || answers.age === '21+' ? 'true' : 'false'
+  }
+  if (answers.frustration) attrs.main_frustration = answers.frustration
+  if (answers.goal) attrs.main_goal = answers.goal
+  if (answers.source) attrs.acquisition_source = answers.source
+  if (answers.avatar) attrs.hero_id = answers.avatar
+
+  // Segment paywall synthétique prêt pour RevenueCat Targeting / Experiments
+  if (answers.profileType === 'parent') {
+    attrs.paywall_segment = 'parent_accompagnement'
+  } else if (answers.goal === 'examen' || answers.dailyGoalMinutes >= 30) {
+    attrs.paywall_segment = 'objectif_examen_intensif'
+  } else if (answers.frustration === 'procrastination') {
+    attrs.paywall_segment = 'coaching_anti_procrastination'
+  } else if (answers.age === '18-20' || answers.age === '21+') {
+    attrs.paywall_segment = 'etudiant_superieur_autonome'
+  } else {
+    attrs.paywall_segment = 'prof_particulier_quotidien'
+  }
+  return attrs
 }
 
 // Relit prudemment le brouillon : toute valeur douteuse retombe sur le défaut.
@@ -695,6 +785,12 @@ export function parseAnswers(raw: string | null): OnboardingAnswers {
       : null
   const source = SOURCES.some((s) => s.value === d.source)
     ? (d.source as Source)
+    : null
+  const age = AGES.some((a) => a.value === d.age)
+    ? (d.age as AgeRange)
+    : null
+  const frustration = FRUSTRATIONS.some((f) => f.value === d.frustration)
+    ? (d.frustration as Frustration)
     : null
   const goal = GOALS.some((g) => g.value === d.goal) ? (d.goal as Goal) : null
   const grade =
@@ -733,6 +829,8 @@ export function parseAnswers(raw: string | null): OnboardingAnswers {
   return {
     profileType,
     source,
+    age,
+    frustration,
     goal,
     grade,
     subjects,

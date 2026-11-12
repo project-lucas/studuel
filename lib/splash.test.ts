@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest'
 import {
   CLE_LANCEMENT,
   LANCEMENT_VALIDITE_MS,
+  SAISONS_SPLASH,
   SPLASH_MIN_MS,
   SPLASH_RAMP_MS,
   SPLASH_READY_CAP_MS,
@@ -10,6 +11,7 @@ import {
   depuisLancement,
   formatSplashPercent,
   isSplashReady,
+  saisonSplashDuJour,
   scriptSuiteLancement,
   shouldShowSplash,
   splashProgress,
@@ -40,6 +42,28 @@ describe('tipOfDay', () => {
 
   it('n’expose aucune astuce vide', () => {
     for (const tip of SPLASH_TIPS) expect(tip.trim().length).toBeGreaterThan(0)
+  })
+})
+
+describe('saisonSplashDuJour & SAISONS_SPLASH', () => {
+  it('active la saison Hiver & Noël de novembre à février', () => {
+    expect(saisonSplashDuJour('2026-11-09')).toBe('hiver')
+    expect(saisonSplashDuJour('2026-12-25')).toBe('hiver')
+    expect(saisonSplashDuJour('2027-01-15')).toBe('hiver')
+    expect(saisonSplashDuJour('2027-02-10')).toBe('hiver')
+  })
+
+  it('active Printemps (examens), Classique (été) et Automne (rentrée) selon le mois', () => {
+    expect(saisonSplashDuJour('2026-05-15')).toBe('printemps')
+    expect(saisonSplashDuJour('2026-07-20')).toBe('classique')
+    expect(saisonSplashDuJour('2026-09-10')).toBe('automne')
+  })
+
+  it('associe à chaque saison une illustration et un badge valides', () => {
+    for (const cfg of Object.values(SAISONS_SPLASH)) {
+      expect(cfg.image).toMatch(/^\/images\/splash-.+\.webp$/)
+      expect(cfg.badge.length).toBeGreaterThan(5)
+    }
   })
 })
 

@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#7a3fe0">
 <meta name="robots" content="noindex">
 <title>Studuel</title>
-<link rel="preload" as="image" href="/images/splash.webp">
+<link rel="preload" as="image" href="/images/splash-ecole.webp">
 <!--
   L'ÉCRAN DE LANCEMENT — le point d'entrée de l'app installée (app/manifest.ts,
   `start_url`). Lucas, 24/09/2026 : « quand je clique sur l'app, je tombe tout de
@@ -30,52 +30,65 @@
   .splash-veil, .splash-track, .splash-fill ; components/SplashScreen.tsx).
 -->
 <style>
-  html, body { margin: 0; height: 100%; background: #25184c; overflow: hidden; }
+  /* Les teintes du rideau (globals.css, .splash) en valeurs littérales : ici
+     pas de tokens. --foreground #24304f, --primary #7a3fe0, --background
+     #ede7d6, --secondary #eee7fc, --highlight #f5b722. */
+  :root {
+    --splash-encre: color-mix(in oklch, #24304f, #7a3fe0 30%);
+    --splash-pierre: color-mix(in oklch, #ede7d6, white 45%);
+    --splash-lavande: color-mix(in oklch, #eee7fc, #7a3fe0 18%);
+  }
+  html, body { margin: 0; height: 100%; background: #e4dcef; overflow: hidden; }
   .splash {
     position: fixed;
     inset: 0;
-    background-color: color-mix(in oklch, #7a3fe0, black 62%);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    background-color: var(--splash-lavande);
   }
   .splash-art {
     position: absolute;
     inset: 0;
-    background: url('/images/splash.webp') center bottom / auto 108% no-repeat;
-  }
-  @media (min-width: 768px) {
-    .splash-art { background-size: cover; }
+    background: url('/images/splash-ecole.webp') 22% 100% / cover no-repeat;
   }
   .splash-veil {
     position: absolute;
     inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(28, 12, 61, 0.55) 0%,
-      rgba(28, 12, 61, 0) 26%,
-      rgba(28, 12, 61, 0) 62%,
-      rgba(28, 12, 61, 0.72) 100%
-    );
+    background: linear-gradient(180deg, color-mix(in oklch, var(--splash-encre), transparent 55%) 0%, transparent 24%);
   }
-  /* La bande basse du rideau : 28rem de large, 1,5rem de marge, et la barre à
-     2rem + le compteur (0,5rem + 1,75rem) au-dessus du bas de l'écran. */
+  /* La plaque de pierre : mêmes cotes que .splash-bas / .splash-socle de
+     l'app, l'astuce en moins (sa place de deux lignes est gardée). */
   .splash-bas {
-    position: absolute;
-    left: 50%;
-    bottom: calc(4.25rem + env(safe-area-inset-bottom));
+    position: relative;
+    z-index: 10;
     width: 100%;
     max-width: 28rem;
+    margin: 0 auto;
     box-sizing: border-box;
-    padding: 0 1.5rem;
-    transform: translateX(-50%);
+    padding: 0 1.25rem calc(1.25rem + env(safe-area-inset-bottom));
   }
+  .splash-socle {
+    padding: 0.7rem 0.85rem 0.85rem;
+    border-radius: 1.25rem;
+    border: 3px solid var(--splash-encre);
+    background: linear-gradient(180deg, color-mix(in oklch, var(--splash-pierre), white 55%) 0%, var(--splash-pierre) 55%, color-mix(in oklch, var(--splash-pierre), var(--splash-encre) 8%) 100%);
+    box-shadow:
+      inset 0 0 0 3px color-mix(in oklch, var(--splash-lavande), white 20%),
+      inset 0 5px 0 rgba(255, 255, 255, 0.7),
+      0 5px 0 var(--splash-encre),
+      0 12px 22px color-mix(in oklch, var(--splash-encre), transparent 55%);
+  }
+  .splash-astuce { height: 33.8px; margin: 0 0 0.6rem; }
   .splash-track {
     position: relative;
-    height: 18px;
-    border-radius: 999px;
-    border: 2px solid rgba(255, 255, 255, 0.55);
-    background: rgba(20, 8, 46, 0.72);
-    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55), 0 2px 0 rgba(0, 0, 0, 0.35);
-    overflow: hidden;
+    height: 22px;
     box-sizing: border-box;
+    border-radius: 999px;
+    border: 2.5px solid var(--splash-encre);
+    background: color-mix(in oklch, var(--splash-pierre), var(--splash-encre) 16%);
+    box-shadow: inset 0 3px 4px color-mix(in oklch, var(--splash-encre), transparent 50%);
+    overflow: hidden;
   }
   .splash-fill {
     position: relative;
@@ -83,20 +96,15 @@
     height: 100%;
     width: 0;
     border-radius: 999px;
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklch, #f5b722, white 34%) 0%,
-      #f5b722 52%,
-      color-mix(in oklch, #f5b722, #c2410c 45%) 100%
-    );
-    box-shadow: 0 0 14px color-mix(in oklch, #f5b722, transparent 40%);
+    box-shadow: inset -2.5px 0 0 var(--splash-encre);
+    background: linear-gradient(180deg, color-mix(in oklch, #f5b722, white 45%) 0%, color-mix(in oklch, #f5b722, white 10%) 38%, #f5b722 60%, color-mix(in oklch, #f5b722, #b45309 40%) 100%);
     animation: splash-prefill 900ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
   }
   .splash-fill::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.45) 50%, transparent 70%);
+    background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
     animation: splash-sheen 1400ms linear infinite;
   }
   @keyframes splash-prefill { from { width: 0; } to { width: 92%; } }
@@ -108,7 +116,10 @@
   <div class="splash-art" aria-hidden="true"></div>
   <div class="splash-veil" aria-hidden="true"></div>
   <div class="splash-bas" aria-hidden="true">
-    <div class="splash-track"><div class="splash-fill"></div></div>
+    <div class="splash-socle">
+      <div class="splash-astuce"></div>
+      <div class="splash-track"><div class="splash-fill"></div></div>
+    </div>
   </div>
 </div>
 <script>

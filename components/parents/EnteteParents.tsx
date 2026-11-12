@@ -2,16 +2,15 @@ import Link from 'next/link'
 import { LogOut, MessageCircle, Settings } from 'lucide-react'
 import { createClient } from '@/lib/supabase/server'
 import { signOut } from '@/app/login/actions'
-import { GRID_PATTERN } from '@/lib/subject-style'
 
 /**
  * L'en-tête de l'espace parents — SON chrome, puisque celui de l'élève n'y
  * est plus (cf. `estEspaceParents` dans lib/quiz-chrome).
  *
- * Il tient en une ligne : le logo-mot, le compte, la déconnexion. Puis le
- * héros violet : le prénom du parent, et le résumé de la semaine en une
- * phrase (« 2 enfants suivis · dernière activité hier ») — la réponse la plus
- * courte possible à « tout va bien ? », avant même de faire défiler.
+ * SOBRE DEPUIS LE 10/11/2026 (Lucas : « on veut du simple, un bel
+ * emballage ») : plus de bandeau violet quadrillé ni de Baloo — une barre
+ * blanche (le mot « studuel », « Espace parents », le compte), puis le
+ * bonjour et la phrase de résumé sur le fond de l'app.
  */
 export default function EnteteParents({
   prenom,
@@ -22,36 +21,33 @@ export default function EnteteParents({
   sousTitre: string
 }) {
   return (
-    <header className="bg-primary text-primary-foreground relative overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-[0.08]"
-        style={GRID_PATTERN}
-        aria-hidden="true"
-      />
-      <div className="relative mx-auto w-full max-w-2xl px-4 pt-[calc(0.75rem+env(safe-area-inset-top))] md:px-8">
+    <header>
+      <div className="bg-card border-border border-b">
         <nav
           aria-label="Compte parent"
-          className="flex items-center justify-between gap-3"
+          className="mx-auto flex w-full max-w-2xl items-center justify-between gap-3 px-4 pt-[env(safe-area-inset-top)] md:px-8"
         >
-          <span className="font-heading text-lg font-extrabold tracking-tight">
-            studuel
-            <span className="ml-1.5 rounded-full bg-white/15 px-2 py-0.5 text-[11px] font-bold tracking-wide uppercase">
-              parents
+          <span className="flex min-h-14 items-center gap-2">
+            <span className="text-lg font-black tracking-tight">studuel</span>
+            <span className="text-muted-foreground border-border border-l pl-2 text-xs font-bold">
+              Espace parents
             </span>
           </span>
-          <span className="flex items-center gap-1">
+          <span className="flex items-center">
             <LienMessages />
             <Link
               href="/compte"
-              className="flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-primary-foreground/90 hover:bg-white/10"
+              aria-label="Mon compte"
+              className="text-muted-foreground hover:text-foreground flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold"
             >
               <Settings className="size-4" aria-hidden="true" />
-              Mon compte
+              <span className="sr-only sm:not-sr-only">Mon compte</span>
             </Link>
             <form action={signOut}>
               <button
                 type="submit"
-                className="flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-primary-foreground/90 hover:bg-white/10"
+                aria-label="Se déconnecter"
+                className="text-muted-foreground hover:text-foreground flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold"
               >
                 <LogOut className="size-4" aria-hidden="true" />
                 <span className="sr-only sm:not-sr-only">Se déconnecter</span>
@@ -59,13 +55,13 @@ export default function EnteteParents({
             </form>
           </span>
         </nav>
+      </div>
 
-        <div className="pt-6 pb-8 md:pt-8 md:pb-10">
-          <h1 className="font-heading text-3xl font-extrabold text-balance">
-            {prenom ? `Bonjour ${prenom}` : 'Suivi de vos enfants'}
-          </h1>
-          <p className="mt-2 max-w-prose text-sm opacity-90">{sousTitre}</p>
-        </div>
+      <div className="mx-auto w-full max-w-2xl px-4 pt-6 md:px-8">
+        <h1 className="text-[1.65rem] leading-tight font-black tracking-tight text-balance">
+          {prenom ? `Bonjour ${prenom}` : 'Suivi de vos enfants'}
+        </h1>
+        <p className="text-muted-foreground mt-1 max-w-prose text-sm font-semibold">{sousTitre}</p>
       </div>
     </header>
   )
@@ -85,12 +81,12 @@ async function LienMessages() {
   return (
     <Link
       href="/messages"
-      className="relative flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm font-semibold text-primary-foreground/90 hover:bg-white/10"
+      className="text-muted-foreground hover:text-foreground relative flex min-h-11 items-center gap-1.5 rounded-full px-2.5 text-sm font-semibold"
     >
       <MessageCircle className="size-4" aria-hidden="true" />
       <span className="sr-only sm:not-sr-only">Messages</span>
       {n > 0 ? (
-        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-white px-1 text-[11px] font-extrabold text-primary tabular-nums">{n}</span>
+        <span className="grid h-5 min-w-5 place-items-center rounded-full bg-primary text-primary-foreground px-1 text-[11px] font-extrabold tabular-nums">{n}</span>
       ) : null}
     </Link>
   )

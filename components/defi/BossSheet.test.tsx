@@ -266,6 +266,35 @@ describe('BossSheet — les tanières', () => {
     expect(screen.getByText('Aucun gardien en vue')).toBeTruthy()
     expect(screen.getByRole('link', { name: 'Aller réviser' }).getAttribute('href')).toBe('/reviser')
   })
+
+  it('affiche les 7 jours de la semaine (Lundi à Dimanche) avec le jour actuel actif par défaut et filtre au clic', () => {
+    render(<BossSheet cards={[atlas(), plasma(), nox(), grammatork()]} />)
+    const nav = screen.getByRole('navigation', { name: /Jours de chasse de la semaine/i })
+    const boutonsJours = within(nav).getAllByRole('button')
+    expect(boutonsJours).toHaveLength(7)
+
+    // Un seul bouton est pressé par défaut (celui d'aujourd'hui).
+    const actifs = boutonsJours.filter((b) => b.getAttribute('aria-pressed') === 'true')
+    expect(actifs).toHaveLength(1)
+    expect(actifs[0].getAttribute('aria-label')).toContain('aujourd’hui')
+
+    // En cliquant sur Mardi (index 1 : Grammatork + Dr Plasma), seuls ces gardiens sont affichés.
+    const boutonMardi = within(nav).getByRole('button', { name: /^Mardi/ })
+    fireEvent.click(boutonMardi)
+    expect(boutonMardi.getAttribute('aria-pressed')).toBe('true')
+    const nomsMardi = screen
+      .getAllByRole('article')
+      .map((a) => within(a).getByRole('heading', { level: 3 }).textContent)
+    expect(nomsMardi).toEqual(['Grammatork', 'Dr Plasma'])
+
+    // En cliquant sur Mercredi (index 2 : Atlas), seul Atlas est affiché.
+    const boutonMercredi = within(nav).getByRole('button', { name: /^Mercredi/ })
+    fireEvent.click(boutonMercredi)
+    const nomsMercredi = screen
+      .getAllByRole('article')
+      .map((a) => within(a).getByRole('heading', { level: 3 }).textContent)
+    expect(nomsMercredi).toEqual(['Atlas'])
+  })
 })
 
 describe('L’affiche dans la porte Boss du dossier de matière (01/11/2026)', () => {

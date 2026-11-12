@@ -29,6 +29,12 @@ import { buildClasseInstrumentPool } from '@/lib/jeux/classe-instrument'
 import { buildQuiAComposePool } from '@/lib/jeux/qui-a-compose'
 import { buildMuseePool } from '@/lib/jeux/le-musee'
 import { buildQuelTribunalPool } from '@/lib/jeux/quel-tribunal'
+import { buildReglesFrancaisPool } from '@/lib/jeux/regles-francais'
+import { buildQualificationPenalePool } from '@/lib/jeux/qualification-penale'
+import { buildChocEconomiquePool } from '@/lib/jeux/choc-economique'
+import { buildQuiATheorisePool } from '@/lib/jeux/qui-a-theorise'
+import { buildDiagnosticExpressPool } from '@/lib/jeux/diagnostic-express'
+import { buildFiliereEffortPool } from '@/lib/jeux/filiere-effort'
 
 // Chaque id marqué `implemented: true` au catalogue doit figurer dans EXACTEMENT
 // un des quatre registres de ce fichier : QCM (ici), ordre, compte, zones. La
@@ -63,6 +69,13 @@ export const POOL_BUILDERS: Record<
   'le-musee': (seed, count, tier) => buildMuseePool(seed, count, tier),
   // Le supérieur (03/11/2026) : la L1 droit.
   'quel-tribunal': (seed, count, tier) => buildQuelTribunalPool(seed, count, tier),
+  // Règles de français (Projet Voltaire) + 5 modes du supérieur (L1 → M2).
+  'regles-francais': (seed, count, tier) => buildReglesFrancaisPool(seed, count, tier),
+  'qualification-penale': (seed, count, tier) => buildQualificationPenalePool(seed, count, tier),
+  'choc-economique': (seed, count, tier) => buildChocEconomiquePool(seed, count, tier),
+  'qui-a-theorise': (seed, count, tier) => buildQuiATheorisePool(seed, count, tier),
+  'diagnostic-express': (seed, count, tier) => buildDiagnosticExpressPool(seed, count, tier),
+  'filiere-effort': (seed, count, tier) => buildFiliereEffortPool(seed, count, tier),
 }
 
 /** Le pool d'un jeu par id, ou null si aucune banque n'est enregistrée. */

@@ -28,25 +28,6 @@ export default function ObjectifQuotidien({
 
   return (
     <>
-      <div className={styles.scene}>
-        <div className={styles.heros} aria-hidden="true">
-          <span className={styles.lueur} />
-          {/* La clé rejoue l'apparition à chaque changement de rythme. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            key={vedette.minutes}
-            src={vedette.flamme}
-            alt=""
-            width={437}
-            height={512}
-            className={styles.flamme}
-          />
-        </div>
-        <p key={vedette.minutes} className={styles.bulle} aria-live="polite">
-          {vedette.pitch}
-        </p>
-      </div>
-
       <div className={styles.liste}>
         <OptionGroup label="Ton objectif quotidien" className="contents">
           {DAILY_GOALS.map((g) => (

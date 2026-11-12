@@ -3,7 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-import { ArrowLeft, Mail, NotebookPen, Settings, Users } from 'lucide-react'
+import { ArrowLeft, Mail, NotebookPen, Settings, Sparkles, Users } from 'lucide-react'
 import AvatarRang from '@/components/AvatarRang'
 import FlammeAnimee from '@/components/FlammeAnimee'
 import RankBadge from '@/components/defi/RankBadge'
@@ -78,8 +78,8 @@ import s from './PageJoueur.module.css'
 // l'onglet Défi ») : la chambre d'un héros de `HEROS_AU_JOUR` (lib/joueur) est
 // repeinte au trait et aux pastels de la fenêtre vivante, en plein jour. Sur
 // elle, PAS DE VOILE SOMBRE (la scène est claire, les boutons ronds et la
-// feuille s'y lisent seuls) et les libellés des deux portes passent sur une
-// plaque blanche au liseré lavande (FicheBureau, `.porteLibelleJour`).
+// feuille s'y lisent seuls). Les deux portes de la feuille n'ont plus de
+// libellé écrit (05/11/2026) : seulement leur sceau.
 //
 // Les données viennent du serveur (app/joueur/page.tsx, une seule vague) ; ce
 // composant ne fait que dessiner. Le bandeau est masqué ici
@@ -171,14 +171,20 @@ export default function PageJoueur({ data }: { data: JoueurData }) {
       {auJour ? null : <span aria-hidden="true" className={s.voile} />}
 
       <div className={s.colonne}>
-        {/* --- Retour · Paramètres ------------------------------------------ */}
+        {/* --- Retour · Changer de perso · Paramètres ----------------------- */}
         <div className={s.barreHaut}>
           <button type="button" onClick={retour} aria-label="Retour" className={s.rond}>
             <ArrowLeft className="size-5" strokeWidth={2.6} aria-hidden="true" />
           </button>
-          <Link href="/compte" aria-label="Paramètres" title="Paramètres" onClick={() => sfx.tap()} className={s.rond}>
-            <Settings className="size-5" strokeWidth={2.4} aria-hidden="true" />
-          </Link>
+          <div className={s.barreDroite}>
+            <Link href="/moi/avatar" onClick={() => sfx.tap()} className={s.pilulePerso}>
+              <Sparkles className="size-4 text-highlight" strokeWidth={2.5} aria-hidden="true" />
+              <span>Changer de perso</span>
+            </Link>
+            <Link href="/compte" aria-label="Paramètres" title="Paramètres" onClick={() => sfx.tap()} className={s.rond}>
+              <Settings className="size-5" strokeWidth={2.4} aria-hidden="true" />
+            </Link>
+          </div>
         </div>
 
         {/* --- Assis dans la scène peinte : la feuille punaisée sur la façade du

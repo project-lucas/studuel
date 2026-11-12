@@ -2,8 +2,9 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
-import { PartyPopper, Share2 } from 'lucide-react'
+import { PartyPopper, Share2, Sparkles } from 'lucide-react'
 import { Button } from '@/components/ui/button'
+import RubanOr from '@/components/recompenses/RubanOr'
 import { sfx } from '@/lib/sounds'
 import { shareStory } from '@/components/story-share'
 import type { Palier } from '@/lib/palier'
@@ -17,12 +18,8 @@ const storageKey = (id: string) => `studuel-palier-fete:${id}`
 
 /**
  * Bulle de célébration plein écran au passage d'un palier (nouvelle arène,
- * promotion de ligue — demain, échelle géographique). Confettis, gros emoji,
- * nom du palier, et bouton « Partager » (Web Share API avec visuel façon
- * story ; repli : partage texte, puis copie dans le presse-papiers).
- * S'affiche UNE seule fois par palier (mémoire locale) — sauf `once=false`,
- * pour les paliers re-franchissables dont l'appelant gère déjà le re-tir
- * (ex. un passage de palier).
+ * promotion de ligue — demain, échelle géographique). Confettis, ruban d'or,
+ * blason/médaillon lumineux, nom du palier, et bouton « Partager ».
  */
 export default function PalierCelebration({
   palier,
@@ -38,14 +35,11 @@ export default function PalierCelebration({
     'idle' | 'sharing' | 'copied' | 'failed'
   >('idle')
   const dismissRef = useRef<HTMLButtonElement>(null)
-  // Déclaré AVANT l'effet qui focalise le bouton de sortie, pour mémoriser
-  // l'élément qui avait le focus avant la fête — et le lui rendre.
   const panel = useRef<HTMLDivElement>(null)
   useDialogFocus(panel, visible)
 
   useEffect(() => {
     if (once && window.localStorage.getItem(storageKey(palier.id))) return
-    // Petit délai : l'écran s'installe, puis la fête éclate.
     const timer = setTimeout(() => {
       setVisible(true)
       sfx.levelUp()
@@ -53,7 +47,6 @@ export default function PalierCelebration({
     return () => clearTimeout(timer)
   }, [palier.id, once])
 
-  // Focus sur le bouton de fermeture à l'ouverture (clavier/lecteur d'écran).
   useEffect(() => {
     if (visible) dismissRef.current?.focus()
   }, [visible])
@@ -84,47 +77,67 @@ export default function PalierCelebration({
       role="dialog"
       aria-modal="true"
       aria-label={`${palier.title} ${palier.name}`}
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-6"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-5 backdrop-blur-sm"
       onClick={dismiss}
     >
       <ConfettiRain />
       <div
         ref={panel}
-        className="pop-in relative w-full max-w-sm rounded-3xl bg-card p-6 text-center shadow-xl ring-1 ring-foreground/10 outline-none"
+        className="pop-in relative w-full max-w-sm rounded-3xl border-2 border-highlight/60 bg-gradient-to-b from-[#2b1459] via-[#1c0b3d] to-[#120629] px-6 pt-9 pb-6 text-center text-white shadow-[0_24px_48px_rgba(0,0,0,0.65)] outline-none"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="absolute -top-5 left-1/2 -translate-x-1/2 whitespace-nowrap">
+          <RubanOr ondule taille="moyen">
+            {palier.title}
+          </RubanOr>
+        </div>
+
         <DialogCloseButton onClose={dismiss} />
-        <span className="float-slow block text-7xl" aria-hidden="true">
-          {palier.emoji}
-        </span>
-        <p className="font-heading mt-3 text-2xl font-extrabold tracking-tight uppercase italic">
-          {palier.title}
+
+        <div className="relative mx-auto mt-2 grid size-28 place-items-center">
+          <span
+            aria-hidden="true"
+            className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(245,183,34,0.55)_0%,transparent_68%)]"
+          />
+          <span
+            className="float-slow relative grid size-24 place-items-center rounded-full border-2 border-highlight/70 bg-white/10 text-6xl shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_10px_20px_rgba(0,0,0,0.35)]"
+            aria-hidden="true"
+          >
+            {palier.emoji}
+          </span>
+        </div>
+
+        <p className="mt-3 inline-flex items-center gap-1.5 rounded-full border border-highlight/40 bg-white/10 px-3 py-0.5 text-[11px] font-extrabold tracking-widest text-highlight uppercase">
+          <Sparkles className="size-3" aria-hidden="true" />
+          Palier débloqué
         </p>
-        <p className="font-heading mt-1 text-lg font-extrabold text-primary">
+
+        <p className="font-heading mt-2 text-2xl font-extrabold text-highlight drop-shadow-[0_2px_6px_rgba(0,0,0,0.4)]">
           {palier.name}
         </p>
-        <p className="mt-2 text-sm text-muted-foreground">{palier.subtitle}</p>
+        <p className="mt-1.5 text-sm font-semibold text-white/80">{palier.subtitle}</p>
 
-        <div className="mt-5 flex flex-col gap-2">
+        <div className="mt-5 flex flex-col gap-2.5">
+          <Button
+            ref={dismissRef}
+            onClick={dismiss}
+            size="lg"
+            className="olympe-gold olympe-press w-full rounded-full border-0 text-base font-extrabold"
+          >
+            <PartyPopper className="size-4" aria-hidden="true" /> Continuer
+          </Button>
           <Button
             onClick={share}
             disabled={shareState === 'sharing'}
-            className="w-full rounded-full bg-highlight text-foreground hover:bg-highlight/90"
+            variant="secondary"
+            className="w-full rounded-full border border-white/20 bg-white/12 font-bold text-white hover:bg-white/20"
           >
             <Share2 className="size-4" aria-hidden="true" />
             {shareState === 'sharing' ? 'Partage…' : 'Partager en story'}
           </Button>
-          <Button
-            ref={dismissRef}
-            onClick={dismiss}
-            variant="secondary"
-            className="w-full rounded-full"
-          >
-            <PartyPopper className="size-4" aria-hidden="true" /> Continuer
-          </Button>
         </div>
         {shareState === 'copied' ? (
-          <p role="status" className="mt-2 text-xs font-medium text-muted-foreground">
+          <p role="status" className="mt-2 text-xs font-medium text-white/75">
             Message copié — colle-le où tu veux !
           </p>
         ) : null}

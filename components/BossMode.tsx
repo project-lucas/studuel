@@ -9,6 +9,8 @@ import { Heart, Zap, RotateCcw, Star, Swords } from 'lucide-react'
 import XpIcon from '@/components/ui/XpIcon'
 import { BAREME_XP } from '@/lib/economie'
 import BossPortrait from '@/components/defi/BossPortrait'
+import BossEnPied, { aUnePresenceEnPied } from '@/components/defi/BossEnPied'
+import { tableauDuBoss } from '@/lib/combat/boss-scene'
 import { Button } from '@/components/ui/button'
 import AnswerBoard from '@/components/jeux/AnswerBoard'
 import { cn } from '@/lib/utils'
@@ -43,6 +45,7 @@ import {
   RANK_LABELS,
   MAX_BOSS_RANK,
   portraitBoss,
+  accorde,
   type Boss,
   type BossRank,
 } from '@/lib/bosses'
@@ -185,6 +188,13 @@ export default function BossMode({
   // porte la question et les réponses.
   const onDark = variant === 'traque'
   const inkSoft = onDark ? 'text-white/75' : 'text-muted-foreground'
+  // Le gardien EN PIED dans son repaire, avant et après le combat (12/11/2026) :
+  // la Traque seulement, et seulement s'il a ses poses de combat.
+  const enPied = onDark && aUnePresenceEnPied(character.id)
+  // Un TABLEAU peint couvre l'écran : on n'y pose que l'essentiel — la plaque
+  // en bas, des pastilles icône + valeur, le bouton (12/11/2026, Lucas :
+  // « beaucoup de texte par-dessus l'illustration »).
+  const surTableau = enPied && tableauDuBoss(character.id, 'garde') !== null
   const panel = onDark
     ? 'rounded-3xl border border-white/10 bg-card p-4 shadow-[0_20px_45px_rgba(18,8,45,0.55)]'
     : ''
@@ -369,9 +379,10 @@ export default function BossMode({
   )
 
   // La musique : le combat dès la tanière, la victoire ou le silence à la
-  // fin (lib/musique). Avant le premier retour anticipé : c'est un hook.
-  const piste = phase === 'done' ? (outcome === 'won' ? 'victoire' : null) : 'combat'
-  useMusique(piste, piste === 'combat')
+  // fin (lib/musique) ; depuis le 12/11/2026, la piste « boss », plus épique
+  // que celle du duel. Avant le premier retour anticipé : c'est un hook.
+  const piste = phase === 'done' ? (outcome === 'won' ? 'victoire' : null) : 'boss'
+  useMusique(piste, piste === 'boss')
 
   // ------------------------------------------------------------------- intro
   if (phase === 'intro') {
@@ -391,30 +402,49 @@ export default function BossMode({
         {/* LE BOSS, GRAND, EN PIED (04/10/2026, Lucas : « le boss en plus gros,
             moins de texte, plus clair dans le déroulé ») : son portrait, et
             son nom posé dans le fondu du bas. */}
-        <div className="relative w-full max-w-sm">
-          <BossPortrait
+        {enPied ? (
+          // LE GARDIEN DANS SON REPAIRE (12/11/2026, Lucas : « la page doit
+          // être plus belle avant et après le combat ») : en garde, sa
+          // réplique dans une bulle, son nom sur une plaque blanche.
+          <BossEnPied
             boss={character}
-            priority
-            className="aspect-[4/5] w-full rounded-carte shadow-carte"
-            fondu="from-black/80"
-            sizes="24rem"
+            moment="garde"
+            titre={
+              <span className="flex items-center justify-center gap-2">
+                {character.name} {rankStars}
+              </span>
+            }
+            sousTitre={surTableau ? RANK_LABELS[rank] : `${character.epithet} · ${RANK_LABELS[rank]}`}
+            replique={character.intro}
           />
-          <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 px-4 pb-4 text-white">
-            <div className="flex items-center gap-2">
-              <h1 className="font-heading text-3xl font-extrabold drop-shadow">{character.name}</h1>
-              {rankStars}
+        ) : (
+          <>
+            <div className="relative w-full max-w-sm">
+              <BossPortrait
+                boss={character}
+                priority
+                className="aspect-[4/5] w-full rounded-carte shadow-carte"
+                fondu="from-black/80"
+                sizes="24rem"
+              />
+              <div className="absolute inset-x-0 bottom-0 flex flex-col items-center gap-1 px-4 pb-4 text-white">
+                <div className="flex items-center gap-2">
+                  <h1 className="font-heading text-3xl font-extrabold drop-shadow">{character.name}</h1>
+                  {rankStars}
+                </div>
+                <p className="text-xs font-extrabold tracking-wide text-highlight uppercase">
+                  {character.epithet} · {RANK_LABELS[rank]}
+                </p>
+              </div>
             </div>
-            <p className="text-xs font-extrabold tracking-wide text-highlight uppercase">
-              {character.epithet} · {RANK_LABELS[rank]}
-            </p>
-          </div>
-        </div>
 
-        <p className="font-heading -mt-1 text-lg italic text-balance">« {character.intro} »</p>
+            <p className="font-heading -mt-1 text-lg italic text-balance">« {character.intro} »</p>
+          </>
+        )}
 
         {/* LE DÉROULÉ, en trois cases : ce qu'on lui retire, ce qu'on risque,
             ce qu'on gagne. Il remplace le paragraphe d'explication. */}
-        <ol className="grid w-full max-w-sm grid-cols-3 gap-2">
+        <ol className={cn('grid w-full max-w-sm grid-cols-3', surTableau ? '-mt-2 gap-1.5' : 'gap-2')}>
           {[
             {
               icone: <Swords className="size-6 text-primary" strokeWidth={2.6} aria-hidden="true" />,
@@ -434,14 +464,24 @@ export default function BossMode({
           ].map((c) => (
             <li
               key={c.regle}
+              title={c.regle}
               className={cn(
-                'flex flex-col items-center gap-1 rounded-2xl px-2 py-3',
-                onDark ? 'border border-white/10 bg-white/[0.07]' : 'carte',
+                'flex items-center rounded-2xl',
+                surTableau ? 'justify-center gap-1.5 px-2 py-1.5' : 'flex-col gap-1 px-2 py-3',
+                onDark ? 'border-2 border-white/70 bg-card text-foreground shadow-[0_4px_0_rgba(0,0,0,0.35)]' : 'carte',
               )}
             >
               {c.icone}
-              <span className="font-heading text-lg leading-none font-extrabold">{c.valeur}</span>
-              <span className={cn('text-[0.7rem] leading-tight font-bold text-balance', inkSoft)}>{c.regle}</span>
+              <span className={cn('font-heading leading-none font-extrabold', surTableau ? 'text-base' : 'text-lg')}>
+                {c.valeur}
+              </span>
+              <span
+                className={cn(
+                  surTableau ? 'sr-only' : 'text-[0.7rem] leading-tight font-bold text-balance text-muted-foreground',
+                )}
+              >
+                {c.regle}
+              </span>
             </li>
           ))}
         </ol>
@@ -607,31 +647,45 @@ export default function BossMode({
           onDark && 'text-white',
         )}
       >
-        <div className="animate-in zoom-in-95 relative w-full max-w-sm duration-500">
-          <BossPortrait
+        {enPied ? (
+          // LE VERDICT DANS LE REPAIRE (12/11/2026) : assommé si on l'a eu,
+          // triomphant s'il nous a eus, et sa réplique dans la bulle.
+          <BossEnPied
             boss={character}
-            priority
-            className={cn('aspect-[5/4] w-full rounded-carte shadow-carte', outcome === 'won' && 'grayscale-[0.6]')}
-            fondu="from-black/80"
-            sizes="24rem"
+            moment={outcome === 'won' ? 'vaincu' : 'vainqueur'}
+            ruban={outcome === 'won' ? { texte: 'Victoire', ton: 'or' } : { texte: 'Défaite', ton: 'corail' }}
+            titre={outcome === 'won' ? `${character.name} est ${accorde(character, 'vaincu', 'vaincue')} !` : `${character.name} t’a eu…`}
+            replique={outcome === 'won' ? character.defeat : character.victory}
           />
-          <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white">
-            <h1 className="font-heading text-3xl leading-tight font-extrabold drop-shadow">
-              {outcome === 'won' ? `${character.name} est vaincu !` : `${character.name} t’a eu…`}
-            </h1>
-          </div>
-        </div>
+        ) : (
+          <>
+            <div className="animate-in zoom-in-95 relative w-full max-w-sm duration-500">
+              <BossPortrait
+                boss={character}
+                priority
+                className={cn('aspect-[5/4] w-full rounded-carte shadow-carte', outcome === 'won' && 'grayscale-[0.6]')}
+                fondu="from-black/80"
+                sizes="24rem"
+              />
+              <div className="absolute inset-x-0 bottom-0 px-4 pb-4 text-white">
+                <h1 className="font-heading text-3xl leading-tight font-extrabold drop-shadow">
+                  {outcome === 'won' ? `${character.name} est vaincu !` : `${character.name} t’a eu…`}
+                </h1>
+              </div>
+            </div>
 
-        <p className="font-heading text-lg italic text-balance">
-          « {outcome === 'won' ? character.defeat : character.victory} »
-        </p>
+            <p className="font-heading text-lg italic text-balance">
+              « {outcome === 'won' ? character.defeat : character.victory} »
+            </p>
+          </>
+        )}
 
         {outcome === 'won' ? (
-          <p className={cn('text-sm font-bold', inkSoft)}>
-            {correct} coups portés en {answeredCount} questions.
+          <p className="rounded-full border-2 border-white/70 bg-card px-4 py-1.5 text-sm font-extrabold text-foreground shadow-[0_4px_0_rgba(0,0,0,0.35)]">
+            {correct} coups portés en {answeredCount} questions
           </p>
         ) : (
-          <div className="w-full max-w-sm">
+          <div className="w-full max-w-sm rounded-3xl border-2 border-white/70 bg-card p-3.5 text-foreground shadow-[0_4px_0_rgba(0,0,0,0.35)]">
             <div className="mb-1.5 flex items-baseline justify-between text-sm font-extrabold">
               <span>Il lui restait</span>
               <span className="tabular-nums">
@@ -639,7 +693,7 @@ export default function BossMode({
               </span>
             </div>
             <div
-              className="h-3 w-full overflow-hidden rounded-full bg-white/15"
+              className="h-3 w-full overflow-hidden rounded-full bg-muted"
               role="progressbar"
               aria-label={`Points de vie restants de ${character.name}`}
               aria-valuemin={0}
@@ -651,9 +705,11 @@ export default function BossMode({
                 style={{ width: `${(pvRestants / stats.hp) * 100}%` }}
               />
             </div>
-            <p className={cn('mt-2 text-sm font-bold', inkSoft)}>
-              {canRetry ? 'Il est encore là : reprends-le tout de suite.' : 'Reviens plus fort, il t’attend.'}
-            </p>
+            {surTableau ? null : (
+              <p className="mt-2 text-sm font-bold text-muted-foreground">
+                {canRetry ? 'Il est encore là : reprends-le tout de suite.' : 'Reviens plus fort, il t’attend.'}
+              </p>
+            )}
           </div>
         )}
 

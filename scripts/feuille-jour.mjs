@@ -1,4 +1,7 @@
 /**
+ * ⚠️ REMPLACÉ le 05/11/2026 au soir par la feuille repeinte dans le trait de la
+ * chambre (feuille-bureau-jour-v2.webp, voir FEUILLE_BUREAU_JOUR dans lib/joueur.ts).
+ *
  * LA FEUILLE PUNAISÉE, AU JOUR (05/11/2026). La feuille de la page du joueur
  * (public/images/joueur/feuille-bureau.webp) porte, cuite dans l'image, une
  * grande ombre prune à 54 % qui déborde jusqu'aux bords : invisible sur la

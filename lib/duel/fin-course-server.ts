@@ -29,6 +29,7 @@ import { lireLigue } from '@/lib/ligue-server'
 import { rivalFinal, rivalScoreAtEnd, timelineFromSteps } from '@/lib/duel/rival'
 import { sanitizeSteps, type ReplayStep } from '@/lib/duel/replay'
 import { fetchReplaySteps, saveReplay } from '@/lib/duel/opponent-server'
+import { etourdir, supersValides } from '@/lib/duel/super'
 
 // -----------------------------------------------------------------------------
 // FIN D'UNE COURSE — le seul endroit où le duel classé retombe : trophées de la
@@ -97,7 +98,13 @@ export async function enregistrerFinCourse(input: DuelCourseInput): Promise<Duel
   if (!subjectSlug || !seed) return vide('non_verifie')
 
   // ---------------------------------------------------- le rival, rejoué ici
-  const timeline = await rebuildRival(supabase, input.opponent, seed)
+  // LE SUPER (12/11/2026) : chaque super que mes pas ont VRAIMENT chargé
+  // étourdit le rival — ses frappes suivantes sont repoussées, exactement
+  // comme à l'écran (lib/duel/super). Un super sans charge est écarté.
+  const steps = sanitizeSteps(input.steps)
+  const supers = supersValides(steps, input.supers)
+  const rebati = await rebuildRival(supabase, input.opponent, seed)
+  const timeline = rebati ? etourdir(rebati, supers) : null
   const rivalEnd = timeline ? rivalFinal(timeline) : null
   // Sans rival vérifiable, la course compte pour l'activité (série, quêtes)
   // mais n'accorde PAS de trophées : on ne paye pas une victoire qu'on ne peut
@@ -114,7 +121,6 @@ export async function enregistrerFinCourse(input: DuelCourseInput): Promise<Duel
       ? { score: rivalScoreAtEnd(timeline, stats.goalAtMs), goalAtMs: rivalEnd.goalAtMs }
       : null
 
-  const steps = sanitizeSteps(input.steps)
   const answers = Array.isArray(input.answers) ? input.answers.slice(0, MAX_ANSWERS) : []
   const base = { stats, outcome, rival, statut: (verifie ? 'verifie' : 'non_verifie') as DuelCourseStatut }
 

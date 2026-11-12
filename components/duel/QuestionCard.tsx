@@ -114,9 +114,9 @@ export default function QuestionCard({
 
 /** La disposition des réponses, déduite de la question. */
 export function layoutFor(question: ModeQuestion, trou = false): GameLayout {
-  if (trou) return question.options.every((o) => o.length <= 14) ? 'grille' : 'liste'
+  void trou
   if (question.kind === 'true_false' || question.options.length === 2) return 'duo'
-  if (question.options.length === 4 && question.options.every((o) => o.length <= 16)) {
+  if (question.options.length === 4) {
     return 'grille'
   }
   return 'liste'

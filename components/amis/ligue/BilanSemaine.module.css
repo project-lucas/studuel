@@ -1,9 +1,10 @@
-/* L'ÉCRAN DE FIN DE SEMAINE DE LA LIGUE — la fête (ou le recul) en trois temps :
-   0,3 s  le blason de la semaine passée entre ;
-   1,1 s  L'ÉVÉNEMENT : les rayons s'ouvrent, une onde part, le blason change
-          (nouveau rang) ou se gonfle (nouvelle division), le nom de la
-          division bascule, un point de division s'allume ;
-   1,6 s  le titre, la phrase, puis les gains un par un et « Continuer ».
+/* L'ÉCRAN DE FIN DE SEMAINE DE LA LIGUE — cérémonie royale en trois temps :
+   0,2 s  le blason de la semaine passée entre sur son socle ;
+   1,1 s  L'ÉVÉNEMENT : les rayons s'ouvrent, deux ondes partent, les étincelles
+          fusent en couronne, le blason de division évolue (IV → III → II → I
+          ou nouveau rang), le nom bascule, la gemme de division s'allume ;
+   1,5 s  la carte royale du verdict s'ouvre avec le ruban d'or, le rang, l'XP,
+          les gains de la semaine et le bouton « Continuer ».
 
    Règle de l'app : on n'anime QUE `transform` et `opacity`, avec des valeurs
    littérales dans les images-clés. L'état FINAL est l'état de base de chaque
@@ -19,42 +20,78 @@
   align-items: center;
   justify-content: center;
   overflow-y: auto;
+  overflow-x: hidden;
   overscroll-behavior: contain;
-  padding: max(1.25rem, env(safe-area-inset-top)) 1.25rem max(1.25rem, env(safe-area-inset-bottom));
+  padding: max(1rem, env(safe-area-inset-top)) 1rem max(1rem, env(safe-area-inset-bottom));
   color: var(--ink-on-dark);
   background:
-    radial-gradient(90% 55% at 50% 32%, color-mix(in oklch, var(--primary) 70%, transparent), transparent 72%),
-    var(--carte-sombre-fond);
+    radial-gradient(95% 55% at 50% 24%, color-mix(in oklch, var(--highlight) 24%, transparent), transparent 68%),
+    radial-gradient(90% 60% at 50% 34%, color-mix(in oklch, var(--primary) 78%, transparent), transparent 76%),
+    linear-gradient(180deg, #1b0c3a 0%, #120728 55%, #0c041c 100%);
   animation: voileEntre 320ms ease-out both;
 }
 .voile[data-etat='ferme'] {
   animation: voileSort 240ms ease-in both;
 }
 
+.projecteur {
+  position: fixed;
+  left: 50%;
+  top: 24%;
+  width: 130vmax;
+  height: 130vmax;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 0;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in oklch, var(--highlight) 14%, transparent) 0deg 8deg,
+    transparent 8deg 24deg
+  );
+  mask-image: radial-gradient(circle, black 0%, transparent 44%);
+  transform: translate(-50%, -50%) rotate(0deg);
+  animation:
+    apparait 600ms 200ms ease-out both,
+    projecteurTourne 36s linear infinite;
+}
+
 .confettis {
-  position: absolute;
+  position: fixed;
   inset: 0;
+  z-index: 1;
   pointer-events: none;
   animation: apparait 200ms 1100ms both;
 }
 
 .scene {
   position: relative;
+  z-index: 2;
   width: 100%;
-  max-width: 23rem;
+  max-width: 24rem;
+  margin: auto 0;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 0.75rem;
+  gap: 0.65rem;
   text-align: center;
 }
 
 .surtitre {
-  font-size: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.72rem;
   font-weight: 800;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-on-dark-muted);
+  color: color-mix(in oklch, var(--highlight) 88%, white);
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.12), rgb(255 255 255 / 0.05));
+  border: 1px solid color-mix(in oklch, var(--highlight) 40%, transparent);
+  box-shadow:
+    0 4px 14px rgb(0 0 0 / 0.28),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
   animation: monte 420ms 120ms ease-out both;
 }
 
@@ -64,31 +101,39 @@
   position: relative;
   display: grid;
   place-items: center;
-  width: 13rem;
-  height: 13rem;
+  width: 12.25rem;
+  height: 12.25rem;
+  margin-top: -0.15rem;
 }
 
 .halo,
 .rayonsCadre,
 .onde,
-.blason {
+.socleBlason,
+.blason,
+.bras {
   grid-area: 1 / 1;
 }
 
 .halo {
-  width: 100%;
-  height: 100%;
+  width: 105%;
+  height: 105%;
   border-radius: 50%;
-  background: radial-gradient(circle, color-mix(in oklch, var(--highlight) 55%, transparent), transparent 66%);
-  opacity: 0.75;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, var(--highlight) 68%, white) 0%,
+    color-mix(in oklch, var(--highlight) 42%, transparent) 38%,
+    transparent 68%
+  );
+  opacity: 0.85;
   animation:
-    haloEntre 600ms 1100ms ease-out both,
+    haloEntre 600ms 1050ms ease-out both,
     haloRespire 2.6s 1700ms ease-in-out infinite;
 }
 
 .rayonsCadre {
-  width: 170%;
-  height: 170%;
+  width: 175%;
+  height: 175%;
   animation: rayonsEntre 700ms 1050ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
 .rayons {
@@ -97,16 +142,16 @@
   border-radius: 50%;
   background: repeating-conic-gradient(
     from 0deg,
-    color-mix(in oklch, var(--highlight) 50%, transparent) 0deg 8deg,
+    color-mix(in oklch, var(--highlight) 58%, transparent) 0deg 8deg,
     transparent 8deg 22.5deg
   );
-  mask-image: radial-gradient(circle, black 18%, transparent 66%);
+  mask-image: radial-gradient(circle, black 16%, transparent 66%);
   animation: tourne 20s linear infinite;
 }
 .rang .rayons {
   background: repeating-conic-gradient(
     from 0deg,
-    color-mix(in oklch, var(--highlight) 70%, transparent) 0deg 10deg,
+    color-mix(in oklch, var(--highlight) 78%, white) 0deg 10deg,
     transparent 10deg 20deg
   );
 }
@@ -115,194 +160,438 @@
   width: 72%;
   height: 72%;
   border-radius: 50%;
-  border: 4px solid var(--highlight);
+  border: 3.5px solid color-mix(in oklch, var(--highlight) 85%, white);
   opacity: 0;
   animation: onde 900ms 1100ms ease-out both;
 }
 .onde2 {
-  animation-delay: 1300ms;
+  animation-delay: 1280ms;
+}
+
+/* Couronne d'étincelles d'or autour du blason */
+.bras {
+  width: 0;
+  height: 0;
+  position: relative;
+}
+.etincelle {
+  position: absolute;
+  left: -0.4rem;
+  top: -0.4rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, white 0%, var(--highlight) 55%, transparent 72%);
+  opacity: 0;
+  animation: fuse 820ms 1120ms cubic-bezier(0.1, 0.8, 0.3, 1) both;
+}
+.etincelle[data-loin='1'] {
+  animation-name: fuseLoin;
+  animation-delay: 1180ms;
+}
+
+/* Socle lumineux sous le blason pour l'ancrer sur scène */
+.socleBlason {
+  align-self: end;
+  width: 7.5rem;
+  height: 1.5rem;
+  margin-bottom: 0.35rem;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklch, var(--highlight) 55%, transparent) 0%,
+    color-mix(in oklch, var(--primary) 40%, transparent) 52%,
+    transparent 75%
+  );
+  animation: apparait 500ms 400ms ease-out both;
 }
 
 .blason {
-  width: 9.5rem;
-  height: 9.5rem;
+  position: relative;
+  z-index: 2;
+  width: 9.75rem;
+  height: 9.75rem;
   object-fit: contain;
   user-select: none;
-  filter: drop-shadow(0 10px 18px rgb(0 0 0 / 0.45));
+  filter:
+    drop-shadow(0 12px 22px rgb(0 0 0 / 0.55))
+    drop-shadow(0 0 18px color-mix(in oklch, var(--highlight) 35%, transparent));
 }
 
 /* Un seul blason : il entre, puis réagit selon la semaine. */
 .promu {
   animation:
-    blasonEntre 620ms 300ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    blasonEntre 620ms 280ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
     gonfle 760ms 1100ms ease-out;
 }
 .maintenu {
   animation:
-    blasonEntre 620ms 300ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    blasonEntre 620ms 280ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
     flotte 3.2s 1100ms ease-in-out infinite;
 }
 .relegue {
   animation:
-    blasonEntre 620ms 300ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
+    blasonEntre 620ms 280ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
     tasse 820ms 1100ms ease-in-out;
 }
 
-/* Deux blasons : l'ancien part, le nouveau arrive. */
+/* Deux blasons (une seule animation par élément : aucun conflit de fill-mode). */
 .avant {
   opacity: 0;
-  animation:
-    blasonEntre 620ms 300ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
-    sortHaut 460ms 1050ms ease-in forwards;
+  animation: avantPromu 1250ms 260ms ease-in-out both;
 }
 .avantBas {
-  animation:
-    blasonEntre 620ms 300ms cubic-bezier(0.2, 1.4, 0.4, 1) both,
-    sortBas 520ms 1050ms ease-in forwards;
+  opacity: 0;
+  animation: avantRelegue 1300ms 260ms ease-in-out both;
 }
 .apres {
   animation:
-    arrive 950ms 1250ms cubic-bezier(0.2, 1.5, 0.35, 1) both,
-    flotte 3.2s 2300ms ease-in-out infinite;
+    arrive 920ms 1180ms cubic-bezier(0.2, 1.45, 0.35, 1) both,
+    flotte 3.2s 2200ms ease-in-out infinite;
 }
 .apresDoux {
-  animation:
-    blasonEntre 700ms 1350ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
+  animation: blasonEntre 700ms 1280ms cubic-bezier(0.2, 1.2, 0.4, 1) both;
 }
 
-/* ------------------------------------------------ le nom de la division */
+/* ------------------------------------------------ le bloc de la division */
+
+.blocDivision {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  width: 100%;
+  margin-top: -0.25rem;
+}
 
 .division {
   position: relative;
-  height: 2.4rem;
+  height: 2.55rem;
   width: 100%;
   overflow: hidden;
   font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
-  font-size: 1.625rem;
+  font-size: 1.95rem;
   font-weight: 800;
-  line-height: 2.4rem;
+  line-height: 2.55rem;
+  letter-spacing: -0.01em;
 }
 .nom {
   position: absolute;
   inset: 0;
+  text-shadow: 0 3px 10px rgb(0 0 0 / 0.45);
 }
 .nomAvant {
   opacity: 0;
-  animation: nomSortHaut 440ms 1150ms ease-in both;
+  animation: nomAvantSortHaut 1350ms 240ms ease-in-out both;
 }
 .nomApres {
-  animation: nomEntreBas 520ms 1250ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation: nomEntreBas 520ms 1220ms cubic-bezier(0.2, 1.3, 0.4, 1) both;
 }
 [data-sens='bas'] .nomAvant {
-  animation-name: nomSortBas;
+  animation-name: nomAvantSortBas;
 }
 [data-sens='bas'] .nomApres {
   animation-name: nomEntreHaut;
 }
 .nomOr {
   color: var(--highlight);
+  text-shadow:
+    0 2px 0 color-mix(in oklch, var(--highlight), black 45%),
+    0 6px 18px color-mix(in oklch, var(--highlight) 45%, transparent);
 }
 
-/* --------------------------------------------- les points de division */
+/* --------------------------------------------- les 4 gemmes de division */
 
 .pips {
-  display: flex;
+  display: inline-flex;
+  align-items: center;
   gap: 0.45rem;
-  margin-top: -0.25rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  background: rgb(10 4 26 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 2px 4px rgb(0 0 0 / 0.35);
 }
 .pip {
   position: relative;
-  width: 0.8rem;
-  height: 0.8rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2.05rem;
+  height: 1.45rem;
+  padding: 0 0.35rem;
   border-radius: 999px;
-  background: color-mix(in oklch, var(--ink-on-dark) 22%, transparent);
+  background: color-mix(in oklch, var(--ink-on-dark) 12%, transparent);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  overflow: hidden;
+}
+.pipActif {
+  border-color: color-mix(in oklch, var(--highlight) 75%, white);
+  box-shadow: 0 2px 8px color-mix(in oklch, var(--highlight) 45%, transparent);
+}
+.pipCourant {
+  transform: scale(1.06);
 }
 .lumiere {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: var(--highlight);
-  box-shadow: 0 0 10px color-mix(in oklch, var(--highlight) 80%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--highlight) 82%, white) 0%,
+    var(--highlight) 55%,
+    color-mix(in oklch, var(--highlight), black 18%) 100%
+  );
+  box-shadow: 0 0 12px color-mix(in oklch, var(--highlight) 85%, transparent);
+}
+.pipTexte {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: color-mix(in oklch, var(--ink-on-dark) 52%, transparent);
+}
+.pipActif .pipTexte {
+  color: color-mix(in oklch, var(--primary), black 48%);
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.45);
 }
 .pipNouveau .lumiere {
-  animation: pipAllume 520ms 1250ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation: pipAllume 540ms 1220ms cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 .pipPerdu .lumiere {
   opacity: 0;
   animation: pipEteint 520ms 1150ms ease-in both;
 }
 .pipsNeufs .lumiere {
-  animation: pipAllume 460ms calc(1350ms + var(--i, 0) * 90ms) cubic-bezier(0.2, 1.6, 0.4, 1) both;
+  animation: pipAllume 460ms calc(1320ms + var(--i, 0) * 90ms) cubic-bezier(0.2, 1.6, 0.4, 1) both;
 }
 
+/* Barre de passage Avant → Après (ex. Bronze III ───► Bronze II) */
+.passageDivision {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 18.5rem;
+  padding: 0.28rem 0.4rem;
+  border-radius: 999px;
+  background: rgb(12 5 30 / 0.55);
+  border: 1px solid rgb(255 255 255 / 0.12);
+  font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
+  font-size: 0.8rem;
+  font-weight: 800;
+  animation: monte 420ms 1250ms ease-out both;
+}
+.pastilleAvant {
+  flex-shrink: 0;
+  padding: 0.18rem 0.65rem;
+  border-radius: 999px;
+  color: color-mix(in oklch, var(--ink-on-dark) 75%, transparent);
+  background: rgb(255 255 255 / 0.09);
+}
+.pistePassage {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgb(255 255 255 / 0.12);
+  box-shadow: inset 0 1px 2px rgb(0 0 0 / 0.35);
+}
+.pistePassage > i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  transform-origin: left;
+  background: linear-gradient(
+    90deg,
+    color-mix(in oklch, var(--highlight), black 10%),
+    color-mix(in oklch, var(--highlight), white 30%)
+  );
+  animation: pisteRemplit 680ms 1320ms cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.pistePassageRelegue {
+  background: linear-gradient(90deg, rgb(255 255 255 / 0.35), rgb(255 255 255 / 0.2)) !important;
+}
+.pastilleApres {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex-shrink: 0;
+  padding: 0.18rem 0.7rem;
+  border-radius: 999px;
+  color: white;
+  background: rgb(255 255 255 / 0.16);
+}
+.pastilleApresOr {
+  color: color-mix(in oklch, var(--primary), black 45%);
+  background: linear-gradient(180deg, color-mix(in oklch, var(--highlight), white 32%), var(--highlight));
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--highlight), black 30%);
+}
+
+/* ------------------------------------------- la carte royale du verdict */
+
+.carteVerdict {
+  position: relative;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 1.1rem 1.05rem 1rem;
+  border-radius: 1.4rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.55rem;
+  background: linear-gradient(
+    180deg,
+    rgb(52 28 102 / 0.86) 0%,
+    rgb(30 14 66 / 0.92) 100%
+  );
+  border: 1.5px solid rgb(255 255 255 / 0.16);
+  box-shadow:
+    0 18px 36px -12px rgb(0 0 0 / 0.55),
+    inset 0 1px 0 rgb(255 255 255 / 0.18);
+  animation: monte 480ms 1420ms ease-out both;
+}
+.carteVerdictOr {
+  margin-top: 1.05rem;
+  padding-top: 1.65rem;
+  border: 2px solid color-mix(in oklch, var(--highlight) 58%, transparent);
+  box-shadow:
+    0 20px 40px -12px rgb(0 0 0 / 0.6),
+    0 0 28px -8px color-mix(in oklch, var(--highlight) 32%, transparent),
+    inset 0 1px 0 color-mix(in oklch, var(--highlight) 45%, white);
+}
+
+.rubanVerdict {
+  position: absolute;
+  top: -1.15rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 3;
+  white-space: nowrap;
+}
+
+.titre {
+  font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  line-height: 1.1;
+  text-wrap: balance;
+  color: white;
+  text-shadow: 0 2px 8px rgb(0 0 0 / 0.35);
+}
+.titreOr {
+  background: linear-gradient(180deg, #fffdf5 0%, #ffe58f 55%, #f6b728 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 6px rgb(0 0 0 / 0.4));
+}
+
+.phrase {
+  max-width: 20rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: color-mix(in oklch, var(--ink-on-dark) 84%, transparent);
+  text-wrap: balance;
+}
+
+.statsSemaine {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin-top: 0.1rem;
+}
+
+.statPilule,
 .xp {
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  padding: 0.3rem 0.75rem 0.3rem 0.5rem;
+  padding: 0.32rem 0.78rem 0.32rem 0.58rem;
   border-radius: 999px;
   font-size: 0.8125rem;
   font-weight: 800;
-  background: color-mix(in oklch, var(--ink-on-dark) 10%, transparent);
-  animation: monte 420ms 500ms ease-out both;
+  color: white;
+  background: rgb(14 6 34 / 0.58);
+  border: 1px solid rgb(255 255 255 / 0.15);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.1);
+}
+.statPodium {
+  border-color: color-mix(in oklch, var(--highlight) 52%, transparent);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--highlight) 22%, rgb(14 6 34 / 0.7)),
+    rgb(14 6 34 / 0.75)
+  );
+  color: color-mix(in oklch, var(--highlight) 88%, white);
 }
 
-/* ------------------------------------------------------ le récit, les gains */
-
-.titre {
-  font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
-  font-size: 1.875rem;
-  font-weight: 800;
-  line-height: 1.1;
-  text-wrap: balance;
-  animation: monte 500ms 1600ms ease-out both;
-}
-.phrase {
-  max-width: 20rem;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--ink-on-dark-muted);
-  text-wrap: balance;
-  animation: monte 500ms 1750ms ease-out both;
-}
+/* ------------------------------------------------------ les gains */
 
 .gains {
   display: flex;
   width: 100%;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.45rem;
   margin-top: 0.25rem;
+  padding-top: 0.55rem;
+  border-top: 1px solid rgb(255 255 255 / 0.12);
 }
 .gain {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.75rem;
-  padding: 0.65rem 0.9rem;
-  border-radius: 1rem;
-  background: color-mix(in oklch, var(--ink-on-dark) 9%, transparent);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink-on-dark) 14%, transparent);
-  font-size: 0.875rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.6rem;
+  border-radius: 0.95rem;
+  background: rgb(14 6 34 / 0.52);
+  border: 1px solid rgb(255 255 255 / 0.13);
+  font-size: 0.85rem;
   font-weight: 700;
   text-align: left;
-  animation: gainEntre 460ms calc(2000ms + var(--i, 0) * 150ms) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+  animation: gainEntre 460ms calc(1850ms + var(--i, 0) * 130ms) cubic-bezier(0.2, 1.3, 0.4, 1) both;
+}
+.gainLibelle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+.gainPuce {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  flex-shrink: 0;
+  border-radius: 0.6rem;
+  background: color-mix(in oklch, var(--highlight) 18%, rgb(255 255 255 / 0.08));
+  border: 1px solid color-mix(in oklch, var(--highlight) 38%, transparent);
 }
 .montant {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.28rem;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
   font-family: var(--font-baloo), var(--font-nunito), system-ui, sans-serif;
-  font-size: 1.125rem;
+  font-size: 1.05rem;
   font-weight: 800;
-  color: var(--highlight);
+  color: color-mix(in oklch, var(--highlight) 92%, white);
+  background: color-mix(in oklch, var(--highlight) 16%, rgb(0 0 0 / 0.35));
+  border: 1px solid color-mix(in oklch, var(--highlight) 42%, transparent);
   font-variant-numeric: tabular-nums;
 }
 
 .suite {
   width: 100%;
-  margin-top: 0.5rem;
-  animation: monte 450ms var(--retard-bouton, 2400ms) ease-out both;
+  margin-top: 0.25rem;
+  animation: monte 450ms var(--retard-bouton, 1950ms) ease-out both;
 }
 
 /* ------------------------------------------------------ images-clés */
@@ -319,17 +608,21 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+@keyframes projecteurTourne {
+  from { transform: translate(-50%, -50%) rotate(0deg); }
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
 @keyframes monte {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
 }
 @keyframes haloEntre {
   from { opacity: 0; transform: scale(0.4); }
-  to { opacity: 0.75; transform: scale(1); }
+  to { opacity: 0.85; transform: scale(1); }
 }
 @keyframes haloRespire {
-  0%, 100% { opacity: 0.75; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.06); }
+  0%, 100% { opacity: 0.85; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.07); }
 }
 @keyframes rayonsEntre {
   from { opacity: 0; transform: scale(0.3); }
@@ -341,12 +634,36 @@
 }
 @keyframes onde {
   0% { opacity: 0; transform: scale(0.5); }
-  12% { opacity: 1; }
-  100% { opacity: 0; transform: scale(2); }
+  14% { opacity: 0.95; }
+  100% { opacity: 0; transform: scale(2.05); }
+}
+@keyframes fuse {
+  0% { opacity: 0; transform: translateY(0) scale(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-5.6rem) scale(1); }
+}
+@keyframes fuseLoin {
+  0% { opacity: 0; transform: translateY(0) scale(0.4); }
+  20% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-7.4rem) scale(0.75); }
 }
 @keyframes blasonEntre {
   from { opacity: 0; transform: scale(0.3); }
   to { opacity: 1; transform: scale(1); }
+}
+@keyframes avantPromu {
+  0% { opacity: 0; transform: scale(0.3) rotate(0deg); }
+  38% { opacity: 1; transform: scale(1.04) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(0deg); }
+  68% { opacity: 1; transform: scale(1) rotate(0deg); }
+  100% { opacity: 0; transform: scale(1.55) rotate(-14deg); }
+}
+@keyframes avantRelegue {
+  0% { opacity: 0; transform: translateY(0) scale(0.3); }
+  38% { opacity: 1; transform: translateY(0) scale(1.04); }
+  50% { opacity: 1; transform: translateY(0) scale(1); }
+  68% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(42px) scale(0.78); }
 }
 @keyframes gonfle {
   0% { transform: scale(1); }
@@ -363,27 +680,23 @@
   40% { transform: translateY(12px) scale(0.9); }
   100% { transform: translateY(0) scale(1); }
 }
-@keyframes sortHaut {
-  from { opacity: 1; transform: scale(1) rotate(0deg); }
-  to { opacity: 0; transform: scale(1.6) rotate(-14deg); }
-}
-@keyframes sortBas {
-  from { opacity: 1; transform: translateY(0) scale(1); }
-  to { opacity: 0; transform: translateY(40px) scale(0.8); }
-}
 @keyframes arrive {
-  0% { opacity: 0; transform: scale(0.2) rotate(-30deg); }
-  55% { opacity: 1; transform: scale(1.22) rotate(6deg); }
-  80% { transform: scale(0.95) rotate(-2deg); }
+  0% { opacity: 0; transform: scale(0.2) rotate(-26deg); }
+  58% { opacity: 1; transform: scale(1.2) rotate(5deg); }
+  82% { transform: scale(0.96) rotate(-2deg); }
   100% { opacity: 1; transform: scale(1) rotate(0deg); }
 }
-@keyframes nomSortHaut {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(-100%); }
+@keyframes nomAvantSortHaut {
+  0% { opacity: 0; transform: translateY(40%); }
+  25% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-110%); }
 }
-@keyframes nomSortBas {
-  from { opacity: 1; transform: translateY(0); }
-  to { opacity: 0; transform: translateY(100%); }
+@keyframes nomAvantSortBas {
+  0% { opacity: 0; transform: translateY(-40%); }
+  25% { opacity: 1; transform: translateY(0); }
+  70% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(110%); }
 }
 @keyframes nomEntreBas {
   from { opacity: 0; transform: translateY(100%); }
@@ -395,15 +708,19 @@
 }
 @keyframes pipAllume {
   0% { opacity: 0; transform: scale(0); }
-  60% { opacity: 1; transform: scale(1.7); }
+  60% { opacity: 1; transform: scale(1.45); }
   100% { opacity: 1; transform: scale(1); }
 }
 @keyframes pipEteint {
   from { opacity: 1; transform: scale(1); }
   to { opacity: 0; transform: scale(0.3); }
 }
+@keyframes pisteRemplit {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 @keyframes gainEntre {
-  from { opacity: 0; transform: translateY(18px) scale(0.92); }
+  from { opacity: 0; transform: translateY(16px) scale(0.94); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
@@ -412,10 +729,12 @@
   .voile {
     animation: none !important;
   }
+  .projecteur,
   .avant,
   .avantBas,
   .nomAvant,
-  .onde {
+  .onde,
+  .etincelle {
     display: none;
   }
 }

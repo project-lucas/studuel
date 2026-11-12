@@ -167,6 +167,10 @@ describe('estPleinEcran — l’aperçu de la fin de duel', () => {
   it('ouvre aussi l’aperçu du duel des héros en plein écran', () => {
     expect(estPleinEcran('/dev/duel-heros')).toBe(true)
   })
+  it('ouvre le pilote du duel en 3D en plein écran', () => {
+    expect(estPleinEcran('/dev/duel-3d')).toBe(true)
+    expect(estPleinEcran('/dev/duel-3d?bot=malo')).toBe(true)
+  })
   it('ne prend pas une autre page de /dev pour la course', () => {
     expect(estPleinEcran('/dev/duel-pokemon')).toBe(false)
     expect(estPleinEcran('/dev')).toBe(false)

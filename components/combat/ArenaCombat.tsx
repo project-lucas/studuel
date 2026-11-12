@@ -5,13 +5,16 @@ import Image from 'next/image'
 import AvatarRang from '@/components/AvatarRang'
 import type { AvatarAffiche } from '@/lib/avatar-affiche'
 import { coeursAvant, SUPER_TOUTES, type Camp, type Coup } from '@/lib/combat/coup'
+import type { RoleDansLeCoup } from '@/lib/combat/anime'
 import { dernierCoeur, type Coeurs } from '@/lib/combat/coeurs'
-import { ECLAT_CRITIQUE, type CleDePose, type Combattant } from '@/lib/combat/combattants'
+import { ECLAT_CRITIQUE, type CleDePose, type Combattant, type HumeurPortrait } from '@/lib/combat/combattants'
 import { PORTRAIT_FACE_CROP } from '@/lib/portraits'
+import { blasonDeRang } from '@/lib/rang-visuel'
 import type { RankTierId } from '@/lib/rank'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 import RangeeCoeurs from './Coeurs'
+import HerosAnime, { estDessine } from './HerosAnime'
 import s from './ArenaCombat.module.css'
 
 // L'ARÈNE DU COMBAT (02/11/2026) — docs/CADRAGE-COMBAT-HEROS.md.
@@ -37,6 +40,8 @@ import s from './ArenaCombat.module.css'
 
 /** L'instant de l'impact après le début du coup (ms). */
 export const MS_IMPACT = 440
+/** L'instant où la corde est lâchée, dans le clip du tir d'un héros animé. */
+const MS_ARC = 230
 
 /** Qui se bat : son nom, son avatar, son rang (un élève) ou son rang de gardien. */
 export type JoueurCombat = {
@@ -61,9 +66,11 @@ export default function ArenaCombat({
   fin = 'ko',
   entree,
   recherche = false,
-  serie = 0,
+  sansVs = false,
+  serie,
   replique = null,
   variante = 'duel',
+  etourdi = null,
 }: {
   moi: CampCombat
   rival: CampCombat
@@ -77,11 +84,15 @@ export default function ArenaCombat({
   entree: boolean
   /** On cherche encore un adversaire : la lice n'a que mon héros. */
   recherche?: boolean
-  /** Mes bonnes réponses d'affilée : la jauge du super. */
+  /** Le décompte : Marcel arbitre prend le centre de la lice, le « VS » lui laisse la place. */
+  sansVs?: boolean
+  /** Mes bonnes réponses d'affilée : la jauge du super sur ma plaque (le gardien) ; absente, pas de jauge (le duel a son bouton). */
   serie?: number
   replique?: Replique | null
   /** `boss` : l'adversaire est un prof-boss, plus grand, sur le seuil de sa tanière. */
   variante?: 'duel' | 'boss'
+  /** Le camp ÉTOURDI par un super (lib/duel/super) : des étoiles lui tournent autour de la tête. */
+  etourdi?: Camp | null
 }) {
   const parite = coup ? (coup.id % 2 === 0 ? 'a' : 'b') : null
   const cible: Camp | null = coup ? (coup.camp === 'moi' ? 'rival' : 'moi') : null
@@ -99,26 +110,45 @@ export default function ArenaCombat({
     return () => window.clearTimeout(m)
   }, [coupId, coupSonore])
 
+  // L'arc d'un héros ANIMÉ : la corde claque quand la flèche part (un peu avant l'impact).
+  const tireur = coup ? (coup.camp === 'moi' ? moi : rival).combattant : null
+  const tireALArc = Boolean(tireur?.anime)
+  useEffect(() => {
+    if (coupId === null || !tireALArc) return
+    const m = window.setTimeout(() => sfx.arc(), MS_ARC)
+    return () => window.clearTimeout(m)
+  }, [coupId, tireALArc])
+
   return (
     <section
       className={s.arene}
       data-variante={variante}
+      data-rendu={moi.combattant.anime ? '3d' : undefined}
       data-entree={entree ? 'true' : undefined}
       data-replique={replique ? 'true' : undefined}
       aria-label={recherche ? 'Recherche d’un adversaire' : `Combat : ${moi.joueur.nom} contre ${rival.joueur.nom}`}
     >
       {/* La caméra : elle tremble au critique et pousse au super. */}
       <div
+        data-ko={ko ?? undefined}
         className={cn(
           s.camera,
           coup && parite && coup.critique && s[`secousse_${parite}`],
+          // Chaque coup qui porte fait trembler la lice ; le critique la secoue.
+          coup && parite && !coup.rate && !coup.critique && !coup.super && s[`tremble_${parite}`],
           coup && parite && coup.super && s[`pousse_${coup.camp}_${parite}`],
         )}
       >
-        {recherche ? null : (
-          <Combattant camp="rival" c={rival.combattant} ko={ko === 'rival'} coup={coup} parite={parite} />
+        {recherche ? null : rival.combattant.anime ? (
+          <CombattantAnime camp="rival" c={rival.combattant} ko={ko === 'rival'} vainqueur={ko === 'moi'} coup={coup} parite={parite} />
+        ) : (
+          <Combattant camp="rival" c={rival.combattant} ko={ko === 'rival'} vainqueur={ko === 'moi'} coup={coup} parite={parite} etourdi={etourdi === 'rival' && !ko} />
         )}
-        <Combattant camp="moi" c={moi.combattant} ko={ko === 'moi'} coup={coup} parite={parite} />
+        {moi.combattant.anime ? (
+          <CombattantAnime camp="moi" c={moi.combattant} ko={ko === 'moi'} vainqueur={ko === 'rival'} coup={coup} parite={parite} />
+        ) : (
+          <Combattant camp="moi" c={moi.combattant} ko={ko === 'moi'} coup={coup} parite={parite} etourdi={etourdi === 'moi' && !ko} />
+        )}
         {coup && parite ? (
           <Attaque coup={coup} parite={parite} c={(coup.camp === 'moi' ? moi : rival).combattant} />
         ) : null}
@@ -128,11 +158,20 @@ export default function ArenaCombat({
       {alerte ? <span className={s.alerte} aria-hidden="true" /> : null}
 
       {recherche ? null : (
-        <Plaque camp="rival" camp_={rival} perte={perteDe('rival', rival.coeurs)} />
+        <Plaque camp="rival" camp_={rival} perte={perteDe('rival', rival.coeurs)} humeur={humeurDe('rival', ko)} />
       )}
-      <Plaque camp="moi" camp_={moi} perte={perteDe('moi', moi.coeurs)} serie={serie} />
+      <Plaque camp="moi" camp_={moi} perte={perteDe('moi', moi.coeurs)} serie={serie} humeur={humeurDe('moi', ko)} />
 
-      {entree && !recherche ? (
+      {/* LE SUPER : un bandeau traverse la lice, le portrait du tireur dedans. */}
+      {coup && parite && coup.super && tireur?.portraits ? (
+        <span className={cn(s.cutin, s[`cutin_${parite}`])} data-camp={coup.camp} aria-hidden="true">
+          {/* eslint-disable-next-line @next/next/no-img-element -- portrait dessiné, servi tel quel */}
+          <img src={tireur.portraits.garde} alt="" draggable={false} className={s.cutinPortrait} />
+          <span className={cn(s.cutinMot, 'font-heading font-extrabold')}>Super !</span>
+        </span>
+      ) : null}
+
+      {entree && !recherche && !sansVs ? (
         <span className={s.vs} aria-hidden="true">
           VS
         </span>
@@ -140,6 +179,8 @@ export default function ArenaCombat({
 
       {replique ? <BoiteReplique replique={replique} /> : null}
 
+      {/* Le K.O. : un éclair blanc à l'impact, avant le gros plan. */}
+      {ko ? <span className={s.eclairKo} aria-hidden="true" /> : null}
       {ko ? (
         <span className={s.ko} data-camp={ko} role="status">
           {fin === 'temps' ? 'Temps !' : 'K.O. !'}
@@ -151,19 +192,30 @@ export default function ArenaCombat({
 
 // --- la plaque : avatar dans l'anneau de rang, nom, cœurs, jauge du super -----
 
+/** L'humeur du portrait d'un camp : le vaincu pleure, le vainqueur exulte. */
+function humeurDe(camp: Camp, ko: Camp | null): HumeurPortrait {
+  return ko === null ? 'garde' : ko === camp ? 'defaite' : 'victoire'
+}
+
 function Plaque({
   camp,
   camp_: { joueur, combattant, coeurs },
   perte,
   serie,
+  humeur = 'garde',
 }: {
   camp: Camp
   camp_: CampCombat
   perte: { id: number; avant: Coeurs } | null
   /** Ma série : la jauge du super (seulement sur ma plaque). */
   serie?: number
+  /** Un héros qui a ses portraits dessinés en change avec l'issue du combat. */
+  humeur?: HumeurPortrait
 }) {
-  const photo = joueur.photo.visage ? (
+  const photo = combattant.portraits ? (
+    // eslint-disable-next-line @next/next/no-img-element -- portrait dessiné du héros, carré, servi tel quel
+    <img src={combattant.portraits[humeur]} alt="" draggable={false} className="size-full object-cover" />
+  ) : joueur.photo.visage ? (
     // eslint-disable-next-line @next/next/no-img-element -- portrait servi tel quel, cadré sur le visage
     <img src={joueur.photo.src} alt="" draggable={false} className="absolute max-w-none object-contain" style={PORTRAIT_FACE_CROP} />
   ) : (
@@ -177,13 +229,20 @@ function Plaque({
       <div className={s.corps}>
         <div className={s.plaqueHaut}>
           <span className={cn(s.nom, 'font-heading font-extrabold')}>{joueur.nom}</span>
-          {joueur.rangLabel ? <span className={s.rang}>{joueur.rangLabel}</span> : null}
+          {joueur.rangLabel ? (
+            <span className={s.rang} data-rang={joueur.rang?.id}>
+              {joueur.rang ? (
+                // eslint-disable-next-line @next/next/no-img-element -- blason de division, servi tel quel
+                <img src={blasonDeRang(joueur.rang.id, joueur.rang.division)} alt="" draggable={false} className={s.rangBlason} />
+              ) : null}
+              {joueur.rangLabel}
+            </span>
+          ) : null}
         </div>
         <RangeeCoeurs
           coeurs={coeurs}
           perte={perte}
           delaiMs={MS_IMPACT}
-          chiffre={camp === 'moi'}
           taille={coeurs.max > 5 ? 'sm' : 'md'}
           nom={`${joueur.nom} (${combattant.nom})`}
         />
@@ -205,7 +264,7 @@ function Plaque({
 /** Moi de dos, l'adversaire de face. */
 const POSES: Record<Camp, { repos: CleDePose; attaque: CleDePose; touche: CleDePose | null }> = {
   moi: { repos: 'dos', attaque: 'attaqueDos', touche: 'toucheDos' },
-  rival: { repos: 'face', attaque: 'attaqueFace', touche: null },
+  rival: { repos: 'face', attaque: 'attaqueFace', touche: 'toucheFace' },
 }
 
 /** Moi, je regarde à droite (l'adversaire est en haut à droite) ; lui, à gauche. */
@@ -215,14 +274,20 @@ function Combattant({
   camp,
   c,
   ko,
+  vainqueur = false,
   coup,
   parite,
+  etourdi = false,
 }: {
   camp: Camp
   c: Combattant
   ko: boolean
+  /** L'autre est K.O. : un boss qui a sa pose de victoire la prend. */
+  vainqueur?: boolean
   coup: Coup | null
   parite: 'a' | 'b' | null
+  /** Étourdi par un super : il chancelle, des étoiles lui tournent autour de la tête. */
+  etourdi?: boolean
 }) {
   const cles = POSES[camp]
   // Un boss n'a pas de dos : s'il était de mon côté (jamais), il garderait sa face.
@@ -231,6 +296,11 @@ function Combattant({
   const attaque = !ko && coup && parite && coup.camp === camp
   const touche = !ko && coup && parite && coup.camp !== camp && !coup.rate
   const toucheDessinee = cles.touche !== null && Boolean(c.poses[cles.touche])
+  // LE SUPER D'UN BOSS (12/11/2026) : sa pose dessinée remplace celle de l'attaque.
+  const superDessine = camp === 'rival' && Boolean(c.poses.superFace)
+  const enSuper = Boolean(attaque && coup?.super && superDessine)
+  // SA VICTOIRE : l'élève est à terre, il triomphe.
+  const triomphe = !ko && vainqueur && camp === 'rival' && Boolean(c.poses.victoireFace)
   // Visé par une attaque ratée : il l'esquive d'un pas de côté.
   const pEsq = !ko && coup && parite && coup.rate && coup.camp !== camp ? parite : null
 
@@ -252,13 +322,34 @@ function Combattant({
   }
 
   return (
-    <div className={s.combattant} data-camp={camp} data-famille={c.famille} data-pose={ko ? 'ko' : 'repos'}>
+    <div
+      className={s.combattant}
+      data-camp={camp}
+      data-famille={c.famille}
+      data-pose={ko ? 'ko' : 'repos'}
+      data-etourdi={etourdi ? 'true' : undefined}
+    >
       <span className={s.plateau} aria-hidden="true" />
+      {etourdi ? (
+        <span className={s.etourdi} role="status" aria-label={`${c.nom} est étourdi`}>
+          <span className={s.etoiles} aria-hidden="true">
+            {[0, 1, 2, 3].map((k) => (
+              <span key={k} className={s.etoile} style={{ transform: `rotate(${k * 90}deg)` }}>
+                <span className={s.etoileDessin}>★</span>
+              </span>
+            ))}
+          </span>
+          <span className={cn(s.etourdiMot, 'font-heading font-extrabold')} aria-hidden="true">
+            Étourdi !
+          </span>
+        </span>
+      ) : null}
       <div className={cn(s.esquive, pEsq && s[`esquive_${camp}_${pEsq}`])}>
         <div className={s.souffle}>
           <div
             className={cn(
               s.geste,
+              enSuper && s.superLong,
               attaque && s[`fente_${camp}_${parite}`],
               touche && s[`recul_${camp}_${parite}`],
             )}
@@ -271,13 +362,15 @@ function Combattant({
                 {calque(
                   cles.repos,
                   cn(
-                    s.visible,
+                    !triomphe && s.visible,
                     attaque && s[`cacheAttaque_${parite}`],
                     touche && toucheDessinee && s[`cacheTouche_${parite}`],
                   ),
                   c.nom,
                 )}
-                {calque(cles.attaque, cn(s.pose, attaque && s[`montreAttaque_${parite}`]), '')}
+                {calque(cles.attaque, cn(s.pose, attaque && !enSuper && s[`montreAttaque_${parite}`]), '')}
+                {superDessine ? calque('superFace', cn(s.pose, enSuper && s[`montreAttaque_${parite}`]), '') : null}
+                {camp === 'rival' && c.poses.victoireFace ? calque('victoireFace', cn(s.pose, triomphe && s.visible, triomphe && s.triomphe), '') : null}
                 {toucheDessinee ? calque(cles.touche, cn(s.pose, touche && s[`montreTouche_${parite}`]), '') : null}
                 {/* Le voile blanc du coup encaissé, sur la pose de repos de qui n'a pas de « touché » dessiné. */}
                 {touche && !toucheDessinee ? calque(cles.repos, cn(s.pose, s.flash, s[`flash_${parite}`]), '') : null}
@@ -292,10 +385,91 @@ function Combattant({
   )
 }
 
+// --- un combattant ANIMÉ (pilote du 11/11/2026) : ses clips rendus par Blender --
+
+/**
+ * Le héros animé prend la place des poses peintes. Ce qui était une bascule de
+ * poses et un geste CSS (la fente, le recul, la chute) est maintenant DANS le
+ * clip : il arme et tire, encaisse, tombe. Il ne garde du CSS que le pas de
+ * côté de l'esquive et son ombre au sol.
+ */
+function CombattantAnime({
+  camp,
+  c,
+  ko,
+  vainqueur = false,
+  coup,
+  parite,
+}: {
+  camp: Camp
+  c: Combattant
+  ko: boolean
+  /** L'autre est K.O. : il lève son arc (sa pose de victoire dessinée, s'il en a une). */
+  vainqueur?: boolean
+  coup: Coup | null
+  parite: 'a' | 'b' | null
+}) {
+  if (!c.anime) return null
+  const role: RoleDansLeCoup = !coup ? null : coup.camp === camp ? 'attaque' : coup.rate ? null : 'touche'
+  const pEsq = !ko && coup && parite && coup.rate && coup.camp !== camp ? parite : null
+  const dessine = estDessine(c.anime[camp])
+  const poseVictoire = vainqueur && Boolean(c.victoire)
+  return (
+    <div className={s.combattantAnime} data-camp={camp}>
+      <div className={cn(s.esquive, pEsq && s[`esquive_${camp}_${pEsq}`])}>
+        <div className={s.pieds} data-camp={camp}>
+          <span className={s.ombreAuSol} aria-hidden="true" />
+          {/* Un héros DESSINÉ n'a que quelques dessins-clés : l'élan du tir et le
+              recul du coup reçu reviennent au CSS (comme pour les poses peintes). */}
+          <div
+            className={cn(
+              s.gesteAnime,
+              dessine && !ko && role === 'attaque' && parite && s[`elan_${camp}_${parite}`],
+              dessine && !ko && role === 'touche' && parite && s[`recul_${camp}_${parite}`],
+            )}
+          >
+            <div className={s.voileVainqueur} data-vainqueur={poseVictoire ? 'true' : undefined}>
+              <HerosAnime
+                planches={c.anime[camp]}
+                role={role}
+                coupId={coup?.id ?? null}
+                ko={ko}
+                impactMs={MS_IMPACT}
+                decalageMs={camp === 'moi' ? 0 : 900}
+                alt={ko ? `${c.nom}, K.O.` : c.nom}
+              />
+            </div>
+          </div>
+          {/* LA VICTOIRE : une fois l'autre à terre, il lève son arc. L'image est
+              montée dès le début (invisible) : elle n'attend pas le réseau. */}
+          {c.victoire ? (
+            // eslint-disable-next-line @next/next/no-img-element -- pose dessinée, servie telle quelle
+            <img
+              src={c.victoire[camp].src}
+              alt=""
+              draggable={false}
+              className={s.poseVictoire}
+              data-montre={poseVictoire ? 'true' : undefined}
+              style={{
+                left: `${c.victoire[camp].x * 100}%`,
+                top: `${(1 + c.victoire[camp].y) * 100}%`,
+                width: `${c.victoire[camp].l * 100}%`,
+                height: `${c.victoire[camp].h * 100}%`,
+              }}
+            />
+          ) : null}
+        </div>
+      </div>
+    </div>
+  )
+}
+
 // --- l'attaque : le projectile, l'impact, les dégâts, le critique ------------
 
 function Attaque({ coup, parite, c }: { coup: Coup; parite: 'a' | 'b'; c: Combattant }) {
-  const { projectile, projectileVers = 'droite', impact } = c.attaque.effet
+  // Le super d'un boss refait a SON effet, son nom, son cri (lib/combat/boss-scene).
+  const fetiche = coup.super && c.superAttaque ? c.superAttaque : c.attaque
+  const { projectile, projectileVers = 'droite', impact } = fetiche.effet
   const cible: Camp = coup.camp === 'moi' ? 'rival' : 'moi'
   // Le projectile file vers la droite quand c'est moi qui frappe, vers la
   // gauche sinon : on retourne celui qui est dessiné dans l'autre sens.
@@ -336,8 +510,8 @@ function Attaque({ coup, parite, c }: { coup: Coup; parite: 'a' | 'b'; c: Combat
       ) : null}
       {coup.critique || coup.super ? (
         <span className={cn(s.annonce, s[`annonce_${parite}`], 'font-heading font-extrabold')} data-super={coup.super ? 'true' : undefined} aria-hidden="true">
-          {coup.critique ? 'Coup critique !' : c.attaque.nom}
-          <small>{c.attaque.cri}</small>
+          {coup.critique ? 'Coup critique !' : fetiche.nom}
+          <small>{fetiche.cri}</small>
         </span>
       ) : null}
     </>

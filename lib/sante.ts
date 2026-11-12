@@ -4848,6 +4848,59 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     //   select * from public.game_catalog where subject_slug = 'institutions-juridictionnelles';  → 2 lignes
     sonde: null,
   },
+  {
+    id: '611',
+    fichier: '611_suivi_scolaire.sql',
+    feature:
+      'LE MODE SUIVI SCOLAIRE DES GROUPES DE COACH (09/11/2026, un joueur du centre de formation n’a que Réviser et Mon suivi) — `coach_groupes.suivi_scolaire` (l’interrupteur par groupe, vrai par défaut), `mon_mode_suivi()` (lu par proxy.ts), `coach_groupe_suivi()` (le coach bascule son groupe) et `unlock_chapter_with_gem` (miroir de la 580) qui OFFRE ses fiches au joueur suivi, source gift.',
+    siAbsente:
+      'Tout élève rattaché à un groupe est quand même en suivi (repli sur `mon_rattachement`), mais ses fiches restent à 30 gemmes alors qu’il n’a plus de Boutique, et l’interrupteur de /coach/groupes répond « migration absente ».',
+    sonde: { type: 'rpc', fn: 'mon_mode_suivi', args: {} },
+  },
+  {
+    id: '612',
+    fichier: '612_parents_historique.sql',
+    feature:
+      'L’HISTORIQUE DU SUIVI POUR LE PARENT (10/11/2026) — `child_semaines` : les 12 dernières semaines (temps, jours, meilleure journée, matière en focus) et le record d’une journée, derrière la même porte que `child_dashboard`.',
+    siAbsente:
+      'L’espace parents ne montre que 4 semaines, sans record d’une journée ni matière en focus par semaine (repli sur `child_dashboard`).',
+    sonde: { type: 'rpc', fn: 'child_semaines', args: { p_child: '00000000-0000-0000-0000-000000000000' } },
+  },
+  {
+    id: '613',
+    fichier: '613_coach_documents.sql',
+    feature:
+      'LES DOCUMENTS DU COACH (10/11/2026, onglet Contenu du joueur suivi) — `coach_documents` (un PDF, une image ou un lien partagé avec un groupe), bucket privé `coach-documents` (`<groupe>/<fichier>`), `coach_document_ajouter` / `coach_document_retirer` / `coach_documents_liste` pour le coach, `mes_documents_coach` pour l’élève actif du groupe.',
+    siAbsente:
+      'L’onglet Contenu ne montre que les formations écrites de Studuel ; /coach/contenus répond « migration absente » et rien ne peut être envoyé.',
+    sonde: { type: 'rpc', fn: 'mes_documents_coach', args: {} },
+  },
+  {
+    id: '614',
+    fichier: '614_coach_six_mois.sql',
+    feature:
+      'STUDUEL+ PAR LE COACH POUR 6 MOIS (10/11/2026) : la fonction rattachement_par_code redéfinie à l’identique de la 595, l’octroi coach dure 6 mois au lieu de 12.',
+    siAbsente: 'Un joueur qui rejoint un groupe de coach reçoit Studuel+ pour 12 mois.',
+    // Même signature que la 560 : contrôle à la main :
+    //   select prosrc like '%6 months%' from pg_proc where proname = 'rattachement_par_code';  → true
+    sonde: null,
+  },
+  {
+    id: '615',
+    fichier: '615_coach_supprimer_groupe.sql',
+    feature:
+      'SUPPRIMER UN GROUPE DE COACH (10/11/2026) : `coach_supprimer_groupe` efface un groupe du coach connecté (rattachements, annonces et documents suivent par cascade), refusé tant qu’un élève y est actif ; bouton « Supprimer » de /coach/groupes.',
+    siAbsente: 'Le bouton « Supprimer » de /coach/groupes répond « migration 615 pas encore exécutée » ; seul « Archiver » marche.',
+    sonde: { type: 'rpc', fn: 'coach_supprimer_groupe', args: { p_groupe: '00000000-0000-0000-0000-000000000000' } },
+  },
+  {
+    id: '616',
+    fichier: '616_rente_du_jour.sql',
+    feature:
+      'LA RENTE DU JOUR DE STUDUEL+ (11/11/2026) : la bourse qui s’ouvre après l’écran de chargement — `rente_jour_etat` et `rente_jour_recevoir` (9 gemmes par jour UTC, une fois, idempotent par `gem_events` source `rente`) ; `rente_recolter` (580) ne verse plus rien : le coffre continu est remplacé.',
+    siAbsente: 'Aucune bourse au lancement et la page Studuel+ dit « Ta rente de gemmes arrive très bientôt » ; l’ancien coffre de la 580 n’est plus affiché.',
+    sonde: { type: 'rpc', fn: 'rente_jour_etat', args: {} },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

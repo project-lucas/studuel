@@ -1,0 +1,290 @@
+/* L'ARÈNE RONDE DE L'ACADÉMIE (pilote du 11/11/2026) — components/combat/AreneRonde.tsx.
+   La vue est fixe. Les animations en continu n'animent que transform et
+   opacity, en valeurs littérales (règle du projet). */
+
+.plaque {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+}
+
+/* Le cadre a la géométrie exacte de la plaque : il COUVRE la lice, cadré par
+   le BAS — le sable et le mur ne bougent jamais, c'est le ciel qui absorbe un
+   écran plus ou moins haut. Tout ce qui s'y pose en % tombe sur le dessin. */
+.cadre {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: max(100cqw, calc(100cqh * 1170 / 2096));
+  aspect-ratio: 1170 / 2096;
+  transform: translateX(-50%);
+}
+
+/* L'ÉCRAN DE FIN : la plaque descend — le milieu des gradins (34 % de sa
+   hauteur) tombe à 60 % de l'écran, entre les deux joueurs et la carte du
+   bilan. Au-dessus, le ciel prolongé (ciel-haut.webp, 26 % de la plaque). */
+.cadre[data-cadrage='tribune'] {
+  --l: max(100cqw, calc(100cqh * 1170 / 2096));
+  bottom: auto;
+  top: calc(60cqh - var(--l) * 2096 / 1170 * 0.343);
+}
+
+.ciel {
+  position: absolute;
+  left: 0;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  max-width: none;
+  aspect-ratio: 1170 / 545;
+  user-select: none;
+}
+
+.image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  user-select: none;
+}
+
+/* LA FOULE — un groupe de spectateurs : une fenêtre sur sa bande de trois
+   poses. La fenêtre saute, la bande glisse d'une pose à l'autre SANS fondu
+   (step-end : un dessin animé image par image). */
+.groupe {
+  position: absolute;
+  overflow: hidden;
+  transform-origin: 50% 100%;
+  animation: foule_saut 0.6s ease-in-out infinite;
+}
+
+.poses {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 300%;
+  height: 100%;
+  background-repeat: no-repeat;
+  animation: foule_a 2.4s step-end infinite;
+}
+
+.poses[data-variante='1'] {
+  animation-name: foule_b;
+}
+
+.poses[data-variante='2'] {
+  animation-name: foule_c;
+}
+
+@keyframes foule_saut {
+  0% { transform: translateY(0) scaleY(1); }
+  50% { transform: translateY(-2.5%) scaleY(1.02); }
+  100% { transform: translateY(0) scaleY(1); }
+}
+
+/* Bras levés → ils tapent → bras levés → poings en l'air. */
+@keyframes foule_a {
+  0% { transform: translateX(0); }
+  28% { transform: translateX(-33.3333%); }
+  52% { transform: translateX(0); }
+  74% { transform: translateX(-66.6667%); }
+  100% { transform: translateX(0); }
+}
+
+/* Ils tapent → poings en l'air → ils tapent → bras levés. */
+@keyframes foule_b {
+  0% { transform: translateX(-33.3333%); }
+  22% { transform: translateX(-66.6667%); }
+  50% { transform: translateX(-33.3333%); }
+  70% { transform: translateX(0); }
+  100% { transform: translateX(-33.3333%); }
+}
+
+/* Poings en l'air → bras levés → ils tapent, deux fois. */
+@keyframes foule_c {
+  0% { transform: translateX(-66.6667%); }
+  30% { transform: translateX(0); }
+  48% { transform: translateX(-33.3333%); }
+  66% { transform: translateX(0); }
+  84% { transform: translateX(-33.3333%); }
+  100% { transform: translateX(-66.6667%); }
+}
+
+/* Un confetti lancé des gradins : il tombe en tournoyant jusqu'au pied du mur. */
+.confetti {
+  position: absolute;
+  width: 1.5%;
+  aspect-ratio: 3 / 4;
+  border-radius: 18%;
+  background: color-mix(in oklab, var(--primary) 62%, var(--card));
+  opacity: 0;
+  animation: confetti_a 8s linear infinite;
+}
+
+.confetti[data-variante='1'] {
+  animation-name: confetti_b;
+}
+
+.confetti[data-or='true'] {
+  background: var(--highlight);
+}
+
+@keyframes confetti_a {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg); }
+  10% { opacity: 0.95; }
+  78% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(26px, 150px) rotate(540deg); }
+}
+
+@keyframes confetti_b {
+  0% { opacity: 0; transform: translate(0, 0) rotate(0deg) scale(0.85); }
+  12% { opacity: 0.9; }
+  76% { opacity: 0.85; }
+  100% { opacity: 0; transform: translate(-22px, 170px) rotate(-460deg) scale(0.85); }
+}
+
+/* Un grain de poussière au ras du sable. */
+.poussiere {
+  position: absolute;
+  width: 1.1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--card);
+  opacity: 0;
+  animation: poussiere 10s ease-in-out infinite;
+}
+
+@keyframes poussiere {
+  0% { opacity: 0; transform: translate(0, 0) scale(0.6); }
+  25% { opacity: 0.55; }
+  70% { opacity: 0.4; }
+  100% { opacity: 0; transform: translate(34px, -46px) scale(1.2); }
+}
+
+/* L'IMPACT (11/11/2026, Lucas : « c'est assez statique ») — à chaque coup qui
+   porte, l'arène tremble et toute la tribune bondit ; au K.O. elle ne tient
+   plus en place. Une fois par coup (deux noms pour les mêmes images-clés : en
+   changer relance l'animation), calé sur l'instant de l'impact (440 ms). */
+.plaque[data-secousse='a'] {
+  animation: arene_secousse_a 320ms ease-out 440ms;
+}
+.plaque[data-secousse='b'] {
+  animation: arene_secousse_b 320ms ease-out 440ms;
+}
+.plaque[data-secousse='a'][data-fort='true'] {
+  animation: arene_secousse_fort_a 460ms ease-out 440ms;
+}
+.plaque[data-secousse='b'][data-fort='true'] {
+  animation: arene_secousse_fort_b 460ms ease-out 440ms;
+}
+
+@keyframes arene_secousse_a {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -2px); }
+  50% { transform: translate(-3px, 2px); }
+  75% { transform: translate(1px, -1px); }
+}
+@keyframes arene_secousse_b {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -2px); }
+  50% { transform: translate(-3px, 2px); }
+  75% { transform: translate(1px, -1px); }
+}
+@keyframes arene_secousse_fort_a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  15% { transform: translate(7px, -4px) scale(1.02); }
+  35% { transform: translate(-6px, 4px) scale(1.02); }
+  55% { transform: translate(4px, -2px) scale(1.01); }
+  75% { transform: translate(-2px, 1px) scale(1); }
+}
+@keyframes arene_secousse_fort_b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  15% { transform: translate(7px, -4px) scale(1.02); }
+  35% { transform: translate(-6px, 4px) scale(1.02); }
+  55% { transform: translate(4px, -2px) scale(1.01); }
+  75% { transform: translate(-2px, 1px) scale(1); }
+}
+
+.tribune {
+  position: absolute;
+  inset: 0;
+}
+.tribune[data-bond='a'] {
+  animation: tribune_bond_a 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 440ms;
+}
+.tribune[data-bond='b'] {
+  animation: tribune_bond_b 520ms cubic-bezier(0.3, 1.4, 0.5, 1) 440ms;
+}
+.tribune[data-bond='a'][data-fort='true'] {
+  animation: tribune_bond_fort_a 760ms cubic-bezier(0.3, 1.4, 0.5, 1) 440ms;
+}
+.tribune[data-bond='b'][data-fort='true'] {
+  animation: tribune_bond_fort_b 760ms cubic-bezier(0.3, 1.4, 0.5, 1) 440ms;
+}
+/* Le combat est fini : elle saute sans s'arrêter. */
+.tribune[data-fete='true'] {
+  animation: tribune_fete 0.46s ease-in-out infinite;
+}
+
+@keyframes tribune_bond_a {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-0.9%); }
+}
+@keyframes tribune_bond_b {
+  0%, 100% { transform: translateY(0); }
+  40% { transform: translateY(-0.9%); }
+}
+@keyframes tribune_bond_fort_a {
+  0%, 100% { transform: translateY(0); }
+  22% { transform: translateY(-1.5%); }
+  48% { transform: translateY(0); }
+  70% { transform: translateY(-0.8%); }
+}
+@keyframes tribune_bond_fort_b {
+  0%, 100% { transform: translateY(0); }
+  22% { transform: translateY(-1.5%); }
+  48% { transform: translateY(0); }
+  70% { transform: translateY(-0.8%); }
+}
+@keyframes tribune_fete {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-1%); }
+}
+
+/* La salve de la fin : les mêmes confettis, plus nombreux, trois chutes. */
+.confetti[data-salve='true'] {
+  animation-iteration-count: 3;
+}
+
+/* LE K.O. : le décor suit le gros plan de la caméra (mêmes temps que
+   `camera_ko` d'ArenaCombat), vers le vaincu. Passe devant la secousse. */
+.plaque[data-ko='rival'][data-ko] {
+  transform-origin: 80% 55%;
+  animation: arene_ko 1900ms cubic-bezier(0.2, 0.8, 0.3, 1) 440ms both;
+}
+.plaque[data-ko='moi'][data-ko] {
+  transform-origin: 26% 64%;
+  animation: arene_ko 1900ms cubic-bezier(0.2, 0.8, 0.3, 1) 440ms both;
+}
+
+@keyframes arene_ko {
+  0% { transform: scale(1); }
+  6% { transform: scale(1.04) translate(5px, -3px); }
+  12% { transform: scale(1.1) translate(-4px, 3px); }
+  30% { transform: scale(1.24); }
+  78% { transform: scale(1.24); }
+  100% { transform: scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plaque[data-secousse],
+  .plaque[data-ko][data-ko],
+  .tribune,
+  .groupe,
+  .poses,
+  .confetti,
+  .poussiere {
+    animation: none;
+  }
+}

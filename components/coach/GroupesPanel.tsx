@@ -1,8 +1,8 @@
 'use client'
 
 import { useState, useTransition } from 'react'
-import { Archive, Copy, RefreshCw, Check, Pencil, Link2 } from 'lucide-react'
-import { archiverGroupe, creerGroupe, regenererCode, renommerGroupe } from '@/app/coach/actions'
+import { Archive, Copy, RefreshCw, Check, Pencil, Link2, Trash2 } from 'lucide-react'
+import { archiverGroupe, supprimerGroupe, creerGroupe, regenererCode, renommerGroupe } from '@/app/coach/actions'
 import { afficherCode } from '@/lib/coach/code'
 import type { GroupeCoach } from '@/lib/coach/server'
 import { cn } from '@/lib/utils'
@@ -57,6 +57,7 @@ function CarteGroupe({ groupe }: { groupe: GroupeCoach }) {
   const [categorie, setCategorie] = useState(groupe.categorie ?? '')
   const [erreur, setErreur] = useState<string | null>(null)
   const [confirmeArchive, setConfirmeArchive] = useState(false)
+  const [confirmeSuppression, setConfirmeSuppression] = useState(false)
 
   const copier = async () => {
     try {
@@ -178,6 +179,33 @@ function CarteGroupe({ groupe }: { groupe: GroupeCoach }) {
           <button type="button" onClick={() => setConfirmeArchive(true)} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-bold text-muted-foreground hover:bg-secondary">
             <Archive className="size-4" aria-hidden="true" />
             Archiver
+          </button>
+        )}
+        {confirmeSuppression ? (
+          <span className="inline-flex items-center gap-2">
+            <span className="font-semibold text-muted-foreground">Supprimer {groupe.nom} pour de bon ?</span>
+            <button
+              type="button"
+              disabled={enCours}
+              onClick={() =>
+                startTransition(async () => {
+                  const r = await supprimerGroupe(groupe.id)
+                  if (!r.ok) {
+                    setErreur(r.erreur)
+                    setConfirmeSuppression(false)
+                  }
+                })
+              }
+              className="h-9 rounded-full bg-(--destructive) px-3 font-extrabold text-white"
+            >
+              Oui, supprimer
+            </button>
+            <button type="button" onClick={() => setConfirmeSuppression(false)} className="h-9 px-2 font-bold text-muted-foreground">Non</button>
+          </span>
+        ) : (
+          <button type="button" onClick={() => setConfirmeSuppression(true)} className="inline-flex h-9 items-center gap-1.5 rounded-full px-3 font-bold text-(--destructive) hover:bg-secondary">
+            <Trash2 className="size-4" aria-hidden="true" />
+            Supprimer
           </button>
         )}
         {erreur ? <span className="text-(--destructive) font-bold" role="alert">{erreur}</span> : null}

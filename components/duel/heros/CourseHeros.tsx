@@ -2,16 +2,20 @@
 
 import { useState } from 'react'
 import { preload } from 'react-dom'
-import Image from 'next/image'
-import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft, Star } from 'lucide-react'
 import ArenaCombat, { type JoueurCombat, type Replique } from '@/components/combat/ArenaCombat'
+import AreneRonde, { IMAGES_ARENE_RONDE } from '@/components/combat/AreneRonde'
+import DecompteMarcel, { IMAGES_DECOMPTE } from '@/components/duel/DecompteMarcel'
 import QuestionCard from '@/components/duel/QuestionCard'
+import BoutonSuper from '@/components/duel/heros/BoutonSuper'
+import b from '@/components/duel/heros/BoutonSuper.module.css'
 import { LAST_SECONDS, type CourseView } from '@/components/duel/useCourse'
 import { coeursDuDuel, PV_DUEL } from '@/lib/combat/coeurs'
-import { combattantHeros, imagesDuCombat } from '@/lib/combat/combattants'
+import { imagesAnime } from '@/lib/combat/anime'
+import { combattantHeros, imagesDuCombat, rodeurEn3d } from '@/lib/combat/combattants'
 import { coupDeLaCourse, type Camp, type Coup, type InstantCourse } from '@/lib/combat/coup'
 import { courseClock, GOAL_POINTS } from '@/lib/duel/course'
-import { ARENE_HEROS } from '@/lib/heros/catalogue'
+import { SUPER_SERIE } from '@/lib/duel/super'
 import type { HerosKey } from '@/lib/heros/eleves'
 import { cn } from '@/lib/utils'
 import s from '@/components/combat/Lice.module.css'
@@ -24,14 +28,16 @@ import s from '@/components/combat/Lice.module.css'
 // juge à la fin (`/api/duel/fin`). Cet écran n'est que la PEAU : les 1 000
 // points de chacun sont ses cinq cœurs, et chaque réponse qui fait bouger un
 // compteur devient un coup (`coupDeLaCourse`) — l'attaque fétiche du héros,
-// l'esquive quand l'autre se trompe, le critique à la dorée, le super à la
-// troisième d'affilée. Le verdict, lui, garde son écran (DuelResult).
+// l'esquive quand l'autre se trompe, le critique à la dorée. Depuis le
+// 12/11/2026, trois bonnes réponses d'affilée CHARGENT le bouton du super
+// (BoutonSuper) : l'élève le lance quand il veut, l'adversaire est étourdi
+// (lib/duel/super). Le verdict, lui, garde son écran (DuelResult).
 
 export type CampHeros = { joueur: JoueurCombat; heros: HerosKey }
 
 function instant(view: CourseView): InstantCourse {
   return {
-    moi: { score: view.me.score, answered: view.me.answered, combo: view.me.combo },
+    moi: { score: view.me.score, answered: view.me.answered, combo: view.me.combo, supers: view.supers },
     rival: { total: view.rival.total, answered: view.rival.answered, combo: view.rival.combo },
     golden: view.golden,
   }
@@ -48,6 +54,7 @@ function useCoupDeLaCourse(view: CourseView): Coup | null {
   const maintenant = instant(view)
   if (
     maintenant.moi.answered !== suivi.avant.moi.answered ||
+    maintenant.moi.supers !== suivi.avant.moi.supers ||
     maintenant.rival.answered !== suivi.avant.rival.answered
   ) {
     const id = suivi.id + 1
@@ -72,24 +79,34 @@ export default function CourseHeros({
   rival,
   subject,
   onQuitter,
+  rendu3d = false,
 }: {
   view: CourseView
   moi: CampHeros
   rival: CampHeros
   subject: string
   onQuitter: () => void
+  /** Le pilote du 11/11/2026 : le Rôdeur redessiné au trait (aperçu
+   *  /dev/duel-3d seulement) — les deux camps jouent le Rôdeur animé. Le décor,
+   *  lui, est l'arène ronde pour TOUS les duels depuis le 12/11/2026 (choix de
+   *  Lucas) ; les héros du catalogue gardent leurs poses peintes. */
+  rendu3d?: boolean
 }) {
-  const monHeros = combattantHeros(moi.heros)
-  const sonHeros = combattantHeros(rival.heros)
+  const monHeros = rendu3d ? rodeurEn3d() : combattantHeros(moi.heros)
+  const sonHeros = rendu3d ? rodeurEn3d() : combattantHeros(rival.heros)
   const coup = useCoupDeLaCourse(view)
   const enCourse = view.phase === 'playing' || view.phase === 'finish'
   const urgent = enCourse && view.msLeft <= LAST_SECONDS * 1000
   const { ko, fin } = campKo(view)
+  const rivalEtourdi = view.etourdiJusqua !== null && view.elapsedMs < view.etourdiJusqua && view.phase === 'playing'
 
   // Pendant le VS et le décompte, tout le combat se charge : à la première
   // question, aucune pose ni attaque n'attend le réseau.
   if (!enCourse) {
     for (const src of imagesDuCombat(monHeros, sonHeros)) preload(src, { as: 'image', fetchPriority: 'low' })
+    if (monHeros.anime) for (const src of imagesAnime(monHeros.anime)) preload(src, { as: 'image', fetchPriority: 'low' })
+    for (const src of IMAGES_ARENE_RONDE) preload(src, { as: 'image' })
+    for (const src of IMAGES_DECOMPTE) preload(src, { as: 'image' })
   }
 
   const replique: Replique | null =
@@ -125,7 +142,11 @@ export default function CourseHeros({
 
       <div className={s.lice}>
         <div className={s.fond} aria-hidden="true">
-          <Image unoptimized src={ARENE_HEROS} alt="" width={900} height={1613} priority className={s.decor} />
+          <AreneRonde
+            impact={coup && !coup.rate ? { id: coup.id, fort: Boolean(coup.critique || coup.super) } : null}
+            fete={ko !== null}
+            ko={ko}
+          />
         </div>
         <ArenaCombat
           moi={{ joueur: moi.joueur, combattant: monHeros, coeurs: coeursDuDuel(PV_DUEL - view.rival.total) }}
@@ -134,27 +155,61 @@ export default function CourseHeros({
           ko={ko}
           fin={fin}
           entree={view.phase === 'vs' || view.phase === 'countdown'}
-          serie={view.me.combo}
+          sansVs={view.phase === 'countdown'}
           replique={replique}
+          etourdi={rivalEtourdi ? 'rival' : null}
         />
+        <DecompteMarcel phase={view.phase} compte={view.count} />
+        {view.phase === 'vs' ? null : (
+          <div className={s.superPlace}>
+            <BoutonSuper
+              pret={view.superPret}
+              charge={view.me.combo % SUPER_SERIE}
+              icone={monHeros.attaque.effet.impact}
+              nomAttaque={monHeros.attaque.nom}
+              actif={view.phase === 'playing'}
+              onLancer={view.lancerSuper}
+            />
+          </div>
+        )}
       </div>
 
       <div className={s.bas}>
         {view.phase === 'vs' || view.phase === 'countdown' ? (
-          <div className={cn('course-carte text-center', s.attente)}>
+          <div className={cn('course-carte', s.regles)}>
             {view.phase === 'countdown' ? (
-              <p
-                key={view.count}
-                className={cn(s.decompte, 'font-heading font-extrabold tabular-nums')}
-                aria-live="assertive"
-              >
+              <p className="sr-only" aria-live="assertive">
                 {view.count > 0 ? view.count : 'Go !'}
               </p>
             ) : null}
-            <p className="mt-1 text-sm opacity-80">
-              Chaque bonne réponse lance ta <strong>{monHeros.attaque.nom}</strong>. Trois d’affilée : le super. La
-              question dorée frappe en critique.
-            </p>
+            <p className={cn(s.reglesTitre, 'font-heading font-extrabold')}>Comment frapper</p>
+            <ul className={s.reglesListe}>
+              <li className={s.regle}>
+                <span className={s.reglePicto} aria-hidden="true">
+                  {/* eslint-disable-next-line @next/next/no-img-element -- l'impact de l'attaque, servi tel quel */}
+                  <img src={monHeros.attaque.effet.impact} alt="" draggable={false} />
+                </span>
+                <span className={cn(s.regleTitre, 'font-heading font-extrabold')}>Bonne réponse</span>
+                <span className={s.regleTexte}>{monHeros.attaque.nom}</span>
+              </li>
+              <li className={s.regle}>
+                <span className={cn(s.reglePicto, s.reglePictoSuper)} aria-hidden="true">
+                  <span className={b.coeur} data-mini="true">
+                    {/* eslint-disable-next-line @next/next/no-img-element -- l'impact de l'attaque, servi tel quel */}
+                    <img src={monHeros.attaque.effet.impact} alt="" draggable={false} />
+                  </span>
+                </span>
+                <span className={cn(s.regleTitre, 'font-heading font-extrabold')}>3 d’affilée</span>
+                <span className={s.regleTexte}>Super : il est étourdi</span>
+              </li>
+              <li className={s.regle}>
+                <span className={cn(s.reglePicto, s.reglePictoOr)} aria-hidden="true">
+                  <Star className="size-6" fill="currentColor" strokeWidth={2} />
+                </span>
+                <span className={cn(s.regleTitre, 'font-heading font-extrabold')}>Question dorée</span>
+                <span className={s.regleTexte}>Coup critique</span>
+              </li>
+            </ul>
           </div>
         ) : view.phase === 'playing' && view.question ? (
           <QuestionCard

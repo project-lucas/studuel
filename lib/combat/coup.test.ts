@@ -47,6 +47,14 @@ describe('le coup du combat de gardien', () => {
   test('mon erreur : il attaque, je perds un cœur', () => {
     expect(coupDuGardien({ id: 1, bonne: false, serieApres: 0, atMs: 0 })).toMatchObject({ camp: 'rival', quartsPerdus: 4, super: false })
   })
+
+  test('son super : il frappe en grand, mais ne prend toujours qu’un cœur', () => {
+    expect(coupDuGardien({ id: 2, bonne: false, serieApres: 0, atMs: 0, superBoss: true })).toMatchObject({ camp: 'rival', quartsPerdus: 4, super: true })
+  })
+
+  test('le super du boss ne touche pas à ma bonne réponse', () => {
+    expect(coupDuGardien({ id: 3, bonne: true, serieApres: 1, atMs: 0, superBoss: true }).super).toBe(false)
+  })
 })
 
 test('l’attaque ratée ne coûte rien à la cible', () => {
@@ -88,10 +96,16 @@ describe('le coup de la vraie course', () => {
     expect(coupDeLaCourse(zero, apres, 2, 0)).toMatchObject({ camp: 'moi', rate: true, quartsPerdus: 0 })
   })
 
-  test('la question dorée frappe en critique, la 3e d’affilée en super', () => {
+  test('la question dorée frappe en critique ; la 3e d’affilée charge le bouton, sans super', () => {
     const avant = { ...zero, moi: { score: 200, answered: 2, combo: 2 } }
     const apres = { ...zero, golden: true, moi: { score: 400, answered: 3, combo: 3 } }
-    expect(coupDeLaCourse(avant, apres, 3, 0)).toMatchObject({ critique: true, super: true })
+    expect(coupDeLaCourse(avant, apres, 3, 0)).toMatchObject({ critique: true, super: false })
+  })
+
+  test('le super lancé du bouton frappe en grand', () => {
+    const avant = { ...zero, moi: { score: 400, answered: 3, combo: 3, supers: 0 } }
+    const apres = { ...zero, moi: { score: 550, answered: 3, combo: 3, supers: 1 } }
+    expect(coupDeLaCourse(avant, apres, 5, 0)).toMatchObject({ camp: 'moi', super: true, degats: 150, rate: false })
   })
 
   test('le rival frappe, ou rate et j’esquive', () => {

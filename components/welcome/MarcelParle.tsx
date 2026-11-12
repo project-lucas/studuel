@@ -10,6 +10,8 @@ import cadre from '@/public/images/onboarding/marcel-cadre.webp'
 import flamme from '@/public/images/onboarding/marcel-flamme.webp'
 import cle from '@/public/images/onboarding/marcel-cle.webp'
 import fete from '@/public/images/onboarding/marcel-fete.webp'
+import loupe from '@/public/images/onboarding/marcel-loupe.webp'
+import couronne from '@/public/images/onboarding/marcel-couronne.webp'
 
 /**
  * MARCEL PARLE — l'onboarding façon Duolingo (13/10/2026, Lucas : « tout doit
@@ -23,9 +25,32 @@ import fete from '@/public/images/onboarding/marcel-fete.webp'
  * Les poses sont des dessins détourés (scripts/marcel-onboarding.mjs),
  * importés pour l'empreinte de contenu.
  */
-export const POSES: Record<MarcelPose, StaticImageData> = { salut, jeu, trophee, plan, classe, cadre, flamme, cle, fete }
+export const POSES: Record<MarcelPose, StaticImageData> = {
+  salut,
+  jeu,
+  trophee,
+  plan,
+  classe,
+  cadre,
+  flamme,
+  cle,
+  fete,
+  loupe,
+  couronne,
+}
 
-export type MarcelPose = 'salut' | 'jeu' | 'trophee' | 'plan' | 'classe' | 'cadre' | 'flamme' | 'cle' | 'fete'
+export type MarcelPose =
+  | 'salut'
+  | 'jeu'
+  | 'trophee'
+  | 'plan'
+  | 'classe'
+  | 'cadre'
+  | 'flamme'
+  | 'cle'
+  | 'fete'
+  | 'loupe'
+  | 'couronne'
 
 export default function MarcelParle({
   pose,

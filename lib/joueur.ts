@@ -182,7 +182,15 @@ export const FEUILLE_BUREAU = '/images/joueur/feuille-bureau.webp'
  * master) garde la feuille au pixel près et cuit une ombre de dessin, courte
  * et brun chaud. Même géométrie : les emplacements mesurés ne bougent pas.
  */
-export const FEUILLE_BUREAU_JOUR = '/images/joueur/feuille-bureau-jour.webp'
+/*
+ * REPEINTE LE 05/11/2026 au soir (Lucas : la feuille violette au trait épais
+ * détonnait sur la chambre au crayon) : la même feuille, emplacements calés au
+ * pixel près, redessinée par Nano Banana dans le trait de la chambre — encre
+ * brun chaud, parchemin, ruban lavande, punaises de laiton, sceaux de cire
+ * prune (assets-sources/joueur/feuille/feuille-jour-da-a.png, détourée avec la
+ * même ombre courte). Adresse neuve : l'optimiseur ressert l'ancienne.
+ */
+export const FEUILLE_BUREAU_JOUR = '/images/joueur/feuille-bureau-jour-v2.webp'
 
 /** La feuille à punaiser sur la façade du bureau de ce portrait : celle du jour sur une chambre au jour. */
 export function feuilleBureau(portrait: unknown): string {

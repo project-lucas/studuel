@@ -3,7 +3,7 @@ import EcranPlus from '@/components/plus/EcranPlus'
 import RayonRecharges from '@/components/boutique/RayonRecharges'
 import CarteFiliere from '@/components/plus/CarteFiliere'
 import { etatsDesPiliers } from '@/lib/studuel-plus/etats'
-import { SECONDES_PAR_GEMME } from '@/lib/studuel-plus/rente'
+import { RENTE_JOUR_GEMMES } from '@/lib/studuel-plus/rente-jour'
 import { examenDe, joursAvantExamen } from '@/lib/examen/parcours'
 import { FILIERES } from '@/lib/prepa-sup/catalogue'
 import { toDayKey } from '@/lib/streak'
@@ -12,16 +12,15 @@ export const dynamic = 'force-dynamic'
 
 // L'APERÇU DE STUDUEL+ — en développement seulement, sans base ni compte.
 //
-//   /dev/plus                    un abonné de 3e, 34 gemmes de rente prêtes
-//   /dev/plus?rente=60           le coffre plein (or)
-//   /dev/plus?rente=0            le coffre qui vient d'être récolté
-//   /dev/plus?rente=absente      la 580 n'est pas passée
+//   /dev/plus                    un abonné de 3e, sa rente du jour à recevoir
+//   /dev/plus?rente=recue        la rente du jour déjà reçue
+//   /dev/plus?rente=absente      la 616 n'est pas passée
 //   /dev/plus?abonne=0           le visage du gratuit (les piliers à vendre)
 //   /dev/plus?classe=Tle         un autre jour J
 //   /dev/plus?vue=recharges      le rayon « Recharger Marcel » de la Boutique
 //                                (&date=2026-05-20 : en période d'examens)
 //   /dev/plus?vue=prepa          les huit filières de la prépa du supérieur
-// « Récolter » et « Ça m'intéresse » appellent les vraies actions : sans
+// « Ouvrir ma bourse » verse pour de faux ; « Ça m'intéresse » appelle la vraie action : sans
 // session, elles refusent poliment.
 export default async function ApercuPlus({
   searchParams,
@@ -29,7 +28,7 @@ export default async function ApercuPlus({
   searchParams: Promise<{ abonne?: string; rente?: string; classe?: string; vue?: string; date?: string }>
 }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { abonne = '1', rente = '34', classe = '3e', vue, date } = await searchParams
+  const { abonne = '1', rente = 'arecevoir', classe = '3e', vue, date } = await searchParams
 
   if (vue === 'recharges') {
     return (
@@ -49,18 +48,24 @@ export default async function ApercuPlus({
     )
   }
 
-  const maintenant = new Date().getTime()
-  const gemmes = Math.max(0, Math.min(60, Number(rente) || 0))
   const examen = examenDe(classe)
 
   return (
     <EcranPlus
       abonne={abonne !== '0'}
       achatPossible
+      renteApercu
       rente={
         rente === 'absente'
           ? null
-          : { depuisMs: maintenant - (gemmes * SECONDES_PAR_GEMME + 1_800) * 1000, maintenantMs: maintenant, total: 180 }
+          : {
+              abonne: true,
+              jour: toDayKey(new Date()),
+              recue: rente === 'recue',
+              montant: RENTE_JOUR_GEMMES,
+              restants: 23,
+              total: 180,
+            }
       }
       etatDe={etatsDesPiliers({
         abonne: abonne !== '0',

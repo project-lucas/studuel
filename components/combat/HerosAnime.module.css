@@ -1,0 +1,44 @@
+/* LE HÉROS ANIMÉ (pilote du 11/11/2026) — components/combat/HerosAnime.tsx.
+   Un carré dont le coin bas-gauche est l'ancre (entre les pieds) et dont le
+   côté vaut la hauteur du personnage ; chaque clip s'y pose en pourcentages. */
+
+.heros {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  user-select: none;
+}
+
+.cadre {
+  position: absolute;
+  overflow: hidden;
+}
+
+/* La planche glisse case par case derrière son cadre : transform seulement. */
+.planche {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none;
+  will-change: transform;
+}
+
+/* LE HÉROS DESSINÉ (11/11/2026) : sa garde tient en UNE image — il respire par
+   l'écran, depuis l'ancre (le coin bas-gauche, entre les pieds). Transform
+   seulement, valeurs littérales. */
+.heros[data-respire='true'] {
+  transform-origin: 0% 100%;
+  animation: heros_respire 2.6s ease-in-out infinite;
+}
+
+@keyframes heros_respire {
+  0% { transform: scale(1, 1); }
+  50% { transform: scale(1.012, 1.024); }
+  100% { transform: scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heros[data-respire='true'] {
+    animation: none;
+  }
+}

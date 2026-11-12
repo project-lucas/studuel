@@ -125,8 +125,9 @@ describe('le freemium des billets', () => {
   it('montre le salon du droit à l’étudiant de L1 droit, et à lui seul', () => {
     const pour = (classe: string | null) => sectionsMatieres(false, true, classe).map((s) => s.subject)
     expect(pour('L1 droit')).toContain('Institutions juridictionnelles')
+    expect(pour('L1 droit')).toContain('Droit pénal')
     expect(pour('3e')).not.toContain('Institutions juridictionnelles')
-    expect(pour('L1 droit')).toHaveLength(SALONS.length)
+    expect(pour('L1 droit')).toHaveLength(salonsPour('L1 droit').length)
   })
 })
 

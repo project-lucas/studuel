@@ -23,6 +23,9 @@
 // construit donc sur deux tuiles au lieu de trois.
 import type { GameFormat } from '@/lib/jeux/formats'
 import { SALONS } from '@/lib/jeux/catalog'
+import { MATIERES_SUP } from '@/lib/superieur/cursus'
+
+const SLUG_SUP_PAR_NOM = new Map(MATIERES_SUP.map((m) => [m.nom, m.slug] as const))
 
 /**
  * L'id du jeu, partagé par toutes les matières. C'est la valeur stockée dans
@@ -102,6 +105,8 @@ export const PROGRAMME_TAGLINE =
  * chaîne, sinon un lien construit ici n'ouvrirait pas la matière visée.
  */
 export function programmeSlug(subject: string): string {
+  const sup = SLUG_SUP_PAR_NOM.get(subject)
+  if (sup) return sup
   return subject
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')

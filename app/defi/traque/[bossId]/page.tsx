@@ -5,6 +5,7 @@ import { avatarAffiche } from '@/lib/avatar-affiche'
 import { herosDuPortrait } from '@/lib/combat/combattants'
 import { bossById, bossForSubject } from '@/lib/bosses'
 import { getSubjectsCached } from '@/lib/catalog'
+import { preparerPoolPvp } from '@/lib/defi/quick-pool'
 import { permuteQuizOptions } from '@/lib/quiz-shuffle'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
@@ -236,6 +237,12 @@ export default async function TraquePage({
   const freshest = chapters.map((id) => chapterById.get(id)).find(Boolean) ?? null
   const subject = freshest?.subjects?.name ?? boss.epithet
   for (const q of pool) q.subject = q.subject ?? subject
+  pool = preparerPoolPvp(pool, {
+    subject,
+    grade,
+    targetCount: POOL_QUESTIONS,
+    seed: `${user.id}:${boss.id}:${gauge.victories}`,
+  })
 
   const chapterHref =
     freshest && freshest.subjects?.slug

@@ -49,10 +49,10 @@ export const BoutonEncaisser = forwardRef<
     >
       <span className={s.cristalOnde} aria-hidden="true" />
       <span className={s.cristalRayons} aria-hidden="true" />
-      <span className={cn('olympe-gold', s.cristalDisque)}>
-        <XpIcon className={grande ? 'size-10' : 'size-8'} />
+      <span className={s.cristalDisque}>
+        <XpIcon className={cn(s.cristalIcone, grande ? 'size-6' : 'size-5')} />
+        <span className={s.cristalEtiquette}>+{xp}</span>
       </span>
-      <span className={s.cristalEtiquette}>+{xp}</span>
     </button>
   )
 })

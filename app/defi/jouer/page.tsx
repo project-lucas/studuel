@@ -33,6 +33,7 @@ import { avatarEmojiFor, type FriendGhost } from '@/lib/social'
 import type { RankPlayer } from '@/lib/trophies'
 import { HORS_NIVEAU } from '@/lib/types'
 import { composePool } from '@/lib/defi/pool'
+import { preparerPoolPvp } from '@/lib/defi/quick-pool'
 import type { CommuteSlot, QuizQuestion, DeckCard } from '@/lib/types'
 
 export const metadata = { title: 'Jouer — Studuel' }
@@ -441,7 +442,7 @@ export default async function DefiJouerPage({
     <div>
       <DefiHome
         items={shuffle(items)}
-        pool={pool}
+        pool={preparerPoolPvp(pool, { subject: 'Duel en direct', grade, targetCount: 40, seed: `${user.id}:${today}` })}
         streak={streak}
         doneToday={doneToday}
         level={level}

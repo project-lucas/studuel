@@ -6,7 +6,7 @@ import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { xpActivite } from '@/lib/wallet-server'
 import { GRADE_LEVELS } from '@/lib/types'
-import { isDailyGoalMinutes, minutesToSessions } from '@/lib/welcome'
+import { GOALS, isDailyGoalMinutes, minutesToSessions } from '@/lib/welcome'
 
 export async function saveOnboarding(formData: FormData): Promise<void> {
   const supabase = await createClient()
@@ -29,6 +29,9 @@ export async function saveOnboarding(formData: FormData): Promise<void> {
       ? sessionsLegacy
       : 1
 
+  const goalRaw = String(formData.get('main_goal') ?? '')
+  const mainGoal = GOALS.some((g) => g.value === goalRaw) ? goalRaw : null
+
   // Matières choisies à l'onboarding (cases cochées à l'étape 2).
   const subjects = Array.from(
     new Set(
@@ -45,6 +48,7 @@ export async function saveOnboarding(formData: FormData): Promise<void> {
       grade_level: grade,
       daily_goal: dailyGoal,
       ...(minutes ? { daily_goal_minutes: minutes } : {}),
+      ...(mainGoal ? { main_goal: mainGoal } : {}),
       selected_subjects: subjects,
       onboarded: true,
     })

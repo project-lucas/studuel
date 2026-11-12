@@ -8,6 +8,7 @@ import RaceTrack from '@/components/duel/RaceTrack'
 import QuestionCard from '@/components/duel/QuestionCard'
 import VsScreen from '@/components/duel/VsScreen'
 import DuelResult, { Confettis } from '@/components/duel/DuelResult'
+import { rodeurEn3d } from '@/lib/combat/combattants'
 import CourseHeros, { type CampHeros } from '@/components/duel/heros/CourseHeros'
 import { useCourse, LAST_SECONDS } from '@/components/duel/useCourse'
 import type { AvatarConfig } from '@/lib/avatar'
@@ -32,7 +33,7 @@ export type DuelCourseProps = {
   hrefs: { revanche: string; nouveau: string; arene: string }
   /** Le COMBAT DES HÉROS (02/11/2026) : la même course, jouée dans la lice
    *  (CourseHeros) ; le verdict garde son écran. Absent : la piste d'avant. */
-  heros?: { moi: CampHeros; rival: CampHeros }
+  heros?: { moi: CampHeros; rival: CampHeros; rendu3d?: boolean }
 }
 
 /**
@@ -81,7 +82,16 @@ export default function DuelCourse({
   }
 
   if (heros && view.phase !== 'result') {
-    return <CourseHeros view={view} moi={heros.moi} rival={heros.rival} subject={subject} onQuitter={quitter} />
+    return (
+      <CourseHeros
+        view={view}
+        moi={heros.moi}
+        rival={heros.rival}
+        subject={subject}
+        onQuitter={quitter}
+        rendu3d={heros.rendu3d}
+      />
+    )
   }
 
   return (
@@ -169,6 +179,8 @@ export default function DuelCourse({
             isBot: rival.isBot,
           }}
           hrefs={hrefs}
+          decor={heros ? 'arene' : 'cour'}
+          visages={heros?.rendu3d ? rodeurEn3d().portraits : undefined}
         />
       ) : (
         <div className="course-corps">

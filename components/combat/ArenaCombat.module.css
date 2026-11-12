@@ -9,6 +9,8 @@
 
 .arene {
   position: relative;
+  /* L'encre de la DA (cerne prune) : celle des plaques et du bouton du super. */
+  --prune: color-mix(in oklch, var(--primary), black 70%);
   flex: 1;
   min-height: 17rem;
   isolation: isolate;
@@ -123,6 +125,31 @@
   animation: montre_b 620ms linear both;
 }
 
+/* LE SUPER D'UN BOSS (12/11/2026) : sa pose de super tient plus longtemps que
+   l'attaque — le temps de lire « Dictée infernale ». */
+.superLong .cacheAttaque_a,
+.superLong .cacheAttaque_b,
+.superLong .montreAttaque_a,
+.superLong .montreAttaque_b {
+  animation-duration: 1150ms;
+}
+
+/* SA VICTOIRE : il sautille de joie, le temps du K.O. de l'élève. */
+.triomphe {
+  transform-origin: 50% 100%;
+  animation: triomphe 0.9s ease-in-out infinite;
+}
+
+@keyframes triomphe {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-3%) scale(1.02);
+  }
+}
+
 .cacheTouche_a {
   animation: cache_a 420ms linear 440ms;
 }
@@ -204,16 +231,19 @@
   z-index: 4;
   display: flex;
   align-items: center;
-  gap: 0.4rem;
-  width: min(66%, 16rem);
-  padding: 0.3rem 0.65rem 0.4rem 0.3rem;
-  border-radius: 999px;
-  background: var(--card);
+  gap: 0.45rem;
+  width: min(68%, 16.5rem);
+  padding: 0.35rem 0.7rem 0.45rem 0.3rem;
+  border-radius: 1.25rem;
+  /* 12/11/2026 : la plaque prend le trait d'encre de la DA (cerne prune) et un
+     liseré lavande intérieur, au lieu du seul contour lavande. */
+  background: linear-gradient(180deg, var(--card) 0%, color-mix(in oklab, var(--primary) 5%, var(--card)) 100%);
   color: var(--foreground);
-  border: 3px solid color-mix(in oklab, var(--primary) 24%, var(--card));
+  border: 2.5px solid var(--prune);
   box-shadow:
-    0 4px 0 color-mix(in oklab, var(--primary) 45%, var(--foreground)),
-    0 10px 18px color-mix(in oklab, var(--foreground) 28%, transparent);
+    inset 0 0 0 2px color-mix(in oklab, var(--primary) 22%, var(--card)),
+    0 4px 0 var(--prune),
+    0 10px 18px color-mix(in oklab, var(--foreground) 26%, transparent);
 }
 
 .plaque[data-camp='rival'] {
@@ -264,16 +294,107 @@
 }
 
 .rang {
+  display: inline-flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: 0.18rem;
   margin-left: auto;
-  padding: 0.05rem 0.4rem;
+  padding: 0.05rem 0.45rem 0.05rem 0.15rem;
   border-radius: 999px;
   background: color-mix(in oklab, var(--primary) 12%, var(--card));
   color: color-mix(in oklab, var(--primary) 80%, var(--foreground));
-  font-size: 0.6rem;
+  font-family: var(--font-heading), system-ui, sans-serif;
+  font-size: 0.62rem;
   font-weight: 900;
   line-height: 1.4;
   white-space: nowrap;
+}
+
+/* Le blason de la division, devant son nom (« Bronze II »). */
+.rangBlason {
+  width: 1.15rem;
+  height: 1.15rem;
+  margin: -0.15rem 0;
+  object-fit: contain;
+}
+
+/* --- l'étourdi : le super a frappé, il chancelle sous quatre étoiles ------- */
+
+.etourdi {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translate(-50%, -30%);
+  pointer-events: none;
+}
+
+.etoiles {
+  position: relative;
+  width: 5.4rem;
+  height: 2.2rem;
+  animation: etoiles 0.9s linear infinite;
+}
+
+.etoile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: start center;
+}
+
+.etoileDessin {
+  display: block;
+  margin-top: -0.6rem;
+  color: var(--highlight);
+  font-size: 1.6rem;
+  line-height: 1;
+  text-shadow: 0 2px 0 var(--prune);
+}
+
+.etourdiMot {
+  margin-top: 0.15rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--prune);
+  border: 2px solid var(--prune);
+  font-size: 0.72rem;
+  line-height: 1.2;
+  animation: etourdiMot 2s ease-out both;
+}
+
+.combattant[data-etourdi='true'] .souffle {
+  animation: chancelle 0.8s ease-in-out infinite;
+}
+
+@keyframes etoiles {
+  0% { transform: rotateX(62deg) rotate(0deg); }
+  100% { transform: rotateX(62deg) rotate(360deg); }
+}
+
+@keyframes chancelle {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-3deg); }
+  75% { transform: rotate(3deg); }
+}
+
+@keyframes etourdiMot {
+  0% { opacity: 0; transform: scale(0.4); }
+  15% { opacity: 1; transform: scale(1.12); }
+  25% { transform: scale(1); }
+  85% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .etoiles,
+  .combattant[data-etourdi='true'] .souffle {
+    animation: none;
+  }
 }
 
 /* La jauge du super : trois crans, l'or se remplit à chaque bonne réponse
@@ -1082,4 +1203,400 @@
   .eclat {
     display: none;
   }
+}
+
+/* --- LE COMBATTANT ANIMÉ (pilote du 11/11/2026, /dev/duel-3d) ----------------
+   Le héros rendu par Blender (HerosAnime) : `.pieds` est un carré dont le coin
+   bas-gauche est l'ANCRE — le point entre ses pieds — et dont le côté vaut sa
+   hauteur. Moi, au premier plan ; le rival, plus loin, plus petit, les pieds
+   sur le sable (le sable de la lice occupe son tiers bas). */
+
+.combattantAnime {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pieds {
+  position: absolute;
+  aspect-ratio: 1;
+}
+
+/* 11/11/2026, Lucas : « scale aussi les personnages » — ils prennent plus de place. */
+.pieds[data-camp='moi'] {
+  left: 20%;
+  bottom: 2%;
+  height: 57%;
+}
+
+.pieds[data-camp='rival'] {
+  left: 72%;
+  bottom: 22%;
+  height: 40%;
+}
+
+.ombreAuSol {
+  position: absolute;
+  left: -34%;
+  bottom: -7%;
+  width: 68%;
+  height: 15%;
+  border-radius: 50%;
+  background: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--foreground) 42%, transparent) 0%,
+    color-mix(in oklab, var(--foreground) 16%, transparent) 50%,
+    transparent 72%
+  );
+}
+
+/* La flèche part de la main d'arc au moment où le clip LÂCHE la corde
+   (170 ms), et touche toujours à MS_IMPACT (440 ms). */
+.arene[data-rendu='3d'] .projectile {
+  width: 20%;
+}
+
+.arene[data-rendu='3d'] .projectile[data-camp='moi'] {
+  left: 41%;
+  top: 56%;
+}
+
+.arene[data-rendu='3d'] .projectile[data-camp='rival'] {
+  left: 61%;
+  top: 53%;
+}
+
+.arene[data-rendu='3d'] .vol_moi_a {
+  animation: vol3d_moi_a 270ms cubic-bezier(0.45, 0, 0.9, 0.6) 170ms forwards;
+}
+.arene[data-rendu='3d'] .vol_moi_b {
+  animation: vol3d_moi_b 270ms cubic-bezier(0.45, 0, 0.9, 0.6) 170ms forwards;
+}
+.arene[data-rendu='3d'] .vol_rival_a {
+  animation: vol3d_rival_a 270ms cubic-bezier(0.45, 0, 0.9, 0.6) 170ms forwards;
+}
+.arene[data-rendu='3d'] .vol_rival_b {
+  animation: vol3d_rival_b 270ms cubic-bezier(0.45, 0, 0.9, 0.6) 170ms forwards;
+}
+.arene[data-rendu='3d'] .vol_moi_rate_a,
+.arene[data-rendu='3d'] .vol_moi_rate_b,
+.arene[data-rendu='3d'] .vol_rival_rate_a,
+.arene[data-rendu='3d'] .vol_rival_rate_b {
+  animation-delay: 170ms;
+}
+
+@keyframes vol3d_moi_a {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  96% { opacity: 1; transform: translate(33%, 1.5%) scale(0.9); }
+  100% { opacity: 0; transform: translate(33.99%, 1.545%) scale(0.9); }
+}
+@keyframes vol3d_moi_b {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  96% { opacity: 1; transform: translate(33%, 1.5%) scale(0.9); }
+  100% { opacity: 0; transform: translate(33.99%, 1.545%) scale(0.9); }
+}
+@keyframes vol3d_rival_a {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  96% { opacity: 1; transform: translate(-39%, 16%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-40.17%, 16.48%) scale(1.1); }
+}
+@keyframes vol3d_rival_b {
+  0% { opacity: 1; transform: translate(0, 0) scale(0.5); }
+  96% { opacity: 1; transform: translate(-39%, 16%) scale(1.1); }
+  100% { opacity: 0; transform: translate(-40.17%, 16.48%) scale(1.1); }
+}
+
+.arene[data-rendu='3d'] .impact[data-cible='rival'],
+.arene[data-rendu='3d'] .eclat[data-cible='rival'] {
+  left: 56%;
+  top: 45%;
+}
+
+.arene[data-rendu='3d'] .impact[data-cible='moi'],
+.arene[data-rendu='3d'] .eclat[data-cible='moi'] {
+  left: 4%;
+  top: 56%;
+}
+
+.arene[data-rendu='3d'] .degats[data-cible='rival'] {
+  left: 66%;
+  top: 38%;
+}
+
+.arene[data-rendu='3d'] .degats[data-cible='moi'] {
+  left: 30%;
+  top: 52%;
+}
+
+.arene[data-rendu='3d'] .motEsquive[data-camp='rival'] {
+  left: 62%;
+  top: 40%;
+}
+
+.arene[data-rendu='3d'] .motEsquive[data-camp='moi'] {
+  left: 26%;
+  top: 46%;
+}
+
+/* --- LE HÉROS DESSINÉ (11/11/2026) : ce que ses quelques dessins ne disent pas --
+   L'élan du tir (il se ramasse, pousse vers l'autre, TIENT l'impact, revient),
+   le recul du coup reçu (les images-clés `recul_*` des poses peintes), et le
+   tremblement de la lice à chaque coup qui porte. Une fois par coup, transform
+   seulement, valeurs littérales ; l'origine est l'ancre, entre les pieds. */
+.gesteAnime {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0% 100%;
+}
+
+.elan_moi_a {
+  animation: elan_moi_a 700ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.elan_moi_b {
+  animation: elan_moi_b 700ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.elan_rival_a {
+  animation: elan_rival_a 700ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+.elan_rival_b {
+  animation: elan_rival_b 700ms cubic-bezier(0.2, 0.9, 0.3, 1);
+}
+
+@keyframes elan_moi_a {
+  0% { transform: translate(0, 0) scale(1, 1); }
+  16% { transform: translate(-5%, 2%) scale(1.03, 0.95); }
+  42% { transform: translate(7%, -4%) scale(0.98, 1.05); }
+  64% { transform: translate(7%, -4%) scale(0.98, 1.05); }
+  100% { transform: translate(0, 0) scale(1, 1); }
+}
+@keyframes elan_moi_b {
+  0% { transform: translate(0, 0) scale(1, 1); }
+  16% { transform: translate(-5%, 2%) scale(1.03, 0.95); }
+  42% { transform: translate(7%, -4%) scale(0.98, 1.05); }
+  64% { transform: translate(7%, -4%) scale(0.98, 1.05); }
+  100% { transform: translate(0, 0) scale(1, 1); }
+}
+@keyframes elan_rival_a {
+  0% { transform: translate(0, 0) scale(1, 1); }
+  16% { transform: translate(5%, -2%) scale(1.03, 0.95); }
+  42% { transform: translate(-8%, 5%) scale(0.98, 1.06); }
+  64% { transform: translate(-8%, 5%) scale(0.98, 1.06); }
+  100% { transform: translate(0, 0) scale(1, 1); }
+}
+@keyframes elan_rival_b {
+  0% { transform: translate(0, 0) scale(1, 1); }
+  16% { transform: translate(5%, -2%) scale(1.03, 0.95); }
+  42% { transform: translate(-8%, 5%) scale(0.98, 1.06); }
+  64% { transform: translate(-8%, 5%) scale(0.98, 1.06); }
+  100% { transform: translate(0, 0) scale(1, 1); }
+}
+
+.tremble_a {
+  animation: tremble_a 300ms ease-out 440ms;
+}
+.tremble_b {
+  animation: tremble_b 300ms ease-out 440ms;
+}
+
+@keyframes tremble_a {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, 1px); }
+}
+@keyframes tremble_b {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(-4px, 2px); }
+  50% { transform: translate(3px, -2px); }
+  75% { transform: translate(-2px, 1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .elan_moi_a,
+  .elan_moi_b,
+  .elan_rival_a,
+  .elan_rival_b,
+  .tremble_a,
+  .tremble_b {
+    animation: none;
+  }
+}
+
+/* --- LA MISE EN SCÈNE DU DUEL DESSINÉ (11/11/2026, Lucas : « fais tout en mieux ») --
+   L'ENTRÉE : les deux combattants arrivent en courant de leur côté. */
+.arene[data-entree='true'] .combattantAnime[data-camp='rival'] {
+  animation: entree_anime_rival 720ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.arene[data-entree='true'] .combattantAnime[data-camp='moi'] {
+  animation: entree_anime_moi 720ms cubic-bezier(0.2, 0.9, 0.3, 1.2) 140ms both;
+}
+
+@keyframes entree_anime_rival {
+  0% { opacity: 0; transform: translate(46%, -6%) scale(0.86); }
+  60% { opacity: 1; transform: translate(-3%, 0) scale(1.03); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+@keyframes entree_anime_moi {
+  0% { opacity: 0; transform: translate(-52%, 6%) scale(1.1); }
+  60% { opacity: 1; transform: translate(3%, 0) scale(0.98); }
+  100% { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+/* LE K.O. : un éclair blanc à l'impact, puis la caméra vient en GROS PLAN sur
+   celui qui tombe, tient, et reste un peu serrée. L'origine est fixe (le
+   vaincu), seule la transformation bouge. Passe devant la secousse du coup. */
+.camera[data-ko='rival'] {
+  transform-origin: 80% 60%;
+  animation: camera_ko 1900ms cubic-bezier(0.2, 0.8, 0.3, 1) 440ms both;
+}
+.camera[data-ko='moi'] {
+  transform-origin: 26% 76%;
+  animation: camera_ko 1900ms cubic-bezier(0.2, 0.8, 0.3, 1) 440ms both;
+}
+
+@keyframes camera_ko {
+  0% { transform: scale(1); }
+  6% { transform: scale(1.04) translate(5px, -3px); }
+  12% { transform: scale(1.1) translate(-4px, 3px); }
+  30% { transform: scale(1.24); }
+  78% { transform: scale(1.24); }
+  100% { transform: scale(1.1); }
+}
+
+.eclairKo {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  background: var(--card);
+  opacity: 0;
+  pointer-events: none;
+  animation: eclair_ko 520ms ease-out 440ms both;
+}
+
+@keyframes eclair_ko {
+  0% { opacity: 0; }
+  12% { opacity: 0.85; }
+  100% { opacity: 0; }
+}
+
+/* LE SUPER : un bandeau prune et or traverse la lice en biais, le portrait du
+   tireur dedans. Il entre du côté de celui qui frappe, tient l'impact, sort. */
+.cutin {
+  position: absolute;
+  z-index: 6;
+  left: -6%;
+  right: -6%;
+  top: 24%;
+  height: 19%;
+  display: flex;
+  align-items: center;
+  gap: 4%;
+  padding: 0 12%;
+  overflow: hidden;
+  background: color-mix(in oklab, var(--primary) 62%, var(--foreground));
+  border-top: 3px solid var(--highlight);
+  border-bottom: 3px solid var(--highlight);
+  box-shadow: 0 8px 0 color-mix(in oklab, var(--foreground) 35%, transparent);
+  pointer-events: none;
+}
+.cutin[data-camp='rival'] {
+  flex-direction: row-reverse;
+}
+
+.cutin_a[data-camp='moi'] {
+  animation: cutin_moi_a 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.cutin_b[data-camp='moi'] {
+  animation: cutin_moi_b 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.cutin_a[data-camp='rival'] {
+  animation: cutin_rival_a 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+.cutin_b[data-camp='rival'] {
+  animation: cutin_rival_b 900ms cubic-bezier(0.2, 0.9, 0.3, 1) both;
+}
+
+@keyframes cutin_moi_a {
+  0% { opacity: 0; transform: translateX(-100%) rotate(-5deg); }
+  16% { opacity: 1; transform: translateX(0) rotate(-5deg); }
+  76% { opacity: 1; transform: translateX(2%) rotate(-5deg); }
+  100% { opacity: 0; transform: translateX(100%) rotate(-5deg); }
+}
+@keyframes cutin_moi_b {
+  0% { opacity: 0; transform: translateX(-100%) rotate(-5deg); }
+  16% { opacity: 1; transform: translateX(0) rotate(-5deg); }
+  76% { opacity: 1; transform: translateX(2%) rotate(-5deg); }
+  100% { opacity: 0; transform: translateX(100%) rotate(-5deg); }
+}
+@keyframes cutin_rival_a {
+  0% { opacity: 0; transform: translateX(100%) rotate(-5deg); }
+  16% { opacity: 1; transform: translateX(0) rotate(-5deg); }
+  76% { opacity: 1; transform: translateX(-2%) rotate(-5deg); }
+  100% { opacity: 0; transform: translateX(-100%) rotate(-5deg); }
+}
+@keyframes cutin_rival_b {
+  0% { opacity: 0; transform: translateX(100%) rotate(-5deg); }
+  16% { opacity: 1; transform: translateX(0) rotate(-5deg); }
+  76% { opacity: 1; transform: translateX(-2%) rotate(-5deg); }
+  100% { opacity: 0; transform: translateX(-100%) rotate(-5deg); }
+}
+
+.cutinPortrait {
+  height: 150%;
+  aspect-ratio: 1;
+  max-width: none;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid var(--highlight);
+  user-select: none;
+}
+
+.cutinMot {
+  font-size: 2rem;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--highlight);
+  text-shadow: 0 3px 0 var(--foreground);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arene[data-entree='true'] .combattantAnime[data-camp='rival'],
+  .arene[data-entree='true'] .combattantAnime[data-camp='moi'],
+  .camera[data-ko],
+  .eclairKo {
+    animation: none;
+  }
+}
+
+/* LA POSE DE VICTOIRE (11/11/2026) : l'autre est tombé (impact à 440 ms, chute
+   ≈ 1 s) — le vainqueur quitte sa garde et lève son arc. */
+.voileVainqueur {
+  position: absolute;
+  inset: 0;
+}
+.voileVainqueur[data-vainqueur='true'] {
+  animation: vainqueur_cache 120ms linear 1350ms both;
+}
+
+.poseVictoire {
+  position: absolute;
+  max-width: none;
+  opacity: 0;
+  transform-origin: 50% 100%;
+  pointer-events: none;
+  user-select: none;
+}
+.poseVictoire[data-montre='true'] {
+  animation: victoire_pop 560ms cubic-bezier(0.3, 1.5, 0.5, 1) 1350ms both;
+}
+
+@keyframes vainqueur_cache {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes victoire_pop {
+  0% { opacity: 0; transform: scale(0.92, 0.86); }
+  20% { opacity: 1; }
+  60% { opacity: 1; transform: scale(1.03, 1.06); }
+  100% { opacity: 1; transform: scale(1, 1); }
 }

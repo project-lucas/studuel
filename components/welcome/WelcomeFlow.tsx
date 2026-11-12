@@ -7,6 +7,7 @@ import type { Subject } from '@/lib/types'
 import { toast } from '@/lib/toast'
 import {
   STORAGE_KEY,
+  STORAGE_RC_KEY,
   STORAGE_STEP_KEY,
   canAdvance,
   defaultSelectedForGrade,
@@ -18,6 +19,7 @@ import {
   resumeStep,
   serializeAnswers,
   stepProgress,
+  toRevenueCatAttributes,
   type OnboardingAnswers,
   type WelcomeStep,
 } from '@/lib/welcome'
@@ -35,7 +37,9 @@ import { ProgressHeader } from './OnbBits'
 import ChoixHeros from '@/components/heros/ChoixHeros'
 import type { HerosKey } from '@/lib/heros/eleves'
 import {
+  AgeStep,
   DailyGoalStep,
+  FrustrationStep,
   GoalStep,
   GradeStep,
   MotivationStep,
@@ -68,6 +72,8 @@ const STANDARD_FOOTER: WelcomeStep[] = [
   'profil',
   'motivation',
   'source',
+  'age',
+  'frustration',
   'goal',
   'school',
   'subjects',
@@ -175,7 +181,7 @@ export default function WelcomeFlow({
           .catch(() => setApplyFailed(true))
         return
       }
-      if (oauthFailed) return
+      if (oauthFailed || etapeInitiale) return
       const reprise = resumeStep(lireLocal(STORAGE_STEP_KEY), draft)
       if (reprise && reprise !== 'intro') {
         setStep(reprise)
@@ -188,9 +194,11 @@ export default function WelcomeFlow({
 
   // Persistance du brouillon — jamais avant de l'avoir chargé, sinon on
   // écraserait le brouillon existant avec l'état vide initial.
+  // On met aussi à jour les attributs RevenueCat persistants (studuel:rc_attributes).
   useEffect(() => {
     if (!draftLoaded) return
     ecrireLocal(STORAGE_KEY, serializeAnswers(answers))
+    ecrireLocal(STORAGE_RC_KEY, JSON.stringify(toRevenueCatAttributes(answers)))
   }, [answers, draftLoaded])
 
   // L'écran courant, mémorisé pour la reprise (même garde).
@@ -406,6 +414,20 @@ export default function WelcomeFlow({
             onPick={(v) => setAnswers((a) => ({ ...a, source: v }))}
           />
         )
+      case 'age':
+        return (
+          <AgeStep
+            answers={answers}
+            onPick={(v) => setAnswers((a) => ({ ...a, age: v }))}
+          />
+        )
+      case 'frustration':
+        return (
+          <FrustrationStep
+            answers={answers}
+            onPick={(v) => setAnswers((a) => ({ ...a, frustration: v }))}
+          />
+        )
       case 'goal':
         return (
           <GoalStep
@@ -590,14 +612,14 @@ function IntroStep({
           Studuel
         </p>
       </div>
-      {/* MARCEL ACCUEILLE, comme Duo (13/10/2026) : c'est lui qui parle, devant l'académie. */}
+      {/* MARCEL ACCUEILLE, comme Duo (13/10/2026) : c'est le prof particulier de l'élève, devant l'académie. */}
       <div className="flex flex-1 flex-col justify-end pb-3">
         <MarcelParle
           grand
           clair
           pose="salut"
           titre="Salut, moi c’est Marcel !"
-          sous="Ton coach. Je vais faire de toi la terreur des contrôles."
+          sous="Ton prof particulier. Je t’accompagne chaque jour pour cartonner tes contrôles et tes examens."
         />
       </div>
       <div className="mt-auto flex flex-col gap-2.5 pt-2">

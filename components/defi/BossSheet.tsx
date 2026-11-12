@@ -1,8 +1,21 @@
 'use client'
 
+import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { Check, ChevronRight, Hourglass, Moon, Swords } from 'lucide-react'
+import {
+  Check,
+  ChevronRight,
+  Crown,
+  Flame,
+  Hourglass,
+  Moon,
+  Shield,
+  Sparkles,
+  Star,
+  Swords,
+  Zap,
+} from 'lucide-react'
 import XpIcon from '@/components/ui/XpIcon'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { cn } from '@/lib/utils'
@@ -13,9 +26,12 @@ import { accorde, RANK_LABELS, MAX_BOSS_RANK, SCENE_POSITION_DEFAUT } from '@/li
 import {
   countdownLabel,
   departLabel,
+  filterCardsByWeekday,
   finDuJourCourant,
   gestesPourTraquer,
+  JOURS_TRAQUE,
   sortCards,
+  weekdayIndexFromMs,
   type TraqueCard,
 } from '@/lib/traque'
 import type { BossRank } from '@/lib/bosses'
@@ -71,12 +87,18 @@ import s from './BossSheet.module.css'
  *  variante à l'optimiseur d'images (components/PrechargeAuRepos). */
 export const TAILLES_SCENE_GARDIEN = '(max-width: 448px) 100vw, 420px'
 
+const ICONE_JOUR = [Moon, Flame, Sparkles, Zap, Star, Shield, Crown] as const
+
 export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
   // Une horloge unique pour toute la feuille : le rendu serveur est figé, la
   // fenêtre d'une heure et le jour, eux, s'écoulent. On égrène à la demi-minute
   // — assez pour que « 12 min » ne mente jamais de plus de 30 s, sans réveiller
   // le téléphone toutes les secondes.
   const now = useClock(CLOCK_STEP_MS)
+  const [jourInitial] = useState(() => weekdayIndexFromMs(Date.now()))
+  const jourAujourdHui = now !== null ? weekdayIndexFromMs(now) : jourInitial
+  const [jourSelectionne, setJourSelectionne] = useState<number | null>(null)
+  const jourActif = jourSelectionne ?? jourAujourdHui
 
   if (cards.length === 0) {
     return (
@@ -99,6 +121,12 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
     )
   }
 
+  const triees = sortCards(cards, now ?? undefined)
+  const affichees =
+    jourSelectionne === null
+      ? triees
+      : filterCardsByWeekday(triees, jourSelectionne, jourAujourdHui)
+
   return (
     <div className="flex flex-col gap-3 p-4">
       {/* La règle du jeu, en UNE ligne : l'affiche de chaque tanière dit le reste
@@ -109,13 +137,47 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
         {' '}pour le battre.
       </p>
 
+      {/* FILTRE DES JOURS DE LA SEMAINE : Lundi → Dimanche avec icône dédiée.
+          Activé par défaut sur le jour d'aujourd'hui ; toucher un autre jour
+          filtre les gardiens disponibles ce jour-là. */}
+      <nav className={s.semaine} aria-label="Jours de chasse de la semaine">
+        {JOURS_TRAQUE.map((jour) => {
+          const Icone = ICONE_JOUR[jour.index] ?? Moon
+          const actif = jourActif === jour.index
+          const estAujourdHui = jourAujourdHui === jour.index
+          return (
+            <button
+              key={jour.index}
+              type="button"
+              onClick={() => {
+                sfx.tap()
+                setJourSelectionne((prev) =>
+                  prev === jour.index && jour.index === jourAujourdHui ? null : jour.index,
+                )
+              }}
+              aria-pressed={actif}
+              aria-label={`${jour.nom}${estAujourdHui ? ' (aujourd’hui)' : ''}`}
+              data-actif={actif ? '' : undefined}
+              data-aujourdhui={estAujourdHui ? '' : undefined}
+              className={cn(s.jourBtn, 'olympe-press font-heading font-extrabold')}
+            >
+              <span className={s.jourIcone} aria-hidden="true">
+                <Icone className="size-3.5" strokeWidth={2.5} />
+              </span>
+              <span className={s.jourNom}>{jour.court}</span>
+              {estAujourdHui ? <span className={s.jourPoint} aria-hidden="true" /> : null}
+            </button>
+          )
+        })}
+      </nav>
+
       {/* LE PREMIER BLOC EST LE GARDIEN LE PLUS PROCHE D'ÊTRE DÉFIÉ (Lucas,
           13/10/2026 : « pour éviter le scrolling ») : le débusqué, sinon la
           jauge la plus pleine. Le serveur range déjà ainsi ; la feuille le
           garantit elle-même, à l'heure du client — un gardien recouché sous
           les yeux de l'élève redescend. */}
       <ul className="flex flex-col gap-3">
-        {sortCards(cards, now ?? undefined).map((card) => (
+        {affichees.map((card) => (
           <li key={card.boss.id}>
             <Taniere card={card} now={now} />
           </li>

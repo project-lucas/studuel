@@ -5,15 +5,21 @@ import Image from 'next/image'
 import bienvenueImage from '@/public/images/onboarding/bienvenue.webp'
 import { cn } from '@/lib/utils'
 import {
+  FRUSTRATIONS,
+  GOAL_HEADLINE,
   GRADE_LABELS,
   placementFeedback,
   premiereMission,
   type OnboardingAnswers,
 } from '@/lib/welcome'
 import type { PlacementQuestion } from '@/lib/placement'
-import { portraitSrc } from '@/lib/portraits'
+import { portraitSrc, type PortraitKey } from '@/lib/portraits'
 import { souscrirePush } from '@/lib/push-client'
 import ConfettiRain from '@/components/ConfettiRain'
+import PaywallStuduelPlus, {
+  CreationPlanLoader,
+  ProjectionProgrammeStep,
+} from '@/components/plus/PaywallConversion'
 import MarcelParle from './MarcelParle'
 import OnbButton from './OnbButton'
 import {
@@ -39,20 +45,12 @@ export function PlacementIntroStep({
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <IllustrationCircle size={130}>
-          <svg viewBox="0 0 24 24" width="66" height="66" fill="none" stroke="var(--onb-pp)" strokeWidth="2">
-            <circle cx="12" cy="12" r="9" />
-            <circle cx="12" cy="12" r="5" />
-            <circle cx="12" cy="12" r="1.4" fill="var(--onb-pp)" />
-          </svg>
-        </IllustrationCircle>
-        <div className="mt-4">
-          <StepHead
-            center
-            title="On évalue ton niveau ?"
-            subtitle="5 questions rapides pour caler ton plan pile au bon niveau. Aucune mauvaise réponse, promis."
-          />
-        </div>
+        <MarcelParle
+          grand
+          pose="loupe"
+          titre="On évalue ton niveau ?"
+          sous="5 questions rapides pour caler ton plan pile au bon niveau. Aucune mauvaise réponse, promis."
+        />
       </div>
       <div className="mt-auto flex flex-col gap-2.5 pt-4">
         <OnbButton disabled={loading} onClick={onStart}>
@@ -330,17 +328,34 @@ export function PlacementResultStep({
 // ---------------------------------------------------------------------------
 // Écran 11 — Défie tes amis (invitation par partage natif)
 // ---------------------------------------------------------------------------
-function Avatar({ bg, stroke }: { bg: string; stroke: string }) {
+function HeroMedaillon({
+  avatarKey,
+  nom,
+  ringColor,
+}: {
+  avatarKey: string
+  nom: string
+  ringColor: string
+}) {
   return (
-    <span
-      className="flex items-center justify-center rounded-full"
-      style={{ width: 78, height: 78, background: bg }}
-    >
-      <svg viewBox="0 0 24 24" width="34" height="34" fill={stroke}>
-        <circle cx="12" cy="8" r="4" />
-        <path d="M4 20a8 8 0 0 1 16 0z" />
-      </svg>
-    </span>
+    <div className="flex flex-col items-center gap-1.5">
+      <span
+        className="relative grid size-[96px] place-items-center overflow-hidden rounded-full border-[3px] bg-white shadow-[0_4px_0_var(--onb-line-d)]"
+        style={{ borderColor: ringColor }}
+      >
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src={portraitSrc(avatarKey as PortraitKey)}
+          alt={nom}
+          width={384}
+          height={384}
+          className="size-full object-cover"
+        />
+      </span>
+      <span className="text-[12.5px] font-extrabold" style={{ color: 'var(--onb-ink)' }}>
+        {nom}
+      </span>
+    </div>
   )
 }
 
@@ -372,19 +387,35 @@ export function FriendsStep({
 
   return (
     <div className="flex flex-1 flex-col">
+      <MarcelParle
+        pose="jeu"
+        titre="Réviser, c’est mieux en duel"
+        sous="Défie tes amis ou des rivaux en 1v1. Le premier à tout juste remporte la manche… et les XP."
+      />
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <div className="mb-2 flex items-center gap-2.5">
-          <Avatar bg="var(--onb-pps)" stroke="var(--onb-pp)" />
-          <span className="onb-word text-[22px]" style={{ color: 'var(--onb-co)' }}>
+        <div className="onb-card flex w-full items-center justify-around px-5 py-6">
+          <HeroMedaillon
+            avatarKey="demi-elfe-mage"
+            nom="Mage de feu"
+            ringColor="var(--onb-pp)"
+          />
+          <span
+            className="onb-word grid size-12 place-items-center rounded-full border-2 text-[20px]"
+            style={{
+              background: '#FFF7E0',
+              borderColor: 'var(--onb-yl)',
+              color: '#A86B00',
+              boxShadow: '0 3px 0 var(--onb-yld)',
+            }}
+          >
             VS
           </span>
-          <Avatar bg="#FDECC7" stroke="var(--onb-yld)" />
+          <HeroMedaillon
+            avatarKey="elfe-rodeur"
+            nom="Rôdeur des neiges"
+            ringColor="var(--onb-yl)"
+          />
         </div>
-        <StepHead
-          center
-          title="Réviser, c'est mieux en duel"
-          subtitle="Défie tes amis ou des inconnus en 1v1. Le premier à tout juste remporte la manche… et les XP."
-        />
       </div>
       <div className="mt-auto flex flex-col gap-2.5 pt-4">
         <OnbButton onClick={invite}>Inviter mes amis</OnbButton>
@@ -422,19 +453,12 @@ export function NotificationsStep({
   return (
     <div className="flex flex-1 flex-col">
       <div className="flex flex-1 flex-col items-center justify-center text-center">
-        <IllustrationCircle size={130} bg="#FDECC7">
-          <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="var(--onb-yld)" strokeWidth="2">
-            <path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 6H4s2-1 2-6z" />
-            <path d="M10 20a2 2 0 0 0 4 0" />
-          </svg>
-        </IllustrationCircle>
-        <div className="mt-4">
-          <StepHead
-            center
-            title="On te rappelle de réviser ?"
-            subtitle="Un rappel le matin quand des cartes t’attendent, un coup de pouce le soir pour garder ta série. Rien d’autre."
-          />
-        </div>
+        <MarcelParle
+          grand
+          pose="flamme"
+          titre="On te rappelle de réviser ?"
+          sous="Un rappel le matin quand des cartes t’attendent, un coup de pouce le soir pour garder ta série. Rien d’autre."
+        />
       </div>
       <div className="mt-auto flex flex-col gap-2.5 pt-4">
         <OnbButton disabled={busy} onClick={enable}>
@@ -467,15 +491,43 @@ export function PlanStep({
   onFinish: () => void
   finishing: boolean
 }) {
-  // « BIENVENUE À L'ACADÉMIE » (13/10/2026) : le dernier écran est le pendant
-  // de l'accueil — la crête dorée au-dessus des toits, plein écran — avec le
-  // joueur qu'on vient de créer et sa première mission. Les lignes du plan
-  // (objectif, rappels, clan, duels) sont parties avec les questions qui les
-  // nourrissaient : il reste ce que l'élève a choisi, et ce qu'il va faire.
+  // Séquence de conversion en 4 temps inspirée des meilleures apps (Duolingo, Shinobi) :
+  //   1. 'calcul'     — « Je crée ton plan personnalisé ! » (Labor Illusion, Image 1)
+  //   2. 'projection' — « Ton programme personnalisé est prêt ! » + Courbe (Image 2)
+  //   3. 'paywall'    — Paywall Studuel+ 7 jours gratuits + Exit-Intent -42 % sur la croix (Images 3 & 4)
+  //   4. 'mission'    — Bienvenue à l'académie & lancement de la première mission
+  const [sousEtape, setSousEtape] = useState<'calcul' | 'projection' | 'paywall' | 'mission'>('calcul')
+
   const gradeLabel = answers.grade
     ? (GRADE_LABELS[answers.grade] ?? answers.grade)
     : '—'
   const mission = premiereMission(answers)
+  const frustrationInfo = FRUSTRATIONS.find((f) => f.value === answers.frustration)
+  const headline = answers.goal ? GOAL_HEADLINE[answers.goal] : 'Ton programme sur-mesure est prêt !'
+
+  if (sousEtape !== 'mission') {
+    return (
+      <div className="flex flex-1 flex-col">
+        {sousEtape === 'calcul' ? (
+          <CreationPlanLoader
+            answers={answers}
+            onReady={() => setSousEtape('projection')}
+          />
+        ) : sousEtape === 'projection' ? (
+          <ProjectionProgrammeStep
+            answers={answers}
+            onContinue={() => setSousEtape('paywall')}
+          />
+        ) : (
+          <PaywallStuduelPlus
+            answers={answers}
+            ctaGratuitLabel="Découvrir ma première mission"
+            onCloseFinal={() => setSousEtape('mission')}
+          />
+        )}
+      </div>
+    )
+  }
 
   return (
     // Pas de `relative` ici : le fond `absolute inset-0` se cale sur l'écran
@@ -487,19 +539,25 @@ export function PlanStep({
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(43,35,80,0) 30%, rgba(43,35,80,0.6) 55%, rgba(43,35,80,0.92) 100%)',
+              'linear-gradient(180deg, rgba(43,35,80,0) 20%, rgba(43,35,80,0.65) 50%, rgba(43,35,80,0.95) 100%)',
           }}
         />
       </div>
       <ConfettiRain />
-      {/* Marcel fête l'arrivée, devant l'académie (13/10/2026). */}
-      <div className="relative flex flex-1 flex-col justify-center pt-8">
-        <MarcelParle grand clair pose="fete" titre="Bienvenue à l’académie !" sous="Ta première mission t’attend." />
+      {/* Marcel, le prof particulier, livre son bilan personnalisé. */}
+      <div className="relative flex flex-1 flex-col justify-center pt-5">
+        <MarcelParle
+          grand
+          clair
+          pose="fete"
+          titre={headline}
+          sous="Moi, Marcel, ton prof particulier, j’ai préparé ton plan sur-mesure."
+        />
       </div>
 
-      <div className="relative mt-auto pt-5">
-        {/* Le joueur : son blason, sa classe, son rythme — ce qu'il vient de choisir. */}
-        <div className="mb-3 flex items-center gap-3 rounded-[18px] bg-white/95 px-3.5 py-2.5">
+      <div className="relative mt-auto pt-4">
+        {/* Le joueur : son blason, sa classe, son âge, son rythme. */}
+        <div className="mb-2.5 flex items-center gap-3 rounded-[18px] bg-white/95 px-3.5 py-2.5">
           {answers.avatar ? (
             // eslint-disable-next-line @next/next/no-img-element
             <img
@@ -510,23 +568,37 @@ export function PlanStep({
               className="size-12 shrink-0 rounded-full object-cover ring-2 ring-[var(--onb-yl)]"
             />
           ) : null}
-          <div className="min-w-0">
-            <p className="text-[15px] leading-tight font-extrabold">Ton joueur est prêt</p>
+          <div className="min-w-0 flex-1">
+            <p className="text-[15px] leading-tight font-extrabold">Ton profil élève est prêt</p>
             <p className="text-[12.5px] font-bold" style={{ color: 'var(--onb-mut)' }}>
-              {gradeLabel} · {subjectCount} matière{subjectCount > 1 ? 's' : ''} · {answers.dailyGoalMinutes} min par jour
+              {gradeLabel}
+              {answers.age ? ` · ${answers.age} ans` : ''} · {subjectCount} matière{subjectCount > 1 ? 's' : ''} · {answers.dailyGoalMinutes} min/j
             </p>
           </div>
         </div>
-        {/* La première mission : un geste, pas une promesse. */}
+        {frustrationInfo ? (
+          <div
+            className="mb-2.5 rounded-[16px] border-2 px-3.5 py-2.5"
+            style={{ borderColor: 'var(--onb-pp)', background: 'rgba(243, 238, 255, 0.96)' }}
+          >
+            <p className="text-[11px] font-black tracking-wider uppercase" style={{ color: 'var(--onb-pp)' }}>
+              Plan d’action de Marcel · Ton prof particulier
+            </p>
+            <p className="mt-0.5 text-[13px] leading-snug font-bold" style={{ color: 'var(--onb-ink)' }}>
+              {frustrationInfo.solutionMarcel}
+            </p>
+          </div>
+        ) : null}
+        {/* La première mission : un geste concret. */}
         <div
-          className="rounded-[18px] border-2 p-4"
+          className="rounded-[18px] border-2 p-3.5"
           style={{ borderColor: 'var(--onb-yl)', background: '#FFF7E0' }}
         >
           <p className="surtitre" style={{ color: '#a06d00' }}>
             Ta première mission
           </p>
-          <p className="mt-1 text-[16px] leading-tight font-extrabold">{mission.titre}</p>
-          <p className="mt-1 text-[13.5px] leading-[1.4] font-semibold" style={{ color: 'var(--onb-mut)' }}>
+          <p className="mt-0.5 text-[15.5px] leading-tight font-extrabold">{mission.titre}</p>
+          <p className="mt-0.5 text-[13px] leading-[1.35] font-semibold" style={{ color: 'var(--onb-mut)' }}>
             {mission.detail}
           </p>
         </div>

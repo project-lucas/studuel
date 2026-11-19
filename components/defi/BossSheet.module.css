@@ -18,16 +18,24 @@
    Tout en tokens (parchemin = l'accent, or = le highlight, encre = leurs
    contreparties), aucune animation. */
 
-/* ─────────────────────────────── barre des 7 jours de la semaine */
+/* ─────────────────────────────── la semaine de chasse
+
+   19/11/2026, Lucas : « change les icônes ou simplifie, améliore le rendu ».
+   Une plaque blanche, sept jours ; chaque jour porte le VISAGE de son gardien
+   dans un médaillon (le sceau des gardiens le week-end, où ils sortent tous),
+   « +N » s'il en garde d'autres. Le jour choisi passe au violet, son médaillon
+   cerclé d'or ; aujourd'hui se lit au nom souligné d'or. Rien d'animé. */
 
 .semaine {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 0.28rem;
-  padding: 0.25rem;
-  border-radius: 1rem;
-  background: var(--secondary);
-  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--primary), transparent 82%);
+  gap: 0.2rem;
+  padding: 0.3rem;
+  border-radius: 1.1rem;
+  background: var(--card);
+  box-shadow:
+    var(--carte-ombre),
+    inset 0 0 0 1px color-mix(in oklch, var(--primary), transparent 85%);
 }
 
 .jourBtn {
@@ -36,45 +44,95 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 0.15rem;
-  padding: 0.35rem 0.15rem 0.4rem;
-  border-radius: 0.75rem;
+  gap: 0.28rem;
+  min-height: 3.6rem;
+  padding: 0.35rem 0 0.4rem;
+  border-radius: 0.85rem;
   background: transparent;
   color: var(--muted-foreground);
-  font-size: 0.65rem;
+  font-size: 0.66rem;
   line-height: 1;
 }
-
 .jourBtn[data-actif] {
   background: var(--primary);
   color: var(--primary-foreground);
-  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), black 55%);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--primary), black 55%);
 }
 
-.jourIcone {
-  display: inline-grid;
+/* Le médaillon : un rond lavande cerclé de blanc, le visage cadré sur la tête. */
+.jourMedaillon {
+  position: relative;
+  display: block;
+  width: 2.05rem;
+  height: 2.05rem;
+  flex: none;
+}
+.jourCadre {
+  display: grid;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
   place-items: center;
-  width: 1.45rem;
-  height: 1.45rem;
   border-radius: 999px;
-  background: color-mix(in oklch, var(--card), transparent 30%);
-  color: var(--primary);
+  background: var(--secondary);
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 3.5px color-mix(in oklch, var(--primary), transparent 72%);
+}
+.jourBtn[data-actif] .jourCadre {
+  box-shadow:
+    0 0 0 2px var(--card),
+    0 0 0 4px var(--highlight);
+}
+/* Les bustes sont peints en pied jusqu'aux épaules : on grossit sur la tête. */
+.jourVisage {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(2.1);
+  transform-origin: 50% 20%;
+}
+.jourSceau {
+  width: 82%;
+  height: 82%;
+  object-fit: contain;
+}
+/* Un jour sans gardien pour cet élève : le sceau, éteint. */
+.jourBtn[data-vide] .jourSceau {
+  opacity: 0.35;
+  filter: grayscale(1);
 }
 
-.jourBtn[data-actif] .jourIcone {
-  background: color-mix(in oklch, var(--highlight), white 18%);
+/* « +2 » : les autres gardiens du jour, en pastille à cheval sur le médaillon. */
+.jourPlus {
+  position: absolute;
+  right: -0.4rem;
+  bottom: -0.3rem;
+  display: grid;
+  min-width: 1.05rem;
+  height: 1.05rem;
+  place-items: center;
+  padding: 0 0.2rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.56rem;
+  line-height: 1;
+  box-shadow: 0 0 0 1.5px var(--card);
+}
+.jourBtn[data-actif] .jourPlus {
+  background: var(--highlight);
   color: var(--foreground);
 }
 
 .jourNom {
   letter-spacing: 0.02em;
 }
-
-.jourPoint {
-  width: 0.32rem;
-  height: 0.32rem;
-  border-radius: 999px;
-  background: var(--highlight);
+/* Aujourd'hui : le nom en violet, souligné d'or (sauf s'il est déjà choisi). */
+.jourBtn[data-aujourdhui]:not([data-actif]) .jourNom {
+  color: var(--primary);
+  text-decoration: underline 2px var(--highlight);
+  text-underline-offset: 3px;
 }
 
 .taniere {
@@ -249,7 +307,9 @@
 
 .scene {
   position: relative;
-  height: 8rem;
+  /* 8rem → 9.75rem (19/11/2026, Lucas : « que l'on voie plus l'image du
+     boss, sans exagérer ») */
+  height: 9.75rem;
   background: var(--prune);
 }
 /* Un voile de LECTURE léger, à gauche seulement, là où s'écrit le nom. */
@@ -420,41 +480,55 @@
 
 /* ─────────────────────────────── la récompense, en grand */
 
+/* DEUX BLOCS (19/11/2026, Lucas : « dissocie les blocs des récompenses ») :
+   l'XP dans sa plaque, les gemmes dans la sienne, côte à côte. Éteints (crème)
+   quand le gardien se repose ; à prendre aujourd'hui, l'XP passe au jaune
+   solaire et la gemme à la lavande, chacun avec son socle. */
 .gains {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.25rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
   margin-top: 0.125rem;
-  padding: 0.45rem 0.75rem 0.55rem;
-  border-radius: 1rem;
-  background: var(--secondary);
-  color: var(--muted-foreground);
-}
-.gainsRang {
-  display: flex;
-  align-items: center;
-  gap: 1.5rem;
-}
-/* En or tant que le gardien est à prendre aujourd'hui. */
-.gains[data-or] {
-  color: var(--or-sombre);
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklch, var(--accent), white 40%),
-    var(--accent)
-  );
-  box-shadow:
-    inset 0 0 0 2px color-mix(in oklch, var(--highlight), transparent 55%),
-    0 3px 0 color-mix(in oklch, var(--highlight), black 22%);
 }
 .gain {
   display: inline-flex;
+  min-height: 3rem;
   align-items: center;
-  gap: 0.3rem;
-  font-size: 1.5rem;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 0.9rem;
+  background: var(--secondary);
+  color: var(--muted-foreground);
+  font-size: 1.4rem;
   line-height: 1;
+  box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--border), transparent 20%);
+}
+.gainIcone {
+  width: 1.65rem;
+  height: 1.65rem;
+  flex: none;
+}
+.gains[data-or] .gain[data-sorte='xp'] {
+  color: var(--or-sombre);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--accent), white 45%),
+    var(--accent)
+  );
+  box-shadow:
+    inset 0 0 0 2px color-mix(in oklch, var(--highlight), transparent 50%),
+    0 3px 0 color-mix(in oklch, var(--highlight), black 22%);
+}
+.gains[data-or] .gain[data-sorte='gemmes'] {
+  color: color-mix(in oklch, var(--primary), black 25%);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--secondary), white 50%),
+    var(--secondary)
+  );
+  box-shadow:
+    inset 0 0 0 2px color-mix(in oklch, var(--primary), transparent 70%),
+    0 3px 0 color-mix(in oklch, var(--primary), transparent 45%);
 }
 
 /* ─────────────────────────────── le bouton */

@@ -106,9 +106,12 @@ describe('decorBureau', () => {
     expect(manquantes).toEqual([])
   })
 
-  it('garde un héros à la nuit tant que ses autres plages ne sont pas peintes', () => {
-    expect(decorBureau('troll-pont', 'noon')).toBe('/images/joueur/bureau/troll-pont-night.webp')
-    expect(decorBureau('troll-pont', 'night')).toBe('/images/joueur/bureau/troll-pont-night.webp')
+  it('ouvre les quinze héros sur leur chambre au jour, servie (13/11/2026)', () => {
+    const PUBLIC = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'public')
+    expect(HEROS_AU_JOUR).toEqual(HEROS_KEYS)
+    expect(decorBureau('troll-pont', 'night')).toBe('/images/joueur/bureau/troll-pont-jour.webp')
+    const manquantes = HEROS_KEYS.map((k) => decorBureau(k, 'noon')).filter((src) => !existsSync(path.join(PUBLIC, src)))
+    expect(manquantes).toEqual([])
   })
 
   it('ouvre la chambre AU JOUR d’un héros repeint dans la DA de la fenêtre, à toute heure', () => {

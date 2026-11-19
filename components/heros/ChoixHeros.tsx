@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { ChevronLeft, Mars, Venus } from 'lucide-react'
 import OnbButton from '@/components/welcome/OnbButton'
 import { OptionGroup } from '@/components/welcome/OnbBits'
@@ -14,6 +14,7 @@ import {
   type GenreHeros,
   type HerosKey,
 } from '@/lib/heros/eleves'
+import { ACADEMIE } from '@/lib/lore/monde'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 import s from './ChoixHeros.module.css'
@@ -45,6 +46,15 @@ const ONGLETS: readonly { id: GenreHeros; label: string; Icone: typeof Mars }[] 
 /** Un balayage plus court que ça est un tap, pas un changement de héros. */
 const SEUIL_BALAYAGE_PX = 48
 
+/**
+ * LA CONSÉCRATION (19/11/2026) : après « C'est mon héros », la scène reste
+ * seule à l'écran avec « Recrue de Hautecime », le surnom en grand et « Ton
+ * histoire commence. », le temps d'un souffle — un tap l'abrège — puis
+ * l'onboarding reprend. C'est la réponse à la dernière phrase du générique
+ * (« Aujourd'hui, tu entres en recrue. Un jour, on parlera de toi. »).
+ */
+const MS_CONSECRATION = 2600
+
 export default function ChoixHeros({
   choisi,
   onChoisir,
@@ -63,6 +73,24 @@ export default function ChoixHeros({
   const rangee = useRef<HTMLDivElement>(null)
   const depart = useRef<number | null>(null)
   const tabs = useTablist(ONGLETS.length, (i) => changerGenre(ONGLETS[i].id))
+  const [consacre, setConsacre] = useState(false)
+  // La suite de l'onboarding, appelée une seule fois (minuterie OU tap) ; la
+  // référence évite de relancer la minuterie quand le parent se redessine.
+  const suite = useRef(onConfirmer)
+  useEffect(() => {
+    suite.current = onConfirmer
+  }, [onConfirmer])
+  const parti = useRef(false)
+  const partir = useCallback(() => {
+    if (parti.current) return
+    parti.current = true
+    suite.current()
+  }, [])
+  useEffect(() => {
+    if (!consacre) return
+    const id = window.setTimeout(partir, MS_CONSECRATION)
+    return () => window.clearTimeout(id)
+  }, [consacre, partir])
 
   const liste = useMemo(() => herosParGenre(genre), [genre])
   // Le héros à l'écran : le choisi s'il est de cet onglet, sinon le premier.
@@ -102,12 +130,14 @@ export default function ChoixHeros({
   }
 
   function confirmer() {
+    if (consacre) return
     if (actuel !== enregistre) onChoisir(actuel)
-    onConfirmer()
+    sfx.open()
+    setConsacre(true)
   }
 
   function finBalayage(x: number) {
-    if (depart.current === null) return
+    if (depart.current === null || consacre) return
     const dx = x - depart.current
     depart.current = null
     if (Math.abs(dx) < SEUIL_BALAYAGE_PX) return
@@ -145,81 +175,91 @@ export default function ChoixHeros({
         <span aria-hidden="true" className={s.voileHaut} />
         <span aria-hidden="true" className={s.voileBas} />
 
-        {/* --- En haut : retour, titre, Garçons / Filles -------------------- */}
-        <header className={s.haut}>
-          <div className={s.ligneTitre}>
-            <button type="button" onClick={onRetour} aria-label="Étape précédente" className={s.retour}>
-              <ChevronLeft className="size-6" strokeWidth={2.8} aria-hidden="true" />
-            </button>
-            <h1 className={cn('font-heading font-extrabold', s.titre)}>Choisis ton héros</h1>
-            <span aria-hidden="true" className={s.retour} />
-          </div>
-          <div role="tablist" aria-label="Garçons ou filles" className={s.onglets}>
-            {ONGLETS.map((o, i) => {
-              const actif = o.id === genre
-              return (
-                <button
-                  key={o.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={actif}
-                  {...tabs.props(i, actif)}
-                  onClick={() => changerGenre(o.id)}
-                  className={cn(s.onglet, actif && s.ongletActif)}
-                >
-                  <o.Icone className="size-4" strokeWidth={2.8} aria-hidden="true" />
-                  {o.label}
+        {consacre ? (
+          <button type="button" onClick={partir} className={s.consecration}>
+            <span className={s.peuple}>Recrue de {ACADEMIE}</span>
+            <span className={cn('font-heading font-extrabold', s.nom)}>{heros.titre}</span>
+            <span className={s.histoire}>Ton histoire commence.</span>
+          </button>
+        ) : (
+          <>
+            {/* --- En haut : retour, titre, Garçons / Filles -------------------- */}
+            <header className={s.haut}>
+              <div className={s.ligneTitre}>
+                <button type="button" onClick={onRetour} aria-label="Étape précédente" className={s.retour}>
+                  <ChevronLeft className="size-6" strokeWidth={2.8} aria-hidden="true" />
                 </button>
-              )
-            })}
-          </div>
-        </header>
+                <h1 className={cn('font-heading font-extrabold', s.titre)}>Choisis ton héros</h1>
+                <span aria-hidden="true" className={s.retour} />
+              </div>
+              <div role="tablist" aria-label="Garçons ou filles" className={s.onglets}>
+                {ONGLETS.map((o, i) => {
+                  const actif = o.id === genre
+                  return (
+                    <button
+                      key={o.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={actif}
+                      {...tabs.props(i, actif)}
+                      onClick={() => changerGenre(o.id)}
+                      className={cn(s.onglet, actif && s.ongletActif)}
+                    >
+                      <o.Icone className="size-4" strokeWidth={2.8} aria-hidden="true" />
+                      {o.label}
+                    </button>
+                  )
+                })}
+              </div>
+            </header>
 
-        {/* --- En bas : la plaque du héros, les visages, le bouton ---------- */}
-        <div className={s.bas}>
-          <div key={heros.cle} className={s.plaque} aria-live="polite">
-            <span className={s.peuple}>{heros.peuple}</span>
-            <h2 className={cn('font-heading font-extrabold', s.nom)}>{heros.titre}</h2>
-            <ul className={s.traits} aria-label="Son caractère">
-              {heros.qualites.map((q) => (
-                <li key={q} className={s.qualite}>
-                  {q}
-                </li>
-              ))}
-              <li className={s.travers}>
-                <span className="sr-only">mais </span>
-                {heros.travers}
-              </li>
-            </ul>
-            <p className={s.cestToi}>{heros.cestToi}</p>
-          </div>
+            {/* --- En bas : la plaque du héros, les visages, le bouton ---------- */}
+            <div className={s.bas}>
+              <div key={heros.cle} className={s.plaque} aria-live="polite">
+                <span className={s.peuple}>{heros.peuple}</span>
+                <h2 className={cn('font-heading font-extrabold', s.nom)}>{heros.titre}</h2>
+                <ul className={s.traits} aria-label="Son caractère">
+                  {heros.qualites.map((q) => (
+                    <li key={q} className={s.qualite}>
+                      {q}
+                    </li>
+                  ))}
+                  <li className={s.travers}>
+                    <span className="sr-only">mais </span>
+                    {heros.travers}
+                  </li>
+                </ul>
+                <p className={s.cestToi}>{heros.cestToi}</p>
+              </div>
 
-          <div ref={rangee} className={s.rangee}>
-            <OptionGroup label={`Héros ${genre === 'garcons' ? 'garçons' : 'filles'}`} className={s.visages}>
-              {liste.map((h) => {
-                const coche = h.cle === actuel
-                return (
-                  <button
-                    key={h.cle}
-                    type="button"
-                    role="radio"
-                    aria-checked={coche}
-                    aria-label={`${h.titre}, ${h.peuple.toLowerCase()}`}
-                    onClick={() => choisir(h.cle as HerosKey)}
-                    className={cn(s.visage, coche && s.visageChoisi)}
-                  >
-                    {/* eslint-disable-next-line @next/next/no-img-element -- visage recadré servi tel quel */}
-                    <img src={herosVisageSrc(h.cle as HerosKey)} alt="" width={384} height={384} draggable={false} />
-                  </button>
-                )
-              })}
-            </OptionGroup>
-          </div>
+              <div ref={rangee} className={s.rangee}>
+                <OptionGroup label={`Héros ${genre === 'garcons' ? 'garçons' : 'filles'}`} className={s.visages}>
+                  {liste.map((h) => {
+                    const coche = h.cle === actuel
+                    return (
+                      <button
+                        key={h.cle}
+                        type="button"
+                        role="radio"
+                        aria-checked={coche}
+                        aria-label={`${h.titre}, ${h.peuple.toLowerCase()}`}
+                        onClick={() => choisir(h.cle as HerosKey)}
+                        className={cn(s.visage, coche && s.visageChoisi)}
+                      >
+                        {/* eslint-disable-next-line @next/next/no-img-element -- visage recadré servi tel quel */}
+                        <img src={herosVisageSrc(h.cle as HerosKey)} alt="" width={384} height={384} draggable={false} />
+                      </button>
+                    )
+                  })}
+                </OptionGroup>
+              </div>
 
-          <OnbButton onClick={confirmer} className={s.cta}>
-            C’est mon héros
-          </OnbButton>
-        </div>
+              <OnbButton onClick={confirmer} className={s.cta}>
+                C’est mon héros
+              </OnbButton>
+            </div>
+          </>
+        )}
       </div>
     </div>
   )

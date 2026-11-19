@@ -40,6 +40,10 @@
 const PREFIXES_PLEIN_ECRAN = [
   // La session de quiz.
   '/test/',
+  // UN CHAPITRE DE LA CHRONIQUE (19/11/2026) : sa cinématique couvre l'écran
+  // (comme le prologue de `/bienvenue`), puis sa lettre. La LISTE des
+  // chapitres (`/chronique`, sans id) garde son chrome.
+  '/chronique/',
   // LA SESSION « MES ERREURS » (05/11/2026) : une session comme le quiz, avec
   // sa croix et sa feuille de verdict — le bandeau recouvrait son retour et la
   // barre d'onglets volait la place des réponses. Page exacte (sans barre).

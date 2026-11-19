@@ -15,6 +15,9 @@ import {
   finDuJourCourant,
   finDuJourDeTraque,
   gestesPourTraquer,
+  gardiensDuJour,
+  estJourDeRattrapage,
+  libelleReviser,
   gaugePercent,
   gaugeRatio,
   gaugeStatus,
@@ -723,5 +726,53 @@ describe("l'affiche — trois gestes pour débusquer", () => {
   it('ne lit jamais des points absurdes', () => {
     expect(gestes(-10).map((x) => x.fait)).toEqual([false, false, false])
     expect(gestes(Number.NaN)[2].libelle).toBe('Réviser 15 cartes')
+  })
+})
+
+describe('le bouton de l’affiche — « Réviser l’espagnol » (19/11/2026)', () => {
+  const eltoro = bossById('eltoro')!
+  it('dit la matière de l’élève, avec son article', () => {
+    expect(libelleReviser({ boss: eltoro, subject: 'Espagnol', subjectSlug: 'espagnol' })).toBe('Réviser l’espagnol')
+    expect(libelleReviser({ boss: bossById('delta')!, subject: 'Mathématiques', subjectSlug: 'maths' })).toBe(
+      'Réviser les maths',
+    )
+  })
+
+  it('sans matière de l’élève (jauge hors sélection, l’épithète), dit celle que garde le gardien', () => {
+    expect(
+      libelleReviser({ boss: eltoro, subject: 'le Taureau des Terres du Soleil', subjectSlug: '' }),
+    ).toBe('Réviser l’espagnol')
+  })
+
+  it('un gardien sans matière connue renvoie simplement réviser', () => {
+    expect(libelleReviser({ boss: bossById('nox')!, subject: 'le Dragon de l’Académie', subjectSlug: '' })).toBe(
+      'Aller réviser',
+    )
+  })
+
+  it('chaque gardien du catalogue a sa matière', () => {
+    for (const boss of [...ALL_BOSSES, ...BOSSES_SUP]) {
+      if (boss.id === 'nox') continue
+      expect(libelleReviser({ boss, subject: boss.epithet, subjectSlug: '' }), boss.id).not.toBe('Aller réviser')
+    }
+  })
+})
+
+describe('les gardiens d’un jour — la barre des jours de la feuille Boss', () => {
+  const carte = (id: string) => traqueCard(emptyGauge(id), bossById(id)!, 'x', '2026-11-16', Date.parse('2026-11-16T10:00:00Z'))
+  const cartes = [carte('delta'), carte('grammatork'), carte('eltoro'), carte('nox')]
+
+  it('rend les gardiens qui chassent ce jour-là, dans l’ordre reçu', () => {
+    expect(gardiensDuJour(cartes, 0).map((c) => c.boss.id)).toEqual(['delta'])
+    expect(gardiensDuJour(cartes, 3).map((c) => c.boss.id)).toEqual(['eltoro'])
+    expect(gardiensDuJour(cartes, 2)).toEqual([])
+  })
+
+  it('le week-end, tous chassent ; le Proviseur le dimanche seulement', () => {
+    expect(gardiensDuJour(cartes, 5).map((c) => c.boss.id)).toEqual(['delta', 'grammatork', 'eltoro'])
+    expect(gardiensDuJour(cartes, 6).map((c) => c.boss.id)).toEqual(['delta', 'grammatork', 'eltoro', 'nox'])
+    expect(estJourDeRattrapage(5)).toBe(true)
+    expect(estJourDeRattrapage(6)).toBe(true)
+    expect(estJourDeRattrapage(4)).toBe(false)
   })
 })

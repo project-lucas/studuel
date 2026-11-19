@@ -19,8 +19,8 @@ import { MODE_PAR_DEFAUT, type ModeCle } from '@/lib/coach/outils'
 // LE FIL EN COURS — l'état partagé de l'écran du coach.
 //
 // Trois endroits de la page ont besoin du même état, et ils sont loin les uns
-// des autres : la pastille d'historique (en haut), le RAIL des outils (au
-// milieu, qui arme le mode) et le champ (tout en bas, qui envoie). Passer l'état
+// des autres : la pastille d'historique (en haut), les outils et les raccourcis
+// (qui arment le mode) et le champ (tout en bas, qui envoie). Passer l'état
 // de l'un à l'autre aurait obligé à remonter la moitié de la page en composant
 // client ; un contexte le fait sans rien déplacer, et la page reste un
 // composant serveur.
@@ -51,12 +51,13 @@ type FilContexte = Etat & {
   mode: ModeCle
   choisirMode: (mode: ModeCle) => void
   /**
-   * Ce qu’un outil du bureau propose d’écrire (« Interroge-moi sur Fractions »).
-   * Le champ le recopie et prend le focus ; c’est l’élève qui envoie. `n`
-   * change à chaque proposition, pour qu’une même phrase se repropose.
+   * Ce qu’un outil ou un raccourci propose d’écrire (« Interroge-moi sur
+   * Fractions »), et la matière qu’il règle s’il en connaît une. Le champ le
+   * recopie et prend le focus ; c’est l’élève qui envoie. `n` change à chaque
+   * proposition, pour qu’une même phrase se repropose.
    */
-  proposition: { texte: string; n: number } | null
-  proposer: (mode: ModeCle, texte?: string) => void
+  proposition: Proposition | null
+  proposer: (mode: ModeCle, texte?: string, matiere?: string | null) => void
   envoyer: (
     texte: string,
     matiere: string | null,
@@ -70,6 +71,8 @@ type FilContexte = Etat & {
   rangeable: boolean
 }
 
+type Proposition = { texte: string; matiere: string | null; n: number }
+
 const VIDE: Etat = { id: null, titre: null, messages: [], cartes: null, lien: null, relance: null }
 
 const Contexte = createContext<FilContexte | null>(null)
@@ -78,14 +81,20 @@ let compteur = 0
 /** Identifiant local d'un message affiché avant d'exister en base. */
 const idLocal = () => `local-${++compteur}`
 
+/**
+ * Un message né dans CET écran (une réponse qui vient d'arriver), et non relu
+ * depuis la base : c'est lui que Marcel « dit » mot à mot (RepliqueMarcel).
+ */
+export const estMessageLocal = (id: string) => id.startsWith('local-')
+
 export function CoachFilProvider({ children }: { children: ReactNode }) {
   const [etat, setEtat] = useState<Etat>(VIDE)
   const [mode, setMode] = useState<ModeCle>(MODE_PAR_DEFAUT)
-  const [proposition, setProposition] = useState<{ texte: string; n: number } | null>(null)
+  const [proposition, setProposition] = useState<Proposition | null>(null)
 
-  const proposer = useCallback((m: ModeCle, texte = '') => {
+  const proposer = useCallback((m: ModeCle, texte = '', matiere: string | null = null) => {
     setMode(m)
-    setProposition((p) => ({ texte, n: (p?.n ?? 0) + 1 }))
+    setProposition((p) => ({ texte, matiere, n: (p?.n ?? 0) + 1 }))
   }, [])
   const [occupe, start] = useTransition()
 

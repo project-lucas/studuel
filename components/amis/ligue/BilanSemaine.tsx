@@ -32,7 +32,7 @@ import s from './BilanSemaine.module.css'
 // -----------------------------------------------------------------------------
 // LA FIN DE SEMAINE DE LA LIGUE — « l'animation banger entre chaque
 // changement » (Lucas, 24/09/2026 ; sublimée façon cérémonie royale). Un écran
-// plein, violet profond et or, qui rejoue la clôture de la semaine passée :
+// plein, la cour d’honneur à l’heure dorée sous un voile brun, et l’or (plus de violet depuis le 13/11/2026), qui rejoue la clôture de la semaine passée :
 // le blason de division (propre à chaque marche IV → I, lib/rang-visuel), puis
 // L'ÉVÉNEMENT à 1,1 s — l'ancien blason s'envole et le nouveau arrive dans une
 // couronne de rayons et d'étincelles d'or, le compteur de division bascule avec

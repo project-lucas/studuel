@@ -19,6 +19,7 @@
 // -----------------------------------------------------------------------------
 
 import { accorde, bossById, type Boss, type BossRank } from '@/lib/bosses'
+import { matiereAvecArticle } from '@/lib/matiere-article'
 
 // --------------------------------------------------------------- le barème
 
@@ -698,6 +699,57 @@ export function filterCardsByWeekday(
     return [...cards]
   }
   return filtrees
+}
+
+/**
+ * Les gardiens de l'élève qui chassent le jour `jourIndex` (0 = Lundi … 6 =
+ * Dimanche), dans l'ordre reçu — la barre des jours de la feuille Boss montre le
+ * visage du premier (19/11/2026, Lucas : des icônes plus parlantes).
+ */
+export function gardiensDuJour(cards: readonly TraqueCard[], jourIndex: number): TraqueCard[] {
+  return cards.filter((c) => isEnChasseIndex(c.boss.id, jourIndex))
+}
+
+/** Le week-end, tous les gardiens sortent (le rattrapage de la semaine). */
+export function estJourDeRattrapage(jourIndex: number): boolean {
+  return (((Math.floor(jourIndex) % 7) + 7) % 7) >= 5
+}
+
+// La matière que garde chaque gardien, avec son article : le bouton de
+// l'affiche quand la carte ne porte pas une matière de l'élève (une jauge
+// entamée hors de sa sélection, cf. buildTraqueBoard, n'a que l'épithète).
+const MATIERE_DU_GARDIEN: Readonly<Record<string, string>> = {
+  delta: 'les maths',
+  grammatork: 'le français',
+  imperator: 'le latin',
+  chronos: 'l’histoire-géo',
+  bigben: 'l’anglais',
+  eltoro: 'l’espagnol',
+  plasma: 'la physique-chimie',
+  mitochondrix: 'les SVT',
+  bugzilla: 'la NSI',
+  mecatron: 'la techno',
+  krach: 'les SES',
+  sphinx: 'la philo',
+  nova: 'l’enseignement scientifique',
+  'coach-turbo': 'le sport',
+  'kaiser-fang': 'l’allemand',
+  fiscus: 'la gestion',
+  themistor: 'le droit',
+  asclepion: 'la santé',
+  psyche: 'la psycho',
+}
+
+/**
+ * Le bouton de l'affiche : « Réviser l'espagnol » (19/11/2026, Lucas : « plus
+ * clair » que « Réviser le Taureau des Terres du Soleil »). La matière de
+ * l'élève d'abord, sinon celle que garde le gardien, sinon « Aller réviser ».
+ */
+export function libelleReviser(card: Pick<TraqueCard, 'boss' | 'subject' | 'subjectSlug'>): string {
+  const matiere = card.subjectSlug && card.subject.trim() ? matiereAvecArticle(card.subject) : ''
+  const repli = MATIERE_DU_GARDIEN[card.boss.id] ?? ''
+  const nom = matiere || repli
+  return nom ? `Réviser ${nom}` : 'Aller réviser'
 }
 
 /** La carte à mettre en avant dans le message éclair et sur l'île. */

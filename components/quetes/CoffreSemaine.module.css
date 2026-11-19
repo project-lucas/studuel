@@ -1,0 +1,230 @@
+/*
+ * LES QUÊTES DE LA SEMAINE (19/11/2026) — la feuille du menu de l'arène.
+ * Tokens seulement ; une seule animation (l'appel du coffre), en transform.
+ */
+
+.bloc {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 0.9rem;
+}
+
+/* ─────────────────────────────── la semaine : sept médaillons */
+
+.semaine {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.jour {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.medaillon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border-radius: 999px;
+  background: var(--secondary);
+  border: 2px solid color-mix(in oklch, var(--primary), transparent 78%);
+  color: var(--primary-foreground);
+}
+
+.jour[data-fait] .medaillon {
+  background: var(--primary);
+  border-color: var(--highlight);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), black 30%);
+}
+
+.jour[data-rate] .medaillon {
+  background: var(--muted);
+  border-style: dashed;
+  border-color: color-mix(in oklch, var(--muted-foreground), transparent 55%);
+}
+
+.jour[data-aujourdhui]:not([data-fait]) .medaillon {
+  background: var(--card);
+  border: 2.5px solid var(--primary);
+}
+
+.lettre {
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+
+.jour[data-fait] .lettre,
+.jour[data-aujourdhui] .lettre {
+  color: var(--primary);
+}
+
+/* ─────────────────────────────── le coffre */
+
+.coffre {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.55rem 0.75rem 0.55rem 0.4rem;
+  border-radius: 1.1rem;
+  background: color-mix(in oklch, var(--secondary), transparent 35%);
+}
+
+.coffreDessin {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 4.25rem;
+  height: 4.25rem;
+  border-radius: 999px;
+  background: var(--card);
+}
+
+.coffreDessin[data-appel] {
+  animation: coffre-appel 1.6s ease-in-out infinite;
+}
+
+@keyframes coffre-appel {
+  0%,
+  70%,
+  100% {
+    transform: rotate(0deg) scale(1);
+  }
+  76% {
+    transform: rotate(-6deg) scale(1.06);
+  }
+  82% {
+    transform: rotate(5deg) scale(1.06);
+  }
+  88% {
+    transform: rotate(-3deg) scale(1.03);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coffreDessin[data-appel] {
+    animation: none;
+  }
+}
+
+.compte {
+  margin-top: 0.1rem;
+  font-size: 1.45rem;
+  line-height: 1.05;
+  color: var(--primary);
+}
+
+.compteSur {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+
+/* Le prix : une gemme en pièce lavande, comme un prix de la Boutique. */
+.prix {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.95rem;
+  color: var(--foreground);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--primary), white 86%),
+    color-mix(in oklch, var(--primary), white 74%)
+  );
+  border: 1.5px solid color-mix(in oklch, var(--primary), transparent 60%);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary), transparent 72%);
+}
+
+/* L'action : la pilule d'or des gains. */
+.ouvrir {
+  align-self: center;
+  min-width: 12rem;
+  min-height: 2.9rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  font-size: 1rem;
+  color: var(--accent-foreground);
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklch, var(--highlight), white 18%),
+    var(--highlight)
+  );
+  box-shadow: 0 4px 0 color-mix(in oklch, var(--highlight), black 32%);
+  cursor: pointer;
+}
+
+.ouvrir:active {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 color-mix(in oklch, var(--highlight), black 32%);
+}
+
+.ouvrir:disabled {
+  opacity: 0.6;
+}
+
+.aide {
+  font-size: 0.72rem;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--muted-foreground);
+}
+
+/* ─────────────────────────────── la constellation */
+
+.ciel {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0.9rem;
+  background: radial-gradient(
+    ellipse at 50% 30%,
+    color-mix(in oklch, var(--primary), black 30%),
+    color-mix(in oklch, var(--primary), black 58%)
+  );
+}
+
+.trait {
+  stroke: color-mix(in oklch, var(--primary-foreground), transparent 78%);
+  stroke-width: 1.5;
+  stroke-dasharray: 3 4;
+}
+
+.traitAllume {
+  stroke: var(--highlight);
+  stroke-width: 2;
+  opacity: 0.85;
+}
+
+.etoile {
+  fill: color-mix(in oklch, var(--primary-foreground), transparent 80%);
+  stroke: color-mix(in oklch, var(--primary-foreground), transparent 55%);
+  stroke-width: 1;
+}
+
+.etoileAllumee {
+  fill: var(--highlight);
+  stroke: color-mix(in oklch, var(--highlight), white 40%);
+  stroke-width: 1.2;
+}
+
+.halo {
+  fill: color-mix(in oklch, var(--highlight), transparent 78%);
+}
+
+.recompense {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+}

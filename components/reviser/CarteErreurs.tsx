@@ -26,7 +26,8 @@ export default function CarteErreurs({ compte }: { compte: CompteErreurs }) {
       ? `Puis ${aRevoir} à revoir`
       : aVenger > 0
         ? 'Avant d’affronter un gardien'
-        : 'Avant que ta mémoire oublie'
+        : // Le lore revu le 19/11/2026 : on se bat avec ce qu'on sait.
+          'Revois-les, tu frapperas plus fort'
 
   return (
     <Link

@@ -1,0 +1,178 @@
+/*
+ * L'ÉVOLUTION DU HÉROS — LE MODÈLE (/dev/evolution, 13/11/2026). Tokens
+ * seulement ; rien ne bouge en continu (la page est un banc d'essai).
+ *
+ * LA SCÈNE a la géométrie de la peinture de la chambre (752 × 1344) : tout ce
+ * qu'on y pose est en % de la scène, comme la feuille punaisée (FicheBureau),
+ * pour tomber juste sur tout écran. La vitrine est posée sur le PLANCHER
+ * (sous la feuille, qui finit vers 81 %), le familier sur le bureau à droite
+ * du livre (le plateau est à 49,5 %).
+ */
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 752 / 1344;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  container-type: inline-size;
+}
+.scene > img.fond {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.feuille {
+  position: absolute;
+  left: 8.84%;
+  top: 49.62%;
+  width: 83.45%;
+}
+
+/* ---------- la vitrine : 1 257 × 584, cases mesurées au pixel ---------- */
+.vitrine {
+  position: absolute;
+  /* le bas de la vitrine (ses pieds) sort de la scène : elle gagne en taille sans toucher la feuille */
+  left: 12%;
+  width: 76%;
+  bottom: -1.2%;
+  aspect-ratio: 1257 / 584;
+}
+.vitrine > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.objet {
+  position: absolute;
+  height: 30%;
+  translate: -50% 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.objet img {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 0.4cqw 0.3cqw rgb(0 0 0 / 0.25));
+}
+.objet[aria-pressed='true'] img {
+  scale: 1.08;
+}
+/* le blason de division dans le rond du fanion */
+.objet img.fanionBlason {
+  height: auto;
+  position: absolute;
+  left: 50%;
+  top: 41%;
+  width: 56%;
+  translate: -50% -50%;
+}
+.enPlus {
+  position: absolute;
+  right: -2%;
+  top: -12%;
+  min-width: 7cqw;
+  padding: 0.4cqw 1.4cqw;
+  border-radius: 999px;
+  font-size: 3cqw;
+  font-weight: 800;
+  text-align: center;
+}
+
+/* ---------- le familier, assis sur le bureau ---------- */
+.familier {
+  position: absolute;
+  left: 79%;
+  bottom: 50.3%;
+  height: 10.5%;
+  translate: -50% 0;
+}
+.familier img {
+  height: 100%;
+  width: auto;
+  filter: drop-shadow(0 0.5cqw 0.4cqw rgb(0 0 0 / 0.25));
+}
+.dort img {
+  filter: saturate(0.45) brightness(0.92) drop-shadow(0 0.5cqw 0.4cqw rgb(0 0 0 / 0.25));
+}
+.zzz {
+  position: absolute;
+  right: -10%;
+  top: -18%;
+  font-size: 4.5cqw;
+  font-weight: 800;
+}
+
+/* la légende de l'objet touché, en bas de la scène */
+.legende {
+  position: absolute;
+  left: 50%;
+  top: 3%;
+  translate: -50% 0;
+  padding: 1.6cqw 3.6cqw;
+  border-radius: 999px;
+  font-size: 3.8cqw;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+/* ---------- les grilles des autres vues ---------- */
+.stades {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+  align-items: end;
+}
+.stades img {
+  width: 100%;
+  height: 5.5rem;
+  object-fit: contain;
+}
+.vignettes {
+  display: flex;
+  gap: 0.75rem;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  padding-bottom: 0.25rem;
+}
+.vignettes > figure {
+  flex: 0 0 72%;
+  scroll-snap-align: center;
+  margin: 0;
+}
+.vignettes img {
+  width: 100%;
+  border-radius: 1rem;
+}
+.rond {
+  border-radius: 999px;
+  overflow: hidden;
+  border: 3px solid var(--card);
+  box-shadow: 0 0 0 2px var(--primary);
+}
+.rond img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* le couvre-chef posé sur le visage (calage à la main pour le modèle) */
+.tete {
+  position: relative;
+  width: 11rem;
+  height: 11rem;
+  margin: 4.5rem auto 0;
+}
+.tete > .rond {
+  width: 100%;
+  height: 100%;
+}
+.chef {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  pointer-events: none;
+}

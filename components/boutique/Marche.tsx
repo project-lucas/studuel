@@ -154,9 +154,11 @@ export default function Marche({
         Marché
       </BandeauSection>
 
-      {/* Même rangée que les gemmes : trois cartes, 6 px entre elles,
-          plafonnée à 26rem sur une colonne large. */}
-      <ul className="mx-auto grid w-full max-w-[26rem] grid-cols-3 gap-1.5">
+      {/* UNE SEULE RANGÉE (19/11/2026, Lucas : « le bloc fiche de révision doit
+          être au même niveau que les autres ») : quatre cartes, 4 px entre
+          elles, plafonnée à 26rem. Les cartes se dessinent en cqw : elles
+          rapetissent d’un bloc, sans rien couper. */}
+      <ul className="mx-auto grid w-full max-w-[26rem] grid-cols-4 gap-1">
         {offres.map((o) => {
           const etat = etatOffre(o, boosts, gemmes, maintenant)
           return (
@@ -179,7 +181,8 @@ export default function Marche({
         })}
         <li className="flex">
           <CarteMagasin
-            titre="Fiche de révision"
+            // « Fiche de révision » ne tenait pas à quatre par rangée.
+            titre="Fiche"
             etiquette="À vie"
             teinte="rose"
             illustration={ILLUSTRATION_FICHE}

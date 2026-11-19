@@ -37,6 +37,7 @@ export default function AddExamSheet({
   today,
   goalMinutes = DEFAULT_GOAL_MINUTES,
   onClose,
+  onCreated,
 }: {
   subjects: SubjectLite[]
   chaptersBySubject: Record<string, ChapterLite[]>
@@ -44,6 +45,8 @@ export default function AddExamSheet({
   today: string
   goalMinutes?: number
   onClose: () => void
+  /** Après une création réussie, avant la fermeture (Marcel rafraîchit son écran). */
+  onCreated?: () => void
 }) {
   const [step, setStep] = useState<'config' | 'confirm'>('config')
   const [subject, setSubject] = useState('')
@@ -127,6 +130,7 @@ export default function AddExamSheet({
       const res = await createControle(chapterIds, examDate, goalMinutes, planDays)
       if (res.ok) {
         toast('Contrôle et plan de révision créés ✓')
+        onCreated?.()
         onClose()
       } else setError(true)
     })

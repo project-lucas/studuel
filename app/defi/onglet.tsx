@@ -37,6 +37,9 @@ import { fetchAreneVague1 } from '@/lib/arene-vague1'
 import { reviewQueue } from '@/lib/srs'
 import DuelHistory from '@/components/defi/DuelHistory'
 import ParametresPopup from '@/components/defi/ParametresPopup'
+import CoffreSemaine from '@/components/quetes/CoffreSemaine'
+import { lireEtatSemaine } from '@/lib/quetes-semaine-server'
+import { entreeMenuSemaine, vueSemaine, type EtatSemaine } from '@/lib/quetes-semaine'
 import { MOCK_TROPHIES } from '@/lib/defi/mock-data'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
@@ -128,6 +131,9 @@ export default async function OngletDefi() {
   // Présence sociale : le prénom d'UN ami en session (RPC friends_live) pour
   // le chip au-dessus du CTA duel. Rien si personne n'est en ligne.
   let onlineFriendName: string | undefined
+  // Le coffre de la semaine (617) : null pour un visiteur ou tant que la
+  // migration dort — l'entrée du menu dit alors « bientôt ».
+  let etatSemaine: EtatSemaine | null = null
   // Série, gemmes, niveau, boost et multiplicateur ne se lisent plus ici : la
   // carte du joueur est partie le 03/10/2026, le bandeau du haut (TopHudLoader)
   // les porte sur l'arène comme ailleurs.
@@ -210,6 +216,7 @@ export default async function OngletDefi() {
       [chapterRes, gradeChapters],
       placeLigue,
       adminRow,
+      semaine,
     ] = await Promise.all([
       vague1P,
       getSubjectsCached(),
@@ -233,8 +240,11 @@ export default async function OngletDefi() {
         .select('is_admin')
         .eq('id', user.id)
         .maybeSingle<{ is_admin?: boolean }>(),
+      // Le coffre de la semaine (617) : jours bouclés, coffre, constellation.
+      lireEtatSemaine(supabase),
     ])
     maPlace = placeLigue
+    etatSemaine = semaine
 
     const {
       profile,
@@ -358,6 +368,7 @@ export default async function OngletDefi() {
   // est ici, en deux groupes : ce qui se LIT (historique, ligue), puis le
   // compte (amis, réglages — l'engrenage a quitté le bandeau du haut). Le
   // tournoi des écoles et le coffre du clan en sont partis le 17/10/2026.
+  const menuSemaine = entreeMenuSemaine(etatSemaine ? vueSemaine(etatSemaine) : null)
   const menuItems: OrbItem[] = [
     {
       id: 'historique',
@@ -386,6 +397,47 @@ export default async function OngletDefi() {
       image: '/images/defi/icones/ligues-v3.webp',
       href: '/amis',
     },
+    ...(user
+      ? [
+          {
+            // LES QUÊTES DE LA SEMAINE (19/11/2026, migration 617) : boucler ses
+            // quêtes du jour 5 jours sur 7 ouvre le coffre de la semaine, qui
+            // allume une étoile de la constellation (Genshin Impact). Le jeton
+            // dit l'avancement « 3/5 » ; la pastille corail, un coffre à ouvrir.
+            id: 'quetes-semaine',
+            label: 'Quêtes de la semaine',
+            image: '/images/quetes/coffre-ferme.webp',
+            sub: menuSemaine.sub,
+            badge: menuSemaine.badge,
+            badgeTone: 'alert' as const,
+            sheetTitle: 'Quêtes de la semaine',
+            sheetFormat: 'popup' as const,
+            sheetContent: <CoffreSemaine initial={etatSemaine} />,
+          },
+          {
+            // LE COURRIER (19/11/2026) : l'enveloppe flottante a quitté l'arène
+            // pour le menu ; sa pastille corail (non lus : une lettre, un cadeau,
+            // un DÉFI D'AMI à relever) se relit dans le navigateur et remonte
+            // sur le burger fermé (ArenaHud, `pastilleCourrier`).
+            id: 'courrier',
+            label: 'Courrier',
+            image: '/images/courrier/enveloppe.webp',
+            pastilleCourrier: true,
+            href: '/courrier',
+          },
+          {
+            // LA CHRONIQUE DE HAUTECIME (19/11/2026, saison 1 « La première année ») :
+            // l'histoire de l'Académie en chapitres et le grimoire des
+            // profs ; pastille corail quand un chapitre s'ouvre
+            // (components/chronique/store).
+            id: 'chronique',
+            label: 'La Chronique',
+            image: '/images/fiche/rouleau.webp',
+            pastilleChronique: true,
+            href: '/chronique',
+          },
+        ]
+      : []),
     {
       // AMIS REVIENT DANS LE MENU (Lucas, 16/09/2026 : « supprime ce bloc ») :
       // sa plaque de l'angle droit est retirée. Le dû qu'elle portait (une

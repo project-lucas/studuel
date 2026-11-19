@@ -1,59 +1,37 @@
 // -----------------------------------------------------------------------------
-// LE BUREAU DE MARCEL — ce que montre son écran, onglet par onglet (16/10/2026).
+// L'ÉCRAN DE MARCEL — ce qu'il montre et ce qu'il dit.
 //
-// Lucas a choisi la barre « Aujourd'hui · Radar · Toi · Outils »
-// (assets-sources/maquettes/marcel-bureau-plus.html, maquette 2, puis
-// marcel-onglets.html) et une règle : « la fatigue va avec la journée — plus la
-// journée avance, plus ils sont fatigués, il faut adapter la recommandation en
-// temps : 15, 10, 5 minutes ». Il n'y a donc pas de sélecteur d'humeur : c'est
+// Le 16/10/2026, un bureau à quatre onglets (Aujourd'hui · Radar · Toi ·
+// Outils). Le 19/11/2026 au matin, un seul écran qui défile ; le soir même,
+// MARCEL D'ABORD (Lucas : « ici on n'y comprend rien », « j'aimerais de la
+// profondeur ») : la carte de Marcel au premier plan — sa phrase qui dépend de
+// l'élève (`bulleDeMarcel`) et UNE action, la séance du jour —, puis ce qu'il
+// sait faire en quatre tuiles (`aidesDuJour`), puis le prochain contrôle ; ses
+// vingt-quatre outils dans la feuille du « + ».
+//
+// La règle de la durée tient toujours : « la fatigue va avec la journée — plus
+// la journée avance, plus ils sont fatigués, il faut adapter la recommandation
+// en temps : 15, 10, 5 minutes ». Il n'y a pas de sélecteur d'humeur : c'est
 // l'HEURE DE PARIS qui décide de la longueur de la séance.
 //
-// Rien ici ne coûte un jeton : la séance reprend la mission que Réviser choisit
+// Rien ici ne coûte un café : la séance reprend la mission que Réviser choisit
 // déjà (lib/mission), le plan du contrôle se déduit de ses chapitres. C'est ce
-// qui permet d'offrir « Aujourd'hui » et « Radar » à l'élève gratuit.
+// qui permet d'offrir la séance, les contrôles et les matières au gratuit.
 //
 // Logique PURE et testée (bureau.test.ts).
 // -----------------------------------------------------------------------------
 
 import { missionHref, type Mission, type MissionPlan } from '../mission'
 import { JOURS_FR } from '../time'
-
-// ------------------------------------------------------------------ onglets
-
-// « Examen » (16/10/2026) n’existe qu’en 3e, 1re et terminale : la page ne
-// lui donne un panneau que pour ces classes, et la barre ne montre que les
-// onglets qui en ont un.
-export const ONGLETS_MARCEL = ['aujourdhui', 'radar', 'toi', 'outils', 'examen'] as const
-export type OngletMarcel = (typeof ONGLETS_MARCEL)[number]
-
-export const LIBELLE_ONGLET: Record<OngletMarcel, string> = {
-  aujourdhui: 'Aujourd’hui',
-  radar: 'Radar',
-  toi: 'Toi',
-  outils: 'Outils',
-  examen: 'Examen',
-}
+import type { ModeCle } from './outils'
 
 /**
- * Le dessin de chaque onglet (Lucas, 16/10/2026 : « j’aime bien que tu
- * ajoutes des icônes à la barre ») — la famille nav : le réveil de la
- * journée, la courbe du radar, le carnet de ce que Marcel sait de toi,
- * l’engrenage des outils, la toque de l’examen.
+ * La seule sous-vue de l'écran qui a gardé son adresse : le mode examen
+ * (`/marcel?onglet=examen`, 3e, 1re et terminale), où mènent Réviser, l'outil
+ * « Mode examen » et les remarques de Marcel. Les autres onglets du bureau du
+ * 16/10 n'existent plus : leur contenu est sur l'écran même.
  */
-export const ICONE_ONGLET: Record<OngletMarcel, string> = {
-  aujourdhui: '/images/marcel/outils/planning.webp',
-  radar: '/images/marcel/outils/schema.webp',
-  toi: '/images/supports/cahier.webp',
-  outils: '/images/defi/icones/reglages-v3.webp',
-  examen: '/images/marcel/outils/examen.webp',
-}
-
-/** L'onglet de l'adresse (`?onglet=`), sinon « Aujourd'hui ». */
-export function parseOnglet(raw: unknown): OngletMarcel {
-  return typeof raw === 'string' && (ONGLETS_MARCEL as readonly string[]).includes(raw)
-    ? (raw as OngletMarcel)
-    : 'aujourdhui'
-}
+export const ONGLET_EXAMEN = 'examen'
 
 // ------------------------------------------------- la durée suit la journée
 
@@ -86,12 +64,21 @@ export function rythmeDeLHeure(heure: number): Rythme {
 
 // ------------------------------------------------------- la séance du jour
 
+/** Ce qu'on fait du chapitre : le mot qui coiffe son titre sur la carte. */
+export type Verbe = 'Reprendre' | 'Découvrir' | 'Préparer'
+
 export type Geste = {
   cle: string
+  verbe: Verbe
   titre: string
   detail: string
   minutes: number
   href: string
+  /** Le titre du chapitre, tel quel : les raccourcis du champ le citent. */
+  chapitre: string
+  /** La matière, par son nom (la ligne « Demain ») et son slug (le champ). */
+  matiere: string
+  slug: string
 }
 
 export type Seance = Rythme & {
@@ -101,10 +88,10 @@ export type Seance = Rythme & {
   reportes: Geste[]
 }
 
-function titreDuGeste(m: Mission): string {
-  if (m.kind === 'controle') return `Préparer « ${m.chapterTitle} »`
-  if (m.kind === 'decouverte' || m.isNew) return `Découvrir « ${m.chapterTitle} »`
-  return `Reprendre « ${m.chapterTitle} »`
+function verbeDuGeste(m: Mission): Verbe {
+  if (m.kind === 'controle') return 'Préparer'
+  if (m.kind === 'decouverte' || m.isNew) return 'Découvrir'
+  return 'Reprendre'
 }
 
 function detailDuGeste(m: Mission): string {
@@ -117,12 +104,17 @@ function detailDuGeste(m: Mission): string {
 }
 
 function geste(m: Mission): Geste {
+  const verbe = verbeDuGeste(m)
   return {
     cle: `${m.kind}:${m.chapterId}`,
-    titre: titreDuGeste(m),
+    verbe,
+    titre: `${verbe} « ${m.chapterTitle} »`,
     detail: detailDuGeste(m),
     minutes: m.minutes,
     href: missionHref(m),
+    chapitre: m.chapterTitle,
+    matiere: m.subjectName,
+    slug: m.subjectSlug,
   }
 }
 
@@ -213,21 +205,7 @@ export function preparation(valeurs: readonly number[]): number {
   return Math.round((somme / valeurs.length) * 100)
 }
 
-/** Le ton d'une préparation, en rôles de la DA (écran de bilan : feu tricolore). */
-export function tonPreparation(pret: number): 'success' | 'warning' | 'destructive' {
-  if (pret >= 70) return 'success'
-  if (pret >= 40) return 'warning'
-  return 'destructive'
-}
-
-// ------------------------------------------------- le décor et la pose de l’heure
-
-export type Decor = 'jour' | 'soir'
-
-/** Le bureau peint au jour de 7 h à 18 h, à la lampe le reste du temps. */
-export function decorDuMoment(heure: number): Decor {
-  return heure >= 7 && heure < 18 ? 'jour' : 'soir'
-}
+// ------------------------------------------------------------ la pose de l’heure
 
 /** Marcel bâille, un chocolat à la main, quand la séance passe en express. */
 export function poseDuMoment(heure: number): 'salut' | 'soir' {
@@ -236,16 +214,119 @@ export function poseDuMoment(heure: number): 'salut' | 'soir' {
 
 // ---------------------------------------------------------- ce que dit Marcel
 
+/** Un contrôle « proche » : dans une semaine au plus. */
+export const CONTROLE_PROCHE_JOURS = 7
+
+export type MotifBulle = 'reveil' | 'controle-proche' | 'seance-a-faire' | 'seance-faite'
+
+export type EtatBulle = {
+  /** L'heure de Paris (0–23). */
+  heure: number
+  aujourdhui: string
+  /** Le prochain contrôle des trois semaines qui viennent, ou `null`. */
+  controle: Pick<ControleBureau, 'matiere' | 'dans'> | null
+  seance: Pick<Seance, 'minutes' | 'palier' | 'gestes'>
+  /** L'élève a déjà travaillé aujourd'hui (le jour compte pour sa série). */
+  actifAujourdhui: boolean
+  /** Marcel réveillé par un café de recharge : sa phrase passe d'abord. */
+  reveil: string | null
+}
+
+/** « de Mathématiques », « d’Anglais », « d’Histoire-Géographie ». */
+export function deMatiere(nom: string): string {
+  return /^[aeiouyhàâéèêëîïôûü]/i.test(nom) ? `d’${nom}` : `de ${nom}`
+}
+
 /**
- * La phrase de Marcel en haut du bureau : l'heure, ce qu'elle permet, et le
- * contrôle qui vient s'il y en a un.
+ * LA PHRASE DE MARCEL — elle dépend de l'élève, dans cet ordre :
+ *   1. un contrôle annoncé proche ;
+ *   2. la séance faite (l'élève a déjà travaillé aujourd'hui) ou rien à
+ *      rattraper ;
+ *   3. la séance du jour à faire, à la durée de l'heure.
+ * « Terminée » n'existe pas en base : c'est « l'élève a déjà travaillé
+ * aujourd'hui » (le signal de la série). Avant tout, la phrase de Marcel
+ * réveillé par un café, comme depuis le 25/10/2026.
+ *
+ * Le 19/11/2026 au soir, « Aucun contrôle annoncé, tu m'en annonces un ? » a
+ * quitté la phrase : un élève sans contrôle la lisait TOUS LES JOURS, en double
+ * avec la ligne du contrôle juste dessous, sans bouton pour répondre. C'est
+ * cette ligne qui le demande désormais, avec son bouton « Annoncer ».
  */
-export function bulleDuJour(heure: number, controle: ControleBureau | null, aujourdhui: string): string {
-  const { palier } = rythmeDeLHeure(heure)
-  const ctrl = controle
-    ? `Ton contrôle de ${controle.matiere}, c’est ${quandEnMots(aujourdhui, controle.dans)}. `
-    : ''
-  if (palier === 'complet') return `Salut ! ${ctrl}T’as de l’énergie : on fait la séance complète.`
-  if (palier === 'moyen') return `Salut ! ${ctrl}Une séance de 10 minutes, ça passe.`
-  return `Il est ${heure} h, tu dois être cuit. ${ctrl}Juste l’essentiel : 5 minutes.`
+export function bulleDeMarcel(e: EtatBulle): { motif: MotifBulle; texte: string } {
+  if (e.reveil) return { motif: 'reveil', texte: e.reveil }
+
+  const { controle } = e
+  if (controle && controle.dans <= CONTROLE_PROCHE_JOURS) {
+    const quand = quandEnMots(e.aujourdhui, controle.dans)
+    const suite = controle.dans <= 0 ? 'Cinq questions éclair et tu y vas.' : 'On s’y prépare ?'
+    return { motif: 'controle-proche', texte: `Ton contrôle ${deMatiere(controle.matiere)}, c’est ${quand}. ${suite}` }
+  }
+
+  if (e.actifAujourdhui) {
+    return { motif: 'seance-faite', texte: 'Séance faite aujourd’hui, bravo ! Le reste, c’est du bonus.' }
+  }
+  if (e.seance.gestes.length === 0) {
+    return { motif: 'seance-faite', texte: 'Rien à rattraper aujourd’hui. Une question ? Je suis là.' }
+  }
+  if (e.seance.palier === 'complet') {
+    return { motif: 'seance-a-faire', texte: `Ta séance de ${e.seance.minutes} minutes t’attend. On s’y met ?` }
+  }
+  if (e.seance.palier === 'moyen') {
+    return { motif: 'seance-a-faire', texte: `Une séance de ${e.seance.minutes} minutes, ça passe. On y va ?` }
+  }
+  return { motif: 'seance-a-faire', texte: `Il est ${e.heure} h : juste l’essentiel, ${e.seance.minutes} minutes.` }
+}
+
+// ------------------------------------------------- « Je peux t'aider à… »
+
+/** Les quatre outils mis en avant, par leur clé du catalogue (lib/coach/catalogue-outils). */
+export type OutilAide = 'explique' | 'interroge' | 'fiche' | 'exercice'
+
+export type Aide = {
+  outil: OutilAide
+  /** Le mode du champ qu'elle arme (lib/coach/outils). */
+  mode: ModeCle
+  /**
+   * La demande qu'elle écrit dans le champ — c'est l'élève qui envoie. Vide :
+   * l'outil est armé, le champ prend le focus et l'élève écrit.
+   */
+  texte: string
+  /** La matière qu'elle règle (slug), ou `null` pour garder la courante. */
+  matiere: string | null
+  /** Le chapitre dont elle parle, cité sous son nom ; `null` : ce que fait l'outil. */
+  sur: string | null
+}
+
+/**
+ * « JE PEUX T'AIDER À… » (19/11/2026, soir) — les quatre gestes qu'un élève
+ * demande le plus à Marcel, en grosses tuiles sous sa carte : à la place du
+ * « + » qui cachait tout et des raccourcis coupés au-dessus du champ.
+ *
+ * « Interroge-moi » et « Fais-moi une fiche » visent le chapitre de la séance
+ * (la demande est écrite, l'élève envoie) ; « Explique-moi » et « Je bloque »
+ * arment l'outil sans rien écrire — l'élève sait seul ce qu'il n'a pas compris.
+ */
+export function aidesDuJour(seance: Pick<Seance, 'gestes'>): Aide[] {
+  const [premier] = seance.gestes
+  const ch = premier ? `« ${premier.chapitre} »` : null
+  const slug = premier?.slug ?? null
+
+  return [
+    { outil: 'explique', mode: 'explique', texte: '', matiere: null, sur: null },
+    {
+      outil: 'interroge',
+      mode: 'interroge',
+      texte: ch ? `Interroge-moi sur ${ch}.` : '',
+      matiere: slug,
+      sur: premier?.chapitre ?? null,
+    },
+    {
+      outil: 'fiche',
+      mode: 'fiche',
+      texte: ch ? `Fais-moi une fiche sur ${ch}.` : '',
+      matiere: slug,
+      sur: premier?.chapitre ?? null,
+    },
+    { outil: 'exercice', mode: 'exercice', texte: '', matiere: null, sur: null },
+  ]
 }

@@ -34,6 +34,8 @@ const RATTACHEMENTS: readonly { prefixe: string; onglet: OngletMusique }[] = [
   { prefixe: '/joueur', onglet: 'defi' },
   { prefixe: '/compte', onglet: 'defi' },
   { prefixe: '/courrier', onglet: 'defi' },
+  // La Chronique (19/11/2026) : on y entre par le menu de l'arène.
+  { prefixe: '/chronique', onglet: 'defi' },
   // Boutique : ce qui s'achète.
   { prefixe: '/coffre', onglet: 'tresor' },
   { prefixe: '/plus', onglet: 'tresor' },

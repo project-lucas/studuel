@@ -123,7 +123,7 @@ describe('BossSheet — les tanières', () => {
     // Il rôde, et c'est son jour : en pleine lumière, pas encore défiable.
     expect(article.hasAttribute('data-ombre')).toBe(false)
     expect(article.hasAttribute('data-libre')).toBe(false)
-    expect(within(article).getByRole('link', { name: 'Réviser HGGSP →' }).getAttribute('href')).toBe(
+    expect(within(article).getByRole('link', { name: 'Réviser l’HGGSP' }).getAttribute('href')).toBe(
       '/reviser/hggsp',
     )
     expect(within(article).queryByText(/Indisponible/)).toBeNull()
@@ -132,7 +132,7 @@ describe('BossSheet — les tanières', () => {
   })
 
   it('les trois gestes : cochés par la jauge, un « Aller » vers Réviser filtré pour ce qui reste', () => {
-    render(<BossSheet cards={[atlas()]} />)
+    render(<Taniere card={atlas()} now={Date.now()} />)
     const article = screen.getByRole('article')
     const liste = gestes(article)
     const lignes = within(liste).getAllByRole('listitem')
@@ -149,7 +149,7 @@ describe('BossSheet — les tanières', () => {
   })
 
   it('à 20 %, le cours est coché, le quiz et les cartes attendent avec leur bouton', () => {
-    render(<BossSheet cards={[plasma()]} />)
+    render(<Taniere card={plasma()} now={Date.now()} />)
     const liste = gestes(screen.getByRole('article'))
     expect(within(liste).getByRole('link', { name: 'Finir 1 quiz : aller' }).getAttribute('href')).toBe(
       '/reviser/physique-chimie',
@@ -200,7 +200,7 @@ describe('BossSheet — les tanières', () => {
     expect(within(article).queryByRole('progressbar')).toBeNull()
     expect(within(article).queryByRole('list', { name: /Trois gestes/ })).toBeNull()
     expect(within(article).queryByRole('link', { name: /Défier/ })).toBeNull()
-    expect(within(article).getByRole('link', { name: 'Réviser Français →' })).toBeTruthy()
+    expect(within(article).getByRole('link', { name: 'Réviser le français' })).toBeTruthy()
     // Le gain s'éteint avec lui.
     expect(within(article).getByLabelText('30 XP et 5 gemmes en cas de victoire').hasAttribute('data-or')).toBe(false)
   })
@@ -217,7 +217,7 @@ describe('BossSheet — les tanières', () => {
     expect(gains.textContent).toBe('305')
   })
 
-  it('un gardien recouché sous les yeux de l’élève : le dit, et renvoie réviser', () => {
+  it('un gardien recouché sous les yeux de l’élève : la feuille épurée renvoie réviser, l’affiche le dit', () => {
     render(
       <BossSheet
         cards={[
@@ -231,17 +231,31 @@ describe('BossSheet — les tanières', () => {
     )
     const article = screen.getByRole('article')
     expect(article.hasAttribute('data-libre')).toBe(false)
-    expect(within(article).getByText(/s’est recouché — sa jauge repart de la moitié/)).toBeTruthy()
+    // Feuille de l'accueil épurée (19/11/2026) : la barre et les récompenses.
+    expect(within(article).queryByText(/s’est recouché/)).toBeNull()
     expect(within(article).queryByRole('list', { name: /Trois gestes/ })).toBeNull()
-    expect(within(article).getByRole('link', { name: 'Réviser Anglais →' })).toBeTruthy()
+    expect(within(article).getByRole('link', { name: 'Réviser l’anglais' })).toBeTruthy()
+  })
+
+  it('l’affiche complète d’un gardien recouché le dit', () => {
+    render(
+      <Taniere
+        card={carte('bigben', 'Anglais', 'anglais', 100, {
+          status: 'debusque',
+          remainingMs: 0,
+          endsAt: Date.now() - 60_000,
+        })}
+        now={Date.now()}
+      />,
+    )
+    expect(screen.getByText(/s’est recouché — sa jauge repart de la moitié/)).toBeTruthy()
   })
 
   it('recouché plus tôt dans la journée : encore recherché, la jauge à la moitié, les gestes qui restent', () => {
     render(
-      <BossSheet
-        cards={[
-          carte('bigben', 'Anglais', 'anglais', 50, { status: 'expire', enChasse: true, backOn: null }),
-        ]}
+      <Taniere
+        card={carte('bigben', 'Anglais', 'anglais', 50, { status: 'expire', enChasse: true, backOn: null })}
+        now={Date.now()}
       />,
     )
     const article = screen.getByRole('article')
@@ -259,6 +273,23 @@ describe('BossSheet — les tanières', () => {
       .map((a) => within(a).getByRole('heading', { level: 3 }).textContent)
     // Le sorti, puis les gardiens du jour par jauge, puis l'indisponible en queue.
     expect(noms).toEqual(['Grammatork', 'Atlas', 'Dr Plasma', 'Le Proviseur'])
+  })
+
+  it('la feuille de l’accueil est épurée : la jauge et les récompenses, ni gestes ni rang suivant (19/11/2026)', () => {
+    render(<BossSheet cards={[atlas()]} />)
+    const article = screen.getByRole('article')
+    expect(within(article).getByRole('progressbar')).toBeTruthy()
+    expect(within(article).getByLabelText('30 XP et 5 gemmes en cas de victoire')).toBeTruthy()
+    expect(within(article).queryByRole('list', { name: /Trois gestes/ })).toBeNull()
+    expect(within(article).queryByText(/passe au Rang II/)).toBeNull()
+  })
+
+  it('chaque jour de la barre porte le visage de son gardien, le sceau le week-end', () => {
+    render(<BossSheet cards={[atlas(), plasma(), grammatork()]} />)
+    const nav = screen.getByRole('navigation', { name: /Jours de chasse de la semaine/i })
+    expect(within(nav).getByRole('button', { name: /^Mardi.*: Dr Plasma, Grammatork$|^Mardi.*: Grammatork, Dr Plasma$/ })).toBeTruthy()
+    expect(within(nav).getByRole('button', { name: /^Samedi.*tous les gardiens/ })).toBeTruthy()
+    expect(within(nav).getByRole('button', { name: /^Lundi/ }).hasAttribute('data-vide')).toBe(true)
   })
 
   it('sans gardien, invite à réviser', () => {
@@ -304,7 +335,7 @@ describe('L’affiche dans la porte Boss du dossier de matière (01/11/2026)', (
     const article = screen.getByRole('article')
     // « Finir 1 quiz » est un bouton (le cours, à 20 points, est coché) ; les cartes gardent leur lien.
     fireEvent.click(within(article).getByRole('button', { name: 'Finir 1 quiz : aller' }))
-    fireEvent.click(within(article).getByRole('button', { name: 'Réviser Physique-Chimie →' }))
+    fireEvent.click(within(article).getByRole('button', { name: 'Réviser la physique-chimie' }))
     expect(versProgramme).toHaveBeenCalledTimes(2)
     expect(within(article).getByRole('link', { name: /cartes : aller/ }).getAttribute('href')).toBe(
       '/reviser/revoir?matiere=physique-chimie',

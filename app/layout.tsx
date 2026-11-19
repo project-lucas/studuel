@@ -38,6 +38,7 @@ import QuetesGlobales from "@/components/quetes/QuetesGlobales";
 import BoutonQuetesFlottant from "@/components/quetes/BoutonQuetesFlottant";
 import BoutonCourrierFlottant from "@/components/courrier/BoutonCourrierFlottant";
 import RenteDuJour from "@/components/rente/RenteDuJour";
+import VeilleChronique from "@/components/chronique/VeilleChronique";
 import NavAmisBadge from "@/components/amis/ligue/NavAmisBadge";
 // Capteur « le premier écran est peint » : autorise le rideau à lever.
 import AppReadyBeacon from "@/components/AppReadyBeacon";
@@ -251,6 +252,9 @@ export default async function RootLayout({
                 chargement, une fois par jour (616). DANS le fournisseur : sa
                 volée finale vers le bandeau passe par lui. */}
             {user ? <RenteDuJour /> : null}
+            {/* La Chronique (19/11/2026) : la bulle « Nouveau chapitre » quand un
+                chapitre de l'histoire s'ouvre, une fois par chapitre. */}
+            {user ? <VeilleChronique /> : null}
             <AppMain>
               <OngletsVivants
                 onglets={{

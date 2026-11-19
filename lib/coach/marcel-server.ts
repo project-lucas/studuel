@@ -33,7 +33,6 @@ import { remarquesDe, type Remarque } from './remarques'
 import { daysBetween } from '@/lib/prep-plan'
 import { parisHourMinute } from '@/lib/time'
 import {
-  bulleDuJour,
   preparation,
   seanceDuJour,
   type ControleBureau,
@@ -110,14 +109,17 @@ export type MarcelSnapshot = {
    */
   remarques: Remarque[]
   /**
-   * LE BUREAU (16/10/2026) : ce que montrent les onglets Aujourd’hui, Radar et
-   * Toi — calculé avec ce qui est déjà lu ici, plus deux petites lectures du
-   * carnet (584). Aucun appel IA.
+   * L’ÉCRAN DE MARCEL (16/10/2026, un seul écran depuis le 19/11/2026) : la
+   * séance, les contrôles, les matières et ce que Marcel sait de l’élève —
+   * calculé avec ce qui est déjà lu ici, plus deux petites lectures du carnet
+   * (584). Aucun appel IA. La phrase de Marcel se compose dans la page
+   * (`bulleDeMarcel`), qui connaît aussi son état de sommeil.
    */
   bureau: {
     heure: number
     aujourdhui: string
-    bulle: string
+    /** L’élève a déjà travaillé aujourd’hui (`jours_actifs`, le signal de la série). */
+    actifAujourdhui: boolean
     seance: Seance
     /** Les contrôles des trois semaines qui viennent, du plus proche au plus loin. */
     controles: ControleBureau[]
@@ -127,6 +129,18 @@ export type MarcelSnapshot = {
     notes: NoteMarcel[]
     /** La 584 est-elle passée ? (sinon la première rencontre ne se garde pas) */
     carnetPret: boolean
+  }
+  /**
+   * De quoi ANNONCER UN CONTRÔLE depuis l'écran de Marcel (19/11/2026) : la
+   * feuille « Nouveau contrôle » de Réviser (AddExamSheet), nourrie des mêmes
+   * données — les matières et les chapitres du niveau, ceux qu'un contrôle
+   * couvre déjà, l'objectif du jour. Tout est déjà lu ici : aucune requête.
+   */
+  annonce: {
+    matieres: { slug: string; name: string; icon: string }[]
+    chapitres: Record<string, { id: string; title: string }[]>
+    dejaAnnonces: string[]
+    objectifMinutes: number
   }
   /** De quoi afficher la porte de « Demander à Marcel » sans aller-retour. */
   demande: {
@@ -411,11 +425,32 @@ export async function getMarcelSnapshot(
     (n: { id: string; texte: string; cree_le: string }) => ({ id: n.id, texte: n.texte, creeLe: n.cree_le }),
   )
 
+  // --- L'annonce d'un contrôle : comme Réviser, le programme de TOUT le niveau.
+  const matiereParId = new Map(allSubjects.map((s) => [s.id, s]))
+  const annonceMatieres: MarcelSnapshot['annonce']['matieres'] = []
+  const annonceChapitres: MarcelSnapshot['annonce']['chapitres'] = {}
+  for (const ch of levelChapters) {
+    const subj = matiereParId.get(ch.subject_id)
+    if (!subj) continue
+    if (!annonceChapitres[subj.slug]) {
+      annonceChapitres[subj.slug] = []
+      annonceMatieres.push({ slug: subj.slug, name: subj.name, icon: subj.icon })
+    }
+    annonceChapitres[subj.slug].push({ id: ch.id, title: ch.title })
+  }
+  annonceMatieres.sort((a, b) => a.name.localeCompare(b.name, 'fr'))
+
   return {
+    annonce: {
+      matieres: annonceMatieres,
+      chapitres: annonceChapitres,
+      dejaAnnonces: [...new Set(controles.flatMap((c) => c.chapters.map((ch) => ch.id)))],
+      objectifMinutes: goalMinutes,
+    },
     bureau: {
       heure,
       aujourdhui: today,
-      bulle: bulleDuJour(heure, controlesBureau[0] ?? null, today),
+      actifAujourdhui: activityDays.has(today),
       seance: seanceDuJour(plan, heure),
       controles: controlesBureau,
       pointsForts: profil.pointsForts,

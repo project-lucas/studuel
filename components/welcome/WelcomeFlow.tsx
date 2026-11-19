@@ -31,6 +31,8 @@ import type { PlacementQuestion } from '@/lib/placement'
 import Image from 'next/image'
 import accueilImage from '@/public/images/onboarding/accueil.webp'
 import OnbButton from './OnbButton'
+import { marquerChapitreVu } from '@/app/chronique/actions'
+import { noterVuLocal } from '@/lib/lore/chronique-vus'
 import Cinematique, { PrechargeCinematique } from './Cinematique'
 import MarcelParle, { POSES } from './MarcelParle'
 import { ProgressHeader } from './OnbBits'
@@ -326,7 +328,19 @@ export default function WelcomeFlow({
         // chemin, la reprise et les tests n'y voient rien) ; elle se joue
         // plein écran, hors du <main> à gouttières. « Passer » et « C'est
         // parti » mènent tous deux à l'écran suivant : la classe.
-        <Cinematique onFin={next} />
+        // C'est le PROLOGUE DE LA CHRONIQUE (19/11/2026) : vu ici, il n'est
+        // plus reproposé par la bulle « Nouveau chapitre » (navigateur tout
+        // de suite, base par la 618 si le compte existe déjà).
+        // Revu le 19/11/2026 au soir : la dernière phrase ne demande plus la
+        // classe (« Aujourd'hui, tu entres en recrue… ») ; le bouton répond.
+        <Cinematique
+          libelleFin="J’entre"
+          onFin={() => {
+            noterVuLocal('page-blanche')
+            void marquerChapitreVu('page-blanche').catch(() => undefined)
+            next()
+          }}
+        />
       ) : step === 'avatar' ? (
         // LE CHOIX DU HÉROS (31/10/2026) : la scène du héros en plein écran,
         // hors du <main> à gouttières, avec son propre retour et son bouton.

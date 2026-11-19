@@ -1,17 +1,19 @@
 import { describe, expect, it } from 'vitest'
 import type { Mission, MissionPlan } from '../mission'
 import {
-  bulleDuJour,
-  decorDuMoment,
+  aidesDuJour,
+  bulleDeMarcel,
+  CONTROLE_PROCHE_JOURS,
+  deMatiere,
   poseDuMoment,
   nomDuJour,
-  parseOnglet,
   planDuControle,
   preparation,
   quandEnMots,
   rythmeDeLHeure,
   seanceDuJour,
-  tonPreparation,
+  type ControleBureau,
+  type EtatBulle,
 } from './bureau'
 
 const mission = (chapterId: string, extra: Partial<Mission> = {}): Mission => ({
@@ -36,15 +38,6 @@ const plan = (missions: Mission[]): MissionPlan => ({
 
 // 16/10/2026 est un vendredi.
 const VENDREDI = '2026-10-16'
-
-describe('parseOnglet', () => {
-  it('reconnaît les quatre onglets et retombe sur Aujourd’hui', () => {
-    expect(parseOnglet('radar')).toBe('radar')
-    expect(parseOnglet('outils')).toBe('outils')
-    expect(parseOnglet('nimporte')).toBe('aujourdhui')
-    expect(parseOnglet(undefined)).toBe('aujourdhui')
-  })
-})
 
 describe('rythmeDeLHeure — la fatigue suit la journée', () => {
   it('15 min avant 17 h, 10 min jusqu’à 20 h, 5 min après', () => {
@@ -89,10 +82,16 @@ describe('seanceDuJour', () => {
       10,
     )
     expect(s.gestes[0].titre).toBe('Préparer « Chapitre a »')
+    expect(s.gestes.map((g) => g.verbe)).toEqual(['Préparer', 'Reprendre', 'Découvrir'])
     expect(s.gestes[0].detail).toContain('contrôle J-3')
     expect(s.gestes[1].detail).toContain('à 42 %')
     expect(s.gestes[2].titre).toBe('Découvrir « Chapitre c »')
     expect(s.gestes[0].href).toBe('/reviser/maths/a')
+  })
+
+  it('garde le chapitre et la matière de chaque geste (la carte de Marcel, les aides)', () => {
+    const s = seanceDuJour(plan([mission('a', { subjectSlug: 'francais', subjectName: 'Français', chapterTitle: 'Le pluriel des noms' })]), 10)
+    expect(s.gestes[0]).toMatchObject({ chapitre: 'Le pluriel des noms', matiere: 'Français', slug: 'francais' })
   })
 
   it('sans mission, une séance vide plutôt qu’inventée', () => {
@@ -141,30 +140,108 @@ describe('preparation', () => {
     expect(preparation([])).toBe(0)
   })
 
-  it('feu tricolore : moins de 40, de 40 à 69, 70 et plus', () => {
-    expect([31, 62, 84].map(tonPreparation)).toEqual(['destructive', 'warning', 'success'])
+})
+
+describe('bulleDeMarcel — la phrase dépend de l’élève', () => {
+  const ctrl = (dans: number): Pick<ControleBureau, 'matiere' | 'dans'> => ({ matiere: 'Mathématiques', dans })
+  const seance = (heure: number, gestes = 2) => seanceDuJour(plan(Array.from({ length: gestes }, (_, i) => mission(String(i)))), heure)
+  const etat = (e: Partial<EtatBulle> = {}): EtatBulle => ({
+    heure: 15,
+    aujourdhui: VENDREDI,
+    controle: ctrl(12),
+    seance: seance(15),
+    actifAujourdhui: false,
+    reveil: null,
+    ...e,
+  })
+
+  it('1. un contrôle proche passe avant tout le reste', () => {
+    const b = bulleDeMarcel(etat({ controle: ctrl(3), actifAujourdhui: true }))
+    expect(b.motif).toBe('controle-proche')
+    expect(b.texte).toContain('Ton contrôle de Mathématiques, c’est lundi.')
+    expect(bulleDeMarcel(etat({ controle: ctrl(0) })).texte).toContain('c’est aujourd’hui')
+  })
+
+  it(`« proche » = dans ${CONTROLE_PROCHE_JOURS} jours au plus`, () => {
+    expect(bulleDeMarcel(etat({ controle: ctrl(CONTROLE_PROCHE_JOURS) })).motif).toBe('controle-proche')
+    expect(bulleDeMarcel(etat({ controle: ctrl(CONTROLE_PROCHE_JOURS + 1) })).motif).toBe('seance-a-faire')
+  })
+
+  it('aucun contrôle annoncé : la phrase parle de la séance, pas du contrôle (la ligne du contrôle le demande)', () => {
+    expect(bulleDeMarcel(etat({ controle: null })).motif).toBe('seance-a-faire')
+    expect(bulleDeMarcel(etat({ controle: null, actifAujourdhui: true })).motif).toBe('seance-faite')
+    for (const actifAujourdhui of [false, true]) {
+      expect(bulleDeMarcel(etat({ controle: null, actifAujourdhui })).texte).not.toContain('contrôle')
+    }
+  })
+
+  it('élide la matière : « d’Anglais », « de Mathématiques »', () => {
+    expect(bulleDeMarcel(etat({ controle: { matiere: 'Anglais', dans: 2 } })).texte).toContain('Ton contrôle d’Anglais')
+    expect(deMatiere('Histoire-Géographie')).toBe('d’Histoire-Géographie')
+    expect(deMatiere('SVT')).toBe('de SVT')
+  })
+
+  it('2. la séance à faire, à la durée de l’heure', () => {
+    expect(bulleDeMarcel(etat({ heure: 15, seance: seance(15) })).texte).toContain('15 minutes')
+    expect(bulleDeMarcel(etat({ heure: 18, seance: seance(18) })).texte).toContain('10 minutes')
+    const soir = bulleDeMarcel(etat({ heure: 21, seance: seance(21) }))
+    expect(soir.motif).toBe('seance-a-faire')
+    expect(soir.texte).toContain('Il est 21 h')
+    expect(soir.texte).toContain('5 minutes')
+  })
+
+  it('3. la séance terminée : l’élève a déjà travaillé aujourd’hui', () => {
+    const b = bulleDeMarcel(etat({ actifAujourdhui: true }))
+    expect(b.motif).toBe('seance-faite')
+    expect(b.texte).toContain('bravo')
+  })
+
+  it('rien à rattraper compte comme une séance faite', () => {
+    const b = bulleDeMarcel(etat({ seance: seance(15, 0) }))
+    expect(b.motif).toBe('seance-faite')
+    expect(b.texte).toContain('Rien à rattraper')
+  })
+
+  it('réveillé par un café de recharge, il le dit d’abord', () => {
+    const b = bulleDeMarcel(etat({ controle: ctrl(1), reveil: 'Marcel est réveillé ! Merci pour le café.' }))
+    expect(b.motif).toBe('reveil')
+    expect(b.texte).toBe('Marcel est réveillé ! Merci pour le café.')
   })
 })
 
-describe('bulleDuJour', () => {
-  const ctrl = { matiere: 'maths', slug: 'maths', chapitreId: null, dans: 3, chapitres: [], pret: 62 }
+describe('aidesDuJour — « Je peux t’aider à… »', () => {
+  const seance = seanceDuJour(
+    plan([mission('plur', { subjectSlug: 'francais', subjectName: 'Français', chapterTitle: 'Le pluriel des noms' })]),
+    15,
+  )
 
-  it('le soir, Marcel raccourcit et le dit', () => {
-    expect(bulleDuJour(21, null, VENDREDI)).toContain('5 minutes')
-    expect(bulleDuJour(18, null, VENDREDI)).toContain('10 minutes')
-    expect(bulleDuJour(15, null, VENDREDI)).toContain('séance complète')
+  it('quatre tuiles, toujours dans le même ordre', () => {
+    expect(aidesDuJour(seance).map((a) => a.outil)).toEqual(['explique', 'interroge', 'fiche', 'exercice'])
+    expect(aidesDuJour(seanceDuJour(plan([]), 15)).map((a) => a.outil)).toEqual(['explique', 'interroge', 'fiche', 'exercice'])
   })
 
-  it('nomme le contrôle qui vient', () => {
-    expect(bulleDuJour(15, ctrl, VENDREDI)).toContain('Ton contrôle de maths, c’est lundi.')
+  it('« Interroge-moi » et « Fais-moi une fiche » visent le chapitre de la séance, avec sa matière', () => {
+    const [, interroge, fiche] = aidesDuJour(seance)
+    expect(interroge).toMatchObject({ mode: 'interroge', matiere: 'francais', sur: 'Le pluriel des noms' })
+    expect(interroge.texte).toBe('Interroge-moi sur « Le pluriel des noms ».')
+    expect(fiche.texte).toBe('Fais-moi une fiche sur « Le pluriel des noms ».')
+  })
+
+  it('« Explique-moi » et « Je bloque » arment l’outil sans rien écrire', () => {
+    const [explique, , , bloque] = aidesDuJour(seance)
+    expect(explique).toMatchObject({ mode: 'explique', texte: '', matiere: null, sur: null })
+    expect(bloque).toMatchObject({ mode: 'exercice', texte: '', matiere: null, sur: null })
+  })
+
+  it('sans séance, aucune demande inventée', () => {
+    for (const a of aidesDuJour(seanceDuJour(plan([]), 15))) {
+      expect(a.texte).toBe('')
+      expect(a.sur).toBeNull()
+    }
   })
 })
 
-describe('le décor et la pose suivent l’heure', () => {
-  it('le bureau est au jour de 7 h à 18 h, à la lampe sinon', () => {
-    expect([6, 7, 12, 17, 18, 23].map(decorDuMoment)).toEqual(['soir', 'jour', 'jour', 'jour', 'soir', 'soir'])
-  })
-
+describe('la pose suit l’heure', () => {
   it('Marcel bâille quand la séance passe en express', () => {
     expect(poseDuMoment(16)).toBe('salut')
     expect(poseDuMoment(19)).toBe('salut')

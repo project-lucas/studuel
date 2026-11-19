@@ -7,6 +7,7 @@ import { dailyQuests } from '@/lib/quests'
 import { toDayKey } from '@/lib/streak'
 import { contributeToClan } from '@/lib/clan-week-server'
 import type { ClanReward } from '@/lib/clan-week'
+import { normaliserReponseCoffre, type ReponseCoffreSemaine } from '@/lib/quetes-semaine'
 
 // -----------------------------------------------------------------------------
 // Réclamations : le coffre du clan (fin de semaine) et les quêtes du jour.
@@ -161,4 +162,19 @@ export async function openDailyChest(): Promise<QuestClaimOutcome> {
   if (!user) return { claimed: false, gems: 0, xp: 0, allDone: false }
   const ids = dailyQuests(toDayKey(new Date()), user.id).map((q) => q.id)
   return reclamer(ids)
+}
+
+/**
+ * LE COFFRE DE LA SEMAINE (19/11/2026, migration 617) : 5 jours bouclés sur 7.
+ * Le serveur recompte les jours, verse le coffre une fois par semaine et, à la
+ * huitième étoile, la constellation dans le même geste. Le client ne choisit
+ * aucun montant : il fait voler ce que la RPC dit avoir VERSÉ.
+ */
+export async function ouvrirCoffreSemaine(): Promise<ReponseCoffreSemaine> {
+  const user = await getCurrentUser()
+  if (!user) return { ok: false, raison: 'anonyme' }
+  const supabase = await createClient()
+  const { data, error } = await supabase.rpc('quete_semaine_reclamer')
+  if (error) return { ok: false, raison: 'indisponible' }
+  return normaliserReponseCoffre(data)
 }

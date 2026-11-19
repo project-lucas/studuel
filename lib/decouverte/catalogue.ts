@@ -85,8 +85,8 @@ export const DECOUVERTES: readonly Decouverte[] = [
     onglet: null,
     dessin: '/images/nav/marcel.webp',
     etapes: [
-      { cible: 'marcel-bureau', titre: 'Le bureau de Marcel', texte: 'Ta séance du jour, ton radar des matières, et vingt-quatre outils pour t’aider.' },
-      { cible: 'marcel-champ', titre: 'Pose ta question', texte: 'Une notion, un exercice, une photo de ton cours : Marcel t’explique, sans donner la réponse toute faite.' },
+      { cible: 'marcel-bureau', titre: 'Ta séance du jour', texte: 'Marcel choisit quoi réviser, et combien de temps selon l’heure. Plus bas : ce qu’il peut faire pour toi et ton prochain contrôle.' },
+      { cible: 'marcel-champ', titre: 'Pose ta question', texte: 'Une notion, un exercice, une photo de ton cours : Marcel t’explique, sans donner la réponse toute faite. Le « + » ouvre ses vingt-quatre outils.' },
     ],
   },
   {

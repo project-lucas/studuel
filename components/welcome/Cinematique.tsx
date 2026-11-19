@@ -11,6 +11,7 @@ import {
   dureeEcriture,
   mots,
   type TableauCinematique,
+  type VoixCinematique,
 } from '@/lib/welcome/cinematique'
 import OnbButton from './OnbButton'
 import { POSES } from './MarcelParle'
@@ -28,14 +29,21 @@ import s from './cinematique.module.css'
 // aucun son : ≈ 320 Ko d'images en tout, préchargées pour des fondus nets.
 //
 // Elle s'auto-suffit (prop `onFin`) : l'onboarding la joue à l'étape `tuto`
-// (WelcomeFlow), la page /dev/cinematique la rejoue à volonté.
+// (WelcomeFlow), la page /dev/cinematique la rejoue à volonté. Depuis le
+// 19/11/2026 elle joue aussi les chapitres de la Chronique (prop `tableaux`,
+// `/chronique/<id>`) : le prologue n'est que le premier d'entre eux.
 
-const DERNIER = CINEMATIQUE.length - 1
+/** Le visage qui signe la voix off, et le zoom qui le cadre dans le rond. */
+const MEDAILLONS: Record<VoixCinematique, { src: string | typeof POSES.salut; zoom: number; y: string }> = {
+  marcel: { src: POSES.salut, zoom: 1.75, y: '28%' },
+  proviseur: { src: '/images/boss/proviseur-prof.webp', zoom: 1.5, y: '18%' },
+  imperator: { src: '/images/boss/imperator-prof.webp', zoom: 1.5, y: '18%' },
+}
 
-/** Précharge les cinq tableaux en priorité basse. À poser sur l'écran d'AVANT
+/** Précharge les tableaux en priorité basse. À poser sur l'écran d'AVANT
  *  (l'accueil) : le temps que l'élève lise l'intro, les images sont là. */
-export function PrechargeCinematique() {
-  for (const t of CINEMATIQUE) preload(t.image, { as: 'image', fetchPriority: 'low' })
+export function PrechargeCinematique({ tableaux = CINEMATIQUE }: { tableaux?: readonly TableauCinematique[] }) {
+  for (const t of tableaux) preload(t.image, { as: 'image', fetchPriority: 'low' })
   return null
 }
 
@@ -58,38 +66,48 @@ function useMouvementReduit() {
 export default function Cinematique({
   onFin,
   tableauInitial = 0,
+  tableaux = CINEMATIQUE,
+  libelle = 'Cinématique d’ouverture',
+  libelleFin = 'C’est parti',
 }: {
-  /** « Passer », ou « C'est parti » à la fin. */
+  /** « Passer », ou le bouton de fin. */
   onFin: () => void
   /** Le tableau d'ouverture (0-based) — page de développement seulement. */
   tableauInitial?: number
+  /** Les tableaux à jouer : le prologue par défaut, ou un chapitre. */
+  tableaux?: readonly TableauCinematique[]
+  /** Le nom de la scène pour le lecteur d'écran. */
+  libelle?: string
+  /** Le bouton du dernier tableau. */
+  libelleFin?: string
 }) {
+  const DERNIER = tableaux.length - 1
   const [index, setIndex] = useState(() => Math.min(Math.max(0, tableauInitial), DERNIER))
   const reduit = useMouvementReduit()
-  // Les cinq images, dès le montage (et dès le rendu serveur si la page
+  // Toutes les images, dès le montage (et dès le rendu serveur si la page
   // s'ouvre directement ici) : le fondu suivant ne doit jamais attendre.
-  for (const t of CINEMATIQUE) preload(t.image, { as: 'image' })
+  for (const t of tableaux) preload(t.image, { as: 'image' })
 
-  const suivant = useCallback(() => setIndex((i) => Math.min(i + 1, DERNIER)), [])
+  const suivant = useCallback(() => setIndex((i) => Math.min(i + 1, DERNIER)), [DERNIER])
   const dernier = index === DERNIER
-  const tableau = CINEMATIQUE[index]
+  const tableau = tableaux[index]
   // Le tableau précédent reste monté sous le nouveau le temps du fondu (il
   // garde son mouvement : pas de saut sous le fondu). Au tableau d'après, il
   // est retiré — couvert depuis longtemps.
   const visibles = index === 0 ? [0] : [index - 1, index]
 
   return (
-    <div className={s.scene} role="region" aria-label="Cinématique d’ouverture">
+    <div className={s.scene} role="region" aria-label={libelle}>
       {visibles.map((i) => (
         <div
           key={i}
           className={s.tableau}
-          data-mouvement={CINEMATIQUE[i].mouvement}
+          data-mouvement={tableaux[i].mouvement}
           style={{ zIndex: i === index ? 1 : 0 }}
         >
           <Image
-            src={CINEMATIQUE[i].image}
-            alt={CINEMATIQUE[i].alt}
+            src={tableaux[i].image}
+            alt={tableaux[i].alt}
             fill
             unoptimized
             priority
@@ -125,6 +143,7 @@ export default function Cinematique({
         reduit={reduit}
         onSuivant={suivant}
         onFin={onFin}
+        libelleFin={libelleFin}
       />
 
       <div className={s.haut}>
@@ -132,11 +151,11 @@ export default function Cinematique({
           className={s.segments}
           role="progressbar"
           aria-valuemin={1}
-          aria-valuemax={CINEMATIQUE.length}
+          aria-valuemax={tableaux.length}
           aria-valuenow={index + 1}
-          aria-label={`Tableau ${index + 1} sur ${CINEMATIQUE.length}`}
+          aria-label={`Tableau ${index + 1} sur ${tableaux.length}`}
         >
-          {CINEMATIQUE.map((t, i) => (
+          {tableaux.map((t, i) => (
             <span
               key={t.id}
               className={s.segment}
@@ -170,6 +189,7 @@ function Scene({
   reduit,
   onSuivant,
   onFin,
+  libelleFin,
 }: {
   tableau: TableauCinematique
   premier: boolean
@@ -177,7 +197,9 @@ function Scene({
   reduit: boolean
   onSuivant: () => void
   onFin: () => void
+  libelleFin: string
 }) {
+  const medaillon = tableau.voix === null ? null : MEDAILLONS[tableau.voix ?? 'marcel']
   // Mouvement réduit : la phrase est là d'un coup.
   const [texteFini, setTexteFini] = useState(reduit)
   const lesMots = mots(tableau.texte)
@@ -214,12 +236,19 @@ function Scene({
 
       <div className={s.panneau}>
         <div className={s.voix}>
-          {/* Sur les tableaux 'marcel' (02) et 'grilles' (05), Marcel est déjà
-              peint en grand au centre de l'écran : on n'affiche pas un 2e Marcel
-              en médaillon en bas à gauche. */}
-          {tableau.id !== 'marcel' && tableau.id !== 'grilles' ? (
+          {/* Le visage de la voix off ; aucun quand le personnage est déjà
+              peint en grand sur le tableau (`voix: null`). */}
+          {medaillon ? (
             <div className={s.medaillon} aria-hidden="true">
-              <Image src={POSES.salut} alt="" sizes="108px" className={s.portrait} />
+              <Image
+                src={medaillon.src}
+                alt=""
+                width={108}
+                height={108}
+                sizes="108px"
+                className={s.portrait}
+                style={{ transform: `scale(${medaillon.zoom})`, transformOrigin: `50% ${medaillon.y}` }}
+              />
             </div>
           ) : null}
           <p className={cn(s.texte, texteFini && s.fini)} aria-hidden="true">
@@ -241,7 +270,7 @@ function Scene({
 
         {dernier && texteFini ? (
           <div className={s.cta}>
-            <OnbButton onClick={onFin}>C’est parti</OnbButton>
+            <OnbButton onClick={onFin}>{libelleFin}</OnbButton>
           </div>
         ) : null}
       </div>

@@ -4849,6 +4849,17 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     sonde: null,
   },
   {
+    id: '610',
+    fichier: '610_jeux_voltaire_et_superieur.sql',
+    feature:
+      'RÈGLES DE FRANÇAIS (PROJET VOLTAIRE) ET LES MODES DU SUPÉRIEUR — `game_catalog` et `mode_catalog` connaissent `regles-francais` (salon Français) et les jeux de droit pénal, macroéconomie, psychologie cognitive, physiologie et physiologie de l’exercice.',
+    siAbsente:
+      'Ces jeux se jouent, mais `apply_game_trophies` refuse leurs trophées et leurs scores ne se classent pas au palmarès.',
+    // Non sondable à la clé anonyme. Contrôle à la main :
+    //   select * from public.game_catalog where game_id = 'regles-francais';  → 1 ligne
+    sonde: null,
+  },
+  {
     id: '611',
     fichier: '611_suivi_scolaire.sql',
     feature:
@@ -4900,6 +4911,22 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
       'LA RENTE DU JOUR DE STUDUEL+ (11/11/2026) : la bourse qui s’ouvre après l’écran de chargement — `rente_jour_etat` et `rente_jour_recevoir` (9 gemmes par jour UTC, une fois, idempotent par `gem_events` source `rente`) ; `rente_recolter` (580) ne verse plus rien : le coffre continu est remplacé.',
     siAbsente: 'Aucune bourse au lancement et la page Studuel+ dit « Ta rente de gemmes arrive très bientôt » ; l’ancien coffre de la 580 n’est plus affiché.',
     sonde: { type: 'rpc', fn: 'rente_jour_etat', args: {} },
+  },
+  {
+    id: '617',
+    fichier: '617_coffre_semaine.sql',
+    feature:
+      'LE COFFRE DE LA SEMAINE ET LA CONSTELLATION (19/11/2026) : boucler ses quêtes du jour 5 jours sur 7 ouvre un coffre de 20 gemmes (`quete_semaine_etat`, `quete_semaine_reclamer`, une fois par semaine UTC, `gem_events` source `quetes_semaine`) ; chaque coffre allume une étoile, la 8ᵉ verse 200 gemmes (source `constellation`).',
+    siAbsente: 'L’entrée « Quêtes de la semaine » du menu de l’arène dit « Le coffre de la semaine arrive très bientôt » ; rien d’autre ne change.',
+    sonde: { type: 'rpc', fn: 'quete_semaine_etat', args: {} },
+  },
+  {
+    id: '618',
+    fichier: '618_chronique.sql',
+    feature:
+      'LA CHRONIQUE DE HAUTECIME (19/11/2026, saison 1 « L’Oubli ») : les chapitres de l’histoire déjà vus par l’élève — `chronique_vus` (lisible par soi seul, CASCADE), `chronique_marquer` (seule porte d’écriture, bornée aux cinq ids de `lib/lore/chronique.ts`, aucune récompense), `ma_chronique`.',
+    siAbsente: 'Les chapitres vus sont retenus dans le navigateur seulement : un nouveau téléphone repropose le chapitre suivant à voir ; rien d’autre ne change.',
+    sonde: { type: 'rpc', fn: 'ma_chronique', args: {} },
   },
 ] as const
 

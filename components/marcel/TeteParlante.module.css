@@ -1,0 +1,164 @@
+/*
+ * MARCEL QUI PARLE (19/11/2026) — la tête de Marcel dans le fil.
+ *
+ * Une bande de quatre bouches (fermée · è · a · o, `bouches.webp`) glisse
+ * derrière un hublot rond, image par image (`step-end`) ; un calque des yeux
+ * fermés (`cligne.webp`) s'allume un instant pour le clignement. Transform et
+ * opacité seulement, valeurs littérales (règle des animations en continu).
+ */
+
+.tete {
+  position: relative;
+  display: inline-block;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: var(--card);
+  box-shadow:
+    0 0 0 2px color-mix(in oklch, var(--primary), transparent 70%),
+    0 3px 0 color-mix(in oklch, var(--primary), transparent 82%);
+}
+
+.hublot {
+  position: absolute;
+  inset: 2px;
+  overflow: hidden;
+  border-radius: 999px;
+  /* isole les calques animés : un pas de la bande ne repeint pas le fil */
+  contain: paint;
+}
+
+/* La bande : quatre carrés côte à côte, un seul visible. */
+.bande {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 400%;
+  max-width: none;
+  height: 100%;
+  transform: translateX(0);
+}
+
+.yeux {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+}
+
+/* ─────────────────────────────── il parle : les lèvres bougent */
+
+.tete[data-parle] .bande {
+  animation: tete-parle 1.7s step-end infinite;
+}
+
+.tete[data-parle] {
+  animation: tete-hoche 1.3s ease-in-out infinite;
+}
+
+/* Une suite irrégulière de bouches : un cycle régulier se lit comme un tic. */
+@keyframes tete-parle {
+  0% {
+    transform: translateX(-25%);
+  }
+  7% {
+    transform: translateX(-50%);
+  }
+  14% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-75%);
+  }
+  27% {
+    transform: translateX(-25%);
+  }
+  34% {
+    transform: translateX(-50%);
+  }
+  41% {
+    transform: translateX(0);
+  }
+  52% {
+    transform: translateX(-50%);
+  }
+  59% {
+    transform: translateX(-25%);
+  }
+  66% {
+    transform: translateX(-75%);
+  }
+  73% {
+    transform: translateX(-50%);
+  }
+  80% {
+    transform: translateX(0);
+  }
+  87% {
+    transform: translateX(-25%);
+  }
+  94% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(-25%);
+  }
+}
+
+@keyframes tete-hoche {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  25% {
+    transform: rotate(-3deg) translateY(-1px);
+  }
+  55% {
+    transform: rotate(2deg) translateY(0);
+  }
+  80% {
+    transform: rotate(-1deg) translateY(-1px);
+  }
+}
+
+/* ─────────────────────────────── il est là : il cligne, il respire */
+
+.tete[data-vivant] .yeux {
+  animation: tete-cligne 4.2s step-end infinite;
+}
+
+.tete[data-vivant]:not([data-parle]) {
+  animation: tete-respire 3.6s ease-in-out infinite;
+}
+
+@keyframes tete-cligne {
+  0%,
+  95% {
+    opacity: 0;
+  }
+  96% {
+    opacity: 1;
+  }
+  99% {
+    opacity: 0;
+  }
+}
+
+@keyframes tete-respire {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.5px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tete[data-parle],
+  .tete[data-vivant],
+  .tete .bande,
+  .tete .yeux {
+    animation: none !important;
+  }
+}

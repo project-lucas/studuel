@@ -1,28 +1,23 @@
 'use client'
 
-import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react'
-import Image from 'next/image'
+import { useCallback, useEffect, useRef, useState, useTransition, type ReactNode } from 'react'
 import Link from 'next/link'
 import {
   ArrowLeft,
   ArrowRight,
   ArrowUp,
   BookMarked,
-  Camera,
   ChevronDown,
   Crown,
   FileText,
-  FileUp,
-  ImagePlus,
+  LayoutGrid,
   Mic,
   Square,
   Moon,
   Plus,
-  Sparkles,
   WandSparkles,
   X,
 } from 'lucide-react'
-import marcelTete from '@/public/images/nav/marcel.webp'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
@@ -32,7 +27,7 @@ import { etatDemande } from '@/lib/coach/jetons'
 import { cafesMensuels, motCafes } from '@/lib/coach/credits'
 import { sommeilDe } from '@/lib/coach/sommeil'
 import type { DemandeResult } from '@/app/marcel/actions'
-import type { Remarque } from '@/lib/coach/remarques'
+import { OUTILS } from '@/lib/coach/catalogue-outils'
 import { MODES, MODE_PAR_DEFAUT } from '@/lib/coach/outils'
 import {
   estPdf,
@@ -43,10 +38,9 @@ import {
   type PieceJointe,
 } from '@/lib/coach/piece-jointe'
 import type { Tier } from '@/lib/subscription'
-import { useCoachFil } from './CoachFil'
+import { estMessageLocal, useCoachFil } from './CoachFil'
 import CartesProposees from './CartesProposees'
-import ReponseMarcel from './ReponseMarcel'
-import SignalerReponse from './SignalerReponse'
+import RepliqueMarcel, { MarcelLit } from './RepliqueMarcel'
 import { questionAvant } from '@/lib/ia-signalement'
 import PoseMarcel from './PoseMarcel'
 import MarcelEndormi, { LIEN_CAFE, MarcelReveille } from './MarcelEndormi'
@@ -54,7 +48,8 @@ import { Dosette } from './CompteurCafes'
 import { useDictee } from './useDictee'
 import { useHauteurChamp } from './useHauteurChamp'
 import { lirePdf } from '@/lib/coach/lire-pdf'
-import { replier } from './replie'
+import FeuilleOutils, { type AccesOutils, type EntreeJointe } from './accueil/FeuilleOutils'
+import { ChampMarcelProvider } from './accueil/champ-contexte'
 
 // LE FIL ET LE CHAMP — la moitié basse de l'écran du coach.
 //
@@ -66,12 +61,15 @@ import { replier } from './replie'
 // l'endroit où l'on parle, et il en a la taille. Le fil s'empile au-dessus, la
 // dernière réponse touchant le champ — on lit vers le bas, on répond en bas.
 //
-// LE « + » OUVRE TROIS PORTES, et c'est le geste qui manquait le plus :
+// LE « + » OUVRE LA FEUILLE DES OUTILS (19/11/2026, accueil/FeuilleOutils) :
+// en tête, ce qu'on joint à sa demande — et c'est le geste qui manquait le plus :
 //   • une PHOTO — parce que le cours d'un élève, c'est une photo de son cahier,
 //     et un exercice bloquant, une photo du manuel ;
-//   • un FICHIER TEXTE — le cours tapé, collé depuis l'ordinateur ;
-//   • des PHRASES TOUTES PRÊTES — pour celui qui ne sait pas quoi écrire.
-// Le PDF est refusé avec une consigne utile plutôt qu'avalé puis illisible.
+//   • un FICHIER — le cours tapé, ou un PDF qui contient du texte ;
+//   • des PHRASES TOUTES PRÊTES — pour celui qui ne sait pas quoi écrire ;
+// puis les vingt-quatre outils de Marcel. Sur l'écran, les tuiles « Je peux
+// t'aider à… » (accueil/AidesMarcel) arment les quatre outils les plus demandés
+// par le contexte `ChampMarcel` ; c'est toujours l'élève qui envoie.
 //
 // « DANS MON CARNET » a deux portes, une seule écriture : le bouton sous la
 // réponse, et la phrase (« envoie ça dans mon carnet »), reconnue côté serveur.
@@ -106,12 +104,11 @@ export default function DemanderMarcel({
   utilisesAujourdhui,
   depensesMois,
   jetons,
-  remarques = [],
   matieres,
   matiereParDefaut,
   vision,
-  outils,
-  bureau,
+  accueil,
+  retourAccueil = 'Revenir à ta séance',
 }: {
   tier: Tier
   utilisesAujourdhui: number
@@ -119,8 +116,6 @@ export default function DemanderMarcel({
   depensesMois: number
   /** Cafés de recharge (`coach_tokens`), achetés en euros, sans date. */
   jetons: number
-  /** « Marcel a remarqué » : montré tant que le fil est vide (lib/coach/remarques). */
-  remarques?: Remarque[]
   /** Les matières suivies — celles que Marcel sait coacher. */
   matieres: MatiereOption[]
   /** Celle de la mission du jour : l'élève n'a rien à choisir dans le cas normal. */
@@ -128,17 +123,13 @@ export default function DemanderMarcel({
   /** Un modèle capable de LIRE une photo est-il branché ? (lib/coach/ia-vision) */
   vision: boolean
   /**
-   * Une rangée posée DANS la
-   * carte du champ, au-dessus de la saisie (22/09/2026 : elle vivait en rail
-   * de cartes entre le personnage et le champ, et prenait un tiers de l'écran).
+   * L’ÉCRAN DE MARCEL (19/11/2026 : la séance, le contrôle, les matières — ou
+   * le mode examen), montré tant qu’aucune conversation n’est ouverte. Il
+   * défile sous le champ, qui flotte par-dessus.
    */
-  outils?: ReactNode
-  /**
-   * LE BUREAU (16/10/2026) : les onglets Aujourd’hui · Radar · Toi · Outils,
-   * montrés tant qu’aucune conversation n’est ouverte. Il prend la place de
-   * « Marcel a remarqué », qui vit désormais dans l’onglet Radar.
-   */
-  bureau?: ReactNode
+  accueil?: ReactNode
+  /** Le bouton qui referme la conversation pour revenir à l’accueil. */
+  retourAccueil?: string
 }) {
   const {
     id: filId,
@@ -157,7 +148,7 @@ export default function DemanderMarcel({
 
   const [texte, setTexte] = useState('')
   const [matiere, setMatiere] = useState<string>(matiereParDefaut ?? '')
-  const [menu, setMenu] = useState(false)
+  const [outilsOuverts, setOutilsOuverts] = useState(false)
   const [amorces, setAmorces] = useState(false)
   const [piece, setPiece] = useState<PieceJointe | null>(null)
   const [range, setRange] = useState(false)
@@ -168,7 +159,7 @@ export default function DemanderMarcel({
   })
   const [pending, start] = useTransition()
   const champ = useRef<HTMLTextAreaElement>(null)
-  // Le bouton des quêtes se pose AU-DESSUS du champ du bureau (useHauteurChamp).
+  // Le bouton des quêtes se pose AU-DESSUS du champ (useHauteurChamp).
   const refChamp = useHauteurChamp()
   // Dicter sa question : le texte s'ajoute au champ, l'élève relit et envoie.
   const dictee = useDictee((dit) => setTexte((avant) => (avant ? `${avant} ${dit}` : dit)))
@@ -176,31 +167,55 @@ export default function DemanderMarcel({
   const fichierImage = useRef<HTMLInputElement>(null)
   const fichierTexte = useRef<HTMLInputElement>(null)
 
-  // Un outil du bureau propose une phrase (ou rien, pour armer un mode) : le
-  // champ la recopie et prend le focus. C’est l’élève qui envoie.
-  // L’état suit la proposition PENDANT le rendu (pas dans un effet) : le
-  // focus, lui, est un effet de bord du DOM.
+  // Un outil ou une tuile de l’écran propose une phrase (ou rien, pour armer un mode)
+  // et parfois une matière : le champ la recopie et prend le focus. C’est
+  // l’élève qui envoie. L’état suit la proposition PENDANT le rendu (pas dans
+  // un effet) : le focus, lui, est un effet de bord du DOM.
   const [propositionVue, setPropositionVue] = useState(0)
   if (proposition && proposition.n !== propositionVue) {
     setPropositionVue(proposition.n)
     setTexte(proposition.texte)
+    // Une matière que le sélecteur ne connaît pas laisserait un choix fantôme.
+    if (proposition.matiere && matieres.some((m) => m.slug === proposition.matiere)) {
+      setMatiere(proposition.matiere)
+    }
   }
   useEffect(() => {
     if (proposition) champ.current?.focus()
   }, [proposition])
 
-  // Une conversation ouverte replie la tête du bureau : le fil a la place.
   const enConversation = messages.length > 0 || occupe
-  useEffect(() => {
-    replier('conversation', enConversation)
-    return () => replier('conversation', false)
-  }, [enConversation])
 
-  // Le bureau ouvert, le champ se fait petit : les onglets ont besoin de la
-  // place. Il reprend sa hauteur dès qu’on écrit ou qu’une conversation s’ouvre.
+  // LE FIL SUIT LA CONVERSATION (19/11/2026) : une demande envoyée, une
+  // réponse qui arrive ou un fil rouvert descendent le fil jusqu'en bas ;
+  // pendant que Marcel parle, le fil suit sa bulle sans jamais en faire passer
+  // le début au-dessus du bord (une longue fiche se lit depuis son titre). Un
+  // élève remonté lire plus haut n'est pas ramené de force.
+  const refFil = useRef<HTMLDivElement>(null)
+  const suivre = useCallback((bulle: HTMLElement | null, force = false) => {
+    const fil = refFil.current
+    if (!fil) return
+    const bas = fil.scrollHeight - fil.clientHeight
+    if (!force && bas - fil.scrollTop > 260) return
+    let cible = bas
+    if (bulle) {
+      const haut = bulle.getBoundingClientRect().top - fil.getBoundingClientRect().top + fil.scrollTop - 12
+      cible = Math.min(cible, haut)
+    }
+    if (cible > fil.scrollTop) fil.scrollTo({ top: cible, behavior: force ? 'smooth' : 'auto' })
+  }, [])
+  useEffect(() => {
+    suivre(null, true)
+  }, [messages.length, occupe, suivre])
+  // La réponse que Marcel est en train de dire, ou la dernière : la seule
+  // tête vivante du fil (les autres restent des images fixes).
+  const derniereReponse = messages.reduce<string | null>((d, m) => (m.role === 'marcel' ? m.id : d), null)
+
+  // L’accueil ouvert, le champ se fait petit : la séance a besoin de la place.
+  // Il reprend sa hauteur dès qu’on écrit ou qu’une conversation s’ouvre.
   // Un outil armé ou une pièce jointe : l’élève va écrire, le champ reprend sa taille.
   const compact =
-    Boolean(bureau) && messages.length === 0 && !occupe && texte.length === 0 && mode === MODE_PAR_DEFAUT && piece === null
+    Boolean(accueil) && !enConversation && texte.length === 0 && mode === MODE_PAR_DEFAUT && piece === null
 
   const spec = MODES[mode]
   const etat = etatDemande({
@@ -214,15 +229,24 @@ export default function DemanderMarcel({
   // réveil (le 1er du mois) et le café qui le réveille tout de suite (25/10).
   const sommeil = sommeilDe(etat, cafesMensuels(tier), new Date())
 
-  /** Une entrée du menu du « + » : l'appareil photo, la galerie, un fichier, ou les phrases. */
-  const ouvrirEntree = (cle: string) => {
+  // Qui voit la feuille des outils : l’abonné éveillé, le gratuit, Marcel endormi.
+  const acces: AccesOutils = etat.possible ? 'ouvert' : sommeil.etat === 'abonnement' ? 'gratuit' : 'endormi'
+  // Les cafés qui restent (mois + recharge) : dits UNE fois, en tête de la feuille.
+  const cafesRestants = etat.restants + solde.jetons
+
+  /** Une entrée « Joindre » de la feuille : l'appareil photo, la galerie, un fichier, ou les phrases. */
+  const joindre = (cle: EntreeJointe) => {
+    setOutilsOuverts(false)
     if (cle === 'photo') fichierPhoto.current?.click()
     else if (cle === 'image') fichierImage.current?.click()
     else if (cle === 'fichier') fichierTexte.current?.click()
-    else {
-      setMenu(false)
-      setAmorces(true)
-    }
+    else setAmorces(true)
+  }
+
+  const voirOutils = () => {
+    sfx.tap()
+    setAmorces(false)
+    setOutilsOuverts(true)
   }
 
   const choisirFichier = (file: File | undefined) => {
@@ -232,7 +256,6 @@ export default function DemanderMarcel({
       toast(refus.erreur, 'error')
       return
     }
-    setMenu(false)
     start(async () => {
       try {
         const estImage =
@@ -260,7 +283,6 @@ export default function DemanderMarcel({
     if (occupeOuPending) return
     if (texte.trim().length === 0 && !piece) return
     sfx.tap()
-    setMenu(false)
     setAmorces(false)
     setRange(false)
     const question = texte
@@ -338,21 +360,22 @@ export default function DemanderMarcel({
   }
 
   return (
-    <section className="relative mt-3 flex min-h-0 flex-1 flex-col" data-teinte={spec.teinte}>
+    <ChampMarcelProvider value={{ acces, voirOutils }}>
+    <section className="relative mt-1 flex min-h-0 flex-1 flex-col" data-teinte={spec.teinte}>
       <h2 className="sr-only">Demander à Marcel</h2>
 
-      {/* LE FIL. `aria-live` annonce la réponse sans déplacer le focus —
-          l'élève peut enchaîner sans revenir chercher le champ. Il défile
-          dans SA boîte (la page, elle, ne bouge pas) : l'écran de Marcel tient
-          en une vue, le champ toujours en bas. */}
-      {/* MARCEL A REMARQUÉ (15/10/2026, Lucas : « que l'on pense pour eux,
-          avant eux ») : avant la première question, ce qu'il a vu dans le
-          travail de l'élève, chaque remarque avec son geste et, quand c'est
-          utile, la question toute prête à lui poser (elle remplit le champ ;
-          c'est l'élève qui l'envoie). Gratuit : rien n'a été demandé au modèle. */}
-      {messages.length === 0 && !occupe && bureau ? bureau : null}
+      {/* L'ACCUEIL (la séance, le contrôle, les matières — ou le mode examen)
+          tant qu'aucune conversation n'est ouverte. Il défile dans SA boîte :
+          l'en-tête reste en haut, le champ flotte en bas. */}
+      {!enConversation && accueil ? (
+        // -mx-4 px-4 : la boîte qui défile reprend la marge de la page, pour que les
+        // ombres des cartes ne soient pas coupées net sur les côtés.
+        <div className="-mx-4 min-h-0 flex-1 overflow-y-auto overscroll-contain px-4 pb-[calc(var(--champ-marcel-h,4.5rem)+1.75rem)] [scrollbar-width:none]">
+          {accueil}
+        </div>
+      ) : null}
 
-      {(messages.length > 0 || occupe) && bureau ? (
+      {enConversation && accueil ? (
         <button
           type="button"
           onClick={() => {
@@ -362,49 +385,18 @@ export default function DemanderMarcel({
           className="text-primary mb-1.5 inline-flex min-h-9 items-center gap-1 self-start px-1 text-[12.5px] font-extrabold"
         >
           <ArrowLeft aria-hidden="true" className="size-4" strokeWidth={2.6} />
-          Revenir au bureau
+          {retourAccueil}
         </button>
       ) : null}
 
-      {!bureau && messages.length === 0 && !occupe && remarques.length > 0 && (
-        <section aria-labelledby="marcel-remarque" className="mb-3 min-h-0 flex-1 overflow-y-auto overscroll-contain px-0.5">
-          <h3 id="marcel-remarque" className="surtitre text-muted-foreground mb-1.5 px-1">
-            Marcel a remarqué
-          </h3>
-          <ul className="space-y-2">
-            {remarques.map((r) => (
-              <li key={r.id} className="carte p-3">
-                <p className="text-[13px] leading-snug font-bold">{r.texte}</p>
-                <div className="mt-2 flex flex-wrap items-center gap-2">
-                  <Button asChild size="sm" className="rounded-full">
-                    <Link href={r.action.href}>
-                      {r.action.label}
-                      <ArrowRight aria-hidden="true" />
-                    </Link>
-                  </Button>
-                  {r.question && etat.possible ? (
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sfx.tap()
-                        setTexte(r.question ?? '')
-                        champ.current?.focus()
-                      }}
-                      className="text-primary min-h-9 px-1.5 text-[11.5px] font-extrabold underline-offset-4 hover:underline"
-                    >
-                      Lui demander
-                    </button>
-                  ) : null}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
-
-      {(messages.length > 0 || occupe) && (
+      {/* LE FIL. `aria-live` annonce la réponse sans déplacer le focus —
+          l'élève peut enchaîner sans revenir chercher le champ. Il défile
+          dans SA boîte (la page, elle, ne bouge pas) : l'écran de Marcel tient
+          en une vue, le champ toujours en bas. */}
+      {enConversation && (
         <div
-          className="min-h-0 flex-1 space-y-2.5 overflow-y-auto overscroll-contain px-0.5 pb-[calc(var(--champ-marcel-h,4.5rem)+2.5rem)] [scrollbar-width:thin]"
+          ref={refFil}
+          className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-0.5 pb-[calc(var(--champ-marcel-h,4.5rem)+2.5rem)] [scrollbar-width:thin]"
           aria-live="polite"
         >
           {messages.map((message) =>
@@ -416,42 +408,28 @@ export default function DemanderMarcel({
                 {message.texte}
               </p>
             ) : (
-              <div key={message.id} className="flex items-start gap-2.5">
-                <Image
-                  src={marcelTete}
-                  alt=""
-                  aria-hidden="true"
-                  width={72}
-                  height={72}
-                  className="size-8 shrink-0 rounded-full object-contain"
-                />
-                {/* La réponse est mise en page (titres, sections, puces) par
-                    ReponseMarcel : une fiche affichée en texte brut montrerait
-                    ses dièses et ses tirets. */}
-                <div className="max-w-[85%]">
-                  <div className="bg-card rounded-[18px] rounded-bl-md p-3 shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--foreground),transparent_90%)]">
-                    <ReponseMarcel texte={message.texte} />
-                  </div>
-                  {/* Signaler la réponse (597) : exigé par Google Play pour une IA. */}
-                  <SignalerReponse question={questionAvant(messages, message.id)} reponse={message.texte} />
-                </div>
-              </div>
+              /* MARCEL QUI PARLE (19/11/2026) : sa tête ronde, les lèvres qui
+                 bougent pendant que la réponse s'écrit mot à mot. */
+              <RepliqueMarcel
+                key={message.id}
+                texte={message.texte}
+                question={questionAvant(messages, message.id)}
+                dire={estMessageLocal(message.id) && message.id === derniereReponse}
+                vivant={message.id === derniereReponse && !occupe}
+                onAvance={suivre}
+              />
             ),
           )}
 
-          {/* Pendant qu’il répond, Marcel LIT (16/10/2026) : la pose rend
-              l’attente vivante, là où un texte gris se lisait comme une panne. */}
-          {occupe && (
-            <div className="flex items-end gap-2">
-              <PoseMarcel pose="lit" hauteur={64} className="shrink-0 object-contain" />
-              <p className="text-muted-foreground mb-2 text-[13px] font-bold">Marcel lit ta demande…</p>
-            </div>
-          )}
+          {/* Pendant qu’il répond, Marcel LIT (16/10/2026) : l'attente est
+              vivante, là où un texte gris se lisait comme une panne — et elle
+              se tient à la place exacte où sa réponse va arriver. */}
+          {occupe && <MarcelLit />}
 
           {/* LA FICHE EXISTE DÉJÀ : Marcel l'a reconnue sans le modèle. Un
               bouton pour l'ouvrir, et une sortie pour qui veut la sienne. */}
           {lien && !occupe && (
-            <div className="ml-10 flex flex-wrap items-center gap-2">
+            <div className="ml-14 flex flex-wrap items-center gap-2">
               <Button asChild size="sm" className="rounded-full">
                 <Link href={lien.href}>
                   {lien.label}
@@ -484,7 +462,7 @@ export default function DemanderMarcel({
               onClick={ranger}
               disabled={pending || range}
               className={cn(
-                'ml-10 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-extrabold transition active:translate-y-px',
+                'ml-14 inline-flex min-h-9 items-center gap-1.5 rounded-full px-3 text-[11.5px] font-extrabold transition active:translate-y-px',
                 range
                   ? 'bg-success/12 text-success'
                   : 'bg-card text-primary shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--primary),transparent_78%)]',
@@ -499,9 +477,9 @@ export default function DemanderMarcel({
 
       {/* LE CHAMP FLOTTE (16/10/2026, Lucas : « cette barre peut prendre la
           largeur », « il faut que ce soit la barre qui survole le reste ») :
-          il est posé PAR-DESSUS le bas du bureau ou du fil, sur toute la largeur
-          de l'écran ; ce qui défile passe derrière lui et se fond dans le mur.
-          Les panneaux et le fil gardent en bas la place de sa hauteur
+          il est posé PAR-DESSUS le bas de l'accueil ou du fil, sur toute la
+          largeur de l'écran ; ce qui défile passe derrière lui et se fond dans
+          le mur. L'accueil et le fil gardent en bas la place de sa hauteur
           (`--champ-marcel-h`, useHauteurChamp). */}
       <div className="pointer-events-none absolute inset-x-0 bottom-0 z-20 max-md:left-1/2 max-md:w-screen max-md:-translate-x-1/2">
         <div aria-hidden="true" className="from-background/95 h-7 bg-gradient-to-t to-transparent" />
@@ -524,63 +502,19 @@ export default function DemanderMarcel({
                 </div>
               ) : null}
 
-              <div
-                ref={refChamp}
-                className="bg-card relative rounded-[24px] p-1.5 shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--foreground),transparent_90%),0_-6px_24px_-14px_rgba(36,48,79,.55)]"
-              >
-                {/* LE « + » OUVRE TOUT (Lucas : « prendre en photo, importer un
-                    fichier, tout ») : une liste au-dessus du champ, et un voile
-                    pour la refermer d'un toucher ailleurs. */}
-                {menu || amorces ? (
+              <div ref={refChamp}>
+              <div className="bg-card relative rounded-[24px] p-1.5 shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--foreground),transparent_90%),0_-6px_24px_-14px_rgba(36,48,79,.55)]">
+                {/* Les phrases toutes prêtes (entrée « Joindre » de la feuille
+                    des outils) : une liste au-dessus du champ, et un voile pour
+                    la refermer d'un toucher ailleurs. */}
+                {amorces ? (
                   <button
                     type="button"
                     aria-label="Fermer"
                     tabIndex={-1}
-                    onClick={() => {
-                      setMenu(false)
-                      setAmorces(false)
-                    }}
+                    onClick={() => setAmorces(false)}
                     className="fixed inset-0 z-0 cursor-default"
                   />
-                ) : null}
-                {menu ? (
-                  <ul className="bg-card absolute bottom-full left-1 z-10 mb-2 w-[min(19rem,calc(100vw-1.5rem))] rounded-[20px] p-1.5 shadow-[0_18px_40px_-16px_rgba(36,48,79,.6),inset_0_0_0_1.5px_color-mix(in_oklch,var(--foreground),transparent_90%)]">
-                    {[
-                      // La photo n'est proposée que si un modèle sait la lire.
-                      ...(vision
-                        ? [
-                            { cle: 'photo', Icone: Camera, titre: 'Prendre une photo', detail: 'Ta copie, ton cahier, le tableau' },
-                            { cle: 'image', Icone: ImagePlus, titre: 'Choisir une image', detail: 'Dans ta galerie' },
-                          ]
-                        : []),
-                      { cle: 'fichier', Icone: FileUp, titre: 'Importer un fichier', detail: 'Un PDF, un texte' },
-                      {
-                        cle: 'phrases',
-                        Icone: Sparkles,
-                        titre: 'Phrases toutes prêtes',
-                        detail: 'Pour bien commencer ta demande',
-                      },
-                    ].map(({ cle, Icone, titre, detail }) => (
-                      <li key={cle}>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            sfx.tap()
-                            ouvrirEntree(cle)
-                          }}
-                          className="hover:bg-secondary/60 active:bg-secondary flex min-h-12 w-full items-center gap-3 rounded-2xl px-2.5 py-1.5 text-left"
-                        >
-                          <span className="bg-secondary text-primary grid size-9 shrink-0 place-items-center rounded-full">
-                            <Icone aria-hidden="true" className="size-[18px]" strokeWidth={2.4} />
-                          </span>
-                          <span className="min-w-0">
-                            <span className="block text-[13.5px] leading-tight font-extrabold">{titre}</span>
-                            <span className="text-muted-foreground block text-[11.5px] font-semibold">{detail}</span>
-                          </span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
                 ) : null}
                 {amorces ? (
                   <ul className="bg-card absolute bottom-full left-1 z-10 mb-2 flex w-[min(21rem,calc(100vw-1.5rem))] flex-wrap gap-1.5 rounded-[20px] p-2.5 shadow-[0_18px_40px_-16px_rgba(36,48,79,.6),inset_0_0_0_1.5px_color-mix(in_oklch,var(--foreground),transparent_90%)]">
@@ -666,8 +600,6 @@ export default function DemanderMarcel({
                     tasse à la main. */}
                 {sommeil.etat === 'reveille' && !compact ? <MarcelReveille sommeil={sommeil} className="mx-1 mb-1.5" /> : null}
 
-                {outils}
-
                 {piece ? (
                   <p className="bg-background/70 mx-1 mb-1.5 flex items-center gap-2 rounded-xl p-1.5 text-[12px] font-extrabold">
                     {piece.type === 'image' ? (
@@ -694,21 +626,19 @@ export default function DemanderMarcel({
                     `data-tour="marcel-champ"` : l'ancre du mini-tour « Marcel »
                     (découverte progressive, lib/decouverte/catalogue.ts). */}
                 <div data-tour="marcel-champ" className="relative z-[1] flex items-end gap-1.5">
+                  {/* Le « + » ouvre la feuille : joindre, et les outils de Marcel. */}
                   <button
                     type="button"
-                    onClick={() => {
-                      sfx.tap()
-                      setMenu((v) => !v)
-                      setAmorces(false)
-                    }}
-                    aria-expanded={menu}
-                    aria-label="Joindre une photo, un fichier, ou une phrase toute prête"
+                    onClick={voirOutils}
+                    aria-haspopup="dialog"
+                    aria-expanded={outilsOuverts}
+                    aria-label="Les outils de Marcel : joindre une photo, un fichier, choisir un outil"
                     className={cn(
                       'grid size-11 shrink-0 place-items-center rounded-full border-[1.5px] transition active:translate-y-px',
-                      menu ? 'border-primary bg-primary/10 text-primary' : 'border-foreground/12 text-muted-foreground',
+                      outilsOuverts ? 'border-primary bg-primary/10 text-primary' : 'border-foreground/12 text-primary',
                     )}
                   >
-                    <Plus aria-hidden="true" className={cn('size-5 transition-transform', menu && 'rotate-45')} strokeWidth={2.4} />
+                    <Plus aria-hidden="true" className={cn('size-5 transition-transform', outilsOuverts && 'rotate-45')} strokeWidth={2.6} />
                   </button>
 
                   <label className="sr-only" htmlFor="marcel-question">
@@ -793,9 +723,10 @@ export default function DemanderMarcel({
                   }}
                 />
               </div>
+              </div>
 
               {/* La ligne de bas de page, comme partout où une IA répond — une
-                  fois la conversation ouverte seulement : devant le bureau,
+                  fois la conversation ouverte seulement : devant l’accueil,
                   elle mangeait une ligne pour rien. */}
               <p className={cn('text-muted-foreground mt-1.5 px-3 text-center text-[10.5px] leading-snug font-semibold', messages.length === 0 && 'sr-only')}>
                 {etat.message} Marcel donne un indice, jamais la réponse toute faite.
@@ -818,6 +749,7 @@ export default function DemanderMarcel({
                   Débloquer Marcel
                 </Link>
               </Button>
+              {enConversation || !accueil ? <BoutonVoirOutils onClick={voirOutils} /> : null}
             </div>
           ) : (
             // MARCEL DORT (15/10/2026, animé le 25/10/2026) : la limite atteinte
@@ -829,10 +761,41 @@ export default function DemanderMarcel({
               className="bg-card rounded-[24px] px-3 pt-2 pb-2.5 shadow-[inset_0_0_0_1.5px_color-mix(in_oklch,var(--foreground),transparent_90%),0_-6px_24px_-14px_rgba(36,48,79,.55)]"
             >
               <MarcelEndormi sommeil={sommeil} />
+              {enConversation || !accueil ? <BoutonVoirOutils onClick={voirOutils} /> : null}
             </div>
           )}
         </div>
       </div>
+
+      <FeuilleOutils
+        open={outilsOuverts}
+        onClose={() => setOutilsOuverts(false)}
+        acces={acces}
+        cafes={acces === 'ouvert' ? cafesRestants : null}
+        vision={vision}
+        onJoindre={joindre}
+      />
     </section>
+    </ChampMarcelProvider>
+  )
+}
+
+/**
+ * Le gratuit et Marcel endormi n'ont pas de « + » : la même feuille s'ouvre
+ * d'ici — couronnée pour le gratuit, les pages offertes ouvertes quand il dort.
+ * Devant l'accueil, « Tous mes outils » (au-dessus des tuiles) suffit : ce lien
+ * ne se montre qu'une conversation ouverte.
+ */
+function BoutonVoirOutils({ onClick }: { onClick: () => void }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-haspopup="dialog"
+      className="text-primary mx-auto mt-1 flex min-h-10 items-center gap-1.5 px-3 text-[12.5px] font-extrabold"
+    >
+      <LayoutGrid aria-hidden="true" className="size-4" strokeWidth={2.4} />
+      Voir les {OUTILS.length} outils
+    </button>
   )
 }

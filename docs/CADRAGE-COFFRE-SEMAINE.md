@@ -74,3 +74,10 @@ Le coffre de la semaine pousse à revenir **plusieurs jours**. Pour revenir **pl
 3. **Ce qui compte comme « jour fait »** : le coffre du jour ouvert (les quatre quêtes, ma recommandation), ou trois quêtes sur quatre ?
 4. **La quête du soir** (§ 4.2) : à essayer, ou non ?
 5. **La lettre de Marcel du jeudi** : oui ou non ?
+
+### Tranché et livré le 19/11/2026
+
+- **Seuil 5 jours sur 7**, un jour = le coffre du jour ouvert ; **20 gemmes**, sans bonus de semaine parfaite.
+- **La constellation** (demande de Lucas, « les constellations des persos 5 étoiles après plusieurs mois de régularité ») : chaque coffre de semaine ouvert allume une étoile ; **8 étoiles → 200 gemmes**, versées dans le même geste, puis une nouvelle constellation commence. Une semaine ratée n'éteint rien.
+- Migration **617** (`quete_semaine_etat`, `quete_semaine_reclamer`, `quete_semaine_bareme`, sources `quetes_semaine` et `constellation`), logique pure `lib/quetes-semaine.ts`, feuille `components/quetes/CoffreSemaine.tsx` ouverte par l'entrée « Quêtes de la semaine » du menu de l'arène (jeton « 3/5 », pastille corail quand le coffre est à ouvrir), aperçu `/dev/quetes-semaine?e=encours|pret|ouvert|constellation|rate|absente`.
+- Restent ouvertes : la quête du soir (§ 4.2) et la lettre de Marcel du jeudi.

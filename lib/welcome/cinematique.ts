@@ -5,6 +5,12 @@
 // s'écrit mot à mot sur l'image. Tout ce qui se décide vit ici, en données
 // pures ; le composant (`components/welcome/Cinematique.tsx`) ne fait que
 // jouer la partition.
+//
+// DEPUIS LE 19/11/2026, C'EST LE PROLOGUE DE LA CHRONIQUE : ses
+// tableaux vivent dans `lib/lore/chronique.ts` (chapitre 1, « Le premier
+// jour ») et le même moteur joue les chapitres suivants (`/chronique/<id>`).
+
+import { CHRONIQUE } from '@/lib/lore/chronique'
 
 /** Le mouvement lent de caméra d'un tableau (Ken Burns), un par tableau pour
  *  que l'œil ne s'habitue pas : avance = on s'approche, plonge = on s'approche
@@ -12,6 +18,9 @@
  *  part du sujet et on découvre la scène. Les images-clés sont dans la feuille
  *  de style, à valeurs littérales. */
 export type MouvementTableau = 'avance' | 'plonge' | 'droite' | 'gauche' | 'recule'
+
+/** Qui signe la voix off d'un tableau (son médaillon en bas à gauche). */
+export type VoixCinematique = 'marcel' | 'proviseur' | 'imperator'
 
 export type TableauCinematique = {
   id: string
@@ -22,47 +31,13 @@ export type TableauCinematique = {
   /** Ce que Marcel dit — s'écrit mot à mot. */
   texte: string
   mouvement: MouvementTableau
+  /** Le médaillon de la voix off : Marcel par défaut ; `null` quand le
+   *  personnage est déjà peint en grand sur le tableau (pas de doublon). */
+  voix?: VoixCinematique | null
 }
 
-export const CINEMATIQUE: readonly TableauCinematique[] = [
-  {
-    id: 'academie',
-    image: '/images/cinematique/01.webp',
-    alt: 'L’académie au petit matin, un château violet et crème dans la brume dorée.',
-    texte: 'Il y a une académie où réviser n’a jamais été une corvée.',
-    mouvement: 'avance',
-  },
-  {
-    id: 'marcel',
-    image: '/images/cinematique/02.webp',
-    alt: 'Marcel à son bureau, la nuit, sous sa lampe, entouré de livres.',
-    texte: 'Moi, c’est Marcel. Je suis ton prof particulier, toujours là pour te faire réussir.',
-    mouvement: 'plonge',
-  },
-  {
-    id: 'duel',
-    image: '/images/cinematique/03.webp',
-    alt: 'Le Mage de feu et le Rôdeur des neiges en duel autour de la fontaine de la cour d’honneur, un trophée doré au-dessus, les élèves de l’Académie aux balcons.',
-    texte: 'Ici, tu incarnes ton héros, tu affrontes tes rivaux pour de l’XP et tu montes de ligue.',
-    mouvement: 'droite',
-  },
-  {
-    id: 'gardiens',
-    image: '/images/cinematique/04.webp',
-    alt: 'Les professeurs-boss de l’Académie dans le cloître : le Dragon Proviseur, Grammatork l’ogre lettré, Mme Guerre l’elfe des glaces et Atlas le capitaine tortue.',
-    texte: 'Et chaque matière a son Boss : les professeurs de l’Académie t’attendent dans l’arène.',
-    mouvement: 'gauche',
-  },
-  {
-    id: 'grilles',
-    image: '/images/cinematique/05.webp',
-    alt: 'Marcel devant les grilles ouvertes de l’académie, la main tendue, au soleil couchant.',
-    // L'écran qui suit la cinématique est « Ta classe » (FAST_PATH) : la
-    // phrase annonce ce geste-là, pas un autre.
-    texte: 'Alors, tu entres ? Dis-moi ta classe, je m’occupe du reste.',
-    mouvement: 'recule',
-  },
-]
+/** La cinématique d'ouverture = le prologue de la Chronique. */
+export const CINEMATIQUE: readonly TableauCinematique[] = CHRONIQUE[0].tableaux
 
 /** Un mot toutes les 70 ms : le rythme d'une voix posée, lisible sans attendre. */
 export const MS_PAR_MOT = 70

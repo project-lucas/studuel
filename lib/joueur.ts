@@ -10,7 +10,7 @@
 
 import { arenaPeriodAt, type ArenaPeriod } from '@/lib/arena-background'
 import { lireClassementAmis } from '@/lib/moi/classement-amis'
-import { herosSceneSrc, isHerosKey, type HerosKey } from '@/lib/heros/eleves'
+import { HEROS_KEYS, herosSceneSrc, isHerosKey, type HerosKey } from '@/lib/heros/eleves'
 import { isPortraitClassique, portraitPiedSrc, type PortraitClassique } from '@/lib/portraits'
 import { parisHourMinute } from '@/lib/time'
 import { xpForLevel, type WalletLevelInfo } from '@/lib/wallet'
@@ -141,9 +141,12 @@ export const PLAGES_HEROS: readonly ArenaPeriod[] = ['night']
  * de l'école derrière la vitre. Nano Banana 2.1, la scène de nuit + la fenêtre
  * en références ; PNG dans `assets-sources/joueur/bureau/heros/<clé>-jour.png`.
  * La fenêtre du Défi n'existe qu'au jour : ces chambres aussi, à toute heure.
- * Un modèle d'abord (le Rôdeur) ; repeindre un héros = l'ajouter ici.
+ * Un modèle d'abord (le Rôdeur, 05/11), puis les quatorze autres le 13/11/2026
+ * (Lucas : « chambres de jour », Google Flow, Nano Banana 2.1 ; le modèle du
+ * Rôdeur en troisième référence ; recalées sur la nuit : décalage 0 / 0).
+ * Tous les héros sont au jour ; la scène de nuit reste le repli d'un blason.
  */
-export const HEROS_AU_JOUR: readonly HerosKey[] = ['elfe-rodeur']
+export const HEROS_AU_JOUR: readonly HerosKey[] = HEROS_KEYS
 
 /** Vrai si la chambre de ce portrait est repeinte au jour, dans la DA de la fenêtre. */
 export function chambreAuJour(portrait: unknown): boolean {

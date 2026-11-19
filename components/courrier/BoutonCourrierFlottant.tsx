@@ -30,7 +30,8 @@ const DELAI_LANCEMENT_MS = 2500
  * Il se pose AU-DESSUS du bouton des quêtes quand celui-ci est à l'écran
  * (mêmes règles : l'arène, la tête de Marcel, le champ du bureau — voir
  * components/quetes/BoutonQuetesFlottant), et prend sa place quand la journée
- * est bouclée. Jamais sur `/courrier` lui-même, ni là où le bandeau se cache.
+ * est bouclée. Jamais sur `/courrier` lui-même, ni là où le bandeau se cache,
+ * ni sur l'arène depuis le 19/11/2026 : l'enveloppe y vit dans le burger.
  *
  * Le compte se relit au lancement (après 2,5 s) et au retour dans l'app, au
  * plus toutes les dix minutes — jamais en boucle.
@@ -59,17 +60,17 @@ export default function BoutonCourrierFlottant({ demo = false }: { demo?: boolea
     }
   }, [demo])
 
-  if (!nonLus || nonLus <= 0 || pathname === '/courrier' || isHudHidden(pathname)) return null
+  // Sur l'arène, l'enveloppe vit dans le MENU BURGER (19/11/2026, Lucas) :
+  // l'entrée « Courrier » y porte la pastille (components/defi/ArenaHud). Ce
+  // bouton continue d'y relire le compte, il ne s'y montre plus.
+  if (!nonLus || nonLus <= 0 || pathname === '/courrier' || pathname === '/defi' || isHudHidden(pathname)) {
+    return null
+  }
 
   const quetesVisibles = quetes !== null && quetes.quetes.length > 0 && !journeeBouclee(quetes)
-  const arene = pathname === '/defi'
   const position = quetesVisibles
-    ? arene
-      ? 'bottom-[18rem] md:bottom-[7.75rem]'
-      : 'bottom-[11.75rem] md:bottom-[7.75rem] [html.marcel-fab_&]:bottom-[16.5rem] [html.memoire-fab_&]:bottom-[16.5rem] md:[html.memoire-fab_&]:bottom-[12.5rem] [html.champ-marcel_&]:bottom-[calc(var(--champ-marcel)+5.75rem)]'
-    : arene
-      ? 'bottom-[12.25rem] md:bottom-8'
-      : 'bottom-24 md:bottom-8 [html.marcel-fab_&]:bottom-[10.75rem] [html.memoire-fab_&]:bottom-[10.75rem] md:[html.memoire-fab_&]:bottom-[6.75rem] [html.champ-marcel_&]:bottom-[var(--champ-marcel)]'
+    ? 'bottom-[11.75rem] md:bottom-[7.75rem] [html.marcel-fab_&]:bottom-[16.5rem] [html.memoire-fab_&]:bottom-[16.5rem] md:[html.memoire-fab_&]:bottom-[12.5rem] [html.champ-marcel_&]:bottom-[calc(var(--champ-marcel)+5.75rem)]'
+    : 'bottom-24 md:bottom-8 [html.marcel-fab_&]:bottom-[10.75rem] [html.memoire-fab_&]:bottom-[10.75rem] md:[html.memoire-fab_&]:bottom-[6.75rem] [html.champ-marcel_&]:bottom-[var(--champ-marcel)]'
 
   return (
     <div data-tour="courrier" className={cn(styles.fab, 'fixed right-4 z-40', position)}>

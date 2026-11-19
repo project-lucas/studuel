@@ -173,7 +173,13 @@ describe('poids de public/', () => {
   // chaque prof repeinte gagnée et perdue (1280 × 720, ~90 Ko l'une, 2,8 Mo
   // pour les seize, assets-sources/heros/boss/combat/convertir-scenes-fin.py).
   // L'écran de fin n'en charge qu'UNE.
-  const TOTAL_MAX_MO = 63
+  // 64 Mo le 13/11/2026 : L'ÉVOLUTION DU HÉROS, le modèle (/dev/evolution,
+  // docs/CADRAGE-EVOLUTION-HEROS.md) — trophées, diplôme, livre, fanion, coupe,
+  // vitrine, trois familiers en quatre stades, six couvre-chefs et les quatre
+  // tenues du Rôdeur (0,85 Mo, scripts/evolution-modele.mjs) ; les 14 chambres
+  // de jour remplacent celles de nuit (rangées dans assets-sources/). La série
+  // (~800 images) ira sur R2, pas ici.
+  const TOTAL_MAX_MO = 64
 
   it(`garde public/ sous ${TOTAL_MAX_MO} Mo au total`, () => {
     const totalMo = fichiers.reduce((s, f) => s + f.ko, 0) / 1024

@@ -13,6 +13,8 @@ import { useDialogFocus } from '@/lib/use-dialog'
 import SheetShell, { type SheetFormat } from './SheetShell'
 import { NotificationBadge } from './SculptedPlate'
 import { useFermeAuMasquage } from '@/components/useFermeAuMasquage'
+import { useNonLusCourrier } from '@/components/courrier/store'
+import { useChronique } from '@/components/chronique/store'
 
 /**
  * Une entrée du menu burger. Deux comportements exclusifs :
@@ -38,6 +40,17 @@ export interface OrbItem {
    * compteur d'avancement. Défaut : `alert`.
    */
   badgeTone?: 'alert' | 'neutral'
+  /**
+   * La pastille vient du COURRIER NON LU (components/courrier/store), relu dans
+   * le navigateur — une lettre, un cadeau, un défi d'ami à relever. Corail, et
+   * elle remonte sur le burger fermé comme tout dû.
+   */
+  pastilleCourrier?: boolean
+  /**
+   * La pastille vient des CHAPITRES DE LA CHRONIQUE ouverts et pas encore vus
+   * (components/chronique/store, 19/11/2026) — corail, comme un dû.
+   */
+  pastilleChronique?: boolean
   /** Aperçu à côté du libellé (rang, minuterie…), en jeton violet. */
   sub?: string
   /** Filet de séparation AU-DESSUS de cette entrée (groupes du menu). */
@@ -154,7 +167,7 @@ const HUD_TOP = 'top-[calc(env(safe-area-inset-top)+5.75rem)] md:top-8'
 
 export default function ArenaHud({
   leftTiles = [],
-  menuItems,
+  menuItems: entreesDuMenu,
   premiumSlot,
   tropheesSlot,
   classementSlot,
@@ -162,6 +175,25 @@ export default function ArenaHud({
 }: ArenaHudProps) {
   const [menuOpen, setMenuOpen] = useState(false)
   const [openId, setOpenId] = useState<string | null>(null)
+  // Le courrier non lu donne SA pastille à l'entrée « Courrier » (19/11/2026,
+  // Lucas : l'enveloppe vit dans le burger, pastille rouge quand un ami écrit).
+  const nonLus = useNonLusCourrier()
+  const chronique = useChronique()
+  const menuItems = entreesDuMenu.map((item) =>
+    item.pastilleCourrier
+      ? {
+          ...item,
+          badge: nonLus && nonLus > 0 ? (nonLus > 99 ? '99+' : String(nonLus)) : undefined,
+          badgeTone: 'alert' as const,
+        }
+      : item.pastilleChronique
+        ? {
+            ...item,
+            badge: chronique && chronique.nouveaux > 0 ? String(chronique.nouveaux) : undefined,
+            badgeTone: 'alert' as const,
+          }
+        : item,
+  )
   // Menu et feuilles de l'arène se referment quand l'onglet est caché.
   useFermeAuMasquage(setMenuOpen, false)
   useFermeAuMasquage(setOpenId, null)

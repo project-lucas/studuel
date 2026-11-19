@@ -1,0 +1,332 @@
+/* LA CHRONIQUE DE HAUTECIME (19/11/2026) — la lettre, la liste des chapitres,
+   le grimoire et la bulle d'invitation. Tokens seulement (pas de hex) ; le
+   papier est la crème de l'app à peine dorée par l'or de la récompense. */
+
+/* ---------------------------------------------------------------- lettre */
+
+.ecranLettre {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--background);
+}
+
+/* Le dernier tableau du chapitre en fond, voilé de crème : on lit la lettre
+   « dans » la scène qu'on vient de voir. */
+.fondLettre {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.fondLettre img {
+  object-fit: cover;
+  opacity: 0.55;
+}
+.fondLettre::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in oklab, var(--background) 35%, transparent) 0%,
+    color-mix(in oklab, var(--background) 82%, transparent) 38%,
+    var(--background) 100%
+  );
+}
+
+.colonne {
+  position: relative;
+  z-index: 1;
+  margin: 0 auto;
+  display: flex;
+  min-height: 100%;
+  width: 100%;
+  max-width: 34rem;
+  flex-direction: column;
+  gap: 1rem;
+  padding: calc(env(safe-area-inset-top) + 1rem) 1rem calc(env(safe-area-inset-bottom) + 1.25rem);
+}
+
+.surtitre {
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted-foreground);
+}
+
+.parchemin {
+  position: relative;
+  border-radius: 1.25rem;
+  border: 2px solid color-mix(in oklab, var(--highlight) 45%, var(--border));
+  background: color-mix(in oklab, var(--highlight) 10%, var(--card));
+  padding: 1.5rem 1.25rem 1.25rem;
+  box-shadow:
+    0 1px 0 color-mix(in oklab, var(--foreground) 6%, transparent),
+    0 18px 40px -22px color-mix(in oklab, var(--foreground) 45%, transparent);
+  animation: deplie 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.1) both;
+}
+
+/* Le cachet de cire de l'Académie, en haut : un rond d'or au liseré d'encre. */
+.cachet {
+  position: absolute;
+  top: -1.1rem;
+  left: 50%;
+  display: grid;
+  width: 2.4rem;
+  height: 2.4rem;
+  place-items: center;
+  border-radius: 999px;
+  border: 2px solid color-mix(in oklab, var(--foreground) 70%, transparent);
+  background: var(--highlight);
+  color: var(--foreground);
+  transform: translateX(-50%);
+}
+
+.titreLettre {
+  margin-top: 0.5rem;
+  text-align: center;
+  font-family: var(--font-heading);
+  font-size: 1.5rem;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--foreground);
+}
+
+.corps {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: var(--foreground);
+}
+
+.ps {
+  margin-top: 1rem;
+  border-top: 1px dashed color-mix(in oklab, var(--foreground) 22%, transparent);
+  padding-top: 0.75rem;
+  font-style: italic;
+  color: color-mix(in oklab, var(--foreground) 80%, transparent);
+}
+
+.signature {
+  margin-top: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.gestes {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding-top: 0.5rem;
+}
+
+@keyframes deplie {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ---------------------------------------------------------------- visage */
+
+.visage {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--secondary);
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 4px color-mix(in oklab, var(--primary) 30%, transparent);
+}
+.visage img {
+  object-fit: cover;
+  object-position: 50% 0;
+  transform: scale(1.45);
+  transform-origin: 50% 16%;
+}
+
+/* ---------------------------------------------------------------- liste */
+
+.chapitre {
+  display: flex;
+  overflow: hidden;
+  border-radius: 1.25rem;
+  border: 2px solid var(--border);
+  background: var(--card);
+  text-align: left;
+  transition: transform 0.15s ease;
+}
+.chapitre:active {
+  transform: scale(0.98);
+}
+.chapitre[data-statut='nouveau'] {
+  border-color: color-mix(in oklab, var(--highlight) 70%, var(--border));
+  box-shadow: 0 10px 26px -18px color-mix(in oklab, var(--highlight) 90%, transparent);
+}
+.chapitre[data-statut='verrouille'] {
+  border-style: dashed;
+  background: color-mix(in oklab, var(--muted) 55%, var(--card));
+}
+
+.vignette {
+  position: relative;
+  width: 6.25rem;
+  flex-shrink: 0;
+  min-height: 8rem;
+  background: var(--muted);
+}
+.vignette img {
+  object-fit: cover;
+}
+.chapitre[data-statut='verrouille'] .vignette img {
+  filter: grayscale(1) blur(2px);
+  opacity: 0.5;
+}
+
+.texteChapitre {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.85rem 0.9rem;
+}
+
+.etiquette {
+  align-self: flex-start;
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.etiquette[data-statut='nouveau'] {
+  background: var(--highlight);
+  color: var(--foreground);
+}
+.etiquette[data-statut='vu'] {
+  background: var(--secondary);
+  color: var(--secondary-foreground);
+}
+.etiquette[data-statut='verrouille'] {
+  background: var(--muted);
+  color: var(--muted-foreground);
+}
+
+/* ---------------------------------------------------------------- grimoire */
+
+.grille {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem;
+}
+@media (min-width: 30rem) {
+  .grille {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
+}
+
+.tuileGardien {
+  display: flex;
+  min-height: 44px;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 1rem;
+  padding: 0.4rem 0.2rem 0.5rem;
+  text-align: center;
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--foreground);
+}
+.tuileGardien[aria-pressed='true'] {
+  background: color-mix(in oklab, var(--primary) 12%, transparent);
+}
+.tuileGardien[data-ouverte='false'] {
+  color: var(--muted-foreground);
+}
+
+.buste {
+  position: relative;
+  display: block;
+  width: 3.6rem;
+  height: 3.6rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--highlight) 18%, var(--card));
+  box-shadow: 0 0 0 2px var(--card), 0 0 0 3.5px color-mix(in oklab, var(--foreground) 18%, transparent);
+}
+.buste img {
+  object-fit: cover;
+  object-position: 50% 8%;
+}
+.tuileGardien[data-ouverte='false'] .buste img {
+  filter: grayscale(1) brightness(0.35);
+  opacity: 0.55;
+}
+
+.pageGrimoire {
+  border-radius: 1.25rem;
+  border: 2px solid color-mix(in oklab, var(--highlight) 45%, var(--border));
+  background: color-mix(in oklab, var(--highlight) 10%, var(--card));
+  padding: 1rem;
+  animation: deplie 0.35s ease-out both;
+}
+
+/* ---------------------------------------------------------------- bulle */
+
+.bulle {
+  position: fixed;
+  left: 50%;
+  bottom: calc(env(safe-area-inset-bottom) + 6.25rem);
+  z-index: 45;
+  display: flex;
+  width: min(calc(100vw - 1.5rem), 26rem);
+  align-items: center;
+  gap: 0.75rem;
+  border-radius: 1.25rem;
+  border: 2px solid color-mix(in oklab, var(--highlight) 60%, var(--border));
+  background: var(--card);
+  padding: 0.7rem 0.7rem 0.7rem 0.8rem;
+  box-shadow: 0 16px 36px -18px color-mix(in oklab, var(--foreground) 55%, transparent);
+  transform: translateX(-50%);
+  animation: monte 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+
+@keyframes monte {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 24px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parchemin,
+  .pageGrimoire,
+  .bulle {
+    animation: none;
+  }
+}

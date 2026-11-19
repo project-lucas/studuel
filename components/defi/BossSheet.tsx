@@ -3,19 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
-import {
-  Check,
-  ChevronRight,
-  Crown,
-  Flame,
-  Hourglass,
-  Moon,
-  Shield,
-  Sparkles,
-  Star,
-  Swords,
-  Zap,
-} from 'lucide-react'
+import { Check, ChevronRight, Hourglass, Moon, Swords } from 'lucide-react'
 import XpIcon from '@/components/ui/XpIcon'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { cn } from '@/lib/utils'
@@ -26,10 +14,13 @@ import { accorde, RANK_LABELS, MAX_BOSS_RANK, SCENE_POSITION_DEFAUT } from '@/li
 import {
   countdownLabel,
   departLabel,
+  estJourDeRattrapage,
   filterCardsByWeekday,
   finDuJourCourant,
+  gardiensDuJour,
   gestesPourTraquer,
   JOURS_TRAQUE,
+  libelleReviser,
   sortCards,
   weekdayIndexFromMs,
   type TraqueCard,
@@ -87,7 +78,8 @@ import s from './BossSheet.module.css'
  *  variante à l'optimiseur d'images (components/PrechargeAuRepos). */
 export const TAILLES_SCENE_GARDIEN = '(max-width: 448px) 100vw, 420px'
 
-const ICONE_JOUR = [Moon, Flame, Sparkles, Zap, Star, Shield, Crown] as const
+/** Le sceau des gardiens (la tuile Boss de l'arène) : le week-end, ils sortent tous. */
+const SCEAU_GARDIENS = '/images/defi/icones/boss-v3.webp'
 
 export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
   // Une horloge unique pour toute la feuille : le rendu serveur est figé, la
@@ -137,14 +129,20 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
         {' '}pour le battre.
       </p>
 
-      {/* FILTRE DES JOURS DE LA SEMAINE : Lundi → Dimanche avec icône dédiée.
-          Activé par défaut sur le jour d'aujourd'hui ; toucher un autre jour
-          filtre les gardiens disponibles ce jour-là. */}
+      {/* LA SEMAINE DE CHASSE : Lundi → Dimanche. Chaque jour montre le VISAGE
+          de son gardien (19/11/2026, Lucas : les icônes lune, flamme, étoile…
+          ne disaient rien) — « +2 » s'il en garde d'autres ; le week-end, le
+          sceau des gardiens : ils sortent tous. Activé par défaut sur
+          aujourd'hui ; toucher un autre jour filtre ses gardiens. */}
       <nav className={s.semaine} aria-label="Jours de chasse de la semaine">
         {JOURS_TRAQUE.map((jour) => {
-          const Icone = ICONE_JOUR[jour.index] ?? Moon
           const actif = jourActif === jour.index
           const estAujourdHui = jourAujourdHui === jour.index
+          const rattrapage = estJourDeRattrapage(jour.index)
+          const duJour = gardiensDuJour(triees, jour.index)
+          const visage = rattrapage ? null : (duJour[0]?.boss ?? null)
+          const autres = rattrapage ? 0 : Math.max(0, duJour.length - 1)
+          const noms = rattrapage ? 'tous les gardiens' : duJour.map((c) => c.boss.name).join(', ')
           return (
             <button
               key={jour.index}
@@ -156,16 +154,23 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
                 )
               }}
               aria-pressed={actif}
-              aria-label={`${jour.nom}${estAujourdHui ? ' (aujourd’hui)' : ''}`}
+              aria-label={`${jour.nom}${estAujourdHui ? ' (aujourd’hui)' : ''}${noms ? ` : ${noms}` : ''}`}
               data-actif={actif ? '' : undefined}
               data-aujourdhui={estAujourdHui ? '' : undefined}
+              data-vide={!rattrapage && duJour.length === 0 ? '' : undefined}
               className={cn(s.jourBtn, 'olympe-press font-heading font-extrabold')}
             >
-              <span className={s.jourIcone} aria-hidden="true">
-                <Icone className="size-3.5" strokeWidth={2.5} />
+              <span className={s.jourMedaillon} aria-hidden="true">
+                <span className={s.jourCadre}>
+                  {visage?.image ? (
+                    <Image src={visage.image} alt="" width={128} height={128} sizes="80px" className={s.jourVisage} />
+                  ) : (
+                    <Image src={SCEAU_GARDIENS} alt="" width={64} height={64} sizes="40px" className={s.jourSceau} />
+                  )}
+                </span>
+                {autres > 0 ? <span className={cn(s.jourPlus, 'tabular-nums')}>+{autres}</span> : null}
               </span>
               <span className={s.jourNom}>{jour.court}</span>
-              {estAujourdHui ? <span className={s.jourPoint} aria-hidden="true" /> : null}
             </button>
           )
         })}
@@ -179,7 +184,7 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
       <ul className="flex flex-col gap-3">
         {affichees.map((card) => (
           <li key={card.boss.id}>
-            <Taniere card={card} now={now} />
+            <Taniere card={card} now={now} epure />
           </li>
         ))}
       </ul>
@@ -195,15 +200,21 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
  * `versProgramme` : posée sur la page de la matière, l'affiche n'y renvoie pas
  * par un lien (ce serait la même page) — les gestes « Lire 1 cours », « Finir 1
  * quiz » et le bouton « Réviser » ouvrent la porte Programme.
+ *
+ * `epure` : la feuille Boss de l'accueil (19/11/2026, Lucas : « seule la barre
+ * et les récompenses doivent être visibles ») — ni les trois gestes ni la
+ * ligne du rang suivant ; la porte Boss du dossier de matière les garde.
  */
 export function Taniere({
   card,
   now,
   versProgramme,
+  epure = false,
 }: {
   card: TraqueCard
   now: number | null
   versProgramme?: () => void
+  epure?: boolean
 }) {
   const ready = card.status === 'debusque'
   // LA RARETÉ (576) : pas son jour — un ruban sur la scène, pas de jauge.
@@ -231,9 +242,10 @@ export function Taniere({
   // Pas de gestes sur une carte pleine qui vient d'expirer sous les yeux de
   // l'élève (ses 100 points seraient tous cochés) : le serveur la redescend à
   // la moitié au prochain rendu.
-  const gestes = affiche && !expired ? gestesPourTraquer(card) : []
+  const gestes = affiche && !expired && !epure ? gestesPourTraquer(card) : []
   const { boss } = card
   const dossier = card.subjectSlug ? `/reviser/${card.subjectSlug}` : '/reviser'
+  const reviser = libelleReviser(card)
   // Ce qu'une victoire change : le rang suivant, plus coriace et mieux payé.
   const rangSuivant = card.rank < MAX_BOSS_RANK ? RANK_LABELS[(card.rank + 1) as BossRank] : null
 
@@ -331,7 +343,7 @@ export function Taniere({
             <div className={s.remplissage} style={{ width: `${Math.max(4, card.percent)}%` }} />
           </div>
         )}
-        {recouche ? (
+        {recouche && !epure ? (
           <p className={s.note}>Il s’est recouché — sa jauge repart de la moitié</p>
         ) : null}
 
@@ -380,29 +392,29 @@ export function Taniere({
         ) : null}
 
         {/* LA RÉCOMPENSE, en grand : de l'XP et des GEMMES (576) — en or tant
-            que le gardien est à prendre aujourd'hui, éteinte quand il se repose. */}
+            que le gardien est à prendre aujourd'hui, éteinte quand il se repose.
+            DEUX BLOCS SÉPARÉS (19/11/2026, Lucas : « dissocie les blocs des
+            récompenses, un rendu plus propre ») : l'éclair dans sa plaque
+            jaune, la gemme dans sa plaque lavande. Les icônes disent ce que
+            c'est (02/11/2026) : ni titre, ni « XP », ni « gemmes ». */}
         <div
           className={s.gains}
           role="group"
           data-or={!repos && !expired ? '' : undefined}
           aria-label={`${card.xp} XP et ${card.gemmes} gemmes en cas de victoire`}
         >
-          {/* Les icônes disent ce que c'est (Lucas, 02/11/2026) : ni titre, ni
-              « XP », ni « gemmes » — l'éclair et le cristal de toute l'app. */}
-          <span className={s.gainsRang}>
-            <span className={cn(s.gain, 'font-heading font-extrabold tabular-nums')}>
-              <XpIcon className="size-7" />
-              {card.xp}
-            </span>
-            <span className={cn(s.gain, 'font-heading font-extrabold tabular-nums')}>
-              <CristalIcon className="size-7" />
-              {card.gemmes}
-            </span>
+          <span className={cn(s.gain, 'font-heading font-extrabold tabular-nums')} data-sorte="xp">
+            <XpIcon className={s.gainIcone} />
+            {card.xp}
+          </span>
+          <span className={cn(s.gain, 'font-heading font-extrabold tabular-nums')} data-sorte="gemmes">
+            <CristalIcon className={s.gainIcone} />
+            {card.gemmes}
           </span>
         </div>
 
         {/* POURQUOI L'AFFRONTER, la suite : la victoire le fait monter de rang. */}
-        {!repos && rangSuivant ? (
+        {!repos && !epure && rangSuivant ? (
           <p className={s.note}>
             {accorde(boss, 'Vaincu, il', 'Vaincue, elle')} passe au {rangSuivant} : plus coriace, mieux payé.
           </p>
@@ -430,7 +442,8 @@ export function Taniere({
               }}
               className={cn(s.btn, s.btnViolet, 'olympe-press font-heading font-extrabold')}
             >
-              Réviser {card.subject} →
+              {reviser}
+              <ChevronRight className="size-4.5" strokeWidth={2.8} aria-hidden="true" />
             </button>
           ) : (
             <Link
@@ -438,7 +451,8 @@ export function Taniere({
               onClick={() => sfx.tap()}
               className={cn(s.btn, s.btnViolet, 'olympe-press font-heading font-extrabold')}
             >
-              Réviser {card.subject} →
+              {reviser}
+              <ChevronRight className="size-4.5" strokeWidth={2.8} aria-hidden="true" />
             </Link>
           )}
         </div>

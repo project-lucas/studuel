@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 import { FAMILLES, OUTILS, coutOutil, libelleCoutOutil, outilsDe } from './catalogue-outils'
 import { MODES } from './outils'
 import { parseVue } from './marcel-vues'
-import { parseOnglet } from './bureau'
+import { ONGLET_EXAMEN } from './bureau'
 
 describe('le catalogue des outils de Marcel', () => {
   it('compte vingt-quatre outils, six par famille', () => {
@@ -55,8 +55,8 @@ describe('le catalogue des outils de Marcel', () => {
       if (o.cible.type !== 'page') continue
       const url = new URL(o.cible.href, 'https://studuel.test')
       if (url.pathname === '/marcel' && url.searchParams.has('onglet')) {
-        // Un onglet du bureau (« Mode examen » → l’onglet Examen).
-        expect(parseOnglet(url.searchParams.get('onglet')), o.id).toBe(url.searchParams.get('onglet'))
+        // La seule sous-vue à adresse : le mode examen (« Mode examen »).
+        expect(url.searchParams.get('onglet'), o.id).toBe(ONGLET_EXAMEN)
       } else if (url.pathname === '/marcel') {
         expect(parseVue(url.searchParams.get('vue') ?? undefined), o.id).toBe(url.searchParams.get('vue'))
       } else {

@@ -38,6 +38,9 @@ describe('qui lit quelle annale', () => {
   it('le dit en une ligne', () => {
     expect(phraseAnnales(7, false)).toBe('2 offertes sur 7 · toutes avec Studuel+')
     expect(phraseAnnales(7, true)).toBe('7 annales corrigées')
+    // Version d'un store : ce qui est ouvert, sans nommer l'offre.
+    expect(phraseAnnales(7, false, true)).toBe('2 annales corrigées ouvertes')
+    expect(phraseAnnales(7, true, true)).toBe('7 annales corrigées')
     expect(phraseAnnales(1, false)).toBe('1 annale corrigée')
   })
 

@@ -10,6 +10,7 @@ import {
 import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
+import { iaConsentie } from '@/lib/ia/consentement-server'
 import {
   isQuestionReady,
   isQuestionType,
@@ -150,6 +151,9 @@ export async function proposerQuestions(
   const vision = source?.kind === 'image' ? configVision() : null
   if (source?.kind === 'image' && !vision)
     return { ok: false, unavailable: true }
+
+  // L'accord avant l'IA (620) : l'écran le demande avant ; sans lui, rien ne part.
+  if (!(await iaConsentie(supabase, userId))) return { ok: false, unavailable: true }
 
   if (!(await quotaOk(supabase, 'generation')))
     return { ok: false, quota: true }
@@ -369,6 +373,7 @@ export async function transcrirePhoto(
 
   const vision = configVision()
   if (!vision) return { ok: false, unavailable: true }
+  if (!(await iaConsentie(supabase, userId))) return { ok: false, unavailable: true }
 
   if (!(await quotaOk(supabase, 'generation')))
     return { ok: false, quota: true }
@@ -431,6 +436,7 @@ export async function generateQuestionFeedback(
   // libre et renvoie la réponse du modèle, c'est donc la plus exposée des deux
   // (elle ne s'appuie sur aucune donnée possédée — l'éditeur envoie ce qu'il a
   // à l'écran, y compris avant enregistrement, et ça doit le rester).
+  if (!(await iaConsentie(supabase, userId))) return { ok: false, unavailable: true }
   if (!(await quotaOk(supabase, 'feedback'))) return { ok: false, quota: true }
 
   const client = await aiClient()

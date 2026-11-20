@@ -4928,6 +4928,30 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: 'Les chapitres vus sont retenus dans le navigateur seulement : un nouveau téléphone repropose le chapitre suivant à voir ; rien d’autre ne change.',
     sonde: { type: 'rpc', fn: 'ma_chronique', args: {} },
   },
+  {
+    id: '619',
+    fichier: '619_signaler_bloquer_joueur.sql',
+    feature:
+      'SIGNALER ET BLOQUER UN JOUEUR (20/11/2026, règle 1.2 de l’App Store) : `joueur_signalements` + `joueur_signaler` (10 par jour), `joueur_blocages` + `joueur_bloquer` / `joueur_debloquer` / `mes_blocages`, deux déclencheurs qui ignorent toute amitié ou tout défi entre deux joueurs bloqués, `joueur_moderer` (l’admin retire un pseudo ou un avatar), /admin/signalements-joueurs.',
+    siAbsente: '« Signaler ce joueur » et « Bloquer ce joueur » répondent « bientôt disponible » ; la liste des joueurs bloqués de Mon compte n’est pas montrée ; la page admin dit que la migration manque.',
+    sonde: { type: 'rpc', fn: 'mes_blocages', args: {} },
+  },
+  {
+    id: '620',
+    fichier: '620_consentement_ia.sql',
+    feature:
+      'L’ACCORD AVANT L’IA (20/11/2026, règle 5.1.2(i) de l’App Store) : `profiles.ia_consentement_le`, la date de l’accord donné avant le premier envoi à un prestataire d’IA, retirable dans Mon compte.',
+    siAbsente: 'L’accord est gardé dans un cookie de l’appareil : il est redemandé sur un autre téléphone ; rien d’autre ne change.',
+    sonde: { type: 'colonne', table: 'profiles', colonne: 'ia_consentement_le' },
+  },
+  {
+    id: '621',
+    fichier: '621_noms_proteges.sql',
+    feature:
+      'LES NOMS PROTÉGÉS (20/11/2026, relecture de sécurité des 619 et 620) : l’élève n’écrit plus `gamertag` ni `full_name` par l’API (droit de colonne retiré ; le pseudo passe par l’action serveur et la clé de service, après le filtre), un déclencheur sur `profiles` refuse un pseudo hors alphabet latin et nettoie le prénom, et le blocage couvre `join_live_duel`, `join_coop`, `duel_replay_opponents` et `claim_referral`.',
+    siAbsente: 'Le filtre du pseudo reste contournable par une requête directe à l’API de la base, et un joueur bloqué peut encore rejoindre une salle par son code ou apparaître comme rival rejoué ; rien ne casse à l’écran.',
+    sonde: { type: 'rpc', fn: 'pseudo_valide', args: { p_pseudo: 'abc' } },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

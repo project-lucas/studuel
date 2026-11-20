@@ -28,8 +28,14 @@ workflows:
         script: xcode-project use-profiles
       - name: Numéro de build
         script: |
+          # Toujours un de plus que le dernier build reçu par TestFlight : Apple
+          # refuse deux envois portant le même numéro.
           LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
-          cd ios/App && agvtool new-version -all $((LATEST + 1))
+          BUILD=$((LATEST + 1))
+          cd ios/App && agvtool new-version -all "$BUILD"
+          # Ceinture et bretelles : le numéro est aussi écrit en clair dans Info.plist.
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $BUILD" App/Info.plist
+          echo "Numéro de build : $BUILD"
       - name: Paquet .ipa
         script: xcode-project build-ipa --project "$XCODE_PROJECT" --scheme "$XCODE_SCHEME"
     artifacts:

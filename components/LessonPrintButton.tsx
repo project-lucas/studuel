@@ -2,6 +2,7 @@
 
 import { Printer } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { useAppliIos } from '@/components/natif/useAppliIos'
 
 /**
  * IMPRIMER LE COURS — la feuille qu'on emporte au contrôle.
@@ -15,12 +16,17 @@ import { cn } from '@/lib/utils'
  * La mise en page papier, elle, ne vit pas ici mais dans le bloc `@media print`
  * de `globals.css` : le bandeau, la barre d'onglets et les boutons s'effacent,
  * la feuille reste seule sur la page.
+ *
+ * Dans l'app iPhone, `window.print()` ne fait rien (la WebView n'a pas
+ * d'impression) : le bouton n'est pas rendu, plutôt qu'un appui sans effet.
  */
 export default function LessonPrintButton({
   className,
 }: {
   className?: string
 }) {
+  const ios = useAppliIos()
+  if (ios) return null
   return (
     <button
       type="button"

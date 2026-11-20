@@ -1,13 +1,19 @@
 import Link from 'next/link'
 import PageLegale, { Section, Valeur } from '@/components/legal/PageLegale'
 import { EDITEUR } from '@/lib/legal/editeur'
+import { estAppPlay } from '@/lib/canal-server'
 
 export const metadata = { title: 'Conditions d’utilisation — Studuel' }
 
 // LES CONDITIONS GÉNÉRALES D'UTILISATION ET DE VENTE (25/10/2026) — celles
 // que l'inscription fait accepter (components/welcome/SignUpStep). Le « tu »
 // de l'app ; la partie vente s'adresse au parent qui paie.
-export default function CguPage() {
+//
+// Version d'un store (lib/canal, 20/11/2026) : l'app n'y vend rien, la page ne
+// parle donc ni de l'abonnement, ni d'achat, ni d'une boutique d'applications
+// (règle 3.1.1 d'Apple : aucun renvoi vers un paiement extérieur).
+export default async function CguPage() {
+  const versionStore = await estAppPlay()
   return (
     <PageLegale
       titre="Conditions d’utilisation"
@@ -26,7 +32,7 @@ export default function CguPage() {
           <Link href="/mentions-legales" className="font-bold text-primary underline underline-offset-4">
             mentions légales
           </Link>
-          ). Une grande partie est gratuite ; l’abonnement Studuel+ ouvre le reste.
+          ).{versionStore ? null : ' Une grande partie est gratuite ; l’abonnement Studuel+ ouvre le reste.'}
         </p>
         <p>
           {EDITEUR.marque} aide à réviser : il ne remplace ni un professeur, ni les cours de ton établissement.
@@ -81,6 +87,11 @@ export default function CguPage() {
         </p>
       </Section>
 
+      {versionStore ? (
+        <Section titre="6. Les achats">
+          <p>Cette version de l’app ne propose aucun achat.</p>
+        </Section>
+      ) : (
       <Section titre="6. Studuel+ et les achats">
         <ul className="list-disc space-y-1 pl-5">
           <li>Studuel+ et les recharges sont achetés par un adulte, le plus souvent un parent.</li>
@@ -102,6 +113,7 @@ export default function CguPage() {
           </li>
         </ul>
       </Section>
+      )}
 
       <Section titre="7. Nos contenus">
         <p>

@@ -7,6 +7,7 @@ import { chapitreSuivant } from '@/lib/exercices/livre'
 import { chargerLivre } from '@/lib/exercices/livre-server'
 import ControleBlanc from '@/components/exercice/ControleBlanc'
 import { Button } from '@/components/ui/button'
+import { HorsStore, VerrouNeutre } from '@/components/canal/CanalStore'
 import { chargerCahier } from '@/lib/exercices/cahier-server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
@@ -95,18 +96,23 @@ function PorteStudueLPlus({ titre, retour, cahier = false }: { titre: string; re
       <span className="bg-card mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl border shadow-sm">
         <Crown className="size-6 fill-highlight text-highlight" aria-hidden="true" />
       </span>
-      <p className="font-heading font-semibold text-balance">
-        {cahier ? 'Le cahier d’exercices est réservé à Studuel+.' : 'L’exercice de chapitre est réservé à Studuel+.'}
-      </p>
-      <p className="text-muted-foreground mt-2 text-sm text-balance">
-        {cahier
-          ? `Trois exercices sur « ${titre} », avec des cartes, des graphiques et des textes à analyser, qui rapportent de l’XP — et des gemmes pour le plus corsé. En attendant, le cours et le quiz du chapitre sont ouverts.`
-          : `Un vrai sujet écrit sur le cours de « ${titre} », que l’IA corrige et note sur 20, avec le corrigé. En attendant, le cours et le quiz du chapitre sont ouverts.`}
-      </p>
+      {/* Version d'un store : ni nom d'offre, ni bouton (lib/canal). */}
+      <HorsStore sinon={<VerrouNeutre>Le cours et le quiz de « {titre} » sont ouverts.</VerrouNeutre>}>
+        <p className="font-heading font-semibold text-balance">
+          {cahier ? 'Le cahier d’exercices est réservé à Studuel+.' : 'L’exercice de chapitre est réservé à Studuel+.'}
+        </p>
+        <p className="text-muted-foreground mt-2 text-sm text-balance">
+          {cahier
+            ? `Trois exercices sur « ${titre} », avec des cartes, des graphiques et des textes à analyser, qui rapportent de l’XP — et des gemmes pour le plus corsé. En attendant, le cours et le quiz du chapitre sont ouverts.`
+            : `Un vrai sujet écrit sur le cours de « ${titre} », que l’IA corrige et note sur 20, avec le corrigé. En attendant, le cours et le quiz du chapitre sont ouverts.`}
+        </p>
+      </HorsStore>
       <div className="mt-4 flex flex-col items-center gap-2">
-        <Button asChild className="rounded-full">
-          <Link href="/compte">Débloquer avec Studuel+</Link>
-        </Button>
+        <HorsStore>
+          <Button asChild className="rounded-full">
+            <Link href="/compte">Débloquer avec Studuel+</Link>
+          </Button>
+        </HorsStore>
         <Link href={retour} className="text-muted-foreground text-sm font-medium underline underline-offset-4">
           Retour au chapitre
         </Link>

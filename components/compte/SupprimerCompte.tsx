@@ -5,6 +5,8 @@ import { useState, useTransition } from 'react'
 import { Trash2 } from 'lucide-react'
 import { supprimerCompte } from '@/app/compte/suppression-actions'
 import { MOT_SUPPRESSION, motConfirme } from '@/lib/suppression-compte'
+import { useVersionStore } from '@/components/canal/CanalStore'
+import { texteCanal } from '@/lib/canal'
 
 /**
  * « Supprimer mon compte » (25/10/2026, migration 596) — en bas de Mon compte,
@@ -17,6 +19,7 @@ export default function SupprimerCompte({ abonne }: { abonne: boolean }) {
   const [mot, setMot] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
   const [enCours, startTransition] = useTransition()
+  const versionStore = useVersionStore()
 
   if (!ouvert) {
     return (
@@ -44,7 +47,11 @@ export default function SupprimerCompte({ abonne }: { abonne: boolean }) {
       </p>
       {abonne ? (
         <p className="mt-2 text-sm font-bold">
-          Ton Studuel+ s’arrête avec le compte, sans remboursement de la période en cours.
+          {texteCanal(
+            versionStore,
+            'Ton Studuel+ s’arrête avec le compte, sans remboursement de la période en cours.',
+            'Ton Studuel+ s’arrête avec le compte.',
+          )}
         </p>
       ) : null}
       <p className="mt-2 text-xs font-semibold text-muted-foreground">
@@ -57,9 +64,14 @@ export default function SupprimerCompte({ abonne }: { abonne: boolean }) {
         className="mt-3 flex flex-col gap-2"
         action={(fd) =>
           startTransition(async () => {
-            const r = await supprimerCompte(fd)
-            if (r.ok) window.location.replace('/supprimer-mon-compte?fait=1')
-            else setErreur(r.erreur)
+            // Un réseau coupé ne doit pas jeter l'écran d'erreur : on le dit ici.
+            try {
+              const r = await supprimerCompte(fd)
+              if (r.ok) window.location.replace('/supprimer-mon-compte?fait=1')
+              else setErreur(r.erreur)
+            } catch {
+              setErreur('La suppression n’a pas pu partir. Vérifie ta connexion et réessaie.')
+            }
           })
         }
       >
@@ -76,6 +88,7 @@ export default function SupprimerCompte({ abonne }: { abonne: boolean }) {
           }}
           autoCapitalize="characters"
           autoComplete="off"
+          autoCorrect="off"
           spellCheck={false}
           className="h-11 rounded-xl border bg-background px-3 text-base font-extrabold tracking-wider uppercase outline-none focus:border-destructive"
         />

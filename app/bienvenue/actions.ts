@@ -1,5 +1,6 @@
 'use server'
 
+import { canoniserPrenom, messageRefusPrenom, refusPrenom } from '@/lib/moderation/prenom'
 import { revalidatePath } from 'next/cache'
 import { contentLevelFor } from '@/lib/grades'
 import { createClient } from '@/lib/supabase/server'
@@ -99,6 +100,11 @@ export async function signUpWelcome(input: {
   }
 
   const a = input.answers
+  // Sans pseudo, ce nom est vu des autres joueurs : même filtre (lib/moderation).
+  const refusNom = refusPrenom(input.fullName)
+  if (refusNom) {
+    return { status: 'error', error: messageRefusPrenom(refusNom, a.profileType === 'parent') }
+  }
   const grade =
     a.grade && (GRADE_LEVELS as readonly string[]).includes(a.grade)
       ? a.grade
@@ -115,7 +121,7 @@ export async function signUpWelcome(input: {
     : []
 
   const meta: Record<string, unknown> = {
-    full_name: input.fullName.trim(),
+    full_name: canoniserPrenom(input.fullName),
     grade_level: grade,
     daily_goal: minutesToSessions(minutes),
     daily_goal_minutes: minutes,

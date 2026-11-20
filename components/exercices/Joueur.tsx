@@ -19,6 +19,8 @@ import type { Gain } from '@/lib/gains'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 import { Inline } from './commun'
+import { HorsStore, useVersionStore } from '@/components/canal/CanalStore'
+import { texteCanal } from '@/lib/canal'
 import DocumentVue from './DocumentVue'
 import { Etoiles } from './Etoiles'
 import Question, { STATUT_VIERGE, type StatutQuestion } from './Question'
@@ -375,9 +377,10 @@ function Bilan({
 }
 
 function Erreur({ raison, retour, onReessayer }: { raison: RaisonCahier; retour: string; onReessayer: () => void }) {
+  const versionStore = useVersionStore()
   const message =
     raison === 'premium'
-      ? 'Le cahier d’exercices est réservé à Studuel+.'
+      ? texteCanal(versionStore, 'Le cahier d’exercices est réservé à Studuel+.')
       : raison === 'verrouille'
         ? 'Cet exercice s’ouvre quand tu as réussi le précédent.'
         : raison === 'auth'
@@ -395,11 +398,13 @@ function Erreur({ raison, retour, onReessayer }: { raison: RaisonCahier; retour:
       <p className="font-heading font-extrabold text-balance">{message}</p>
       <div className="mt-4 flex flex-col items-center gap-2">
         {raison === 'premium' ? (
-          <Button asChild className="rounded-full">
-            <Link href="/compte">
-              <Crown className="size-4" /> Débloquer avec Studuel+
-            </Link>
-          </Button>
+          <HorsStore>
+            <Button asChild className="rounded-full">
+              <Link href="/compte">
+                <Crown className="size-4" /> Débloquer avec Studuel+
+              </Link>
+            </Button>
+          </HorsStore>
         ) : raison === 'erreur' || raison === 'termine' ? (
           <Button className="rounded-full" onClick={onReessayer}>
             <RefreshCw className="size-4" /> Réessayer

@@ -19,6 +19,7 @@ import {
   ShieldCheck,
   Sparkles,
   UserCog,
+  UserX,
   Video,
   type LucideIcon,
 } from 'lucide-react'
@@ -45,6 +46,7 @@ const ICONES: Record<Nom, LucideIcon> = {
   demandes: Inbox,
   leads: Gift,
   signalementsIa: Flag,
+  signalementsJoueurs: UserX,
 }
 
 export default function IconeConsole({ nom, className }: { nom: Nom; className?: string }) {

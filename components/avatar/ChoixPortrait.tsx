@@ -9,6 +9,7 @@ import { herosEleve, herosParGenre, herosSceneSrc, herosVisageSrc, isHerosKey, t
 import { portraitActuel, type GenrePortrait, type PortraitKey } from '@/lib/portraits'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
+import { useVersionStore } from '@/components/canal/CanalStore'
 import s from './ChoixPortrait.module.css'
 
 // -----------------------------------------------------------------------------
@@ -53,7 +54,7 @@ export default function ChoixPortrait({
   actuel: actuelBrut,
   onChoisir,
   onConfirmer,
-  onCreerAvatar,
+  onCreerAvatar: onCreerAvatarBrut,
   abonne = false,
   libelleConfirmer = 'Valider',
   enCours = false,
@@ -76,6 +77,10 @@ export default function ChoixPortrait({
   className?: string
 }) {
   const id = useId()
+  // Version d'un store : la case « Ton avatar » (Studuel+) n'existe que pour
+  // un compte qui l'a déjà (lib/canal) — pas de vitrine sans achat derrière.
+  const versionStore = useVersionStore()
+  const onCreerAvatar = versionStore && !abonne ? undefined : onCreerAvatarBrut
   const normalise = portraitActuel(choisiBrut)
   const choisi = isHerosKey(normalise) ? normalise : null
   const actuelNormalise = actuelBrut !== undefined ? portraitActuel(actuelBrut) : null

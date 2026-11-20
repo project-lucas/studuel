@@ -62,11 +62,11 @@ export const PRESTATAIRES: readonly Prestataire[] = [
     nom: 'DeepSeek',
     role: 'Marcel, l’assistant de révision (réponses et corrections)',
     lieu: 'Chine',
-    donnees: 'les questions posées à Marcel, les fichiers texte joints et le contexte scolaire utile (classe, matières), sans nom ni e-mail',
+    donnees: 'les questions posées à Marcel, les fichiers texte joints, les copies d’exercice à corriger, le texte de cours à transformer en questions et le contexte scolaire utile (classe, matières), sans nom ni e-mail',
   },
   {
     nom: 'OpenAI',
-    role: 'la lecture des photos de cahier jointes à Marcel',
+    role: 'la lecture des photos (cahier, cours, descriptif de l’oral)',
     lieu: 'États-Unis',
     donnees: 'la photo jointe, sans nom ni e-mail',
   },

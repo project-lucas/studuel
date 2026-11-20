@@ -13,8 +13,7 @@ import { chapterHasMindMap, fetchMindMap } from '@/lib/mind-map-access'
 import SubjectIcon from '@/components/SubjectIcon'
 import GemIcon from '@/components/ui/GemIcon'
 import Image from 'next/image'
-import { Download } from 'lucide-react'
-import { Button } from '@/components/ui/button'
+import BoutonTelecharger from '@/components/natif/BoutonTelecharger'
 import LecteurPdf from '@/components/annales/LecteurPdf'
 import { fichePdfDe, hrefFichePdf } from '@/lib/fiches/pdf'
 import { urlFlouFiche } from '@/lib/fiches/pdf-server'
@@ -119,11 +118,14 @@ export default async function MindMapPage({
         }
         droite={
           fichePdf && unlocked ? (
-            <Button asChild size="icon" variant="outline" aria-label="Télécharger la fiche en PDF">
-              <a href={hrefFichePdf(chapterId, { telecharger: true })}>
-                <Download aria-hidden="true" />
-              </a>
-            </Button>
+            // La fiche demande d'être connecté : elle ne se partage pas hors
+            // de l'app iPhone, où ce bouton disparaît (BoutonTelecharger).
+            <BoutonTelecharger
+              href={hrefFichePdf(chapterId, { telecharger: true })}
+              label="Télécharger la fiche en PDF"
+              size="icon"
+              variant="outline"
+            />
           ) : undefined
         }
       >

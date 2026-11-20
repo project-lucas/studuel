@@ -15,7 +15,7 @@ import { Input } from '@/components/ui/input'
 import { Label } from '@/components/ui/label'
 import { signIn, signUp, type AuthState } from '@/app/login/actions'
 import { auMoinsUnePorteOAuth, type PortesOAuth } from '@/lib/auth-portes'
-import BoutonsOAuth from '@/components/auth/BoutonsOAuth'
+import BoutonsOAuth, { AvecPortesOAuth } from '@/components/auth/BoutonsOAuth'
 
 const initialState: AuthState = { error: null, message: null }
 
@@ -60,12 +60,14 @@ export default function LoginForm({ portes }: { portes: PortesOAuth }) {
               retour="/login?error=oauth"
               className="flex flex-col gap-2.5"
             />
-            <p
-              aria-hidden
-              className="my-4 flex items-center gap-3 text-xs font-semibold text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border"
-            >
-              ou avec un e-mail
-            </p>
+            <AvecPortesOAuth>
+              <p
+                aria-hidden
+                className="my-4 flex items-center gap-3 text-xs font-semibold text-muted-foreground before:h-px before:flex-1 before:bg-border after:h-px after:flex-1 after:bg-border"
+              >
+                ou avec un e-mail
+              </p>
+            </AvecPortesOAuth>
           </>
         ) : null}
         <form

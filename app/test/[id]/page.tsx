@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import PageHeader from '@/components/PageHeader'
+import { TexteCanal } from '@/components/canal/CanalStore'
 import QuizPlayer from '@/components/QuizPlayer'
 import { createClient } from '@/lib/supabase/server'
 import { getUserTier, canAccessPremiumTests } from '@/lib/subscription'
@@ -96,15 +97,17 @@ export default async function QuizPage({
         <Card className="mx-auto max-w-xl">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Lock className="size-4" /> Test réservé à Studuel+
+              <Lock className="size-4" /> <TexteCanal web="Test réservé à Studuel+" neutre="Ce test n’est pas ouvert sur ton compte" />
             </CardTitle>
             <CardDescription>
-              Ce quiz fait partie du contenu premium de Studuel.
+              <TexteCanal web="Ce quiz fait partie du contenu premium de Studuel." neutre="Les quiz ouverts t’attendent dans Réviser." />
             </CardDescription>
           </CardHeader>
           <CardContent className="text-sm text-muted-foreground">
-            Abonne-toi à Studuel+ pour débloquer tous les tests, ou entraîne-toi
-            d’abord avec les quiz gratuits.
+            <TexteCanal
+              web="Abonne-toi à Studuel+ pour débloquer tous les tests, ou entraîne-toi d’abord avec les quiz gratuits."
+              neutre="Entraîne-toi avec les quiz ouverts."
+            />
           </CardContent>
           <CardFooter>
             <Button variant="outline" asChild>

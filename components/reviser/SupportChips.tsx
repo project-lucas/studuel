@@ -7,6 +7,7 @@ import GemIcon from '@/components/ui/GemIcon'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
 import {
   groupSupports,
   type SupportChip,
@@ -185,6 +186,7 @@ function GrilleGroupee({
  */
 function Tuile({ chip, grid }: { chip: SupportChip; grid: boolean }) {
   const icone = ICONES[chip.kind]
+  const versionStore = useVersionStore()
   const eteinte = Boolean(chip.locked || chip.bientot)
   const classes = cn(
     // Une seule recette de carte (tokens de globals.css, audit du 23/09/2026) :
@@ -207,7 +209,7 @@ function Tuile({ chip, grid }: { chip: SupportChip; grid: boolean }) {
       {chip.premium ? (
         <span
           aria-hidden="true"
-          title="Studuel+"
+          title={versionStore ? undefined : 'Studuel+'}
           className="absolute top-2 right-2 grid size-5 place-items-center rounded-full bg-card shadow-sm ring-1 ring-black/10"
         >
           <Crown className="size-3 fill-highlight text-highlight" strokeWidth={2.5} />

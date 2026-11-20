@@ -16,11 +16,16 @@ import NotificationsOptIn from '@/components/NotificationsOptIn'
 import GradeSelector from '@/components/GradeSelector'
 import MonCoach from '@/components/compte/MonCoach'
 import SupprimerCompte from '@/components/compte/SupprimerCompte'
+import JoueursBloques from '@/components/compte/JoueursBloques'
+import AccordIa from '@/components/compte/AccordIa'
+import { lireConsentementIa } from '@/app/compte/ia-actions'
+import { lireJoueursBloques } from '@/app/amis/moderation-actions'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { signOut } from '@/app/login/actions'
 import { GRADE_LEVELS, type GradeLevel } from '@/lib/types'
 import { gradeLabel } from '@/lib/grades'
+import { estAppPlay } from '@/lib/canal-server'
 
 export const metadata = { title: 'Mon compte — Studuel' }
 export const dynamic = 'force-dynamic'
@@ -59,6 +64,9 @@ export default async function ComptePage() {
     }>()
 
   const tier = profile?.subscription_tier ?? 'free'
+  const offreCachee = tier === 'free' && (await estAppPlay())
+  // Les joueurs bloqués (619) ; `null` tant que la migration n'est pas en base.
+  const [bloques, accordIa] = await Promise.all([lireJoueursBloques(), lireConsentementIa()])
   // Un coach (560) ou un admin : l'espace coach, et la bascule Studuel+ pour
   // vérifier les deux faces de l'app avec un seul compte (561). Miroir de
   // `est_coach()`.
@@ -86,10 +94,14 @@ export default async function ComptePage() {
         <h2 className="titre-section truncate">{profile?.full_name || user.email}</h2>
         <p className="mt-0.5 truncate text-sm font-semibold text-muted-foreground">{user.email}</p>
         <div className="mt-3 space-y-2 text-sm">
-          <p className="flex items-center gap-2">
-            <BadgeCheck className="size-4 text-primary" aria-hidden="true" />
-            Abonnement : <strong>{TIER_LABELS[tier] ?? tier}</strong>
-          </p>
+          {/* Version d'un store : un compte gratuit n'y lit ni « Abonnement »,
+              ni le lien vers l'offre (lib/canal) ; un compte Studuel+ garde tout. */}
+          {offreCachee ? null : (
+            <p className="flex items-center gap-2">
+              <BadgeCheck className="size-4 text-primary" aria-hidden="true" />
+              Abonnement : <strong>{TIER_LABELS[tier] ?? tier}</strong>
+            </p>
+          )}
           <p className="text-muted-foreground">
             {profile?.grade_level
               ? `Classe : ${gradeLabel(profile.grade_level) ?? profile.grade_level} · Objectif : ${profile.daily_goal ?? 1} session${(profile.daily_goal ?? 1) > 1 ? 's' : ''}/jour`
@@ -102,14 +114,16 @@ export default async function ComptePage() {
               modifier
             </Link>
           </p>
-          <p>
-            <Link
-              href="/plus"
-              className="-my-2 inline-block py-2 font-medium text-primary underline underline-offset-4"
-            >
-              {tier === 'free' ? 'Ce que comprend Studuel+' : 'Mon Studuel+ : rente, Marcel, mode examen'}
-            </Link>
-          </p>
+          {offreCachee ? null : (
+            <p>
+              <Link
+                href="/plus"
+                className="-my-2 inline-block py-2 font-medium text-primary underline underline-offset-4"
+              >
+                {tier === 'free' ? 'Ce que comprend Studuel+' : 'Mon Studuel+ : rente, Marcel, mode examen'}
+              </Link>
+            </p>
+          )}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <form action={signOut}>
@@ -169,6 +183,12 @@ export default async function ComptePage() {
       <ReglagesSon />
 
       <NotificationsOptIn />
+
+      {/* Les joueurs bloqués depuis leur fiche (619) : on débloque ici. */}
+      {bloques ? <JoueursBloques bloques={bloques} /> : null}
+
+      {/* L'accord donné avant le premier envoi à une IA (620) : on le retire ici. */}
+      <AccordIa accorde={accordIa} />
 
       {/* LES PAGES LÉGALES ET LA SUPPRESSION DU COMPTE (25/10/2026) : exigées
           par les stores et le RGPD. Liens internes seulement. */}

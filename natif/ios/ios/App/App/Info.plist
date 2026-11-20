@@ -5,7 +5,11 @@
   <key>CAPACITOR_DEBUG</key>
 	<string>$(CAPACITOR_DEBUG)</string>
 	<key>CFBundleDevelopmentRegion</key>
-	<string>en</string>
+	<string>fr</string>
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>fr</string>
+	</array>
 	<key>CFBundleDisplayName</key>
         <string>Studuel</string>
 	<key>CFBundleExecutable</key>
@@ -57,6 +61,16 @@
 	</array>
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
+	<key>NSCameraUsageDescription</key>
+	<string>Studuel utilise l’appareil photo quand tu prends en photo un exercice, une page de cours ou un document pour le montrer à Marcel, ton professeur, ou pour l’ajouter à ta bibliothèque.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Studuel utilise le micro quand tu t’entraînes à l’oral avec Marcel ou que tu dictes ta question au lieu de l’écrire.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Studuel transforme ta voix en texte quand tu dictes ta question à Marcel au lieu de l’écrire.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Studuel ouvre tes photos quand tu choisis l’image d’un exercice ou d’un cours à envoyer à Marcel ou à ajouter à ta bibliothèque.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Studuel enregistre dans tes photos les images que tu choisis de garder, comme l’image de ta semaine ou d’un palier à partager.</string>
 	<key>UISupportedInterfaceOrientations~ipad</key>
 	<array>
 		<string>UIInterfaceOrientationPortrait</string>

@@ -2,6 +2,8 @@ import Link from 'next/link'
 import { ArrowRight, Clock, Crown, Mic, PenLine, Scale } from 'lucide-react'
 import EnTetePage from '@/components/reviser/EnTetePage'
 import { Button } from '@/components/ui/button'
+import { HorsStore, TexteCanal } from '@/components/canal/CanalStore'
+import { PHRASE_VERROU_STORE } from '@/lib/canal'
 import {
   PHASES,
   compteARebours,
@@ -120,6 +122,8 @@ export default function EcranExamen({
               ))}
             </ol>
           ) : (
+            // Version d'un store : ni nom d'offre, ni lien vers elle (lib/canal).
+            <HorsStore sinon={<p className="carte text-muted-foreground p-4 text-sm font-semibold">{PHRASE_VERROU_STORE}</p>}>
             <Link href="/plus" className="carte flex items-center gap-3 p-4 transition active:translate-y-px">
               <Crown aria-hidden="true" className="fill-highlight text-accent-foreground size-6 shrink-0" />
               <span className="min-w-0 flex-1">
@@ -130,6 +134,7 @@ export default function EcranExamen({
               </span>
               <ArrowRight aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
             </Link>
+            </HorsStore>
           )}
         </section>
 
@@ -202,7 +207,7 @@ export default function EcranExamen({
                   >
                     <span className="min-w-0 flex-1">
                       <span className="font-heading block text-[15px] font-extrabold">{a.nom}</span>
-                      <span className="text-muted-foreground block text-xs font-semibold">{phraseAnnales(a.n, premium)}</span>
+                      <span className="text-muted-foreground block text-xs font-semibold"><TexteCanal web={phraseAnnales(a.n, premium)} neutre={phraseAnnales(a.n, premium, true)} /></span>
                     </span>
                     <ArrowRight aria-hidden="true" className="text-muted-foreground size-4 shrink-0" />
                   </Link>

@@ -1,5 +1,6 @@
 'use client'
 
+import { copierTexte } from '@/lib/natif/presse-papier'
 import { useState } from 'react'
 import Link from 'next/link'
 import { Check, Crown, Send, Sparkles, Star, Users } from 'lucide-react'
@@ -47,8 +48,7 @@ export default function CarteStudueLPlus({ tier }: { tier: Tier }) {
         // Fallback copie
       }
     }
-    if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      await navigator.clipboard.writeText(msg.texte)
+    if ((await copierTexte(msg.texte)) === 'copie') {
       setPartageCopie(true)
       setTimeout(() => setPartageCopie(false), 3500)
     }

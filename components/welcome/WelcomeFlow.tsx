@@ -110,6 +110,7 @@ export default function WelcomeFlow({
   oauthFailed = false,
   etapeInitiale,
   codeInvite,
+  sansOffre = false,
 }: {
   subjects: Subject[]
   /** Les fournisseurs OAuth réellement activés côté Supabase (écran 13). */
@@ -124,6 +125,8 @@ export default function WelcomeFlow({
   etapeInitiale?: WelcomeStep
   /** Le code de groupe venu du lien d'invitation (?code=), forme déjà vérifiée. */
   codeInvite?: string
+  /** La version d'un store (Play, iPhone) : pas d'écran d'offre en euros. */
+  sansOffre?: boolean
 }) {
   const router = useRouter()
   const [step, setStep] = useState<WelcomeStep>(
@@ -565,6 +568,7 @@ export default function WelcomeFlow({
             subjectCount={answers.subjects.length}
             onFinish={finishOnboarding}
             finishing={finishing}
+            sansOffre={sansOffre}
           />
         )
       default:

@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { Crown, LayoutGrid, Moon } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
 import type { Aide } from '@/lib/coach/bureau'
 import { OUTILS } from '@/lib/coach/catalogue-outils'
 import { useCoachFil } from '../CoachFil'
@@ -27,6 +28,7 @@ export default function AidesMarcel({ aides }: { aides: Aide[] }) {
   const { proposer } = useCoachFil()
   const { acces, voirOutils } = useChampMarcel()
   const ouvert = acces === 'ouvert'
+  const versionStore = useVersionStore()
 
   return (
     <section aria-labelledby="marcel-aides">
@@ -62,7 +64,7 @@ export default function AidesMarcel({ aides }: { aides: Aide[] }) {
                   sfx.tap()
                   proposer(a.mode, a.texte, a.matiere)
                 }}
-                aria-label={`${outil.label} : ${precision}${acces === 'gratuit' ? ' — avec Studuel+' : acces === 'endormi' ? ' — quand Marcel sera réveillé' : ''}`}
+                aria-label={`${outil.label} : ${precision}${acces === 'gratuit' ? (versionStore ? ' — pas ouvert sur ton compte' : ' — avec Studuel+') : acces === 'endormi' ? ' — quand Marcel sera réveillé' : ''}`}
                 className={cn(styles.plaque, styles.aide, 'flex w-full flex-col items-start gap-1.5 p-3 text-left')}
               >
                 {acces === 'gratuit' ? (

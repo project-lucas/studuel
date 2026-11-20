@@ -4,6 +4,7 @@
 
 import { audioContexte, sortieEffets } from '@/lib/audio-contexte'
 import { getVolume } from '@/lib/volumes'
+import { vibrerMotif } from '@/lib/natif/coque'
 import { boucleSon, demiTonsCompte, demiTonsPerle, demiTonsTombe, jouerFichier, jouerSon, prechargerFichiers } from '@/lib/sons-studuel'
 import { adresseSonBoss, sonsDuBoss, type MomentSonBoss } from '@/lib/combat/boss-scene'
 import { comboSemitones, comboTier, transpose, buzzPattern } from '@/lib/juice'
@@ -548,7 +549,12 @@ function uiVibrate(pattern: number | number[]): void {
     vibrate?: (p: number | number[]) => boolean
     userActivation?: { hasBeenActive?: boolean }
   }
-  if (typeof nav.vibrate !== 'function') return
+  if (typeof nav.vibrate !== 'function') {
+    // iPhone : Safari n'a pas `navigator.vibrate`, mais la coque de l'App Store
+    // a le moteur haptique du téléphone (lib/natif/coque). Ailleurs : rien.
+    vibrerMotif(pattern)
+    return
+  }
   if (nav.userActivation && !nav.userActivation.hasBeenActive) return
   try {
     nav.vibrate(pattern)

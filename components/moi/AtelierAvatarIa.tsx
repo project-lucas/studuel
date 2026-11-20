@@ -13,6 +13,9 @@ import { DEMANDE_MAX, IDEES_AVATAR, messageRefus, refusDemande } from '@/lib/ava
 import { CAFES_MENSUELS, COUT_AVATAR, motCafes } from '@/lib/coach/credits'
 import { garderAvatarIa, ouvrirAtelierAvatar, type AtelierAvatar } from '@/app/moi/avatar-ia-actions'
 import { sfx } from '@/lib/sounds'
+import { SANS_ACCORD_IA, useConsentementIa } from '@/components/ia/ConsentementIa'
+import { useVersionStore } from '@/components/canal/CanalStore'
+import { PHRASE_VERROU_STORE, texteCanal } from '@/lib/canal'
 import { cn } from '@/lib/utils'
 import marcelTete from '@/public/images/nav/marcel.webp'
 
@@ -65,6 +68,7 @@ export default function AtelierAvatarIa({
   initial?: AtelierAvatar | null
 }) {
   const router = useRouter()
+  const versionStore = useVersionStore()
   const panneau = useRef<HTMLDivElement>(null)
   const { monte, etat, onAnimationEnd } = useSortieAnimee(open)
   // Rien au rendu serveur ni à l'hydratation : un portail ouvert d'emblée
@@ -73,6 +77,7 @@ export default function AtelierAvatarIa({
   useDialogFocus(panneau, open)
   const [atelier, setAtelier] = useState<AtelierAvatar | null>(initial)
   const [demande, setDemande] = useState('')
+  const { assurer, feuille } = useConsentementIa()
   const [etape, setEtape] = useState<Etape>({ cle: 'saisie' })
   const [erreur, setErreur] = useState<string | null>(null)
   const [garde, setGarde] = useState<string | null>(null)
@@ -117,6 +122,10 @@ export default function AtelierAvatarIa({
       setErreur(messageRefus(refus))
       return
     }
+    if (!(await assurer())) {
+      setErreur(SANS_ACCORD_IA)
+      return
+    }
     setErreur(null)
     setEtape({ cle: 'dessin' })
     try {
@@ -143,7 +152,8 @@ export default function AtelierAvatarIa({
         )
         return
       }
-      setErreur(json?.message ?? MESSAGES[json?.raison ?? 'panne'])
+      const raison: Refus = json?.raison ?? 'panne'
+      setErreur(raison === 'abonnement' ? texteCanal(versionStore, MESSAGES.abonnement) : (json?.message ?? MESSAGES[raison]))
       setEtape({ cle: 'saisie' })
     } catch {
       setErreur(MESSAGES.panne)
@@ -201,7 +211,12 @@ export default function AtelierAvatarIa({
           </div>
         </div>
 
-        {!abonne ? (
+        {!abonne && versionStore ? (
+          // Version d'un store : ni nom d'offre, ni lien vers la Boutique (lib/canal).
+          <p className="rounded-2xl bg-muted/60 p-4 text-center text-sm font-semibold text-muted-foreground">
+            {PHRASE_VERROU_STORE}
+          </p>
+        ) : !abonne ? (
           <div className="flex flex-col gap-3 rounded-2xl bg-highlight/12 p-4 text-center ring-1 ring-highlight/35">
             <p className="text-sm font-semibold text-balance">
               L’avatar dessiné fait partie de <strong className="font-extrabold">Studuel+</strong>&nbsp;: {CAFES_MENSUELS} cafés par
@@ -349,6 +364,7 @@ export default function AtelierAvatarIa({
           Ou compose-le toi-même au vestiaire
         </Link>
       </div>
+      {feuille}
     </div>,
     document.body,
   )

@@ -9,6 +9,18 @@ import {
   pushDisponible,
   souscrirePush,
 } from '@/lib/push-client'
+import {
+  HEURE_RAPPEL_SOIR,
+  annulerRappels,
+  estAppliIos,
+  etatRappels,
+  programmerRappelQuotidien,
+  rappelsNatifsDisponibles,
+} from '@/lib/natif/coque'
+
+// Dans l'app iPhone, le push web n'existe pas : le rappel est une notification
+// LOCALE du téléphone, chaque soir à cette heure (lib/natif/coque).
+const RAPPEL_NATIF = HEURE_RAPPEL_SOIR
 
 type Status =
   | 'loading'
@@ -41,12 +53,22 @@ function estIOS(): boolean {
 export default function NotificationsOptIn() {
   const [status, setStatus] = useState<Status>('loading')
   const [error, setError] = useState<string | null>(null)
+  const [natif, setNatif] = useState(false)
 
   useEffect(() => {
     let cancelled = false
     async function init() {
+      if (rappelsNatifsDisponibles()) {
+        const etat = await etatRappels()
+        if (cancelled) return
+        setNatif(true)
+        setStatus(etat === 'on' ? 'on' : etat === 'refuse' ? 'bloque' : 'off')
+        return
+      }
       if (!pushDisponible()) {
-        if (!cancelled) setStatus(estIOS() ? 'ios-a-installer' : 'unsupported')
+        // « Ajoute Studuel à ton écran d'accueil » n'a aucun sens DANS l'app
+        // iPhone (une coque sans l'extension de rappels) : la carte se tait.
+        if (!cancelled) setStatus(estIOS() && !estAppliIos() ? 'ios-a-installer' : 'unsupported')
         return
       }
       if (!pushConfigure()) {
@@ -76,6 +98,12 @@ export default function NotificationsOptIn() {
   async function enable() {
     setError(null)
     setStatus('busy')
+    if (natif) {
+      const fait = await programmerRappelQuotidien(RAPPEL_NATIF.heure, RAPPEL_NATIF.minute)
+      setStatus(fait === 'on' ? 'on' : fait === 'refuse' ? 'bloque' : 'off')
+      if (fait !== 'on' && fait !== 'refuse') setError('Impossible d’activer les rappels pour le moment.')
+      return
+    }
     const resultat = await souscrirePush()
     switch (resultat) {
       case 'on':
@@ -96,7 +124,7 @@ export default function NotificationsOptIn() {
   async function disable() {
     setError(null)
     setStatus('busy')
-    if (await desabonnerPush()) {
+    if (await (natif ? annulerRappels() : desabonnerPush())) {
       setStatus('off')
     } else {
       setStatus('on')
@@ -118,8 +146,9 @@ export default function NotificationsOptIn() {
     <section className="carte mx-auto mt-4 w-full max-w-md p-4">
       <h2 className="titre-section">Rappels</h2>
       <p className="text-muted-foreground mt-0.5 mb-3 text-sm font-semibold">
-        Un rappel quand des cartes t’attendent, et un coup de pouce le soir pour
-        garder ta série.
+        {natif
+          ? 'Un rappel chaque soir à 18 h 30 pour garder ta série.'
+          : 'Un rappel quand des cartes t’attendent, et un coup de pouce le soir pour garder ta série.'}
       </p>
 
       {status === 'ios-a-installer' ? (
@@ -130,8 +159,9 @@ export default function NotificationsOptIn() {
         </p>
       ) : status === 'bloque' ? (
         <p className="text-muted-foreground text-sm">
-          Les notifications sont bloquées pour Studuel. Rouvre-les dans les
-          réglages de ton navigateur, puis reviens sur cette page.
+          {natif
+            ? 'Les notifications sont coupées pour Studuel. Rouvre-les dans les Réglages de ton iPhone (Notifications, puis Studuel), puis reviens sur cette page.'
+            : 'Les notifications sont bloquées pour Studuel. Rouvre-les dans les réglages de ton navigateur, puis reviens sur cette page.'}
         </p>
       ) : status === 'on' ? (
         <Button variant="outline" onClick={disable}>

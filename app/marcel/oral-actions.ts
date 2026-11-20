@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
+import { iaConsentie } from '@/lib/ia/consentement-server'
 import {
   epreuveOf,
   nettoyerCommentaire,
@@ -207,6 +208,9 @@ export async function conseilsOral(input: {
   if (!user) return { ok: false }
 
   const supabase = await createClient()
+
+  // L'accord avant l'IA (620) : vérifié avant de dépenser quoi que ce soit.
+  if (!(await iaConsentie(supabase, user.id))) return { ok: false, unavailable: true }
 
   const { data: verdict, error } = await supabase.rpc('coach_ask_allowed', {
     p_kind: 'oral',

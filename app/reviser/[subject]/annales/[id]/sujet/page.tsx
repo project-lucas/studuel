@@ -1,6 +1,6 @@
 import Link from 'next/link'
 import { notFound, redirect } from 'next/navigation'
-import { Download, PenLine } from 'lucide-react'
+import { PenLine } from 'lucide-react'
 import { ANNALES_CORRIGEES } from '@/lib/annales-corrigees/registre'
 import { cheminAnnale, lieuDe, pdfSujet, trouverAnnale } from '@/lib/annales-corrigees/apercu'
 import { MATIERES_ANNALES, estMatiereAnnale } from '@/lib/annales-corrigees/matieres'
@@ -10,6 +10,7 @@ import { getCurrentUser } from '@/lib/supabase/user'
 import EnTetePage from '@/components/reviser/EnTetePage'
 import { Button } from '@/components/ui/button'
 import LecteurPdf from '@/components/annales/LecteurPdf'
+import BoutonTelecharger from '@/components/natif/BoutonTelecharger'
 
 // LE SUJET, LU DANS L'APP : le PDF habillé (couverture Studuel + pages
 // officielles), peint page après page par pdf.js. En bas, le chemin du
@@ -33,15 +34,21 @@ export default async function SujetPage({ params }: { params: Promise<{ subject:
         titre="Le sujet"
         sousTitre={`${titre} · ${MATIERES_ANNALES[subject].court} · ${lieuDe(annale)}`}
         droite={
-          <Button asChild size="icon" variant="outline" aria-label="Télécharger le sujet en PDF">
-            <a href={pdfSujet(annale.id, { telecharger: true })} download={nomTelechargementSujet(annale.id)}>
-              <Download aria-hidden="true" />
-            </a>
-          </Button>
+          // Le sujet est public : dans l'app iPhone, le bouton le partage.
+          <BoutonTelecharger
+            href={pdfSujet(annale.id, { telecharger: true })}
+            nomFichier={nomTelechargementSujet(annale.id)}
+            partageable
+            titre={titre}
+            label="Télécharger le sujet en PDF"
+            labelPartage="Partager le sujet en PDF"
+            size="icon"
+            variant="outline"
+          />
         }
       />
 
-      <LecteurPdf src={src} titre={`${titre}, ${MATIERES_ANNALES[subject].long}`} />
+      <LecteurPdf src={src} titre={`${titre}, ${MATIERES_ANNALES[subject].long}`} partageable />
 
       <div className="carte flex flex-col items-center gap-3 px-4 py-5 text-center">
         <p className="font-heading text-lg font-extrabold">Tu as composé ?</p>

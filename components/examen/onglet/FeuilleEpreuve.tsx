@@ -7,6 +7,8 @@ import { ChevronRight, Crown, TriangleAlert } from 'lucide-react'
 import Feuille from '@/components/boutique/Feuille'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
+import { VERROU_STORE } from '@/lib/canal'
 import type { EpreuveVue } from '@/lib/examen/onglet'
 import type { Piege } from '@/lib/examen/pieges'
 import { useCoachFil } from '@/components/marcel/CoachFil'
@@ -236,6 +238,9 @@ function Action({
   onClick?: () => void
   couronne?: boolean
 }) {
+  // Version d'un store : une action fermée ne nomme pas l'offre et ne mène
+  // nulle part (lib/canal).
+  const verrouStore = useVersionStore() && couronne
   const contenu = (
     <>
       <Image src={image} alt="" width={40} height={40} unoptimized className="size-10 shrink-0 object-contain" />
@@ -244,7 +249,7 @@ function Action({
         <span className="text-muted-foreground block truncate text-[11.5px] font-semibold">{detail}</span>
       </span>
       {couronne ? (
-        <Crown aria-label="Avec Studuel+" className="fill-highlight text-accent-foreground size-4 shrink-0" />
+        <Crown aria-label={verrouStore ? VERROU_STORE : 'Avec Studuel+'} className="fill-highlight text-accent-foreground size-4 shrink-0" />
       ) : (
         <ChevronRight aria-hidden="true" className="text-primary/40 size-5 shrink-0" strokeWidth={2.6} />
       )}
@@ -253,7 +258,9 @@ function Action({
   const classe = 'border-secondary flex min-h-14 w-full items-center gap-2.5 border-t-[1.5px] py-1.5 text-left first:border-t-0 active:opacity-80'
   return (
     <li className="[&:first-child>*]:border-t-0">
-      {href ? (
+      {verrouStore ? (
+        <div className={classe}>{contenu}</div>
+      ) : href ? (
         <Link href={href} className={classe} onClick={() => sfx.tap()}>
           {contenu}
         </Link>

@@ -21,5 +21,23 @@
   <p>Studuel a besoin d'internet pour charger tes défis et tes cours. Vérifie ton Wi-Fi ou tes données mobiles, puis réessaie.</p>
   <button type="button" onclick="location.href='https://studuel.app/lancement.html?canal=ios'">Réessayer</button>
 </main>
+<script>
+  // Le réseau revient : on repart tout seul. Et si l'iPhone se dit en ligne
+  // (page d'erreur affichée pour une coupure d'une seconde), on retente une
+  // fois, pas plus d'une fois par demi-minute, pour ne pas tourner en rond.
+  (function () {
+    var ADRESSE = 'https://studuel.app/lancement.html?canal=ios';
+    var CLE = 'studuel-retour-auto';
+    function repartir() { location.href = ADRESSE; }
+    window.addEventListener('online', repartir);
+    try {
+      var dernier = Number(sessionStorage.getItem(CLE) || 0);
+      if (navigator.onLine && Date.now() - dernier > 30000) {
+        sessionStorage.setItem(CLE, String(Date.now()));
+        setTimeout(repartir, 2000);
+      }
+    } catch (e) { /* stockage indisponible : le bouton reste */ }
+  })();
+</script>
 </body>
 </html>

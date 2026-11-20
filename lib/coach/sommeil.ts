@@ -81,10 +81,24 @@ export function sommeilDe(
   demande: Pick<EtatDemande, 'possible' | 'source' | 'restants' | 'jetons'>,
   mensuels: number,
   maintenant: Date,
+  /**
+   * Version d'un store (lib/canal) : Marcel n'y nomme pas l'offre et ne
+   * propose jamais de café à acheter — il attend le 1er du mois, c'est tout.
+   */
+  store = false,
 ): Sommeil {
   const reveilLe = reveilDuMois(maintenant)
   const jours = joursAvant(reveilLe, maintenant)
   const base = { joursAvantReveil: 0, reveilLe, recharger: false }
+
+  if (demande.source === 'abonnement' && store) {
+    return {
+      ...base,
+      etat: 'abonnement',
+      titre: 'Marcel n’est pas ouvert sur ton compte.',
+      phrase: 'Tes cours, tes fiches et tes quiz, eux, restent ouverts.',
+    }
+  }
 
   if (demande.source === 'abonnement') {
     return {
@@ -109,10 +123,12 @@ export function sommeilDe(
     return {
       etat: 'endormi',
       titre: 'Marcel dort.',
-      phrase: `Il a bu tous ses cafés du mois. Il se réveille ${dans(jours)}, ${libelleReveil(reveilLe)} — ou tout de suite si tu lui offres un café.`,
+      phrase: store
+        ? `Il a bu tous ses cafés du mois. Il se réveille ${dans(jours)}, ${libelleReveil(reveilLe)}.`
+        : `Il a bu tous ses cafés du mois. Il se réveille ${dans(jours)}, ${libelleReveil(reveilLe)} — ou tout de suite si tu lui offres un café.`,
       joursAvantReveil: jours,
       reveilLe,
-      recharger: true,
+      recharger: !store,
     }
   }
 
@@ -134,7 +150,7 @@ export function sommeilDe(
       etat: 'fatigue',
       titre: 'Marcel commence à bâiller.',
       phrase: `Encore ${motCafes(demande.restants)} avant qu’il s’endorme jusqu’au ${libelleReveil(reveilLe).replace('le ', '')}.`,
-      recharger: true,
+      recharger: !store,
     }
   }
 

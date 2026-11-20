@@ -23,6 +23,7 @@ import { SEUIL_GEMMES } from '@/lib/economie'
 import type { Gain } from '@/lib/gains'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { useConsentementIa } from '@/components/ia/ConsentementIa'
 import { chronoTick, formatChrono, tempsEcoule } from '@/lib/quiz-chrono'
 import {
   appreciation,
@@ -36,6 +37,8 @@ import {
   type Correction,
   type Difficulte,
 } from '@/lib/exercice'
+import { HorsStore, useVersionStore } from '@/components/canal/CanalStore'
+import { texteCanal } from '@/lib/canal'
 import {
   obtenirExercice,
   rendreCopie,
@@ -77,6 +80,8 @@ export default function ControleBlanc({
   backHref: string
 }) {
   const [phase, setPhase] = useState<Phase>({ nom: 'chargement' })
+  const { assurer, feuille } = useConsentementIa()
+  const versionStore = useVersionStore()
   const [difficulte, setDifficulte] = useState<Difficulte>(DIFFICULTE_DEFAUT)
   const [copie, setCopie] = useState('')
   const [secondes, setSecondes] = useState(0)
@@ -135,7 +140,9 @@ export default function ControleBlanc({
     rendueRef.current = true
     sfx.complete()
     setPhase({ nom: 'correction-en-cours', servi })
-    rendreCopie(servi.id, texte)
+    // La copie part chez l'IA qui corrige : l'accord d'abord (620).
+    assurer()
+      .then((oui) => (oui ? rendreCopie(servi.id, texte) : ({ ok: false, raison: 'accord' } as const)))
       .then((r) => {
         if (r.ok) setPhase({ nom: 'correction', servi, correction: r.correction, gains: r.gains })
         else setPhase({ nom: 'erreur', raison: r.raison })
@@ -158,6 +165,7 @@ export default function ControleBlanc({
       if (tempsEcoule(secondesRef.current)) rendre(serviEnCours, copieRef.current)
     }, 1000)
     return () => clearInterval(id)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `rendre` ne lit que des refs, des setters et `assurer` (stable) : le chrono ne doit pas repartir à chaque rendu
   }, [enRedaction, serviEnCours])
 
   // ------------------------------------------------------------ chargement
@@ -177,13 +185,25 @@ export default function ControleBlanc({
   if (phase.nom === 'erreur') {
     return (
       <div className="mx-auto max-w-md rounded-3xl border border-dashed p-8 text-center">
-        <p className="font-heading font-semibold text-balance">{messageErreur(phase.raison)}</p>
+        {feuille}
+        <p className="font-heading font-semibold text-balance">
+          {phase.raison === 'premium' ? texteCanal(versionStore, messageErreur('premium')) : messageErreur(phase.raison)}
+        </p>
         <div className="mt-5 flex flex-col items-center gap-2">
           {phase.raison === 'premium' ? (
-            <Button asChild className="rounded-full">
-              <Link href="/compte">
-                <Crown className="size-4" /> Débloquer avec Studuel+
-              </Link>
+            <HorsStore>
+              <Button asChild className="rounded-full">
+                <Link href="/compte">
+                  <Crown className="size-4" /> Débloquer avec Studuel+
+                </Link>
+              </Button>
+            </HorsStore>
+          ) : phase.raison === 'accord' ? (
+            <Button
+              className="rounded-full"
+              onClick={() => void assurer().then((oui) => (oui ? charger(difficulte, false) : undefined))}
+            >
+              Donner mon accord
             </Button>
           ) : phase.raison !== 'quota' && phase.raison !== 'indisponible' ? (
             <Button className="rounded-full" onClick={() => charger(difficulte, false)}>
@@ -295,6 +315,7 @@ export default function ControleBlanc({
         <LoaderCircle className="text-primary size-8 animate-spin" aria-hidden="true" />
         <p className="font-heading font-extrabold">Copie rendue. Le professeur corrige…</p>
         <p className="text-muted-foreground text-sm">Quelques secondes.</p>
+        {feuille}
       </div>
     )
   }
@@ -510,6 +531,8 @@ function messageErreur(raison: RaisonExercice): string {
       return 'Tu as utilisé tes exercices du jour. Reviens demain — ou refais un quiz en attendant.'
     case 'indisponible':
       return 'La correction par l’IA n’est pas branchée sur ce serveur.'
+    case 'accord':
+      return 'Ce contrôle est écrit et corrigé par une IA : il lui faut ton accord. Sans lui, rien n’est envoyé.'
     case 'introuvable':
       return 'Ce chapitre n’a pas encore de cours à partir duquel écrire un contrôle.'
     case 'auth':

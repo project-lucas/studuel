@@ -10,6 +10,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { progressionVersNiveau, xpManquante } from '@/lib/decouverte/etat'
 import type { Decouverte } from '@/lib/decouverte/catalogue'
+import { TexteCanal } from '@/components/canal/CanalStore'
 
 /**
  * LA FEUILLE D'UN ONGLET FERMÉ (25/10/2026, cadrage « le jeu vivant » § E) :
@@ -69,7 +70,7 @@ export default function FeuilleVerrou({
 
         <div>
           <p className="font-heading text-2xl font-extrabold text-foreground">{d.nom}</p>
-          <p className="mt-1 text-sm text-muted-foreground">{d.phrase}</p>
+          <p className="mt-1 text-sm text-muted-foreground"><TexteCanal web={d.phrase} neutre={d.phraseStore ?? d.phrase} /></p>
         </div>
 
         <div className="w-full rounded-2xl bg-muted/60 p-3">

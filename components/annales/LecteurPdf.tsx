@@ -4,6 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { Loader2, ZoomIn, ZoomOut } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { sfx } from '@/lib/sounds'
+import BoutonTelecharger from '@/components/natif/BoutonTelecharger'
+import { useAppliIos } from '@/components/natif/useAppliIos'
 
 /** Les crans de la loupe : la page à la largeur de l'écran, puis deux agrandissements. */
 const ZOOMS: readonly number[] = [1, 1.6, 2.2]
@@ -39,6 +41,7 @@ export default function LecteurPdf({
   titre,
   textes = TEXTES_SUJET,
   crans = ZOOMS,
+  partageable = false,
 }: {
   src: string
   titre: string
@@ -46,7 +49,10 @@ export default function LecteurPdf({
   textes?: { ouverture: string; erreur: string; fin: string }
   /** Les crans de la loupe (une fiche d'une page peut monter plus haut qu'un sujet de quinze). */
   crans?: readonly number[]
+  /** Le PDF se lit-il sans être connecté ? Dans l'app iPhone, seul celui-là se partage. */
+  partageable?: boolean
 }) {
+  const ios = useAppliIos()
   const boite = useRef<HTMLDivElement>(null)
   const [etat, setEtat] = useState<'charge' | 'pret' | 'erreur'>('charge')
   const [pages, setPages] = useState(0)
@@ -123,13 +129,15 @@ export default function LecteurPdf({
         <div className="carte flex flex-col items-center gap-3 px-4 py-8 text-center">
           <p className="font-heading font-extrabold">{textes.erreur}</p>
           <p className="max-w-xs text-sm text-muted-foreground">
-            Ton navigateur n’a pas pu l’ouvrir. Tu peux le télécharger et le lire à côté.
+            {!ios
+              ? 'Ton navigateur n’a pas pu l’ouvrir. Tu peux le télécharger et le lire à côté.'
+              : partageable
+                ? 'Il n’a pas pu s’ouvrir ici. Tu peux le partager pour le lire ailleurs.'
+                : 'Il n’a pas pu s’ouvrir. Vérifie ta connexion, puis reviens sur cette page.'}
           </p>
-          <Button asChild>
-            <a href={src} download>
-              Télécharger le PDF
-            </a>
-          </Button>
+          <BoutonTelecharger href={src} nomFichier partageable={partageable} titre={titre} sansIcone>
+            {ios ? 'Partager le PDF' : 'Télécharger le PDF'}
+          </BoutonTelecharger>
         </div>
       ) : null}
 

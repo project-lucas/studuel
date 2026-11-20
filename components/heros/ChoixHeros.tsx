@@ -14,7 +14,7 @@ import {
   type GenreHeros,
   type HerosKey,
 } from '@/lib/heros/eleves'
-import { ACADEMIE } from '@/lib/lore/monde'
+import { ECOLE } from '@/lib/lore/monde'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 import s from './ChoixHeros.module.css'
@@ -48,7 +48,7 @@ const SEUIL_BALAYAGE_PX = 48
 
 /**
  * LA CONSÉCRATION (19/11/2026) : après « C'est mon héros », la scène reste
- * seule à l'écran avec « Recrue de Hautecime », le surnom en grand et « Ton
+ * seule à l'écran avec « Recrue de Studuel », le surnom en grand et « Ton
  * histoire commence. », le temps d'un souffle — un tap l'abrège — puis
  * l'onboarding reprend. C'est la réponse à la dernière phrase du générique
  * (« Aujourd'hui, tu entres en recrue. Un jour, on parlera de toi. »).
@@ -177,7 +177,7 @@ export default function ChoixHeros({
 
         {consacre ? (
           <button type="button" onClick={partir} className={s.consecration}>
-            <span className={s.peuple}>Recrue de {ACADEMIE}</span>
+            <span className={s.peuple}>Recrue de {ECOLE}</span>
             <span className={cn('font-heading font-extrabold', s.nom)}>{heros.titre}</span>
             <span className={s.histoire}>Ton histoire commence.</span>
           </button>

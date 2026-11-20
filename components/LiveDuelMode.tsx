@@ -1,5 +1,6 @@
 'use client'
 
+import { copierTexte } from '@/lib/natif/presse-papier'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Bot, Copy, Loader2, Swords, Trophy, Wifi, WifiOff, Zap } from 'lucide-react'
 import { QRCodeSVG } from 'qrcode.react'
@@ -303,8 +304,10 @@ export default function LiveDuelMode({
             aria-label="Copier le code du duel"
             onClick={async () => {
               if (state.duelId) {
-                await navigator.clipboard?.writeText(state.duelId)
-                setCopied(true)
+                // Le presse-papier peut refuser (app iPhone) : « Copié ! »
+                // seulement s'il a vraiment pris le code.
+                const issue = await copierTexte(state.duelId)
+                setCopied(issue === 'copie')
               }
             }}
             className="flex max-w-full items-center gap-2 rounded-xl bg-white/15 px-4 py-2 font-mono text-xs break-all text-white"

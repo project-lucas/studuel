@@ -1,6 +1,7 @@
 'use server'
 
 import { createClient } from '@/lib/supabase/server'
+import { oublierCookieIa } from '@/lib/ia/consentement-server'
 import { messageSuppression, motConfirme } from '@/lib/suppression-compte'
 
 /**
@@ -26,5 +27,6 @@ export async function supprimerCompte(formData: FormData): Promise<ResultatSuppr
   // Le compte n'existe plus : on efface la session du navigateur sans
   // appeler le serveur d'auth, qui ne connaît plus l'utilisateur.
   await supabase.auth.signOut({ scope: 'local' })
+  await oublierCookieIa()
   return { ok: true }
 }

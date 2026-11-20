@@ -21,8 +21,16 @@ vi.mock('@/app/marcel/actions', () => ({
 vi.mock('@/app/marcel/conversations-actions', () => ({
   chargerConversation: (...args: unknown[]) => chargerConversation(...args),
 }))
+// L'accord avant l'IA (620) : donné, sauf dans le test qui dit le contraire.
+const lireConsentementIa = vi.fn<() => Promise<boolean>>()
+const repondreConsentementIa = vi.fn<(accepte: boolean) => Promise<{ ok: boolean }>>()
+vi.mock('@/app/compte/ia-actions', () => ({
+  lireConsentementIa: () => lireConsentementIa(),
+  repondreConsentementIa: (accepte: boolean) => repondreConsentementIa(accepte),
+}))
 
 import { CoachFilProvider, useCoachFil } from '@/components/marcel/CoachFil'
+import { oublierAccordIa } from '@/components/ia/ConsentementIa'
 
 function Sonde() {
   const { id, messages, envoyer, rangeable } = useCoachFil()
@@ -47,6 +55,9 @@ const lignes = () =>
 
 beforeEach(() => {
   vi.clearAllMocks()
+  oublierAccordIa()
+  lireConsentementIa.mockResolvedValue(true)
+  repondreConsentementIa.mockResolvedValue({ ok: true })
 })
 
 describe('le fil du coach', () => {
@@ -158,5 +169,62 @@ describe('le fil du coach', () => {
 
     expect(lignes()).toEqual([])
     expect(screen.getByTestId('rangeable').textContent).toBe('non')
+  })
+})
+
+describe('l’accord avant l’IA (620)', () => {
+  const monter = () =>
+    render(
+      <CoachFilProvider>
+        <Sonde />
+      </CoachFilProvider>,
+    )
+
+  it('sans accord : la feuille nomme les prestataires et leur pays, et rien ne part', async () => {
+    lireConsentementIa.mockResolvedValue(false)
+    monter()
+
+    await act(async () => {
+      screen.getByText('envoyer').click()
+    })
+
+    expect(screen.getByRole('dialog').textContent).toMatch(/DeepSeek — Chine/)
+    expect(screen.getByRole('dialog').textContent).toMatch(/OpenAI — États-Unis/)
+    expect(screen.getByRole('dialog').textContent).toMatch(/moins de 15 ans/)
+    expect(demanderAMarcel).not.toHaveBeenCalled()
+    expect(lignes()).toEqual([])
+  })
+
+  it('« Non merci » : rien n’est envoyé, rien n’est enregistré', async () => {
+    lireConsentementIa.mockResolvedValue(false)
+    monter()
+
+    await act(async () => {
+      screen.getByText('envoyer').click()
+    })
+    await act(async () => {
+      screen.getByText('Non merci').click()
+    })
+
+    expect(repondreConsentementIa).not.toHaveBeenCalled()
+    expect(demanderAMarcel).not.toHaveBeenCalled()
+    expect(lignes()).toEqual([])
+  })
+
+  it('« J’accepte » : l’accord est enregistré, puis la question part', async () => {
+    lireConsentementIa.mockResolvedValue(false)
+    demanderAMarcel.mockResolvedValue({ ok: true, reponse: 'Une fraction, c’est un partage.', conversationId: 'c1' })
+    monter()
+
+    await act(async () => {
+      screen.getByText('envoyer').click()
+    })
+    await act(async () => {
+      screen.getByText('J’accepte').click()
+    })
+
+    expect(repondreConsentementIa).toHaveBeenCalledWith(true)
+    expect(demanderAMarcel).toHaveBeenCalledTimes(1)
+    expect(lignes()).toEqual(['eleve · Les fractions ?', 'marcel · Une fraction, c’est un partage.'])
   })
 })

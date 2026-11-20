@@ -19,6 +19,13 @@
 /** L'Académie : « Hautecime » pour le nom, « l'Académie » dans l'usage. */
 export const ACADEMIE = 'Hautecime'
 
+/**
+ * L'ÉCOLE (20/11/2026, Lucas) : Hautecime est le LIEU, Studuel est l'école —
+ * « Studuel : l'académie de duel », dit Marcel au portail. On est recrue de
+ * Studuel, à Hautecime. Les chapitres de la Chronique ne changent pas.
+ */
+export const ECOLE = 'Studuel'
+
 /** La saison en cours de la Chronique : l'année de l'élève, jusqu'aux épreuves. */
 export const SAISON = { numero: 1, titre: 'La première année' } as const
 

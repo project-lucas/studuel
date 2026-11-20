@@ -17,6 +17,8 @@ import {
 import { rangerEchange } from '@/lib/coach/carnet-pont'
 import { veutCarnet } from '@/lib/coach/vers-carnet'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
+import { REFUS_IA } from '@/lib/ia/consentement'
+import { iaConsentie } from '@/lib/ia/consentement-server'
 import { reponsePrete } from '@/lib/coach/reponses-pretes'
 import { ficheDuCatalogue, reponseFicheExistante } from '@/lib/coach/fiche-catalogue'
 import { consigneAvecProfil } from '@/lib/coach/profil-eleve'
@@ -287,6 +289,10 @@ export async function demanderAMarcel(
       }
     }
   }
+
+  // L'accord avant l'IA (620) : l'écran le demande, le serveur le vérifie —
+  // avant la porte, pour ne rien décompter.
+  if (!(await iaConsentie(supabase, user.id))) return { ok: false, erreur: REFUS_IA }
 
   // La porte, côté serveur. Absente (migration 215 pas exécutée) → on REFUSE :
   // c'est une fonctionnalité neuve, personne ne perd rien, et le trou ne peut

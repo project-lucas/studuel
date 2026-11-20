@@ -5,6 +5,8 @@ import { getCurrentUser } from '@/lib/supabase/user'
 import { verifierContact } from '@/lib/abonnement'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
 import { rechargeParId } from '@/lib/coach/recharges'
+import { estAppPlay } from '@/lib/canal-server'
+import { REFUS_ACHAT_STORE } from '@/lib/canal'
 
 // -----------------------------------------------------------------------------
 // Demander une recharge de Marcel (migration 581). Même circuit qu'un pack de
@@ -17,6 +19,8 @@ export async function demanderRechargeMarcel(
   id: string,
   contactBrut?: string | null,
 ): Promise<{ ok: true } | { ok: false; message: string }> {
+  // Version d'un store : aucune demande d'achat en euros n'y est reçue (lib/canal).
+  if (await estAppPlay()) return { ok: false, message: REFUS_ACHAT_STORE }
   if (!rechargeParId(id)) return { ok: false, message: 'Cette recharge n’existe plus.' }
   const contact = verifierContact(contactBrut)
   if (!contact.ok) return { ok: false, message: contact.raison }

@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { estPlanPayant, verifierContact, verifierNote } from '@/lib/abonnement'
+import { estAppPlay } from '@/lib/canal-server'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
 
 // Le coffre du jour, le cadeau de connexion et la boutique en écus ont quitté
@@ -40,6 +41,8 @@ export async function declarerInteret(
   contactBrut?: string | null,
   noteBrute?: string | null,
 ): Promise<InteretResult> {
+  // Version d'un store : aucune demande d'abonnement n'y est reçue (lib/canal).
+  if (await estAppPlay()) return { statut: 'indisponible' }
   if (!estPlanPayant(planId)) return { statut: 'invalide', raison: 'Offre inconnue.' }
 
   const contact = verifierContact(contactBrut)

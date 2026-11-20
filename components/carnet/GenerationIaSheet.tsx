@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Camera, Check, Sparkles, Trash2 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { SANS_ACCORD_IA, useConsentementIa } from '@/components/ia/ConsentementIa'
 import { TYPE_LABEL, isQuestionType } from '@/lib/carnet-cours'
 import type { OrigineQuestion } from '@/lib/carnet/origine'
 import {
@@ -66,6 +67,7 @@ export default function GenerationIaSheet({
 }) {
   const router = useRouter()
   const [texte, setTexte] = useState('')
+  const { assurer, feuille } = useConsentementIa()
   const [origine, setOrigine] = useState<OrigineQuestion>(origineInitiale)
   const [lecturePhoto, setLecturePhoto] = useState(false)
   const [count, setCount] = useState(8)
@@ -106,6 +108,11 @@ export default function GenerationIaSheet({
       setMessage(null)
       setLecturePhoto(true)
       startTransition(async () => {
+        if (!(await assurer())) {
+          setLecturePhoto(false)
+          setMessage(SANS_ACCORD_IA)
+          return
+        }
         const res = await transcrirePhoto(courseId, dataUrl)
         setLecturePhoto(false)
         if (res.ok && typeof res.texte === 'string' && res.texte.length > 0) {
@@ -142,6 +149,10 @@ export default function GenerationIaSheet({
     sfx.tap()
     setMessage(null)
     startTransition(async () => {
+      if (!(await assurer())) {
+        setMessage(SANS_ACCORD_IA)
+        return
+      }
       const res = await proposerQuestions(
         courseId,
         { kind: 'texte', texte },
@@ -305,6 +316,8 @@ export default function GenerationIaSheet({
 
   // -------------------------------------------------------------- formulaire ---
   return (
+    <>
+    {feuille}
     <BottomSheet
       open={open}
       onClose={fermer}
@@ -423,5 +436,6 @@ export default function GenerationIaSheet({
         </p>
       </div>
     </BottomSheet>
+    </>
   )
 }

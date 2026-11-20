@@ -2,6 +2,7 @@
 
 import { startOAuth } from '@/app/auth/actions'
 import type { PortesOAuth } from '@/lib/auth-portes'
+import { useAppliIos } from '@/components/natif/useAppliIos'
 
 // Les portes Apple / Google, UNIQUEMENT celles qui s'ouvrent. Le composant
 // reçoit l'état réel des fournisseurs (lu côté serveur à la source Supabase)
@@ -9,6 +10,13 @@ import type { PortesOAuth } from '@/lib/auth-portes'
 // d'écran. Partagé entre l'inscription (/bienvenue, monde `onb`) et la
 // connexion (/login, monde de l'app) — c'est la même action, seule la
 // destination de retour change.
+//
+// DANS L'APP IPHONE, AUCUNE PORTE (20/11/2026) : Google refuse les WebView, la
+// page du fournisseur partirait dans Safari et la session ne reviendrait
+// jamais dans l'app ; et montrer une connexion tierce engage la règle 4.8 de
+// l'App Store. L'e-mail et le mot de passe restent. `AvecPortesOAuth` efface
+// de la même façon ce qui n'a de sens qu'à côté des portes (« ou avec un
+// e-mail »).
 export default function BoutonsOAuth({
   portes,
   next,
@@ -24,7 +32,8 @@ export default function BoutonsOAuth({
   monde?: 'onb' | 'app'
   className?: string
 }) {
-  if (!portes.apple && !portes.google) return null
+  const ios = useAppliIos()
+  if (ios || (!portes.apple && !portes.google)) return null
 
   const onb = monde === 'onb'
   const appleStyle = onb
@@ -68,6 +77,11 @@ export default function BoutonsOAuth({
       ) : null}
     </div>
   )
+}
+
+/** Ce qui accompagne les portes (un séparateur) : rien dans l'app iPhone. */
+export function AvecPortesOAuth({ children }: { children: React.ReactNode }) {
+  return useAppliIos() ? null : children
 }
 
 // Un VRAI <button type="submit"> dans le <form action> : un span dans un form

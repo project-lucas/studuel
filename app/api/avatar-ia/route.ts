@@ -8,6 +8,8 @@ import {
   dessinerAvatar,
   signerImage,
 } from '@/lib/avatar-ia-server'
+import { REFUS_IA } from '@/lib/ia/consentement'
+import { iaConsentie } from '@/lib/ia/consentement-server'
 
 // L'AVATAR DESSINÉ PAR MARCEL — une route (et pas une Server Action) : le
 // dessin prend une dizaine de secondes, et Next exécute les actions une par
@@ -45,6 +47,10 @@ export async function POST(request: Request): Promise<Response> {
   if (!avatarIaConfigure()) return reponse(503, { ok: false, raison: 'indisponible' })
 
   const supabase = await createClient()
+  // L'accord avant l'IA (620) : avant de réserver les crédits.
+  if (!(await iaConsentie(supabase, user.id))) {
+    return reponse(403, { ok: false, raison: 'demande', message: REFUS_IA })
+  }
   const demande = nettoyerDemande(brute)
   const { data: reserve, error } = await supabase.rpc('avatar_ia_reserver', { p_demande: demande })
   if (error) {

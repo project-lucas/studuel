@@ -5,6 +5,7 @@ import { getPortesOAuthCached } from '@/lib/supabase/portes-oauth'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { isWelcomeStep } from '@/lib/welcome'
 import { codeValide, normaliserCode } from '@/lib/coach/code'
+import { estAppPlay } from '@/lib/canal-server'
 
 export const metadata = { title: 'Bienvenue — Studuel' }
 export const dynamic = 'force-dynamic'
@@ -50,9 +51,12 @@ export default async function BienvenuePage({
   // sélecteur propose tout le programme (voir ci-dessous).
   // Les portes Apple / Google ne s'affichent que si le fournisseur est
   // activé côté Supabase — lu à la source, en cache (voir portes-oauth.ts).
-  const [allSubjects, portes] = await Promise.all([
+  // La version d'un store ne montre AUCUNE offre en euros (lib/canal.ts) :
+  // l'écran d'offre de la fin du parcours y est sauté.
+  const [allSubjects, portes, sansOffre] = await Promise.all([
     getSubjectsCached(),
     getPortesOAuthCached(),
+    estAppPlay(),
   ])
   // LE PROGRAMME ENTIER, contenu ou pas. Le sélecteur ne montrait que les
   // matières ayant des chapitres (`narrowLevelsToContent`), pour qu'un futur 2de
@@ -75,6 +79,7 @@ export default async function BienvenuePage({
       oauthFailed={oauthFailed}
       etapeInitiale={etapeInitiale}
       codeInvite={codeInvite}
+      sansOffre={sansOffre}
     />
   )
 }

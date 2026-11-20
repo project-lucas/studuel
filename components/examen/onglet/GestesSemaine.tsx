@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import { Check, ChevronRight, Crown } from 'lucide-react'
 import { cn } from '@/lib/utils'
+import { HorsStore } from '@/components/canal/CanalStore'
+import { PHRASE_VERROU_STORE } from '@/lib/canal'
 import { gesteFait, type Geste } from '@/lib/examen/onglet'
 
 /**
@@ -61,7 +63,8 @@ export default function GestesSemaine({ gestes, ouvert }: { gestes: Geste[]; ouv
       {ouvert ? (
         liste
       ) : (
-        <>
+        // Version d'un store : ni aperçu flouté, ni appel à l'offre (lib/canal).
+        <HorsStore sinon={<p className="text-muted-foreground mt-2 text-[13px] font-semibold">{PHRASE_VERROU_STORE}</p>}>
           <div aria-hidden="true" className="pointer-events-none opacity-50 blur-[3px] select-none">
             {liste}
           </div>
@@ -82,7 +85,7 @@ export default function GestesSemaine({ gestes, ouvert }: { gestes: Geste[]; ouv
               </Link>
             </div>
           </div>
-        </>
+        </HorsStore>
       )}
     </section>
   )

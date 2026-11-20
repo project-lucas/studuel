@@ -13,6 +13,8 @@
 // route app/api/avatar-ia. Base : migration 378.
 // -----------------------------------------------------------------------------
 
+import { MOTS_INTERDITS_DESSIN } from '@/lib/moderation/mots'
+
 export const DEMANDE_MIN = 3
 export const DEMANDE_MAX = 200
 
@@ -50,21 +52,9 @@ function aplatir(texte: string): string {
 }
 
 // Ce qu'on ne dessine pas pour un élève. Des MOTS ENTIERS (un « nu » ne doit
-// pas refuser « nuage »), en français et en anglais, sans accents.
-const INTERDITS = [
-  // corps et sexualité
-  'nu', 'nue', 'nus', 'nues', 'nudite', 'naked', 'nude', 'sexy', 'sexe', 'sex', 'seins', 'bikini',
-  'lingerie', 'porno', 'porn', 'erotique', 'hot',
-  // violence
-  'sang', 'blood', 'gore', 'cadavre', 'mort', 'morte', 'dead', 'tue', 'tuer', 'kill', 'meurtre',
-  'suicide', 'torture', 'decapite', 'pistolet', 'fusil', 'flingue', 'gun', 'arme', 'armes',
-  'bombe', 'terroriste', 'terrorist',
-  // drogues, alcool, tabac
-  'drogue', 'drug', 'cocaine', 'weed', 'cannabis', 'joint', 'alcool', 'biere', 'vodka', 'cigarette',
-  'clope', 'vape',
-  // haine
-  'nazi', 'hitler', 'swastika', 'croix gammee', 'kkk',
-]
+// pas refuser « nuage »), en français et en anglais, sans accents. La liste
+// est partagée avec le filtre du pseudo (lib/moderation/mots.ts, 20/11/2026).
+const INTERDITS = MOTS_INTERDITS_DESSIN
 
 export type RefusDemande = 'courte' | 'longue' | 'interdite'
 

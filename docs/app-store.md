@@ -1,6 +1,7 @@
 # Studuel sur l'App Store (iPhone)
 
-État au 03/11/2026.
+État au 20/11/2026. La version 1.0 a été refusée par Apple (règle 2.1, « informations manquantes ») :
+la coque a été durcie avant le renvoi, voir « La coque depuis le 20/11/2026 ».
 
 ## Ce qui existe
 
@@ -10,7 +11,8 @@
   - Ouvre `https://studuel.app/lancement.html?canal=ios`.
   - iPhone seulement (pas d'iPad : pas de captures iPad à fournir), portrait seulement.
   - Version 1.0.0. `ITSAppUsesNonExemptEncryption = false` (pas de question d'export à chaque envoi).
-  - Sans réseau, la page locale `www/hors-ligne.html` s'affiche et propose de réessayer.
+  - Sans réseau, la page locale `www/hors-ligne.html` s'affiche et propose de réessayer. Elle repart
+    seule quand le réseau revient.
   - Icône : l'icône Play (`assets-sources/play-store/icone-512.png`) agrandie à 1024 px. Pour la refaire : `natif/ios/assets/`, puis `npm run icones` dans `natif/ios`.
 
 ## Le canal « ios » : aucun achat en euros
@@ -35,19 +37,178 @@ Marcel et les objets, les retire du PNG, puis redessine en pleine résolution le
 et les objets. Pour changer l'écran d'une capture, il faut d'abord refaire la capture Play v2.
 `assets-sources/` est ignoré par git : ces fichiers ne vivent que sur le PC de Lucas.
 
+## La coque depuis le 20/11/2026
+
+### Les autorisations (sans elles, iOS ferme l'app)
+
+Le site ouvre l'appareil photo, le micro et la dictée. Dans une app, iOS coupe net dès qu'une de ces
+fonctions est demandée sans sa phrase d'explication. `ios/App/App/Info.plist` les porte toutes, en
+français, et dit ce que l'élève fait avec :
+
+| Clé | Quand iOS la montre |
+| --- | --- |
+| `NSCameraUsageDescription` | photo d'un exercice ou d'un cours pour Marcel, la bibliothèque, le dossier d'oral |
+| `NSMicrophoneUsageDescription` | atelier d'oral de Marcel, dictée d'une question |
+| `NSSpeechRecognitionUsageDescription` | dictée d'une question |
+| `NSPhotoLibraryUsageDescription` | choix d'une image déjà dans les photos |
+| `NSPhotoLibraryAddUsageDescription` | « Enregistrer l'image » (appui long, image de la semaine à partager) |
+
+Capacitor accorde lui-même la demande du site (`requestMediaCapturePermissionFor`) : l'élève ne voit que
+la question d'iOS, une fois. L'app est déclarée en français (`CFBundleDevelopmentRegion`,
+`CFBundleLocalizations`, région du projet Xcode).
+
+### Le natif (réponse à la règle 4.2)
+
+Trois extensions Capacitor dans `natif/ios/package.json` : `@capacitor/haptics`,
+`@capacitor/local-notifications`, `@capacitor/share`. `npx cap sync ios` les inscrit dans
+`ios/App/CapApp-SPM/Package.swift` (le fichier se régénère, ne pas l'écrire à la main).
+
+Le site n'installe aucun paquet Capacitor. La coque pose `window.Capacitor.Plugins` dans la page, même
+servie par studuel.app, et `lib/natif/coque.ts` s'en sert. Hors de l'app iPhone (web, Android, ancienne
+coque), chaque fonction répond « non » et le site garde son comportement.
+
+- **Vibrations** : `uiVibrate` de `lib/sounds.ts` est le point unique de toute l'haptique. Sur iPhone
+  (pas de `navigator.vibrate`), il passe par le moteur haptique : appui de bouton, bonne et mauvaise
+  réponse, duel (dépassement, victoire), coffre. L'interrupteur du son les coupe aussi.
+- **Rappel du soir** : la carte « Rappels » de `/compte` (`components/NotificationsOptIn.tsx`) programme
+  une notification locale chaque jour à 18 h 30. iOS demande l'autorisation au premier appui sur
+  « Activer les rappels ». Aucun serveur, pas d'APNs. Le rappel part même si l'élève a déjà révisé.
+- **Partage** : l'invitation d'un ami (`components/amis/ligue/partager.ts`) ouvre la feuille de partage
+  de l'iPhone.
+
+Ces trois branchements vivent dans le site : ils n'arrivent dans l'app qu'une fois le site déployé.
+
+### Vérifié dans le code de Capacitor 8.6
+
+- Un lien vers un autre domaine, un `mailto:` ou un `tel:` sort dans Safari ou l'app concernée. Seuls
+  `studuel.app` et ses sous-domaines restent dans l'app (`server.allowNavigation`).
+- Connexion : seul l'e-mail est activé dans Supabase aujourd'hui. Si Apple ou Google sont activés un
+  jour, leurs pages partiraient dans Safari et la session n'arriverait jamais dans l'app : il faudra
+  ajouter l'hôte Supabase et `appleid.apple.com` à `allowNavigation`, et cacher Google dans l'app (Google
+  refuse les WebView). Un bouton Google impose aussi « Se connecter avec Apple » (règle 4.8).
+- Icône 1024 px sans transparence. `ITSAppUsesNonExemptEncryption = false`.
+- Manifeste de confidentialité (`PrivacyInfo.xcprivacy`) : Capacitor fournit le sien, et le code propre
+  à l'app n'appelle aucune API à justifier. Pas de fichier à ajouter.
+- Numéro de build : `codemagic.yaml` prend le dernier numéro reçu par TestFlight et ajoute un. Le
+  prochain envoi portera donc le 2 ou plus, en version 1.0.0.
+
+### À tester sur un iPhone (TestFlight)
+
+Rien de ce qui suit n'a pu être essayé sans Mac ni iPhone.
+
+1. L'app s'ouvre, se connecte, et tient hors ligne (mode avion, puis retour du réseau).
+2. Marcel → photo d'un exercice : la question d'iOS s'affiche en français, la photo part, l'app ne se
+   ferme pas. Pareil en refusant. Même essai dans la bibliothèque (cours à partir d'une photo) et le
+   dossier d'oral.
+3. Atelier d'oral : le micro s'ouvre après la question d'iOS.
+4. Dictée d'une question à Marcel : soit elle marche, soit le bouton n'apparaît pas. Jamais de
+   fermeture.
+5. Appui long sur une image → « Enregistrer dans Photos » : pas de fermeture.
+6. Un quiz : une vibration à chaque réponse. Interrupteur du son coupé : plus rien.
+7. Compte → Rappels → « Activer les rappels » : question d'iOS, puis notification à 18 h 30.
+   « Désactiver » la retire. Notifications refusées : la carte renvoie vers les Réglages.
+8. Amis → inviter : la feuille de partage de l'iPhone s'ouvre.
+9. Un lien externe (e-mail de contact, site tiers) : il sort dans Mail ou Safari.
+10. Annales → bouton « PDF » d'un sujet (et l'icône en haut de la page « Le sujet ») : la feuille de
+    partage s'ouvre sur le lien du sujet, et l'app reste en place quand on la referme. « Ouvrir dans
+    Safari » montre le PDF.
+11. Une fiche de révision en PDF (Réviser → un chapitre → Fiche) : pas d'icône de téléchargement en
+    haut à droite. La fiche se lit et se zoome dans l'app.
+12. Un cours : pas de bouton d'imprimante en haut à droite.
+13. Connexion et création de compte : ni « Continuer avec Apple » ni « Continuer avec Google », pas
+    de ligne « ou avec un e-mail ». Le formulaire e-mail est ouvert d'emblée.
+14. Créer un compte par l'accueil : à l'écran « On te rappelle de réviser ? », « Activer les
+    rappels » fait apparaître la question d'iOS ; accepter ou refuser, l'accueil continue. Accepté :
+    Compte → Rappels dit « Désactiver les rappels ».
+15. Défi → duel en direct ou équipe → appui sur le code : « Copié ! » s'affiche, ou la feuille de
+    partage s'ouvre. Jamais un appui sans effet. Même essai avec Amis → « Mon QR code » → partager.
+16. Inscription avec un prénom grossier : refus poli, le formulaire reste rempli.
+17. Bloquer un joueur de sa ligue (sa fiche → Bloquer), puis revenir sur Amis : sa ligne affiche
+    « Joueur masqué », sans portrait, et ne s'ouvre plus. Les rangs n'ont pas bougé.
+
+### Ce que le site fait autrement dans l'app iPhone (20/11/2026, deuxième passe)
+
+Tout passe par `estAppliIos()` (`lib/natif/coque.ts`), lu côté écran par le crochet
+`components/natif/useAppliIos.ts` : faux au rendu serveur, vrai une fois la page montée dans l'app.
+Le site et l'app Android ne changent pas.
+
+- **Téléchargement d'un PDF** : la WebView n'a pas de gestionnaire de téléchargement. Un seul bouton,
+  `components/natif/BoutonTelecharger.tsx`. Le sujet d'une annale est public (`/api/annales/<id>/sujet`) :
+  le bouton ouvre la feuille de partage sur son adresse complète. La fiche de révision demande d'être
+  connecté (`/api/fiches/<chapitre>`), Safari n'a pas la session de l'app : le bouton disparaît. Le
+  repli du lecteur (`LecteurPdf`, quand pdf.js échoue) suit la même règle.
+  À savoir : la feuille de partage reçoit un LIEN, pas le fichier. Elle propose donc d'envoyer, de
+  copier ou d'ouvrir dans Safari (qui enregistre et imprime), pas « Enregistrer dans Fichiers ». Pour
+  partager le fichier lui-même, il faudrait l'écrire sur le téléphone avec `@capacitor/filesystem`
+  (une extension de plus dans la coque, donc un nouveau build).
+- **Imprimer le cours** (`LessonPrintButton`) : `window.print()` ne fait rien dans la WebView, le
+  bouton n'est pas rendu.
+- **Connexion** : `BoutonsOAuth` ne rend aucune porte Apple / Google, même si elles sont activées un
+  jour dans Supabase. `/login` retire aussi « ou avec un e-mail », et l'accueil ouvre directement le
+  formulaire e-mail.
+- **Copier un code** : `copierTexte` (`lib/natif/presse-papier.ts`) essaie le presse-papier, puis la
+  feuille de partage de l'iPhone, et ne lève jamais. « Copié ! » ne s'affiche que si la copie a eu
+  lieu (code de duel, code d'équipe, lien du QR code, message aux parents).
+- **Rappels** : l'écran « Notifications » de l'accueil programme le rappel local de 18 h 30
+  (`HEURE_RAPPEL_SOIR`), comme la carte du compte. La carte « Rappels » ne dit plus « ajoute Studuel
+  à ton écran d'accueil » dans l'app : dans une coque sans l'extension de rappels, elle se tait.
+
+Deux règles valent partout, pas seulement dans l'app :
+
+- **Prénom** : à l'inscription (`/login` et `/bienvenue`), le prénom passe par le filtre du pseudo
+  (`lib/moderation/prenom.ts`). « Marcel », « Marcelle » et « Marcelin » restent de vrais prénoms.
+- **Joueur bloqué dans la ligue** : l'onglet Amis lit la ligue par `lireLigueSansBloques`
+  (`lib/ligue-server.ts`). Le joueur bloqué garde sa ligne et son rang, mais sans nom, sans portrait et
+  sans fiche (« Joueur masqué »). Il n'est pas retiré : le rang de chacun et les zones de promotion se
+  calculent sur le groupe entier. Sans la migration 619, la ligue s'affiche comme avant.
+- **Pseudo et prénom en lettres latines** (`lib/moderation/alphabet.ts`) : lettres de A à Z, accents
+  du français et de ses voisins, Œ et œ ; chiffres, espace, tiret et underscore pour le pseudo ; espace,
+  tiret et apostrophe pour le prénom (donc plus de chiffres dans un prénom). Une lettre cyrillique ou
+  grecque qui ressemble à la nôtre, un signe invisible : refus poli, « Utilise seulement des lettres de
+  notre alphabet ». Les pseudos et prénoms déjà en base ne sont pas revus.
+- **Le pseudo s'écrit par le serveur** : `updateGamertag` (`app/defi/profile-actions.ts`) filtre, puis
+  écrit avec la clé de service (`lib/supabase/service-server.ts`). Il marche avant comme après la
+  migration 621 ; après elle, il a BESOIN de `SUPABASE_SERVICE_ROLE_KEY` sur le serveur (sinon :
+  « Le changement de pseudo est en pause »).
+
+### Les migrations de la revue Apple (à exécuter à la main, dans cet ordre)
+
+Supabase Dashboard → SQL Editor → Run. Toutes rejouables. L'app marche avant et après chacune.
+
+| Fichier | Ce qu'elle apporte | Tant qu'elle manque |
+|---|---|---|
+| `619_signaler_bloquer_joueur.sql` | Signaler et bloquer un joueur (règle 1.2), la page `/admin/signalements-joueurs`, « Joueurs bloqués » dans Mon compte. | « Signaler » et « Bloquer » répondent « bientôt disponible » ; la revue Apple ne peut pas les voir fonctionner. |
+| `620_consentement_ia.sql` | L'accord avant l'IA gardé sur le compte (règle 5.1.2(i)). | L'accord est gardé dans un cookie de l'appareil, lié au compte ; il est redemandé sur un autre téléphone et après une déconnexion. |
+| `621_noms_proteges.sql` | L'élève ne peut plus écrire son pseudo ni son prénom par une requête directe à l'API ; un déclencheur refuse un pseudo hors alphabet et nettoie le prénom ; un joueur bloqué ne rejoint plus une salle de duel ou d'équipe par son code, n'est plus proposé comme rival rejoué, et ne peut pas parrainer. | Le filtre du pseudo reste contournable par l'API ; le blocage ne couvre pas les salles ni les rivaux rejoués. Rien ne casse à l'écran. |
+
+- La 621 refuse de s'exécuter si la 619 n'est pas en base (elle le dit).
+- Après la 621 : vérifier que `SUPABASE_SERVICE_ROLE_KEY` est bien définie sur Vercel (elle sert déjà
+  aux notifications), puis changer de pseudo une fois pour s'en assurer.
+- Rejouer une des vieilles migrations 003, 007, 008, 010, 016 ou 200 redonne à l'élève le droit
+  d'écrire `full_name` / `gamertag` : rejouer la 621 juste après.
+- Ce qui reste hors de portée de la base : un prénom grossier écrit en lettres latines, posé en
+  appelant directement l'API d'inscription de Supabase (sans passer par le formulaire). La liste de
+  mots vit dans l'application, pas en base. Parade : le signalement, puis « Retirer » côté admin — à
+  noter, `joueur_moderer` retire le pseudo ou l'avatar, pas encore le prénom.
+
 ## Reste à faire
 
-1. **Contrat « Apps payantes »** (App Store Connect → Business). Il n'est pas obligatoire pour une app gratuite
+1. **Déployer le site** avec `lib/natif/`, puis lancer Codemagic (build 2) et dérouler la liste de tests
+   ci-dessus dans TestFlight.
+2. **Répondre à Apple** (règle 2.1) dans App Store Connect : compte élève de démonstration (identifiant et
+   mot de passe dans « Informations sur la revue de l'app »), et une note qui dit ce que l'app a de
+   natif : vibrations, rappel quotidien (Compte → Rappels), partage, photo d'exercice pour Marcel, oral
+   au micro. Le compte de démonstration doit avoir Marcel ouvert pour que la revue voie la photo.
+3. **Contrat « Apps payantes »** (App Store Connect → Business). Il n'est pas obligatoire pour une app gratuite
    sans achat intégré, mais il faut renseigner le statut de commerçant (règlement européen DSA).
-2. **Construire l'app** : il n'y a pas de Mac. Codemagic construit `natif/ios/ios/App` et l'envoie sur
-   TestFlight (clé API App Store Connect à créer par Lucas).
-3. **Fiche** : captures iPhone prêtes (ci-dessus), description (reprendre `docs/google-play.md`),
-   URL de confidentialité `https://studuel.app/confidentialite`, catégorie Éducation, classification d'âge.
-   Ne pas cocher la catégorie « Enfants » : elle interdit tout outil d'analyse tiers.
-4. **Compte de démonstration pour Apple** : la revue se connecte. Créer un compte élève de test et le
-   donner dans « Informations sur la revue de l'app ».
-5. **Risque de refus 4.2** (app qui ne fait qu'afficher un site) : Studuel a beaucoup de contenu interactif,
-   ce qui joue pour nous. Si Apple refuse quand même, ajouter du natif : rappels locaux
-   (`@capacitor/local-notifications`), vibrations sur les duels, partage natif.
-6. Les notifications web (`lib/push-client.ts`) n'existent pas dans le WebView iPhone : `pushDisponible()`
-   répond non et l'app le dit. Des notifications iPhone demanderaient APNs (plus tard).
+4. **Fiche** : captures iPhone prêtes (ci-dessus), description (reprendre `docs/google-play.md`),
+   URL de confidentialité `https://studuel.app/confidentialite`, catégorie Éducation, classification d'âge,
+   questionnaire de confidentialité (données collectées). Ne pas cocher la catégorie « Enfants » : elle
+   interdit tout outil d'analyse tiers.
+5. **Écran « Notifications » de l'accueil** : fait le 20/11/2026 (rappel local dans l'app).
+6. **PDF des annales** : fait le 20/11/2026 (feuille de partage, test 10). Reste possible : partager le
+   fichier et non le lien, avec `@capacitor/filesystem`.
+7. **Liens des e-mails** (confirmation, mot de passe oublié) : ils s'ouvrent dans Safari, pas dans l'app.
+   L'élève doit ensuite se connecter dans l'app avec son mot de passe.
+8. Les notifications poussées par le serveur (`lib/push-client.ts`) n'existent toujours pas dans l'app
+   iPhone : il faudrait APNs. Le rappel local du soir les remplace pour l'instant.

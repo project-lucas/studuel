@@ -1,5 +1,6 @@
 'use client'
 
+import { copierTexte } from '@/lib/natif/presse-papier'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { QRCodeSVG } from 'qrcode.react'
@@ -65,8 +66,7 @@ export default function FriendQrButton({ friendCode }: FriendQrButtonProps) {
         return
       }
     }
-    await navigator.clipboard?.writeText(shareUrl)
-    setCopied(true)
+    setCopied((await copierTexte(shareUrl)) === 'copie')
   }
 
   return (

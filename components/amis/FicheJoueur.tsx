@@ -4,6 +4,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Swords } from 'lucide-react'
 import Feuille from '@/components/boutique/Feuille'
 import BadgeIcone from '@/components/BadgeIcone'
+import ModerationJoueur from '@/components/amis/ModerationJoueur'
 import PhotoCadree from '@/components/moi/PhotoCadree'
 import TropheeIcone from '@/components/ui/TropheeIcone'
 import { Button } from '@/components/ui/button'
@@ -67,7 +68,7 @@ export default function FicheJoueur({
         ) : fiche === null ? (
           <p className="py-16 text-center text-sm font-bold text-muted-foreground">Cette fiche n’est pas visible.</p>
         ) : (
-          <ContenuFiche fiche={fiche} onDefier={onDefier} />
+          <ContenuFiche fiche={fiche} onDefier={onDefier} onClose={onClose} />
         )}
       </div>
     </Feuille>
@@ -82,7 +83,15 @@ function srcPortrait(f: Fiche): string {
   return portraitSrc(portraitDe(f.portrait, f.id))
 }
 
-function ContenuFiche({ fiche: f, onDefier }: { fiche: Fiche; onDefier?: (id: string, nom: string) => void }) {
+function ContenuFiche({
+  fiche: f,
+  onDefier,
+  onClose,
+}: {
+  fiche: Fiche
+  onDefier?: (id: string, nom: string) => void
+  onClose: () => void
+}) {
   const taux = tauxVictoire(f)
   const photo = (
     // eslint-disable-next-line @next/next/no-img-element -- portrait servi tel quel
@@ -165,6 +174,9 @@ function ContenuFiche({ fiche: f, onDefier }: { fiche: Fiche; onDefier?: (id: st
           Défier {f.nom}
         </Button>
       ) : null}
+
+      {/* Signaler ou bloquer (619) : sur la fiche de tout AUTRE joueur. */}
+      {f.moi ? null : <ModerationJoueur id={f.id} nom={f.pseudo ?? f.nom} onBloque={onClose} />}
     </div>
   )
 }

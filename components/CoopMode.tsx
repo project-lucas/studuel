@@ -1,5 +1,6 @@
 'use client'
 
+import { copierTexte } from '@/lib/natif/presse-papier'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import {
   Bot,
@@ -225,8 +226,10 @@ export default function CoopMode({ userId, pool, subject, onExit }: Props) {
           aria-label="Copier le code de l'équipe"
           onClick={async () => {
             if (state.sessionId) {
-              await navigator.clipboard?.writeText(state.sessionId)
-              setCopied(true)
+              // Le presse-papier peut refuser (app iPhone) : « Copié ! »
+              // seulement s'il a vraiment pris le code.
+              const issue = await copierTexte(state.sessionId)
+              setCopied(issue === 'copie')
               sfx.tap()
             }
           }}

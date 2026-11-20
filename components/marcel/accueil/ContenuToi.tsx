@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button'
 import { toast } from '@/lib/toast'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { HorsStore, TexteCanal } from '@/components/canal/CanalStore'
 import {
   MOMENTS,
   OBJECTIFS,
@@ -160,14 +161,16 @@ export default function ContenuToi({
         {!ouvert ? (
           <>
             <p className="text-muted-foreground mt-1 text-[12.5px] leading-snug font-semibold">
-              Avec Studuel+, je retiens ce que tu me racontes — tes contrôles, tes profs, tes objectifs — pour ne jamais te reposer la question.
+              <TexteCanal web="Avec Studuel+, je retiens ce que tu me racontes — tes contrôles, tes profs, tes objectifs — pour ne jamais te reposer la question." />
             </p>
-            <Button asChild size="lg" className="bg-highlight text-foreground hover:bg-highlight/90 mt-2.5 w-full font-extrabold">
-              <Link href="/plus">
-                <Crown aria-hidden="true" />
-                Débloquer Marcel
-              </Link>
-            </Button>
+            <HorsStore>
+              <Button asChild size="lg" className="bg-highlight text-foreground hover:bg-highlight/90 mt-2.5 w-full font-extrabold">
+                <Link href="/plus">
+                  <Crown aria-hidden="true" />
+                  Débloquer Marcel
+                </Link>
+              </Button>
+            </HorsStore>
           </>
         ) : visibles.length === 0 ? (
           <p className="text-muted-foreground mt-1 text-[12.5px] leading-snug font-semibold">

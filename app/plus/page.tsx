@@ -32,6 +32,9 @@ export default async function PagePlus() {
   ])
 
   const abonne = isPremiumTier(tier)
+  // Version d'un store : la page de l'offre n'existe que pour qui l'a déjà
+  // (lib/canal) — aucun argumentaire sans achat derrière.
+  if (appPlay && !abonne) redirect('/moi')
   const classe = profil?.grade_level ?? null
   const examen = examenDe(classe)
   const c = (credits ?? {}) as { restants?: number; jetons?: number }

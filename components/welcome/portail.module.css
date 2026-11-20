@@ -1,0 +1,846 @@
+/* LE PORTAIL DE STUDUEL — voir Portail.tsx et lib/welcome/portail.ts.
+   Toute animation en continu : transform et opacité, valeurs littérales. */
+
+.racine {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  container-type: size;
+  background: color-mix(in oklch, var(--secondary), var(--primary) 18%);
+  --blanc-chaud: color-mix(in oklch, white, var(--highlight) 9%);
+  /* Le prune du cerne : l'encre marine tirée vers le violet. */
+  --prune: color-mix(in oklch, var(--foreground), var(--primary) 30%);
+  --or-clair: color-mix(in oklch, white, var(--highlight) 38%);
+}
+/* Le blanc se lève sur l'app : le portail n'est plus qu'un voile. */
+.racine[data-phase='leve'] {
+  background: none;
+  pointer-events: none;
+}
+
+/* ---------------------------------------------------------------- la scène */
+
+/* Un calque à la géométrie EXACTE de la peinture, qui couvre l'écran : tout ce
+   qui est posé dedans se place en % de l'image. */
+.scene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: max(100cqw, calc(100cqh * var(--ratio-nombre)));
+  aspect-ratio: var(--ratio);
+  transform: translate(-50%, -50%);
+}
+
+.zoom {
+  position: absolute;
+  inset: 0;
+  transform-origin: var(--soleil-x) var(--soleil-y);
+  transition: transform calc(var(--t-vantaux) + 200ms) cubic-bezier(0.6, 0, 0.9, 0.5);
+}
+.racine[data-phase='ouverture'] .zoom {
+  transform: scale(2.4);
+}
+
+.peinture {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+/* ----------------------------------------------------------------- le soleil */
+
+.ciel {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 420ms linear;
+}
+/* Plus de soleil plein dans l'arche : les vantaux s'ouvrent SUR la cour, on la
+   voit venir ; seul le halo doux passe devant, puis le blanc. */
+
+/* Les rayons : un disque de faisceaux qui tourne lentement derrière la grille. */
+.rayons {
+  position: absolute;
+  left: calc(var(--soleil-x) - 90%);
+  top: calc(var(--soleil-y) - 50.2%);
+  width: 180%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-conic-gradient(
+    from 0deg,
+    transparent 0deg 9deg,
+    color-mix(in oklch, white, transparent 35%) 13deg 17deg,
+    transparent 21deg 30deg
+  );
+  -webkit-mask-image: radial-gradient(circle, black 0%, black 18%, transparent 62%);
+  mask-image: radial-gradient(circle, black 0%, black 18%, transparent 62%);
+  mix-blend-mode: screen;
+  opacity: 0.75;
+  animation: portail-rayons 48s linear infinite;
+}
+@keyframes portail-rayons {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Le cœur du soleil : il respire. */
+.coeur {
+  position: absolute;
+  left: calc(var(--soleil-x) - 45%);
+  top: calc(var(--soleil-y) - 25.1%);
+  width: 90%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    white 0%,
+    white 22%,
+    color-mix(in oklch, var(--or-clair), transparent 30%) 45%,
+    transparent 70%
+  );
+  animation: portail-coeur 4.2s ease-in-out infinite;
+}
+@keyframes portail-coeur {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.08);
+  }
+}
+
+/* L'éblouissement : la même lumière, DEVANT les barreaux — elle les mange au
+   centre, on ne voit rien derrière. */
+.eblouissement {
+  position: absolute;
+  left: calc(var(--soleil-x) - 60%);
+  top: calc(var(--soleil-y) - 33.5%);
+  width: 120%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in oklch, white, transparent 8%) 0%,
+    color-mix(in oklch, white, transparent 45%) 16%,
+    color-mix(in oklch, var(--or-clair), transparent 72%) 38%,
+    transparent 62%
+  );
+  pointer-events: none;
+  opacity: 0;
+  transition:
+    transform var(--t-vantaux) cubic-bezier(0.5, 0, 0.8, 0.6),
+    opacity 300ms linear;
+}
+@keyframes portail-eblouit {
+  0%,
+  100% {
+    opacity: 0.62;
+    transform: scale(0.9);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.1);
+  }
+}
+.racine[data-phase='ouverture'] .eblouissement {
+  animation: none;
+  opacity: 1;
+  transform: scale(2.6);
+}
+
+/* ------------------------------------------------------------------ la grille */
+
+.porte {
+  position: absolute;
+  inset: 0;
+  perspective: 150cqw;
+  perspective-origin: var(--jointure) var(--soleil-y);
+}
+
+.vantail {
+  position: absolute;
+  top: var(--haut-grille);
+  height: calc(var(--seuil) - var(--haut-grille));
+  background-size: 200% 100%;
+  background-repeat: no-repeat;
+  backface-visibility: hidden;
+  transition: transform var(--t-vantaux) cubic-bezier(0.45, 0, 0.2, 1);
+}
+.vantailGauche {
+  left: var(--gauche);
+  width: calc(var(--jointure) - var(--gauche));
+  background-position: 0% 0%;
+  transform-origin: 0% 50%;
+}
+.vantailDroit {
+  left: var(--jointure);
+  width: calc(var(--droite) - var(--jointure));
+  background-position: 100% 0%;
+  transform-origin: 100% 50%;
+}
+.racine[data-phase='ouverture'] .vantailGauche {
+  transform: rotateY(82deg);
+}
+.racine[data-phase='ouverture'] .vantailDroit {
+  transform: rotateY(-82deg);
+}
+
+/* ------------------------------------------------------ la vie de l'attente */
+
+.racine[data-phase='ouverture'] .poussieres,
+.racine[data-phase='ouverture'] .petales {
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+/* Les poussières d'or qui montent dans la lumière. */
+.poussieres,
+.petales {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.poussieres span {
+  position: absolute;
+  top: var(--seuil);
+  width: 1.1%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: color-mix(in oklch, white, var(--highlight) 55%);
+  box-shadow: 0 0 6px 2px color-mix(in oklch, var(--highlight), transparent 40%);
+  opacity: 0;
+  animation: portail-poussiere 6s linear infinite;
+}
+.poussieres span:nth-child(1) { left: 49%; animation-delay: 0s; animation-duration: 6.2s; }
+.poussieres span:nth-child(2) { left: 56%; animation-delay: 0.9s; animation-duration: 5.4s; }
+.poussieres span:nth-child(3) { left: 41%; animation-delay: 1.7s; animation-duration: 7s; }
+.poussieres span:nth-child(4) { left: 63%; animation-delay: 2.6s; animation-duration: 6.6s; }
+.poussieres span:nth-child(5) { left: 34%; animation-delay: 3.3s; animation-duration: 5s; }
+.poussieres span:nth-child(6) { left: 27%; animation-delay: 4.1s; animation-duration: 7.4s; }
+.poussieres span:nth-child(7) { left: 70%; animation-delay: 4.8s; animation-duration: 6s; }
+.poussieres span:nth-child(8) { left: 45%; animation-delay: 5.5s; animation-duration: 5.8s; }
+.poussieres span:nth-child(9) { left: 53%; animation-delay: 2.1s; animation-duration: 7.8s; }
+@keyframes portail-poussiere {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.6);
+  }
+  12% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(40%, -3400%) scale(1.1);
+  }
+}
+
+/* Les pétales de glycine qui tombent du haut de l'arche. */
+.petales span {
+  position: absolute;
+  top: 6%;
+  width: 2%;
+  aspect-ratio: 3 / 2;
+  border-radius: 60% 40% 60% 40%;
+  background: color-mix(in oklch, var(--primary), white 55%);
+  opacity: 0;
+  animation: portail-petale 9s linear infinite;
+}
+.petales span:nth-child(1) { left: 20%; animation-delay: 0s; animation-duration: 9s; }
+.petales span:nth-child(2) { left: 31%; animation-delay: 2.4s; animation-duration: 11s; }
+.petales span:nth-child(3) { left: 72%; animation-delay: 4.2s; animation-duration: 10s; }
+.petales span:nth-child(4) { left: 83%; animation-delay: 1.1s; animation-duration: 12s; }
+.petales span:nth-child(5) { left: 12%; animation-delay: 6.3s; animation-duration: 10.5s; }
+.petales span:nth-child(6) { left: 64%; animation-delay: 7.7s; animation-duration: 9.5s; }
+@keyframes portail-petale {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) rotate(0deg);
+  }
+  8% {
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(220%, 2400%) rotate(200deg);
+  }
+  90% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-80%, 4800%) rotate(420deg);
+  }
+}
+
+/* --------------------------------------------------- ce que l'élève touche */
+
+.toucher {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: max(5cqh, env(safe-area-inset-top)) 16px calc(12cqh + env(safe-area-inset-bottom));
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: opacity 260ms linear;
+}
+.racine[data-phase='ouverture'] .toucher,
+.racine[data-phase='ouverture'] .dejaCompte {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.haut {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+/* Le nom : blanc, cerné de prune — il se lit sur la pierre comme sur le ciel. */
+.mot {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(3.4rem, 19cqw, 5.4rem);
+  line-height: 1;
+  color: white;
+  -webkit-text-stroke: 0.14em var(--prune);
+  paint-order: stroke fill;
+}
+.devise {
+  padding: 4px 16px;
+  border-radius: 999px;
+  border: 2.5px solid var(--prune);
+  background: color-mix(in oklch, var(--primary), white 78%);
+  color: var(--prune);
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* LE bouton : la pilule d'or, à l'encre prune. */
+.invite {
+  width: min(78cqw, 320px);
+  padding: 15px 0;
+  border-radius: 999px;
+  background: var(--highlight);
+  box-shadow:
+    0 6px 0 color-mix(in oklch, var(--highlight), black 22%),
+    0 0 0 3px var(--prune);
+  color: var(--prune);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.5rem;
+  line-height: 1;
+  animation: portail-invite 2.2s ease-in-out infinite;
+}
+@keyframes portail-invite {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.04);
+  }
+}
+
+.dejaCompte {
+  position: absolute;
+  left: 50%;
+  bottom: calc(3.5cqh + env(safe-area-inset-bottom));
+  transform: translateX(-50%);
+  min-height: 46px;
+  width: min(62cqw, 250px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: white;
+  box-shadow: 0 4px 0 color-mix(in oklch, var(--primary), white 60%);
+  color: var(--primary);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.05rem;
+  transition: opacity 260ms linear;
+}
+
+/* Le haut-parleur : couper la musique de l'accueil (le choix est gardé). Il
+   reste dans l'angle, devant le portail, Marcel et le choix du héros. */
+.son {
+  position: absolute;
+  z-index: 4;
+  top: max(10px, env(safe-area-inset-top));
+  right: 10px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background), transparent 15%);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.son[aria-pressed='true'] {
+  opacity: 0.7;
+}
+
+/* ------------------------------------------------------------------ le blanc */
+
+.blanc {
+  position: absolute;
+  inset: 0;
+  background: var(--blanc-chaud);
+  opacity: 0;
+  pointer-events: none;
+}
+.racine[data-phase='ouverture'] .blanc {
+  opacity: 1;
+  transition: opacity var(--t-blanc) cubic-bezier(0.5, 0, 0.8, 0.6) var(--t-blanc-debut);
+}
+.racine[data-phase='marcel'] .blanc,
+.racine[data-phase='leve'] .blanc {
+  animation: portail-levee var(--t-levee) ease-out both;
+}
+@keyframes portail-levee {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+
+/* --------------------------------------------------------- Marcel à l'arche */
+
+.marcel {
+  position: absolute;
+  inset: 0;
+}
+
+/* Même recette : un calque à la géométrie de la peinture. Il est calé à
+   22 % comme l'écran de chargement (Marcel reste dans le cadre), et il MONTE
+   quand le panneau des réponses arrive : Marcel reste au-dessus. */
+.arche {
+  position: absolute;
+  top: 0;
+  --l: max(100cqw, calc(100cqh * var(--ratio-nombre)));
+  width: var(--l);
+  left: calc((100cqw - var(--l)) * 0.22);
+  aspect-ratio: var(--ratio);
+  transition: transform 520ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+.marcel[data-mode='question'] .arche {
+  transform: translateY(-12cqh);
+}
+/* Les trois poses sont la MÊME peinture, alignée au pixel : le fondu ne fait
+   bouger que Marcel. */
+.pose {
+  position: absolute;
+  inset: 0;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+.pose[data-active='true'] {
+  opacity: 1;
+  /* La pose qui arrive passe devant, celle qui part reste pleine dessous. */
+  z-index: 1;
+  transition: opacity 160ms linear;
+}
+.pose[data-active='false'] {
+  transition: opacity 0ms linear 200ms;
+}
+
+/* MARCEL PARLE. La pose est peinte bouche ouverte ; au repos la pastille
+   « bouche fermée » la couvre. Quand il parle, la boucle vidéo de la pose
+   (24 images par seconde) passe devant, fondue sur ses bords dans la peinture
+   — le décor de la vidéo est le même, au pixel. Opacité seulement. */
+.bouche {
+  position: absolute;
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+.parole {
+  position: absolute;
+  object-fit: fill;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 240ms linear;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 5%, #000 95%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+}
+.parole[data-visible] {
+  opacity: 1;
+  transition: opacity 120ms linear;
+}
+
+.bulle {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 21cqh;
+  z-index: 2;
+  padding: 14px 18px;
+  border-radius: 22px;
+  border: 2.5px solid var(--onb-ink, var(--foreground));
+  background: white;
+  box-shadow: 0 4px 0 color-mix(in oklch, var(--foreground), transparent 65%);
+  transition: top 520ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+.marcel[data-mode='question'] .bulle {
+  top: calc(9cqh + env(safe-area-inset-top));
+}
+.phrase {
+  margin: 0;
+  min-height: 2.5em;
+  color: var(--onb-ink, var(--foreground));
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.3rem;
+  line-height: 1.22;
+}
+.phrase span {
+  display: inline-block;
+  white-space: pre;
+  opacity: 0;
+  animation: portail-mot 240ms ease-out both;
+}
+@keyframes portail-mot {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.queue {
+  position: absolute;
+  left: 22%;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  background: white;
+  border: 2.5px solid var(--onb-ink, var(--foreground));
+  border-top: 0;
+  border-left: 0;
+  transform: rotate(45deg);
+}
+
+.suite {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: calc(6cqh + env(safe-area-inset-bottom));
+  background: none;
+  border: 0;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.suiteMot {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background), transparent 15%);
+  color: var(--foreground);
+  font-weight: 800;
+  font-size: 0.95rem;
+  animation: portail-invite 2.2s ease-in-out infinite;
+}
+
+.passer {
+  position: absolute;
+  z-index: 3;
+  top: max(10px, env(safe-area-inset-top));
+  right: 62px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background), transparent 20%);
+  color: var(--foreground);
+  font-weight: 800;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.panneau {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 18px 16px calc(18px + env(safe-area-inset-bottom));
+  border-radius: 26px 26px 0 0;
+  border-top: 2.5px solid var(--onb-ink, var(--foreground));
+  background: var(--onb-cream, var(--background));
+  max-height: 68cqh;
+  overflow-y: auto;
+  animation: portail-panneau 520ms cubic-bezier(0.3, 0, 0.2, 1) both;
+}
+@keyframes portail-panneau {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+.grille {
+  display: grid;
+  grid-template-columns: repeat(var(--colonnes, 1), 1fr);
+  gap: 10px;
+}
+.grille[data-forme='liste'] {
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+.grille[data-forme='rythme'] {
+  grid-template-columns: 1fr 1fr;
+  gap: 12px 10px;
+}
+/* Les réponses arrivent une à une. `backwards` seulement : une fois posée, la
+   carte rend la main à `.onb-card` (elle s'enfonce sous le doigt). */
+.choix {
+  min-height: 60px;
+  padding: 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  text-align: center;
+  color: var(--onb-ink, var(--foreground));
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.08rem;
+  line-height: 1.08;
+  cursor: pointer;
+  animation: portail-choix 340ms cubic-bezier(0.22, 1, 0.36, 1) backwards;
+}
+@keyframes portail-choix {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.grille[data-forme='liste'] .choix {
+  min-height: 52px;
+  padding: 0 16px;
+  justify-content: flex-start;
+  text-align: left;
+  font-size: 1.02rem;
+}
+.grille[data-forme='rythme'] .choix {
+  min-height: 74px;
+  padding: 8px 10px;
+  justify-content: flex-start;
+  text-align: left;
+}
+/* L'icône au trait : violette, légère — elle situe la réponse, elle ne la
+   remplace pas. */
+.choixIcone {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--onb-pp, var(--primary));
+}
+/* Une grille serrée (trois colonnes et plus) : l'icône passe au-dessus. */
+.grille[data-serre] .choix:has(.choixIcone) {
+  flex-direction: column;
+  gap: 5px;
+  min-height: 72px;
+  padding: 8px 4px;
+  font-size: 0.98rem;
+}
+.grille[data-forme='grille']:not([data-serre]) .choix:has(.choixIcone) {
+  justify-content: flex-start;
+  padding: 0 14px;
+  text-align: left;
+}
+.choixImage {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+  flex: none;
+}
+.choixMots {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.choixDetail {
+  font-family: var(--font-sans);
+  font-weight: 700;
+  font-size: 0.8rem;
+  opacity: 0.7;
+}
+.conseille {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--highlight);
+  color: var(--onb-ink, var(--foreground));
+  font-family: var(--font-sans);
+  font-weight: 800;
+  font-size: 0.68rem;
+}
+
+/* Le chemin : le retour et la barre, au-dessus de la bulle. La barre est
+   jaune — c'est une progression, pas une action. */
+.chemin {
+  position: absolute;
+  z-index: 3;
+  top: max(10px, env(safe-area-inset-top));
+  left: 10px;
+  right: 64px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.retour,
+.retourVide {
+  flex: none;
+  width: 44px;
+  height: 44px;
+}
+.retour {
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--background), transparent 15%);
+  color: var(--foreground);
+  cursor: pointer;
+}
+.barre {
+  flex: 1;
+  height: 14px;
+  border-radius: 999px;
+  border: 2.5px solid var(--onb-ink, var(--foreground));
+  background: white;
+  overflow: hidden;
+}
+.barre span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--highlight);
+  transform-origin: left center;
+  transition: transform 460ms cubic-bezier(0.3, 0, 0.2, 1);
+}
+
+/* De l'autre côté de l'arche : le choix du héros prend tout l'écran. */
+.heros {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+}
+
+/* LE PASSAGE. On avance vers l'arche (la peinture grossit vers le château),
+   la bulle s'efface, le blanc monte ; le lieu change dessous ; il se lève. */
+.voile {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: var(--blanc-chaud);
+  opacity: 0;
+  pointer-events: none;
+}
+.marcel[data-voile='monte'] .voile {
+  opacity: 1;
+  pointer-events: auto;
+  transition: opacity var(--t-passage-montee) cubic-bezier(0.5, 0, 0.8, 0.6);
+}
+.marcel[data-voile='leve'] .voile {
+  animation: portail-levee var(--t-passage-levee) ease-out both;
+}
+.marcel[data-voile='monte'] .arche {
+  transform: scale(1.55);
+  transform-origin: 66% 36%;
+  transition: transform 760ms cubic-bezier(0.5, 0, 0.9, 0.5);
+}
+.marcel[data-voile='monte'] .bulle,
+.marcel[data-voile='monte'] .suite,
+.marcel[data-voile='monte'] .chemin {
+  opacity: 0;
+  transition: opacity 180ms linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zoom,
+  .vantail,
+  .arche,
+  .bulle,
+  .eblouissement {
+    transition: none;
+  }
+  .racine[data-phase='ouverture'] .zoom,
+  .racine[data-phase='ouverture'] .vantailGauche,
+  .racine[data-phase='ouverture'] .vantailDroit {
+    transform: none;
+  }
+  .racine[data-phase='ouverture'] .blanc {
+    transition: opacity 400ms linear;
+  }
+  .rayons,
+  .coeur,
+  .eblouissement,
+  .invite,
+  .suiteMot,
+  .poussieres span,
+  .petales span,
+  .panneau,
+  .choix {
+    animation: none;
+  }
+  .marcel[data-voile='monte'] .arche {
+    transform: none;
+  }
+  .barre span {
+    transition: none;
+  }
+  .phrase span {
+    animation: none;
+    opacity: 1;
+  }
+  /* Sans mouvement : Marcel reste sur sa pose peinte. */
+  .parole {
+    display: none;
+  }
+}

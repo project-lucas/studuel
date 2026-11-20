@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { ChevronRight, Clock, Crown, FileText, GraduationCap, Scale } from 'lucide-react'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
 import type { ExamYear } from '@/lib/annales'
 import { cheminAnnale, type AnneeAnnales } from '@/lib/annales-corrigees/apercu'
 import { sigleEpreuve } from '@/lib/annales-corrigees/epreuve'
@@ -219,6 +220,8 @@ function AnnalesCorrigees({
   subject: { slug: string; name: string }
   annales: AnneeAnnales[]
 }) {
+  // Version d'un store : un corrigé fermé ne nomme pas l'offre (lib/canal).
+  const versionStore = useVersionStore()
   return (
     <section aria-labelledby="annales-corrigees">
       {/* Des BLOCS, simplement (Lucas, 12/10/2026) : l'année, le centre, et
@@ -250,11 +253,11 @@ function AnnalesCorrigees({
                     {a.lieu}
                   </span>
                   <span className="mt-0.5 block truncate text-xs font-semibold text-muted-foreground">
-                    {a.reservee ? 'Corrigé avec Studuel+' : 'Sujet et corrigé'}
+                    {a.reservee ? (versionStore ? 'Sujet seul' : 'Corrigé avec Studuel+') : 'Sujet et corrigé'}
                   </span>
                 </span>
                 {a.reservee ? (
-                  <Crown className="size-5 shrink-0 fill-highlight text-accent-foreground" aria-label="Réservé à Studuel+" />
+                  <Crown className="size-5 shrink-0 fill-highlight text-accent-foreground" aria-label={versionStore ? 'Corrigé fermé' : 'Réservé à Studuel+'} />
                 ) : (
                   <ChevronRight
                     className="size-5 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"

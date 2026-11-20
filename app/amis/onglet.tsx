@@ -14,7 +14,7 @@ import { getDemandesRecues } from '@/lib/coach/oral-server'
 import { isPremiumTier, referralSummary } from '@/lib/gems'
 import type { Tier } from '@/lib/subscription'
 import { fetchReferralCounts, fetchSquadIds } from '@/lib/gems-access'
-import { lireLigue } from '@/lib/ligue-server'
+import { lireLigueSansBloques } from '@/lib/ligue-server'
 import { ligueApercu } from '@/lib/ligue-apercu'
 import { classerAmis, type EtatLigue, type JoueurAmi } from '@/lib/ligue'
 import { avatarAffiche } from '@/lib/avatar-affiche'
@@ -93,7 +93,8 @@ export default async function OngletAmis() {
     ]),
     // La ligue de la semaine (376) : clôture, groupe, amis et bilan en un appel.
     // null tant que la migration n'est pas passée — « La ligue ouvre bientôt ».
-    lireLigue(supabase),
+    // Les joueurs que j'ai bloqués (619) y sont anonymes.
+    lireLigueSansBloques(supabase),
     // Amis acceptés + demandes reçues/envoyées (migration 019).
     supabase.rpc('friends_overview'),
     // Séries des amis (155), pour les anneaux flamme des stories.

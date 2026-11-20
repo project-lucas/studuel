@@ -15,6 +15,8 @@ import {
 import type { PlacementQuestion } from '@/lib/placement'
 import { portraitSrc, type PortraitKey } from '@/lib/portraits'
 import { souscrirePush } from '@/lib/push-client'
+import { HEURE_RAPPEL_SOIR, programmerRappelQuotidien, rappelsNatifsDisponibles } from '@/lib/natif/coque'
+import { useAppliIos } from '@/components/natif/useAppliIos'
 import ConfettiRain from '@/components/ConfettiRain'
 import PaywallStuduelPlus, {
   CreationPlanLoader,
@@ -435,6 +437,11 @@ export function FriendsStep({
 // d'abonnement). Il passe désormais par le même chemin que la carte
 // « Rappels » du compte. Un refus ou une panne ne bloque jamais : on note la
 // réponse et on avance — le compte permet de réessayer.
+//
+// Dans l'app iPhone (20/11/2026), le push web n'existe pas : « Activer »
+// programme le rappel LOCAL du soir (lib/natif/coque), comme la carte du
+// compte. iOS pose sa question à cet appui, jamais avant ; un refus avance
+// pareil.
 // ---------------------------------------------------------------------------
 export function NotificationsStep({
   onDecided,
@@ -442,10 +449,13 @@ export function NotificationsStep({
   onDecided: (enabled: boolean) => void
 }) {
   const [busy, setBusy] = useState(false)
+  const ios = useAppliIos()
 
   async function enable() {
     setBusy(true)
-    const resultat = await souscrirePush()
+    const resultat = rappelsNatifsDisponibles()
+      ? await programmerRappelQuotidien(HEURE_RAPPEL_SOIR.heure, HEURE_RAPPEL_SOIR.minute)
+      : await souscrirePush()
     setBusy(false)
     onDecided(resultat === 'on')
   }
@@ -457,7 +467,11 @@ export function NotificationsStep({
           grand
           pose="flamme"
           titre="On te rappelle de réviser ?"
-          sous="Un rappel le matin quand des cartes t’attendent, un coup de pouce le soir pour garder ta série. Rien d’autre."
+          sous={
+            ios
+              ? 'Un rappel chaque soir à 18 h 30 pour garder ta série. Rien d’autre.'
+              : 'Un rappel le matin quand des cartes t’attendent, un coup de pouce le soir pour garder ta série. Rien d’autre.'
+          }
         />
       </div>
       <div className="mt-auto flex flex-col gap-2.5 pt-4">
@@ -485,11 +499,15 @@ export function PlanStep({
   subjectCount,
   onFinish,
   finishing,
+  sansOffre = false,
 }: {
   answers: OnboardingAnswers
   subjectCount: number
   onFinish: () => void
   finishing: boolean
+  /** La version d'un store ne montre aucune offre en euros (lib/canal.ts) :
+   *  la projection mène droit à la première mission. */
+  sansOffre?: boolean
 }) {
   // Séquence de conversion en 4 temps inspirée des meilleures apps (Duolingo, Shinobi) :
   //   1. 'calcul'     — « Je crée ton plan personnalisé ! » (Labor Illusion, Image 1)
@@ -516,7 +534,7 @@ export function PlanStep({
         ) : sousEtape === 'projection' ? (
           <ProjectionProgrammeStep
             answers={answers}
-            onContinue={() => setSousEtape('paywall')}
+            onContinue={() => setSousEtape(sansOffre ? 'mission' : 'paywall')}
           />
         ) : (
           <PaywallStuduelPlus

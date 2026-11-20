@@ -3,6 +3,7 @@
 import Image, { type StaticImageData } from 'next/image'
 import { Crown } from 'lucide-react'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
 import type { ClePorte, Porte } from '@/lib/subject-template'
 import programmeImage from '@/public/images/supports/programme.webp'
 import cahierImage from '@/public/images/supports/cahier.webp'
@@ -68,6 +69,8 @@ export default function PortesMatiere({
   onChange: (key: ClePorte) => void
   onIntention?: (key: ClePorte) => void
 }) {
+  // Version d'un store : la couronne reste un dessin, sans nom d'offre (lib/canal).
+  const versionStore = useVersionStore()
   return (
     <nav aria-label="Les portes du dossier" className={s.rail}>
       {portes.map((porte) => {
@@ -95,7 +98,7 @@ export default function PortesMatiere({
               </span>
             ) : null}
             {porte.couronne ? (
-              <span aria-hidden="true" title="Studuel+" className={s.couronne}>
+              <span aria-hidden="true" title={versionStore ? undefined : 'Studuel+'} className={s.couronne}>
                 <Crown className="size-3 fill-current" strokeWidth={2.5} />
               </span>
             ) : null}
@@ -112,7 +115,7 @@ export default function PortesMatiere({
                 boîte du nom fait toujours deux lignes, pour que les objets
                 restent à la même hauteur d'une porte à l'autre. */}
             <span className={s.porteNom}>{porte.label}</span>
-            {porte.couronne ? <span className="sr-only"> (Studuel+)</span> : null}
+            {porte.couronne ? <span className="sr-only">{versionStore ? ' (fermé)' : ' (Studuel+)'}</span> : null}
           </button>
         )
       })}

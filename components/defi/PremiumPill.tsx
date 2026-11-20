@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { useReducedMotion } from 'framer-motion'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
 
 /**
  * La pastille Studuel+ — le seul appel PAYANT de l'arène, posé sous le burger.
@@ -30,6 +31,9 @@ import { sfx } from '@/lib/sounds'
  */
 export default function PremiumPill() {
   const reduce = useReducedMotion()
+  // Version d'un store : aucun appel payant dans l'arène (lib/canal).
+  const versionStore = useVersionStore()
+  if (versionStore) return null
 
   return (
     <Link

@@ -52,6 +52,10 @@ import GardePortrait from "@/components/GardePortrait";
 import { estPleinEcran } from "@/lib/quiz-chrome";
 import { scriptSuiteLancement, shouldShowSplash, tipOfDay } from "@/lib/splash";
 import { getCurrentUser } from "@/lib/supabase/user";
+// La version d'un store (Google Play, App Store) ne vend rien en euros : le
+// verdict du cookie est lu ici une fois et posé pour tous les écrans clients.
+import { estAppPlay } from "@/lib/canal-server";
+import { CanalStoreProvider } from "@/components/canal/CanalStore";
 import { headers } from "next/headers";
 
 // DEUX POLICES, PAS SIX. La charte n'en a jamais eu que deux — Nunito pour le
@@ -118,7 +122,7 @@ export default async function RootLayout({
   // Vérification LOCALE du jeton (getClaims) et mémoïsée pour la requête : ce
   // layout, le bandeau du haut et la page se partagent une seule résolution,
   // là où chacun payait auparavant son propre aller-retour vers l'Auth API.
-  const user = await getCurrentUser();
+  const [user, versionStore] = await Promise.all([getCurrentUser(), estAppPlay()]);
   const userLabel = user?.user_metadata?.full_name || user?.email || null;
 
   // Le rideau ne joue que pour le JEU, et uniquement pour un élève connecté :
@@ -147,6 +151,8 @@ export default async function RootLayout({
       className={`light ${nunito.variable} ${baloo.variable}`}
     >
       <body className="antialiased">
+        {/* Non indenté exprès : le fournisseur entoure tout l'écran (lib/canal). */}
+        <CanalStoreProvider store={versionStore}>
         <GardePortrait />
         {/* LE MUR DE L'APP : le papier quadrillé (`.tab-bg`), posé UNE fois et
             sous tous les mondes (-z-20). L'arène et la course classée peignent
@@ -275,6 +281,7 @@ export default async function RootLayout({
             survit à la navigation qu'elle cache (lib/entree-combat). */}
         <EntreeCombat />
         <HorsLigne />
+        </CanalStoreProvider>
       </body>
     </html>
   );

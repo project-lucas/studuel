@@ -10,6 +10,7 @@ import {
 } from '@/components/ui/card'
 import { Button } from '@/components/ui/button'
 import PageHeader from '@/components/PageHeader'
+import { TexteCanal } from '@/components/canal/CanalStore'
 import WorkTimer from '@/components/WorkTimer'
 import FlashcardPlayer from '@/components/FlashcardPlayer'
 import { createClient } from '@/lib/supabase/server'
@@ -46,10 +47,10 @@ export default async function DeckPage({
         <Card className="mx-auto max-w-xl">
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
-              <Lock className="size-4" /> Paquet réservé à Studuel+
+              <Lock className="size-4" /> <TexteCanal web="Paquet réservé à Studuel+" neutre="Ce paquet n’est pas ouvert sur ton compte" />
             </CardTitle>
             <CardDescription>
-              Ces flashcards font partie du contenu premium de Studuel.
+              <TexteCanal web="Ces flashcards font partie du contenu premium de Studuel." neutre="Les paquets ouverts t’attendent dans le Studio." />
             </CardDescription>
           </CardHeader>
           <CardFooter>

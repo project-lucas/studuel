@@ -12,6 +12,7 @@ import { DUREE_OUVERTURE, PRIX_FICHE, imagesEcrin, soldeEcrin, type RouleauFiche
 import { RENTE_GEMMES_SEMAINE } from '@/lib/studuel-plus/rente'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
+import { HorsStore } from '@/components/canal/CanalStore'
 import s from './EcrinFiche.module.css'
 
 /**
@@ -135,9 +136,11 @@ export default function EcrinFiche({
             <CristalIcon className="size-4" />
             {solde.phrase}
           </p>
-          <Link href="/plus" className={s.lienPlus}>
-            Studuel+ : {RENTE_GEMMES_SEMAINE} gemmes chaque semaine
-          </Link>
+          <HorsStore>
+            <Link href="/plus" className={s.lienPlus}>
+              Studuel+ : {RENTE_GEMMES_SEMAINE} gemmes chaque semaine
+            </Link>
+          </HorsStore>
         </>
       )}
 

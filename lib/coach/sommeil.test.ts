@@ -20,6 +20,23 @@ describe('Marcel dort', () => {
     expect(s.recharger).toBe(true)
   })
 
+  it('dans un store : dort sans proposer de café, et ne nomme pas l’offre', () => {
+    const endormi = sommeilDe({ possible: false, source: 'vide', restants: 0, jetons: 0 }, 200, LE_19_OCTOBRE, true)
+    expect(endormi.etat).toBe('endormi')
+    expect(endormi.phrase).toContain('le 1er novembre')
+    expect(endormi.phrase).not.toContain('café.')
+    expect(endormi.recharger).toBe(false)
+
+    const fatigue = sommeilDe({ possible: true, source: 'credit', restants: 20, jetons: 0 }, 200, LE_19_OCTOBRE, true)
+    expect(fatigue.etat).toBe('fatigue')
+    expect(fatigue.recharger).toBe(false)
+
+    const ferme = sommeilDe({ possible: false, source: 'abonnement', restants: 0, jetons: 0 }, 0, LE_19_OCTOBRE, true)
+    expect(ferme.etat).toBe('abonnement')
+    expect(`${ferme.titre} ${ferme.phrase}`).not.toMatch(/Studuel\+|abonn/i)
+    expect(ferme.recharger).toBe(false)
+  })
+
   it('dit « demain » la veille du réveil', () => {
     const s = sommeilDe({ possible: false, source: 'vide', restants: 0, jetons: 0 }, 200, new Date(Date.UTC(2026, 9, 31, 20)))
     expect(s.phrase).toContain('demain')

@@ -2,6 +2,8 @@ import type { SupabaseClient } from '@supabase/supabase-js'
 import { lireEtatLigue, type EtatLigue } from '@/lib/ligue'
 import { lireMaPlaceLigue, type MaPlaceLigue } from '@/lib/ligue-place'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
+import { masquerBloques } from '@/lib/ligue-blocages'
+import { lireBloques } from '@/lib/moderation/joueur'
 
 // -----------------------------------------------------------------------------
 // La ligue de la semaine, lue en UN appel (`ligue_etat`, migration 376) : la
@@ -36,6 +38,27 @@ export async function lireLigue(supabase: SupabaseClient): Promise<EtatLigue | n
     return null
   }
   return lireEtatLigue(data)
+}
+
+/**
+ * La ligue telle que JE la vois à l'écran : les joueurs que j'ai bloqués
+ * (`mes_blocages`, migration 619) y sont anonymes — lib/ligue-blocages. Les
+ * deux lectures partent ensemble. Tant que la 619 dort, ou si la liste est
+ * illisible, la ligue s'affiche comme avant.
+ */
+export async function lireLigueSansBloques(supabase: SupabaseClient): Promise<EtatLigue | null> {
+  const [etat, blocages] = await Promise.all([lireLigue(supabase), supabase.rpc('mes_blocages')])
+  if (!etat) return null
+  if (blocages.error) {
+    if (!isMissingSchemaObject(blocages.error)) {
+      console.error('[ligue] blocages illisibles :', blocages.error.message)
+    }
+    return etat
+  }
+  return masquerBloques(
+    etat,
+    lireBloques(blocages.data).map((j) => j.id),
+  )
 }
 
 /**

@@ -6,6 +6,8 @@ import { ArrowRight, Camera, Crown, FileUp, ImagePlus, Moon, Sparkles, type Luci
 import BottomSheet from '@/components/carnet/BottomSheet'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { HorsStore, TexteCanal, useVersionStore } from '@/components/canal/CanalStore'
+import { VERROU_STORE } from '@/lib/canal'
 import { PHRASE_CAFES_GRATUIT, motCafes } from '@/lib/coach/credits'
 import { FAMILLES, OUTILS, coutOutil, libelleCoutOutil, outilsDe, type Outil } from '@/lib/coach/catalogue-outils'
 import { useCoachFil } from '../CoachFil'
@@ -135,14 +137,19 @@ function EnTeteCout({ acces, cafes }: { acces: AccesOutils; cafes: number | null
     <div className="flex items-center gap-2 px-1 text-[13px] font-bold">
       <Dosette taille={26} />
       <p className="min-w-0 flex-1 leading-snug">
-        <span className="block">{PHRASE_CAFES_GRATUIT}</span>
-        <span className="text-muted-foreground block text-[12px]">
-          {OUTILS.length} outils t’attendent.{' '}
-          <Link href="/plus" className="text-primary inline-flex items-center gap-0.5 font-extrabold underline-offset-4 hover:underline">
-            Découvrir
-            <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={2.8} />
-          </Link>
+        {/* Version d'un store : ni nom d'offre, ni lien vers elle (lib/canal). */}
+        <span className="block">
+          <TexteCanal web={PHRASE_CAFES_GRATUIT} neutre="Les outils de Marcel ne sont pas ouverts sur ton compte." />
         </span>
+        <HorsStore>
+          <span className="text-muted-foreground block text-[12px]">
+            {OUTILS.length} outils t’attendent.{' '}
+            <Link href="/plus" className="text-primary inline-flex items-center gap-0.5 font-extrabold underline-offset-4 hover:underline">
+              Découvrir
+              <ArrowRight aria-hidden="true" className="size-3.5" strokeWidth={2.8} />
+            </Link>
+          </span>
+        </HorsStore>
       </p>
     </div>
   )
@@ -153,6 +160,7 @@ function Bloc({ outil, acces, fermer }: { outil: Outil; acces: AccesOutils; ferm
   const page = outil.cible.type === 'page'
   // Couronné pour le gratuit ; éteint pour un outil à café quand Marcel dort.
   const couronne = acces === 'gratuit'
+  const versionStore = useVersionStore()
   const eteint = couronne || (acces === 'endormi' && !page)
   const classe = cn(styles.bloc, eteint && styles.ferme, 'mt-3.5 px-1 pb-1.5 text-center')
   const description = `${outil.label} : ${outil.mots} — ${libelleCoutOutil(outil)}`
@@ -200,6 +208,13 @@ function Bloc({ outil, acces, fermer }: { outil: Outil; acces: AccesOutils; ferm
     </>
   )
 
+  if (couronne && versionStore) {
+    return (
+      <div className={classe} role="img" aria-label={`${description} — ${VERROU_STORE.toLowerCase()}`}>
+        {contenu}
+      </div>
+    )
+  }
   if (couronne) {
     return (
       <Link href="/plus" onClick={fermer} className={classe} aria-label={`${description} — avec Studuel+`}>

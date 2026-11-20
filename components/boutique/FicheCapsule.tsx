@@ -6,6 +6,7 @@ import { BookOpen, CreditCard, FileText, ListChecks, Medal, Wrench } from 'lucid
 import { Button } from '@/components/ui/button'
 import Feuille from '@/components/boutique/Feuille'
 import FormulaireDemandeCarte from '@/components/boutique/FormulaireDemandeCarte'
+import { HorsStore } from '@/components/canal/CanalStore'
 import PrixGemmes from '@/components/boutique/PrixGemmes'
 import CouvertureCapsule from '@/components/capsules/CouvertureCapsule'
 import { acheterCapsule, demanderCapsuleCarte } from '@/app/tresor/capsules-actions'
@@ -168,10 +169,13 @@ export default function FicheCapsule({
         ) : (
           <>
             {etat.kind === 'en-attente' ? (
-              <Message>
-                Paiement par carte demandé : on revient vers toi. Tu peux aussi la débloquer en
-                gemmes dès que tu en as assez.
-              </Message>
+              // Une demande faite sur le site ne se rappelle pas dans un store (lib/canal).
+              <HorsStore>
+                <Message>
+                  Paiement par carte demandé : on revient vers toi. Tu peux aussi la débloquer en
+                  gemmes dès que tu en as assez.
+                </Message>
+              </HorsStore>
             ) : null}
 
             <Button

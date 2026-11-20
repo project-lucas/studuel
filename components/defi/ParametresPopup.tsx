@@ -52,6 +52,7 @@ import { saveGradeLevel } from '@/app/moi/actions'
 import { basculerStuduelPlusTest } from '@/app/compte/abonnement-actions'
 import { signOut } from '@/app/login/actions'
 import { cn } from '@/lib/utils'
+import { useVersionStore } from '@/components/canal/CanalStore'
 
 const ICONES_ONGLETS: Record<OngletMusique, StaticImageData> = {
   amis: amisIcone,
@@ -127,6 +128,7 @@ export default function ParametresPopup({
     })
   }
 
+  const versionStore = useVersionStore()
   const labelAbonnement = plusActif ? (TIER_LABELS[tier] === 'Gratuit' ? 'Studuel+' : (TIER_LABELS[tier] ?? 'Studuel+')) : 'Gratuit'
 
   return (
@@ -187,6 +189,9 @@ export default function ParametresPopup({
             ) : null}
           </div>
 
+          {/* Version d'un store : un compte gratuit n'y lit ni « Gratuit » ni
+              le lien vers l'offre (lib/canal) ; un compte Studuel+ garde sa pastille. */}
+          {versionStore && !plusActif ? null : (
           <Link
             href="/plus"
             onClick={() => sfx.tap()}
@@ -200,6 +205,7 @@ export default function ParametresPopup({
             <BadgeCheck className="size-3.5" strokeWidth={2.5} aria-hidden="true" />
             {labelAbonnement}
           </Link>
+          )}
         </div>
 
         <div className="mt-2.5 flex items-center gap-2 border-t border-foreground/10 pt-2.5">

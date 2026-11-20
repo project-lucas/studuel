@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { BookOpenCheck, Clock, Download, FileText, Scale } from 'lucide-react'
+import { BookOpenCheck, Clock, FileText, Scale } from 'lucide-react'
 import 'katex/dist/katex.min.css'
 import './corrige.css'
 import { libelleNature, lieuDe, pdfSujet } from '@/lib/annales-corrigees/apercu'
@@ -12,6 +12,7 @@ import EnTetePage from '@/components/reviser/EnTetePage'
 import MedaillonMatiere from '@/components/reviser/MedaillonMatiere'
 import { Button } from '@/components/ui/button'
 import BlocsCorrige from '@/components/annales/BlocsCorrige'
+import BoutonTelecharger from '@/components/natif/BoutonTelecharger'
 import PartiesCorrige from '@/components/annales/PartiesCorrige'
 import TexteCorrige from '@/components/annales/TexteCorrige'
 import ValiderAnnale from '@/components/annales/ValiderAnnale'
@@ -82,12 +83,19 @@ export default function EcranAnnale({
               Lire le sujet
             </Link>
           </Button>
-          <Button asChild size="lg" variant="outline" aria-label="Télécharger le sujet en PDF">
-            <a href={pdfSujet(annale.id, { telecharger: true })} download={nomTelechargementSujet(annale.id)}>
-              <Download aria-hidden="true" />
-              PDF
-            </a>
-          </Button>
+          {/* Le sujet est public : dans l'app iPhone, le bouton le partage. */}
+          <BoutonTelecharger
+            href={pdfSujet(annale.id, { telecharger: true })}
+            nomFichier={nomTelechargementSujet(annale.id)}
+            partageable
+            titre={titre}
+            label="Télécharger le sujet en PDF"
+            labelPartage="Partager le sujet en PDF"
+            size="lg"
+            variant="outline"
+          >
+            PDF
+          </BoutonTelecharger>
         </div>
       </section>
 

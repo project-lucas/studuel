@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   useTransition,
@@ -11,6 +12,12 @@ import {
 } from 'react'
 import { demanderAMarcel, type DemandeResult } from '@/app/marcel/actions'
 import { chargerConversation } from '@/app/marcel/conversations-actions'
+import {
+  SANS_ACCORD_IA,
+  accordIaAcquis,
+  prechargerAccordIa,
+  useConsentementIa,
+} from '@/components/ia/ConsentementIa'
 import type { Message } from '@/lib/coach/conversations'
 import type { CarteIa } from '@/lib/coach/cartes-ia'
 import type { PieceJointe } from '@/lib/coach/piece-jointe'
@@ -98,7 +105,11 @@ export function CoachFilProvider({ children }: { children: ReactNode }) {
   }, [])
   const [occupe, start] = useTransition()
 
-  const envoyer = useCallback(
+  // L'accord avant l'IA (620) : relu en avance, demandé au premier envoi.
+  const { assurer, feuille } = useConsentementIa()
+  useEffect(() => prechargerAccordIa(), [])
+
+  const partir = useCallback(
     (
       texte: string,
       matiere: string | null,
@@ -166,6 +177,22 @@ export function CoachFilProvider({ children }: { children: ReactNode }) {
     [etat.id, mode],
   )
 
+  const envoyer = useCallback(
+    (
+      texte: string,
+      matiere: string | null,
+      piece: PieceJointe | null = null,
+      forcer = false,
+    ): Promise<DemandeResult> => {
+      // Accord déjà donné : la question s'affiche tout de suite, comme avant.
+      if (accordIaAcquis() || (texte.trim().length === 0 && !piece)) return partir(texte, matiere, piece, forcer)
+      return assurer().then((oui) =>
+        oui ? partir(texte, matiere, piece, forcer) : { ok: false, erreur: SANS_ACCORD_IA },
+      )
+    },
+    [partir, assurer],
+  )
+
   const ouvrir = useCallback((id: string) => {
     start(async () => {
       const res = await chargerConversation(id)
@@ -212,7 +239,12 @@ export function CoachFilProvider({ children }: { children: ReactNode }) {
     [etat, occupe, mode, proposition, proposer, envoyer, ouvrir, nouveau, oublierCartes],
   )
 
-  return <Contexte.Provider value={valeur}>{children}</Contexte.Provider>
+  return (
+    <Contexte.Provider value={valeur}>
+      {children}
+      {feuille}
+    </Contexte.Provider>
+  )
 }
 
 export function useCoachFil(): FilContexte {

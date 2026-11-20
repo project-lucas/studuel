@@ -26,6 +26,8 @@ import { rangerDansCarnet } from '@/app/marcel/conversations-actions'
 import { etatDemande } from '@/lib/coach/jetons'
 import { cafesMensuels, motCafes } from '@/lib/coach/credits'
 import { sommeilDe } from '@/lib/coach/sommeil'
+import { HorsStore, useVersionStore } from '@/components/canal/CanalStore'
+import { texteCanal } from '@/lib/canal'
 import type { DemandeResult } from '@/app/marcel/actions'
 import { OUTILS } from '@/lib/coach/catalogue-outils'
 import { MODES, MODE_PAR_DEFAUT } from '@/lib/coach/outils'
@@ -227,7 +229,8 @@ export default function DemanderMarcel({
   const occupeOuPending = occupe || pending
   // MARCEL DORT (15/10/2026) : la limite atteinte se dit en sommeil, avec son
   // réveil (le 1er du mois) et le café qui le réveille tout de suite (25/10).
-  const sommeil = sommeilDe(etat, cafesMensuels(tier), new Date())
+  const versionStore = useVersionStore()
+  const sommeil = sommeilDe(etat, cafesMensuels(tier), new Date(), versionStore)
 
   // Qui voit la feuille des outils : l’abonné éveillé, le gratuit, Marcel endormi.
   const acces: AccesOutils = etat.possible ? 'ouvert' : sommeil.etat === 'abonnement' ? 'gratuit' : 'endormi'
@@ -332,7 +335,7 @@ export default function DemanderMarcel({
           )
           setSolde((s) => ({ ...s, utilises: s.utilises + 1 }))
         } else if (res.abonnement) {
-          toast('Marcel fait partie de Studuel+.', 'error')
+          toast(texteCanal(versionStore, 'Marcel fait partie de Studuel+.', 'Marcel n’est pas ouvert sur ton compte.'), 'error')
         } else if (res.quota) {
           toast('Marcel s’est endormi : il n’a plus de café.', 'error')
           setSolde((s) => ({ ...s, utilises: s.utilises + 1 }))
@@ -589,9 +592,11 @@ export default function DemanderMarcel({
                   <p className="bg-secondary mx-1 mb-1.5 flex items-center gap-2 rounded-2xl px-3 py-2 text-[11.5px] font-bold">
                     <Moon aria-hidden="true" className="text-primary size-4 shrink-0" />
                     <span className="min-w-0 flex-1">{sommeil.phrase}</span>
-                    <Link href={LIEN_CAFE} className="text-primary shrink-0 font-extrabold underline-offset-4 hover:underline">
-                      Offrir un café
-                    </Link>
+                    {sommeil.recharger ? (
+                      <Link href={LIEN_CAFE} className="text-primary shrink-0 font-extrabold underline-offset-4 hover:underline">
+                        Offrir un café
+                      </Link>
+                    ) : null}
                   </p>
                 ) : null}
 
@@ -740,15 +745,19 @@ export default function DemanderMarcel({
               <div className="mb-1.5 flex items-end gap-2" aria-hidden="true">
                 <PoseMarcel pose="invite" hauteur={56} className="shrink-0 object-contain" />
                 <p className="bg-card mb-1 rounded-2xl px-3 py-1.5 text-[12.5px] leading-snug font-bold">
-                  Avec Studuel+, je te réponds pour de vrai — et je retiens ce que tu me dis.
+                  {versionStore
+                    ? `${sommeil.titre} ${sommeil.phrase}`
+                    : 'Avec Studuel+, je te réponds pour de vrai — et je retiens ce que tu me dis.'}
                 </p>
               </div>
-              <Button asChild size="xl" className="bg-highlight text-foreground hover:bg-highlight/90 w-full font-extrabold">
-                <Link href="/plus">
-                  <Crown aria-hidden="true" />
-                  Débloquer Marcel
-                </Link>
-              </Button>
+              <HorsStore>
+                <Button asChild size="xl" className="bg-highlight text-foreground hover:bg-highlight/90 w-full font-extrabold">
+                  <Link href="/plus">
+                    <Crown aria-hidden="true" />
+                    Débloquer Marcel
+                  </Link>
+                </Button>
+              </HorsStore>
               {enConversation || !accueil ? <BoutonVoirOutils onClick={voirOutils} /> : null}
             </div>
           ) : (

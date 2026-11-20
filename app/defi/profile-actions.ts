@@ -24,6 +24,9 @@ import { activeSchoolId } from '@/lib/clan'
 import { readRowTolerant } from '@/lib/profile-read'
 import { parseGradeStandings, type GradeStandings } from '@/lib/percentile'
 import { lireBannieresGratuites, lireCatalogueBadges } from '@/lib/vitrines-server'
+import { messageRefusPseudo, refusPseudo } from '@/lib/moderation/pseudo'
+import { canoniser, pseudoBienForme } from '@/lib/moderation/alphabet'
+import { clientService } from '@/lib/supabase/service-server'
 
 // Tout ce dont la carte + la modale de profil ont besoin, sérialisable.
 export type ProfileData = {
@@ -265,7 +268,6 @@ export async function getProfileData(): Promise<ProfileData | null> {
 // Contraintes du pseudo de jeu : 3–16 caractères, lettres/chiffres/espace/tiret/
 // underscore, pas d'espaces en bordure. Validé ICI (le GRANT UPDATE colonne ne
 // protège pas du contenu).
-const GAMERTAG_RE = /^[\p{L}\p{N} _-]{3,16}$/u
 
 export async function updateGamertag(
   raw: string,
@@ -274,19 +276,41 @@ export async function updateGamertag(
   const user = await getCurrentUser()
   if (!user) return { ok: false, error: 'Connecte-toi pour choisir un pseudo.' }
 
-  const name = String(raw ?? '').trim()
-  if (!GAMERTAG_RE.test(name)) {
+  // Forme canonique (NFKC) : c'est elle qu'on contrôle ET qu'on enregistre.
+  const name = canoniser(String(raw ?? ''))
+
+  // Le pseudo est vu des autres joueurs : ni choquant, ni usurpé, et en lettres
+  // latines seulement (lib/moderation). La liste de mots passe avant la forme :
+  // « s@lope » mérite le message sur le respect, pas celui sur l'alphabet.
+  const refus = refusPseudo(name)
+  if (refus) return { ok: false, error: messageRefusPseudo(refus) }
+  if (!pseudoBienForme(name)) {
     return {
       ok: false,
       error: 'Pseudo : 3 à 16 lettres, chiffres, espace, tiret ou underscore.',
     }
   }
 
-  const { error } = await supabase
+  // L'ÉCRITURE (migration 621). La base ne laisse plus l'élève écrire son
+  // pseudo lui-même (sinon une requête directe à l'API contournerait le filtre
+  // ci-dessus) : c'est le client « service » qui écrit, sur SA ligne, après le
+  // contrôle. Sans clé de service, on tente le client de l'élève : il marche
+  // tant que la 621 n'est pas en base, et il est refusé (42501) après.
+  const service = clientService()
+  const { error } = await (service ?? supabase)
     .from('profiles')
     .update({ gamertag: name })
     .eq('id', user.id)
-  if (error) return { ok: false, error: 'Impossible d’enregistrer le pseudo.' }
+  if (error) {
+    // 23514 : le déclencheur de la 621 (ou la borne de la 209) a refusé la forme.
+    if (error.code === '23514') return { ok: false, error: messageRefusPseudo('alphabet') }
+    if (error.code === '42501') {
+      console.error('[pseudo] écriture refusée : la 621 est en base mais SUPABASE_SERVICE_ROLE_KEY manque')
+      return { ok: false, error: 'Le changement de pseudo est en pause. Réessaie un peu plus tard.' }
+    }
+    console.error('[pseudo] non enregistré :', error.message)
+    return { ok: false, error: 'Impossible d’enregistrer le pseudo.' }
+  }
 
   revalidatePath('/defi')
   return { ok: true }

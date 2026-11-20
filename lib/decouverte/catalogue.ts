@@ -38,6 +38,8 @@ export type Decouverte = {
   nom: string
   /** Ce que Marcel en dit, en une phrase. */
   phrase: string
+  /** La même, dans la version d'un store : sans nommer l'offre (lib/canal). */
+  phraseStore?: string
   /** Le niveau qui l'ouvre (1 = dès le départ). */
   niveau: number
   /** Où elle se trouve (la page sur laquelle lancer son mini-tour). */
@@ -134,6 +136,7 @@ export const DECOUVERTES: readonly Decouverte[] = [
     cle: 'tresor',
     nom: 'La boutique',
     phrase: 'Des boosts, un bouclier de série, des capsules — et Studuel+.',
+    phraseStore: 'Des boosts, un bouclier de série et des capsules.',
     niveau: 3,
     href: '/tresor',
     onglet: 'tresor',

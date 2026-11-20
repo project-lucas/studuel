@@ -4,6 +4,8 @@ import { revalidatePath } from 'next/cache'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { verifierContact } from '@/lib/abonnement'
+import { estAppPlay } from '@/lib/canal-server'
+import { REFUS_ACHAT_STORE } from '@/lib/canal'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
 
 // -----------------------------------------------------------------------------
@@ -65,6 +67,8 @@ export async function demanderCapsuleCarte(
   id: string,
   contactBrut?: string | null,
 ): Promise<{ ok: true } | { ok: false; message: string }> {
+  // Version d'un store : aucune demande d'achat en euros n'y est reçue (lib/canal).
+  if (await estAppPlay()) return { ok: false, message: REFUS_ACHAT_STORE }
   if (!idValide(id)) return { ok: false, message: MESSAGES.inconnue }
   const contact = verifierContact(contactBrut)
   if (!contact.ok) return { ok: false, message: contact.raison }

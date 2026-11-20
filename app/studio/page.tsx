@@ -9,6 +9,7 @@ import {
 } from '@/components/ui/card'
 import PageHeader from '@/components/PageHeader'
 import BackButton from '@/components/BackButton'
+import { TexteCanal } from '@/components/canal/CanalStore'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import type { FlashcardDeck } from '@/lib/types'
@@ -147,7 +148,7 @@ export default async function StudioPage({
                 <CardContent className="flex items-center gap-2 text-sm text-muted-foreground">
                   <Layers className="size-3.5" />
                   {count} carte{count > 1 ? 's' : ''}
-                  {locked ? ' · Studuel+' : ''}
+                  {locked ? <TexteCanal web=" · Studuel+" neutre=" · fermé" /> : ''}
                 </CardContent>
               </Card>
             )

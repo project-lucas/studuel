@@ -7,8 +7,12 @@ import { getUserTierFor } from '@/lib/subscription'
 import { isPremiumTier } from '@/lib/gems'
 import { configVision } from '@/lib/coach/ia-vision'
 import { aiClient, extractJsonObject, quotaOk } from '@/lib/ia-server'
+import { REFUS_IA } from '@/lib/ia/consentement'
+import { iaConsentie } from '@/lib/ia/consentement-server'
 import { DOSSIER, ETAPES, type GenrePiece } from '@/lib/examen/dossier-oral'
 import { noteValide } from '@/lib/examen/simulateur'
+import { estAppPlay } from '@/lib/canal-server'
+import { texteCanal } from '@/lib/canal'
 
 // LE DOSSIER D'ORAL ET LE SIMULATEUR de l'onglet Examen (migration 585). Ce que
 // l'élève écrit n'est jamais cru : bornes et listes fermées ici, puis la RPC
@@ -35,7 +39,7 @@ const texteBorne = (v: unknown, max = 200): string | null =>
 
 export async function ajouterPiece(genre: unknown, titre: unknown, detail: unknown, matiere: unknown): Promise<Resultat> {
   const ctx = await eleveAbonne()
-  if (!ctx) return { ok: false, erreur: 'Le dossier d’oral est inclus dans Studuel+.' }
+  if (!ctx) return { ok: false, erreur: texteCanal(await estAppPlay(), 'Le dossier d’oral est inclus dans Studuel+.') }
   if (!GENRES.includes(genre as GenrePiece)) return { ok: false }
   const t = texteBorne(titre)
   if (!t) return { ok: false, erreur: 'Écris d’abord son titre.' }
@@ -142,7 +146,7 @@ export type ResultatDescriptif = Resultat & { ajoutes?: number }
 /** « Ma liste en photo » : Marcel lit le descriptif et range les textes dans le dossier. */
 export async function lireDescriptif(dataUrl: unknown): Promise<ResultatDescriptif> {
   const ctx = await eleveAbonne()
-  if (!ctx) return { ok: false, erreur: 'La lecture du descriptif est incluse dans Studuel+.' }
+  if (!ctx) return { ok: false, erreur: texteCanal(await estAppPlay(), 'La lecture du descriptif est incluse dans Studuel+.') }
   const url = typeof dataUrl === 'string' ? dataUrl : ''
   // Une data URL d'image, et rien d'autre : une URL http ferait de l'action un relais.
   if (!/^data:image\/(png|jpe?g|webp);base64,/.test(url) || url.length > MAX_IMAGE_LEN) {
@@ -150,6 +154,8 @@ export async function lireDescriptif(dataUrl: unknown): Promise<ResultatDescript
   }
   const vision = configVision()
   if (!vision) return { ok: false, erreur: 'La lecture de photo n’est pas encore ouverte. Ajoute tes textes à la main.' }
+  // L'accord avant l'IA (620) : avant le quota et l'envoi de la photo.
+  if (!(await iaConsentie(ctx.supabase, ctx.user.id))) return { ok: false, erreur: REFUS_IA }
   if (!(await quotaOk(ctx.supabase, 'generation'))) {
     return { ok: false, erreur: 'Tu as beaucoup demandé aujourd’hui : réessaie demain.' }
   }

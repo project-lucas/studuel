@@ -14,6 +14,7 @@ import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import BackButton from '@/components/BackButton'
 import { sfx } from '@/lib/sounds'
+import { SANS_ACCORD_IA, useConsentementIa } from '@/components/ia/ConsentementIa'
 import {
   emptyQuestionContent,
   FLASHCARD_LANGS,
@@ -82,12 +83,17 @@ function FeedbackField({
 }) {
   const [pending, startTransition] = useTransition()
   const [message, setMessage] = useState<string | null>(null)
+  const { assurer, feuille } = useConsentementIa()
 
   // Pas de `sfx.tap()` : le `Button` de génération joue déjà le clic.
   const generate = () => {
     if (pending || enonce.trim().length === 0) return
     setMessage(null)
     startTransition(async () => {
+      if (!(await assurer())) {
+        setMessage(SANS_ACCORD_IA)
+        return
+      }
       const res = await generateQuestionFeedback(enonce, bonneReponse)
       if (res.ok && res.feedback) onChange(res.feedback)
       else if (res.unavailable) {
@@ -102,6 +108,7 @@ function FeedbackField({
 
   return (
     <Field label="Feedback (optionnel)" htmlFor="q-feedback">
+      {feuille}
       <textarea
         id="q-feedback"
         value={value}

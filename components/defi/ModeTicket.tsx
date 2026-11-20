@@ -9,6 +9,8 @@ import { formatRecord } from '@/lib/jeux/records'
 import { TOTAL_STARS } from '@/lib/jeux/paliers'
 import { TALON_CADENAS, type ModeTicket as Ticket } from '@/lib/defi/modes-catalog'
 import { cn } from '@/lib/utils'
+import { useVersionStore } from '@/components/canal/CanalStore'
+import { VERROU_STORE } from '@/lib/canal'
 import styles from './ModeTicket.module.css'
 
 /** La taille du titre : il tient sur une ligne, et se resserre s'il est long. */
@@ -63,6 +65,9 @@ export default function ModeTicket({
 }) {
   const grand = (format ?? (ticket.vedette ? 'grand' : 'compact')) === 'grand'
   const verrou = ticket.verrou === true
+  // Version d'un store : un billet fermé ne nomme pas l'offre et ne mène pas à
+  // la Boutique (lib/canal) — il se lit, il ne se touche pas.
+  const verrouStore = useVersionStore() && verrou
   const bientot = !ticket.href && !onClick
   const teinte = ticket.teinte
   const style = { '--taille': tailleTitre(ticket.name, grand) } as CSSProperties
@@ -89,7 +94,7 @@ export default function ModeTicket({
         {ticket.name}
       </span>
       <span className={cn(styles.encre, styles.verrouCondition, 'font-heading font-extrabold')}>
-        Débloqué avec Studuel+
+        {verrouStore ? VERROU_STORE : 'Débloqué avec Studuel+'}
       </span>
     </span>
   ) : (
@@ -150,7 +155,9 @@ export default function ModeTicket({
     </span>
   ) : null
 
-  const libelle = verrou
+  const libelle = verrouStore
+    ? `${ticket.name} — ${VERROU_STORE.toLowerCase()}`
+    : verrou
     ? `${ticket.name} — réservé à Studuel+, découvrir l’abonnement`
     : `${ticket.name} — ${ticket.tagline}${etoiles !== null ? ` — ${etoiles} étoiles sur ${TOTAL_STARS}` : ''}`
 
@@ -161,7 +168,11 @@ export default function ModeTicket({
       data-vedette={ticket.vedette ? '' : undefined}
     >
       {ruban}
-      {ticket.href ? (
+      {verrouStore ? (
+        <div aria-label={libelle} role="img">
+          {billet}
+        </div>
+      ) : ticket.href ? (
         <Link href={ticket.href} onClick={() => sfx.tap()} aria-label={libelle} className={styles.lien}>
           {billet}
         </Link>

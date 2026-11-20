@@ -28,7 +28,9 @@ import { aDejaInteragi, audioContexte } from '@/lib/audio-contexte'
 import { getVolume, subscribeVolume } from '@/lib/volumes'
 import type { NavIconName } from '@/lib/nav-tabs'
 
-export const PISTES = ['arene', 'combat', 'boss', 'victoire'] as const
+// + `accueil` (20/11/2026) : la musique douce de l'onboarding, du tap sur le
+// portail jusqu'à l'entrée dans l'app (scripts/musiques-themes.mjs accueil).
+export const PISTES = ['arene', 'combat', 'boss', 'victoire', 'accueil'] as const
 export type Piste = (typeof PISTES)[number]
 
 // ------------------------------------------------------------------ thèmes

@@ -8,6 +8,8 @@ import Feuille from '@/components/boutique/Feuille'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { SANS_ACCORD_IA, useConsentementIa } from '@/components/ia/ConsentementIa'
+import { HorsStore } from '@/components/canal/CanalStore'
 import { DOSSIER, ETAPES, estPrete, etatDossier, type Etape, type Piece } from '@/lib/examen/dossier-oral'
 import type { IdExamen } from '@/lib/examen/parcours'
 import type { Specialite } from '@/lib/examen/onglet'
@@ -57,6 +59,7 @@ export default function DossierOral({
   const d = DOSSIER[examen]
   const etapes = ETAPES[d.genre]
   const [vues, setVues] = useState(pieces)
+  const { assurer, feuille } = useConsentementIa()
   const [optimistes, cocher] = useOptimistic(vues, (liste, maj: { id: string; etape: string; fait: boolean }) =>
     liste.map((p) => (p.id === maj.id ? { ...p, etapes: { ...p.etapes, [maj.etape]: maj.fait } } : p)),
   )
@@ -92,6 +95,11 @@ export default function DossierOral({
 
   const lirePhoto = async (f: File | undefined) => {
     if (!f) return
+    if (!(await assurer())) {
+      setMessage(SANS_ACCORD_IA)
+      if (fichier.current) fichier.current.value = ''
+      return
+    }
     setLecture(true)
     setMessage('Je lis ton descriptif…')
     try {
@@ -120,6 +128,7 @@ export default function DossierOral({
       className="rounded-carte shadow-carte scroll-mt-4 p-3.5 ring-2 ring-[color-mix(in_oklch,var(--primary),white_82%)]"
       style={{ backgroundImage: 'linear-gradient(170deg, var(--card) 60%, var(--secondary))' }}
     >
+      {feuille}
       <div className="flex items-center gap-2">
         <Image src="/images/marcel/outils/oral.webp" alt="" width={28} height={28} unoptimized className="size-7 shrink-0" />
         <h2 id="examen-dossier" className="font-heading min-w-0 flex-1 text-[17px] leading-tight font-extrabold">
@@ -133,12 +142,14 @@ export default function DossierOral({
       {!ouvert ? (
         <>
           <p className="text-muted-foreground mt-1.5 text-[12.5px] leading-snug font-semibold">{d.vide}</p>
-          <Button asChild size="lg" className="mt-2.5 w-full">
-            <Link href="/plus">
-              <Crown aria-hidden="true" />
-              Mon dossier d’oral avec Studuel+
-            </Link>
-          </Button>
+          <HorsStore>
+            <Button asChild size="lg" className="mt-2.5 w-full">
+              <Link href="/plus">
+                <Crown aria-hidden="true" />
+                Mon dossier d’oral avec Studuel+
+              </Link>
+            </Button>
+          </HorsStore>
         </>
       ) : !disponible ? (
         <p className="text-muted-foreground mt-1.5 text-[12.5px] leading-snug font-semibold">

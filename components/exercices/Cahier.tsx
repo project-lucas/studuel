@@ -10,6 +10,8 @@ import type { LigneCahier } from '@/lib/exercices/cahier-server'
 import { COMPETENCES } from '@/lib/exercices/types'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
+import { VERROU_STORE } from '@/lib/canal'
 import ChoixNiveau from './ChoixNiveau'
 import s from './manuel.module.css'
 
@@ -211,6 +213,7 @@ function CarteExercice({
   precedent: number | null
 }) {
   const verrouille = l.etat === 'verrouille' || !premium
+  const versionStore = useVersionStore()
   const reussi = l.etat === 'reussi'
   const contenu = (
     <>
@@ -250,7 +253,7 @@ function CarteExercice({
           </span>
         ) : verrouille ? (
           <span className="text-[0.8rem] font-semibold text-[var(--muted-foreground)]">
-            {!premium ? 'Avec Studuel+' : precedent ? `Réussis l’exercice ${precedent} pour l’ouvrir` : 'Bientôt ouvert'}
+            {!premium ? (versionStore ? VERROU_STORE : 'Avec Studuel+') : precedent ? `Réussis l’exercice ${precedent} pour l’ouvrir` : 'Bientôt ouvert'}
           </span>
         ) : (
           <span className="text-[0.8rem] font-semibold text-[var(--muted-foreground)]">

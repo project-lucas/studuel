@@ -89,7 +89,66 @@ function servir() {
   }
 }
 
+// ---------------------------------------------------------------------------
+// LA MUSIQUE DE L'ACCUEIL (20/11/2026, Lucas : « une musique douce de fond
+// durant l'onboarding »). Une piste à part (`accueil` de lib/musique), jouée
+// du tap sur le portail jusqu'à l'entrée dans l'app. Plusieurs VERSIONS à
+// faire écouter ; celle que Lucas choisit est servie en public/music/accueil.mp3.
+//
+//   node scripts/musiques-themes.mjs accueil            → les versions (masters, hors git)
+//   node scripts/musiques-themes.mjs accueil-servir a   → public/music/accueil.mp3
+// ---------------------------------------------------------------------------
+
+const DOUCEUR =
+  'Very soft and calm instrumental loop for the welcome screen of a cozy fantasy academy video game for children. ' +
+  'A recurring four-note motif: a rising fourth, a step up, then a falling leap. ' +
+  'Acoustic instruments only, no percussion, no drums, no synthesizer, no vocals. ' +
+  'Quiet background music under a friendly conversation: slow, tender, reassuring, gentle dynamics, the ending flows back into the opening so it loops seamlessly.'
+
+const ACCUEIL = {
+  a: 'Solo harp arpeggios with a celesta melody on top, a soft bed of warm strings, 70 bpm, morning light in a castle courtyard, wonder and welcome.',
+  b: 'Fingerpicked classical guitar and harp with a gentle wooden flute melody, soft pizzicato strings, 76 bpm, a sunny garden, playful and tender.',
+}
+
+async function genererAccueil() {
+  const cle = process.env.ELEVENLABS_API_KEY
+  if (!cle) throw new Error('ELEVENLABS_API_KEY absente de l’environnement')
+  mkdirSync(MASTERS, { recursive: true })
+  for (const [version, prompt] of Object.entries(ACCUEIL)) {
+    const sortie = join(MASTERS, `accueil-${version}.mp3`)
+    if (existsSync(sortie)) {
+      console.log(`· accueil-${version} existe déjà`)
+      continue
+    }
+    const r = await fetch('https://api.elevenlabs.io/v1/music?output_format=mp3_44100_128', {
+      method: 'POST',
+      headers: { 'xi-api-key': cle, 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: `${prompt} ${DOUCEUR}`, music_length_ms: 60_000, force_instrumental: true }),
+    })
+    if (!r.ok) throw new Error(`accueil-${version} : HTTP ${r.status} ${await r.text()}`)
+    writeFileSync(sortie, Buffer.from(await r.arrayBuffer()))
+    console.log(`✓ accueil-${version}`)
+  }
+}
+
+function servirAccueil(version) {
+  const source = join(MASTERS, `accueil-${version}.mp3`)
+  if (!existsSync(source)) throw new Error(`master absent : accueil-${version}`)
+  mkdirSync(MUSIQUE, { recursive: true })
+  execFileSync('ffmpeg', [
+    '-v', 'error', '-y',
+    '-i', source,
+    // Plus bas que le fond de l'app (-20) : on lit Marcel par-dessus.
+    '-af', 'loudnorm=I=-24:TP=-2:LRA=9',
+    '-ac', '2', '-ar', '44100', '-b:a', '72k',
+    join(MUSIQUE, 'accueil.mp3'),
+  ], { stdio: 'inherit' })
+  console.log(`→ public/music/accueil.mp3 (version ${version})`)
+}
+
 const [commande, ...reste] = process.argv.slice(2)
 if (commande === 'generer') await generer(reste.length > 0 ? reste : Object.keys(THEMES))
 else if (commande === 'servir') servir()
-else console.log('usage : node scripts/musiques-themes.mjs generer [id…] | servir')
+else if (commande === 'accueil') await genererAccueil()
+else if (commande === 'accueil-servir') servirAccueil(reste[0] ?? 'a')
+else console.log('usage : node scripts/musiques-themes.mjs generer [id…] | servir | accueil | accueil-servir <a|b>')

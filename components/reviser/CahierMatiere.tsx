@@ -9,6 +9,7 @@ import IconeTheme from '@/components/reviser/IconeTheme'
 import { prechargerCahier, useCahierMatiere } from '@/components/reviser/useCahierMatiere'
 import { Button } from '@/components/ui/button'
 import { sfx } from '@/lib/sounds'
+import { HorsStore } from '@/components/canal/CanalStore'
 import { LIEN_STUDUEL_PLUS } from '@/lib/jeux/acces'
 import { iconeDuTheme } from '@/lib/reviser/icone-theme'
 import type { CahierMatiere as Cahier, ManuelCahier } from '@/lib/exercices/cahier-matiere'
@@ -66,6 +67,7 @@ export default function CahierMatiere({
           </p>
         </div>
         {premium ? null : (
+          <HorsStore>
           <Link
             href={LIEN_STUDUEL_PLUS}
             prefetch={false}
@@ -75,6 +77,7 @@ export default function CahierMatiere({
             <Crown className="size-3.5 fill-current" strokeWidth={2.5} aria-hidden="true" />
             Studuel+
           </Link>
+          </HorsStore>
         )}
       </div>
 

@@ -49,7 +49,9 @@ export function marquerReservees(
 }
 
 /** « 2 annales offertes sur 7 » — la ligne qui dit ce que Studuel+ ajoute. */
-export function phraseAnnales(total: number, premium: boolean): string {
+export function phraseAnnales(total: number, premium: boolean, store = false): string {
   if (premium || total <= ANNALES_GRATUITES_PAR_MATIERE) return total === 1 ? '1 annale corrigée' : `${total} annales corrigées`
+  // Version d'un store : ce qui est ouvert, sans nommer l'offre (lib/canal).
+  if (store) return `${ANNALES_GRATUITES_PAR_MATIERE} annales corrigées ouvertes`
   return `${ANNALES_GRATUITES_PAR_MATIERE} offertes sur ${total} · toutes avec Studuel+`
 }

@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import PageLegale, { Section, Valeur } from '@/components/legal/PageLegale'
 import { A_COMPLETER, EDITEUR, PRESTATAIRES } from '@/lib/legal/editeur'
+import { estAppPlay } from '@/lib/canal-server'
 
 export const metadata = { title: 'Politique de confidentialité — Studuel' }
 
@@ -8,7 +9,9 @@ export const metadata = { title: 'Politique de confidentialité — Studuel' }
 // demandée par Google Play et l'App Store. Écrite pour être lue par un élève
 // de 11 ans ET par ses parents : des phrases courtes, le « tu » de l'app.
 // La liste des prestataires vient de lib/legal/editeur (une seule source).
-export default function ConfidentialitePage() {
+export default async function ConfidentialitePage() {
+  // Version d'un store : aucune mention de l'abonnement (lib/canal).
+  const versionStore = await estAppPlay()
   return (
     <PageLegale
       titre="Confidentialité"
@@ -103,7 +106,9 @@ export default function ConfidentialitePage() {
         </ul>
         <p>
           Marcel est une intelligence artificielle : ne lui confie ni ton nom complet, ni ton adresse, ni rien de
-          personnel. Nous ne lui transmettons jamais ton nom ni ton e-mail.
+          personnel. Nous ne lui transmettons jamais ton nom ni ton e-mail. Rien ne part vers une IA sans ton
+          accord : l’app te le demande avant la première fois (avec l’un de tes parents si tu as moins de 15 ans),
+          et tu peux le retirer à tout moment dans Mon compte.
         </p>
       </Section>
 
@@ -147,7 +152,7 @@ export default function ConfidentialitePage() {
       <Section titre="Les moins de 15 ans">
         <p>
           {EDITEUR.marque} est fait pour les collégiens et les lycéens. Avant 15 ans, l’accord d’un parent est
-          nécessaire pour utiliser l’app ; l’abonnement Studuel+ est toujours souscrit par un adulte.
+          nécessaire pour utiliser l’app{versionStore ? '.' : ' ; l’abonnement Studuel+ est toujours souscrit par un adulte.'}
         </p>
       </Section>
     </PageLegale>

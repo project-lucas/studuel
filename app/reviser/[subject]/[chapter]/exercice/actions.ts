@@ -7,6 +7,7 @@ import { aiClient, aiModel, extractJsonObject, quotaOk } from '@/lib/ia-server'
 import { canAccessPremiumTests, getUserTierFor } from '@/lib/subscription'
 import { gradeLabel } from '@/lib/grades'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
+import { iaConsentie } from '@/lib/ia/consentement-server'
 import { gainsVerses, recompenserEpreuve } from '@/lib/wallet-server'
 import type { Gain } from '@/lib/gains'
 import {
@@ -47,6 +48,8 @@ export type RaisonExercice =
   | 'premium'
   | 'quota'
   | 'indisponible'
+  /** L'élève n'a pas (encore) donné son accord pour l'IA (migration 620). */
+  | 'accord'
   | 'introuvable'
   | 'erreur'
 
@@ -175,7 +178,9 @@ export async function obtenirExercice(
   const cours = extraitCours(lessons ?? [])
   if (cours.length === 0) return { ok: false, raison: 'introuvable' }
 
-  // Le quota AVANT le client : un appel refusé compte (198), c'est voulu.
+  // L'accord avant l'IA (620), puis le quota AVANT le client : un appel refusé
+  // compte (198), c'est voulu.
+  if (!(await iaConsentie(supabase, user.id))) return { ok: false, raison: 'accord' }
   if (!(await quotaOk(supabase, 'exercice'))) return { ok: false, raison: 'quota' }
   const client = await aiClient()
   if (!client) return { ok: false, raison: 'indisponible' }
@@ -283,6 +288,7 @@ export async function rendreCopie(
   const exercice = row ? parseExercice(row.contenu) : null
   if (!row?.chapter?.subject || !exercice) return { ok: false, raison: 'introuvable' }
 
+  if (!(await iaConsentie(supabase, user.id))) return { ok: false, raison: 'accord' }
   if (!(await quotaOk(supabase, 'exercice'))) return { ok: false, raison: 'quota' }
   const client = await aiClient()
   if (!client) return { ok: false, raison: 'indisponible' }

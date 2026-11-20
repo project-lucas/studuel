@@ -27,6 +27,7 @@ import { ONGLET_EXAMEN, aidesDuJour, bulleDeMarcel, poseDuMoment } from '@/lib/c
 import { cafesMensuels } from '@/lib/coach/credits'
 import { etatDemande } from '@/lib/coach/jetons'
 import { sommeilDe } from '@/lib/coach/sommeil'
+import { estAppPlay } from '@/lib/canal-server'
 import { PREMIUM_TIERS } from '@/lib/gems'
 import { parseVue, titreVue } from '@/lib/coach/marcel-vues'
 import { visionDisponible } from '@/lib/coach/ia-vision'
@@ -114,7 +115,7 @@ export default async function MarcelPage({
     : null
   // MARCEL EST RÉVEILLÉ ! — les cafés du mois bus, un café de recharge le
   // tient debout : il le dit d'abord, la tasse à la main.
-  const sommeil = sommeilDe(etatDemande(demande), cafesMensuels(demande.tier), new Date())
+  const sommeil = sommeilDe(etatDemande(demande), cafesMensuels(demande.tier), new Date(), await estAppPlay())
   const reveille = sommeil.etat === 'reveille'
   // SA PHRASE dépend de l'élève (lib/coach/bureau, `bulleDeMarcel`) : le
   // contrôle proche, la séance faite, la séance à faire.

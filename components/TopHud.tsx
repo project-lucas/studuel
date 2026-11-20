@@ -26,6 +26,7 @@ import type { RankTierId } from '@/lib/rank'
 import s from './TopHud.module.css'
 import { cn } from '@/lib/utils'
 import { compteCourt } from '@/lib/compte-court'
+import { HorsStore } from '@/components/canal/CanalStore'
 
 /** Quelle bulle est ouverte, s'il y en a une : le niveau, les gemmes ou le multiplicateur d'XP. */
 type OpenPurse = 'niveau' | 'cristal' | 'multiplicateur' | null
@@ -535,9 +536,12 @@ function GemmesPill({
           <CristalIcon className={s.gemmesIcone} />
           <span className={s.gemmesChiffre}>{compteCourt(affiche)}</span>
         </button>
-        <Link href="/tresor#gemmes" aria-label="Obtenir des gemmes" className={s.plus}>
-          +
-        </Link>
+        {/* Version d'un store : les gemmes se gagnent, aucun rayon ne les vend (lib/canal). */}
+        <HorsStore>
+          <Link href="/tresor#gemmes" aria-label="Obtenir des gemmes" className={s.plus}>
+            +
+          </Link>
+        </HorsStore>
       </div>
 
       {open ? (
@@ -555,12 +559,14 @@ function GemmesPill({
             Elles ouvrent les fiches et les capsules. Elles se gagnent rarement&nbsp;: une dictée, un contrôle
             blanc ou une annale réussis.
           </p>
-          <Link
-            href="/tresor#gemmes"
-            className={cn('font-heading mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-extrabold', nameClassName)}
-          >
-            Obtenir des gemmes →
-          </Link>
+          <HorsStore>
+            <Link
+              href="/tresor#gemmes"
+              className={cn('font-heading mt-2 inline-flex min-h-11 items-center gap-1 text-xs font-extrabold', nameClassName)}
+            >
+              Obtenir des gemmes →
+            </Link>
+          </HorsStore>
         </BulleHud>
       ) : null}
     </>

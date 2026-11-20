@@ -15,6 +15,8 @@ import {
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
+import { useVersionStore } from '@/components/canal/CanalStore'
+import { texteCanal } from '@/lib/canal'
 import {
   CRITERES,
   CRITERES_VIDES,
@@ -31,6 +33,7 @@ import {
   demanderEcoute,
   enregistrerPassage,
 } from '@/app/marcel/oral-actions'
+import { SANS_ACCORD_IA, useConsentementIa } from '@/components/ia/ConsentementIa'
 
 // L'atelier d'oral — barreaux 2, 3 et 4 de l'échelle (doctrine COACH-PROF §4).
 //
@@ -66,7 +69,9 @@ export default function OralAtelier({
   disponible: boolean
 }) {
   const [epreuveId, setEpreuveId] = useState<EpreuveId>(epreuveDefaut)
+  const versionStore = useVersionStore()
   const [sujet, setSujet] = useState('')
+  const { assurer, feuille } = useConsentementIa()
   const [avecMicro, setAvecMicro] = useState(false)
   const [etape, setEtape] = useState<Etape>('reglage')
   const [secondes, setSecondes] = useState(0)
@@ -179,6 +184,10 @@ export default function OralAtelier({
    */
   const demanderAvis = async () => {
     if (avisEnCours) return
+    if (!(await assurer())) {
+      setMessage(SANS_ACCORD_IA)
+      return
+    }
     setAvisEnCours(true)
     setMessage(null)
     const r = await conseilsOral({
@@ -196,7 +205,7 @@ export default function OralAtelier({
       r.plafond
         ? 'Tu as beaucoup travaillé aujourd’hui. On reprend demain.'
         : r.abonnement
-          ? 'L’avis de Marcel fait partie de Studuel+. L’atelier, lui, reste ouvert.'
+          ? texteCanal(versionStore, 'L’avis de Marcel fait partie de Studuel+. L’atelier, lui, reste ouvert.', 'L’avis de Marcel n’est pas ouvert sur ton compte. L’atelier, lui, reste ouvert.')
           : r.quota
           ? 'Marcel n’a plus de café ce mois-ci. L’atelier, lui, reste ouvert.'
           : r.unavailable
@@ -225,6 +234,7 @@ export default function OralAtelier({
 
   return (
     <div className="flex flex-col gap-4">
+      {feuille}
       {/* --- Réglage : de quoi on parle, et pour quelle épreuve --- */}
       <section className="carte p-4">
         <label htmlFor="oral-sujet" className="text-[13px] font-extrabold">

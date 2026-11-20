@@ -7,6 +7,7 @@ import type { OnboardingAnswers } from '@/lib/welcome'
 import { auMoinsUnePorteOAuth, type PortesOAuth } from '@/lib/auth-portes'
 import { signUpWelcome } from '@/app/bienvenue/actions'
 import BoutonsOAuth from '@/components/auth/BoutonsOAuth'
+import { useAppliIos } from '@/components/natif/useAppliIos'
 import MarcelParle from './MarcelParle'
 import OnbButton from './OnbButton'
 
@@ -36,7 +37,11 @@ export default function SignUpStep({
   // disait qu'il s'était trompé de porte. Les textes, le vouvoiement et le
   // placeholder suivent le profil ; la mécanique ne change pas.
   const parent = answers.profileType === 'parent'
-  const [showEmail, setShowEmail] = useState(!oauthDisponible)
+  const [emailOuvert, setShowEmail] = useState(!oauthDisponible)
+  // Dans l'app iPhone, les portes Apple / Google ne sont pas rendues
+  // (BoutonsOAuth) : l'e-mail est la seule porte, on la montre d'emblée.
+  const ios = useAppliIos()
+  const showEmail = emailOuvert || ios
   const [showPassword, setShowPassword] = useState(false)
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')

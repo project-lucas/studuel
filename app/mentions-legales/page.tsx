@@ -42,6 +42,10 @@ export default function MentionsLegalesPage() {
       <Section titre="Crédits">
         <p>Flamme animée par Freepik (Flaticon).</p>
         <p>Drapeaux du jeu « Capitales du monde » : flag-icons, © Panayiotis Lipiridis, licence MIT.</p>
+        <p>
+          Bruitages de récompense (pièce, niveau gagné, coffre, déverrouillage, fin de session) : Mixkit (mixkit.co),
+          sous la licence gratuite de Mixkit pour les effets sonores.
+        </p>
       </Section>
 
       <Section titre="Signaler un contenu">

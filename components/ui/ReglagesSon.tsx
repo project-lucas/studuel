@@ -26,6 +26,7 @@ import {
   type Theme,
 } from '@/lib/musique'
 import { COUVERTURE_ONGLETS } from '@/lib/musique-zones'
+import { TexteCanal } from '@/components/canal/CanalStore'
 import { getVolume, getVolumeServer, pourcentVolume, setVolume, subscribeVolume, type Canal } from '@/lib/volumes'
 import { cn } from '@/lib/utils'
 
@@ -175,7 +176,8 @@ function LigneCouverture({ onglet, nom }: { onglet: OngletMusique; nom: string }
   const on = useSyncExternalStore(subscribeMusique, () => musiqueDansOnglet(onglet), () => true)
   return (
     <li className={cn(!on && 'line-through opacity-60')}>
-      <span className="font-bold text-foreground">{nom}</span> : {COUVERTURE_ONGLETS[onglet]}
+      <span className="font-bold text-foreground">{nom}</span> :{' '}
+      {onglet === 'tresor' ? <TexteCanal web={COUVERTURE_ONGLETS.tresor} neutre="la Boutique et les capsules" /> : COUVERTURE_ONGLETS[onglet]}
     </li>
   )
 }

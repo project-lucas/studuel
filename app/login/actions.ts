@@ -1,5 +1,7 @@
 'use server'
 
+import { canoniserPrenom, messageRefusPrenom, refusPrenom } from '@/lib/moderation/prenom'
+import { oublierCookieIa } from '@/lib/ia/consentement-server'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { createClient } from '@/lib/supabase/server'
@@ -73,12 +75,15 @@ export async function signUp(
   _prev: AuthState,
   formData: FormData,
 ): Promise<AuthState> {
-  const fullName = String(formData.get('full_name') ?? '').trim()
+  const fullName = canoniserPrenom(String(formData.get('full_name') ?? ''))
   const email = String(formData.get('email') ?? '').trim()
   const password = String(formData.get('password') ?? '')
   if (!email || !password) {
     return { error: 'Email et mot de passe requis.' }
   }
+  // Sans pseudo, ce nom est vu des autres joueurs : même filtre (lib/moderation).
+  const refusNom = refusPrenom(fullName)
+  if (refusNom) return { error: messageRefusPrenom(refusNom) }
 
   // Réponses du parcours d'accueil « façon Duolingo » (page /bienvenue),
   // transmises en champs cachés. Absentes quand l'inscription vient de la
@@ -207,6 +212,8 @@ export async function updatePassword(
 export async function signOut(): Promise<void> {
   const supabase = await createClient()
   await supabase.auth.signOut()
+  // L'accord IA gardé sur l'appareil (repli de la 620) part avec la session.
+  await oublierCookieIa()
   revalidatePath('/', 'layout')
   redirect('/login')
 }

@@ -290,7 +290,10 @@ const commandeRegen = FILTRE_FICHIERS.length
 // le cas. Sans ces deux crochets, toute migration de contenu ultérieure hérite
 // d'un en-tête qui ment. Défauts = le texte historique, donc 216→220 se
 // regénèrent à l'identique.
+// `--titre` l'emporte quand une migration réunit plusieurs modules (623 : le
+// bachelor Sport Business) : le titre du premier module ne dirait que lui.
 const titreEntete =
+  option('titre', null) ??
   modules.find((m) => m.titreMigration)?.titreMigration ?? 'LE CONTENU DES MATIÈRES VIDES'
 const motifs = modules.flatMap((m) => (m.motif ?? '').split('\n')).filter(Boolean)
 
@@ -302,7 +305,7 @@ w(`-- Studuel — Migration ${NUMERO} : ${titreEntete}`)
 w('--')
 w('-- ⚠️ FICHIER GÉNÉRÉ — ne pas éditer à la main.')
 w('--    Source : scripts/contenu/*.mjs')
-w(`--    Regénérer : node scripts/seed-contenu.mjs --num ${NUMERO} ${commandeRegen}`)
+w(`--    Regénérer : node scripts/seed-contenu.mjs --num ${NUMERO} ${commandeRegen}${option('titre', null) ? ` --titre "${option('titre', null)}"` : ''}`)
 w('--')
 if (motifs.length) {
   for (const ligne of motifs) w(`-- ${ligne}`)

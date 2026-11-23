@@ -29,6 +29,7 @@ import {
   Scale,
   ScrollText,
   Stethoscope,
+  Trophy,
   Sigma,
   TrendingUp,
   type LucideIcon,
@@ -44,6 +45,7 @@ const ICONE_SECTEUR: Record<IdCursus, LucideIcon> = {
   psycho: Brain,
   staps: Dumbbell,
   sante: Stethoscope,
+  sportbiz: Trophy,
 }
 
 function iconesSup(): Record<string, LucideIcon> {

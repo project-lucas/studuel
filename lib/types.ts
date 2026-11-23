@@ -58,6 +58,9 @@ export const GRADE_LEVELS = [
   'L3 eco',
   'M1 eco',
   'M2 eco',
+  'L1 sportbiz',
+  'L2 sportbiz',
+  'L3 sportbiz',
 ] as const
 export type GradeLevel = (typeof GRADE_LEVELS)[number]
 /** Les classes du supérieur (« L1 droit », « M2 droit », « PASS »…), sous-ensemble de GradeLevel. */

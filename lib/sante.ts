@@ -4952,6 +4952,38 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: 'Le filtre du pseudo reste contournable par une requête directe à l’API de la base, et un joueur bloqué peut encore rejoindre une salle par son code ou apparaître comme rival rejoué ; rien ne casse à l’écran.',
     sonde: { type: 'rpc', fn: 'pseudo_valide', args: { p_pseudo: 'abc' } },
   },
+  {
+    id: '622',
+    fichier: '622_matieres_sport_business.sql',
+    feature:
+      'LE CURSUS SPORT BUSINESS DE L’ISG PARIS (23/11/2026) : 16 matières (une par bloc de la maquette de l’école) pour les classes « L1 sportbiz », « L2 sportbiz », « L3 sportbiz », générées depuis lib/superieur/cursus.ts par scripts/superieur-cursus-sql.mjs. Le même fichier s’exécute sur la base de Scolaria.',
+    siAbsente: 'Un étudiant qui choisit « Sport Business (ISG) » à l’onboarding n’a aucune matière : Réviser est vide. Rien ne casse pour les autres classes.',
+    sonde: { type: 'ligne', table: 'subjects', colonne: 'slug', valeur: 'sb-industrie-culture-sport' },
+  },
+  {
+    id: '623',
+    fichier: '623_sup_sport_business_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE SPORT BUSINESS (23/11/2026) : 24 chapitres, 24 cours rédigés avec cas pratique et 288 questions pour les 5 matières de « L1 sportbiz » (Industrie et culture du sport, Marketing et développement commercial, Management et enjeux professionnels, Création et digital, Anglais et prise de parole). Générée par scripts/seed-contenu.mjs depuis scripts/contenu/sup-sb-*-l1.mjs (Studuel) ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de L1 Sport Business affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 622.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '2f9896c4-6b5d-5373-a41a-b3b72193fdf1' },
+  },
+  {
+    id: '624',
+    fichier: '624_sup_sport_business_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE SPORT BUSINESS (23/11/2026) : 20 chapitres, 20 cours rédigés avec cas pratique et 240 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-sb-*-l2.mjs (Studuel) ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 622.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '27872bd4-13b4-5621-956e-deca21cb1ac7' },
+  },
+  {
+    id: '625',
+    fichier: '625_sup_sport_business_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE SPORT BUSINESS (23/11/2026) : 24 chapitres, 24 cours rédigés avec cas pratique et 288 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-sb-*-l3.mjs (Studuel) ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 622.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '77b1caec-2957-5f0a-bb83-9ec32d250f8a' },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

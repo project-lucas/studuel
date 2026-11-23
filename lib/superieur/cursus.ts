@@ -14,7 +14,7 @@
 // Logique PURE : aucun import de Supabase ni du catalogue en base.
 // -----------------------------------------------------------------------------
 
-export type IdCursus = 'droit' | 'eco' | 'psycho' | 'staps' | 'sante'
+export type IdCursus = 'droit' | 'eco' | 'psycho' | 'staps' | 'sante' | 'sportbiz'
 
 /** Les années d'un cursus universitaire : Licence (L1-L3), Master (M1-M2) et PASS. */
 export type Annee = 'L1' | 'L2' | 'L3' | 'M1' | 'M2' | 'PASS'
@@ -2810,6 +2810,250 @@ export const CURSUS: readonly Cursus[] = [
             'Pilotage de projet, audit et prise de décision stratégique',
             'Actualités de la recherche et innovations du domaine',
             'Mémoire de fin d’études, soutenance et insertion professionnelle'
+          ]
+        }
+      }
+    ]
+  },
+  // SPORT BUSINESS — ISG Paris, Sport Business Program (23/11/2026, demande de
+  // Lucas). Bachelor en trois ans, rangé en L1 → L3 comme les licences. Une
+  // matière par BLOC de la maquette de l'école ; les cours du bloc sont ses
+  // chapitres. Gardien : Coach Turbo, celui du sport.
+  {
+    id: 'sportbiz',
+    nom: 'Sport Business (ISG)',
+    court: 'Sport Business',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'coach-turbo',
+    matieres: [
+      // --- 1re année -----------------------------------------------------------
+      {
+        slug: 'sb-industrie-culture-sport',
+        nom: 'Industrie et culture du sport',
+        annees: ['L1'],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'Histoire et culture sportives',
+            'Sociologie et économie du sport',
+            'Panorama des marques de sport',
+            'Culture urbaine et sport',
+            'Introduction à l’événementiel sportif',
+            'Sport Product Management'
+          ]
+        }
+      },
+      {
+        slug: 'sb-marketing-developpement-commercial',
+        nom: 'Marketing, communication et développement commercial',
+        annees: ['L1'],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'Introduction au marketing et à la communication',
+            'Connaissance des médias',
+            'Management de l’expérience client',
+            'Plan d’action commerciale',
+            'Gestion commerciale et construction budgétaire',
+            'Techniques rédactionnelles'
+          ]
+        }
+      },
+      {
+        slug: 'sb-management-enjeux-pro',
+        nom: 'Management et enjeux professionnels',
+        annees: ['L1'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'Culture juridique',
+            'Culture écologique et RSE',
+            'Outils quantitatifs',
+            'Gestion de carrière',
+            'Personal branding'
+          ]
+        }
+      },
+      {
+        slug: 'sb-creation-digital',
+        nom: 'Création, digital et nouvelles technologies',
+        annees: ['L1'],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'Introduction à la Sport Tech',
+            'Intelligence artificielle, technologies et enjeux',
+            'Création et culture graphiques',
+            'Montage et réalisation vidéo',
+            'Innovation et outils collaboratifs'
+          ]
+        }
+      },
+      {
+        slug: 'sb-anglais-prise-de-parole',
+        nom: 'Anglais et prise de parole',
+        annees: ['L1'],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'Oral and Written English Skills',
+            'Prise de parole en public'
+          ]
+        }
+      },
+      // --- 2e année ------------------------------------------------------------
+      {
+        slug: 'sb-marketing-strategie-marque',
+        nom: 'Marketing et stratégie de marque',
+        annees: ['L2'],
+        couleur: 'pink',
+        programme: {
+          L2: [
+            'Marketing du sport',
+            'Marketing et Brand Content',
+            'Marketing relationnel et CRM',
+            'Webmarketing et e-commerce',
+            'Histoire des marques et success stories',
+            'Sport Fashion & Lifestyle'
+          ]
+        }
+      },
+      {
+        slug: 'sb-communication-contenu',
+        nom: 'Communication et création de contenu',
+        annees: ['L2'],
+        couleur: 'purple',
+        programme: {
+          L2: [
+            'Communication dans le sport',
+            'Influence, relations presse et social media management',
+            'Techniques rédactionnelles',
+            'Atelier de création graphique'
+          ]
+        }
+      },
+      {
+        slug: 'sb-business-management',
+        nom: 'Business et management',
+        annees: ['L2'],
+        couleur: 'slate',
+        programme: {
+          L2: [
+            'Stratégie de développement commercial',
+            'Négociation commerciale',
+            'Management opérationnel',
+            'Gestion',
+            'Culture juridique'
+          ]
+        }
+      },
+      {
+        slug: 'sb-evenementiel-enjeux',
+        nom: 'Événementiel et nouveaux enjeux',
+        annees: ['L2'],
+        couleur: 'orange',
+        programme: {
+          L2: [
+            'Événementiel sportif',
+            'Durabilité et sport',
+            'Workshop Intelligence artificielle'
+          ]
+        }
+      },
+      {
+        slug: 'sb-anglais-professionnel',
+        nom: 'Anglais professionnel',
+        annees: ['L2'],
+        couleur: 'blue',
+        programme: {
+          L2: [
+            'Oral Skills',
+            'Written English Skills'
+          ]
+        }
+      },
+      // --- 3e année ------------------------------------------------------------
+      {
+        slug: 'sb-management-leadership',
+        nom: 'Management, savoir-être et leadership',
+        annees: ['L3'],
+        couleur: 'indigo',
+        programme: {
+          L3: [
+            'Efficacité managériale et leadership',
+            'Concours national d’éloquence',
+            'Business & advertising english / Communication skills'
+          ]
+        }
+      },
+      {
+        slug: 'sb-business-development',
+        nom: 'Business development',
+        annees: ['L3'],
+        couleur: 'slate',
+        programme: {
+          L3: [
+            'Management des équipes',
+            'Stratégie de développement commercial',
+            'Outils de gestion commerciale',
+            'Sponsoring et mécénat'
+          ]
+        }
+      },
+      {
+        slug: 'sb-marketing-digital',
+        nom: 'Marketing et digital',
+        annees: ['L3'],
+        couleur: 'pink',
+        programme: {
+          L3: [
+            'Stratégie des marques de sport',
+            'Sport fashion business',
+            'Web marketing',
+            'Stratégies digitales'
+          ]
+        }
+      },
+      {
+        slug: 'sb-communication-marques',
+        nom: 'Communication des marques',
+        annees: ['L3'],
+        couleur: 'purple',
+        programme: {
+          L3: [
+            'Communication visuelle',
+            'Social media management',
+            'Relations publiques et relations presse'
+          ]
+        }
+      },
+      {
+        slug: 'sb-evenementiel-hospitality',
+        nom: 'Événementiel et hospitality management',
+        annees: ['L3'],
+        couleur: 'orange',
+        programme: {
+          L3: [
+            'Recommandation événementielle',
+            'Construction budgétaire',
+            'Production et logistique',
+            'Hospitality management',
+            'Modèles économiques des stades'
+          ]
+        }
+      },
+      {
+        slug: 'sb-vie-des-marques',
+        nom: 'Vie des marques',
+        annees: ['L3'],
+        couleur: 'teal',
+        programme: {
+          L3: [
+            'Gestion des budgets',
+            'Durabilité dans le sport',
+            'Tendances et société',
+            'Antidopage et corruption',
+            'Culture juridique'
           ]
         }
       }

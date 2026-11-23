@@ -36,6 +36,7 @@ const SALON_PAR_CURSUS: Record<IdCursus, string> = {
   psycho: 'Psychologie cognitive',
   sante: 'Physiologie',
   staps: 'Physiologie de l’exercice',
+  sportbiz: 'Sport',
 }
 
 const CURSUS_PAR_SLUG_SUP = new Map<string, IdCursus>(

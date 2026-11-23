@@ -94,11 +94,10 @@ describe('les matières du supérieur', () => {
     }
   })
 
-  it('la migration 606 déclare chaque matière avec ses classes exactes', () => {
-    const sql = readFileSync(
-      path.join(ROOT, 'supabase', 'schema', '606_matieres_superieur.sql'),
-      'utf8',
-    )
+  it('les migrations 606 et 622 déclarent chaque matière avec ses classes exactes', () => {
+    const sql = ['606_matieres_superieur.sql', '622_matieres_sport_business.sql']
+      .map((f) => readFileSync(path.join(ROOT, 'supabase', 'schema', f), 'utf8'))
+      .join(String.fromCharCode(10))
     for (const m of MATIERES_SUP) {
       const niveaux = `'{${classesDeMatiere(m.slug)
         .map((c) => `"${c}"`)

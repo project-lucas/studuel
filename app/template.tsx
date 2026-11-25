@@ -11,6 +11,10 @@
 // Et il part de 60 % d'opacité, plus de 0 (19/09/2026) : partant de zéro, même
 // un onglet déjà en mémoire restait illisible 150 ms — une latence fabriquée
 // par l'animation. Le contenu est lisible dès la première image.
+//
+// L'opacité seule depuis le 23/11/2026 (.fondu-page, globals.css) : un fondu
+// qui anime aussi transform décadrait tout ce qui est en position fixe dans
+// la page pendant 100 ms — le paysage de /bienvenue en premier.
 export default function Template({ children }: { children: React.ReactNode }) {
-  return <div className="animate-in fade-in-60 duration-100">{children}</div>
+  return <div className="fondu-page">{children}</div>
 }

@@ -320,6 +320,21 @@
    Micro-animations « Cahier Arcade »
    ========================================================================== */
 
+/* LE FONDU DE PAGE (app/template.tsx) : l'opacité SEULE, de 60 % à 100 %.
+   L'ancien animate-in de tw-animate-css animait aussi transform et filter
+   (à vide) : pendant ses 100 ms, la page devenait le bloc conteneur de tout
+   ce qui est en position fixe dedans — le paysage de /bienvenue, plein écran,
+   se calait sur la gouttière du <main> (hauteur nulle) puis sautait en place
+   (23/11/2026). */
+@keyframes fondu-page {
+  from {
+    opacity: 0.6;
+  }
+}
+.fondu-page {
+  animation: fondu-page 100ms ease;
+}
+
 /* Entrée en cascade des cartes/tuiles (utiliser animation-delay par index) */
 @keyframes pop-in {
   from {

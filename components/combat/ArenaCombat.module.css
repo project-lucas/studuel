@@ -604,7 +604,7 @@
   background: color-mix(in oklab, var(--highlight) 65%, white);
   box-shadow: 0 0 8px var(--highlight);
   opacity: 0;
-  animation: etincelle 560ms cubic-bezier(0.15, 0.8, 0.3, 1) 450ms both;
+  animation: etincelle 560ms cubic-bezier(0.15, 0.8, 0.3, 1) 450ms forwards;
 }
 .eclatFort .etincelle {
   animation-name: etincelle-fort;
@@ -1552,7 +1552,7 @@
 }
 
 .cutinMot {
-  font-size: 2rem;
+  font-size: 1.55rem;
   line-height: 1;
   white-space: nowrap;
   color: var(--highlight);
@@ -1599,4 +1599,438 @@
   20% { opacity: 1; }
   60% { opacity: 1; transform: scale(1.03, 1.06); }
   100% { opacity: 1; transform: scale(1, 1); }
+}
+
+/* === LA SCÈNE STUDIO (22/11/2026, /dev/duel-3d?rendu=studio) =====================
+   Lucas : « améliorer le rendu du Rôdeur en PvP jusqu'à ce que ce soit digne d'un
+   grand studio ». Les deux combattants ont leurs repères MESURÉS dans le rendu
+   (lib/combat/rodeur-studio.json → --m-* / --r-*, en hauteurs de personnage).
+
+   L'arène devient un conteneur : toute la géométrie s'écrit en unités de
+   conteneur (cqw / cqh), une seule fois, ici.
+     --mx / --my   l'ancre de MON héros (entre ses pieds), depuis le coin haut-gauche
+     --mu          sa hauteur (l'unité des repères)        idem --rx / --ry / --ru
+   Le sable de la peinture commence à 30 % du bas de la lice et la peinture
+   grandit avec la LARGEUR : les pieds se posent depuis cette ligne, en cqw. */
+
+.arene[data-scene='studio'] {
+  container-type: size;
+  --mu: 78cqw;
+  --mx: 21cqw;
+  --my: calc(100cqh - max(1.5cqh, 30cqh - 38cqw));
+  --ru: 44cqw;
+  --rx: 83cqw;
+  --ry: calc(70cqh + 3cqw);
+  --m-depart-x: calc(var(--mx) + var(--m-dx) * var(--mu));
+  --m-depart-y: calc(var(--my) + var(--m-dy) * var(--mu));
+  --m-coeur-x: calc(var(--mx) + var(--m-cx) * var(--mu));
+  --m-coeur-y: calc(var(--my) + var(--m-cy) * var(--mu));
+  --r-depart-x: calc(var(--rx) + var(--r-dx) * var(--ru));
+  --r-depart-y: calc(var(--ry) + var(--r-dy) * var(--ru));
+  --r-coeur-x: calc(var(--rx) + var(--r-cx) * var(--ru));
+  --r-coeur-y: calc(var(--ry) + var(--r-cy) * var(--ru));
+  /* Le givre de la « Flèche de givre » : la teinte de son impact peint, tirée du violet de la marque. */
+  --givre: oklch(from var(--primary) 0.9 0.07 225);
+  --givre-vif: oklch(from var(--primary) 0.8 0.12 232);
+  --bois: color-mix(in oklab, var(--warning) 45%, var(--prune));
+}
+
+.arene[data-scene='studio'] .pieds[data-camp='moi'] {
+  left: var(--mx);
+  top: calc(var(--my) - var(--mu));
+  bottom: auto;
+  height: var(--mu);
+}
+
+.arene[data-scene='studio'] .pieds[data-camp='rival'] {
+  left: var(--rx);
+  top: calc(var(--ry) - var(--ru));
+  bottom: auto;
+  height: var(--ru);
+}
+
+/* L'ombre portée : le soleil de la peinture vient du haut à gauche, elle s'allonge vers la droite. */
+.arene[data-scene='studio'] .ombreAuSol {
+  left: -30%;
+  bottom: -6%;
+  width: 78%;
+  height: 13%;
+  background: radial-gradient(
+    ellipse at 42% 50%,
+    color-mix(in oklab, var(--prune) 50%, transparent) 0%,
+    color-mix(in oklab, var(--prune) 24%, transparent) 45%,
+    transparent 72%
+  );
+}
+
+/* --- le HUD : les deux plaques EN HAUT, chacune de son côté (les héros sont dégagés) --- */
+
+.arene[data-scene='studio'] .plaque {
+  top: 0.5%;
+  bottom: auto;
+  width: 48.8%;
+  gap: 0.3rem;
+  border-radius: 1.1rem;
+}
+
+.arene[data-scene='studio'] .plaque[data-camp='moi'] {
+  left: 0;
+  right: auto;
+  flex-direction: row;
+  padding: 0.3rem 0.5rem 0.4rem 0.3rem;
+}
+
+.arene[data-scene='studio'] .plaque[data-camp='rival'] {
+  left: auto;
+  right: 0;
+  flex-direction: row-reverse;
+  padding: 0.3rem 0.3rem 0.4rem 0.5rem;
+}
+
+.arene[data-scene='studio'] .avatar {
+  width: 2.9rem;
+}
+
+.arene[data-scene='studio'] .plaque[data-camp='moi'] .avatar {
+  margin: -0.7rem 0 -0.7rem -0.5rem;
+}
+
+.arene[data-scene='studio'] .plaque[data-camp='rival'] .avatar {
+  margin: -0.7rem -0.5rem -0.7rem 0;
+}
+
+.arene[data-scene='studio'] .nom {
+  font-size: 0.92rem;
+}
+
+.arene[data-scene='studio'] .rang {
+  padding: 0.02rem 0.35rem 0.02rem 0.12rem;
+  font-size: 0.56rem;
+}
+
+/* --- le tir : de la pointe de la flèche en joue au buste de l'autre -------------- */
+
+.tir {
+  position: absolute;
+  z-index: 3;
+  left: var(--x0);
+  top: var(--y0);
+  --dx: calc(var(--x1) - var(--x0));
+  --dy: calc(var(--y1) - var(--y0));
+  width: hypot(var(--dx), var(--dy));
+  height: 0;
+  transform-origin: 0 0;
+  transform: rotate(atan2(var(--dy), var(--dx)));
+  pointer-events: none;
+}
+
+.tir[data-camp='moi'] {
+  --x0: var(--m-depart-x);
+  --y0: var(--m-depart-y);
+  --x1: var(--r-coeur-x);
+  --y1: var(--r-coeur-y);
+}
+
+.tir[data-camp='rival'] {
+  --x0: var(--r-depart-x);
+  --y0: var(--r-depart-y);
+  --x1: var(--m-coeur-x);
+  --y1: var(--m-coeur-y);
+}
+
+/* L'attaque ratée passe au-dessus de l'épaule et file hors de la lice. */
+.tir[data-rate='true'] {
+  transform: rotate(calc(atan2(var(--dy), var(--dx)) - 9deg));
+}
+
+/* 1. le givre se charge à la pointe pendant qu'il arme, et claque au lâcher (250 ms) */
+.tirCharge {
+  position: absolute;
+  left: -5cqw;
+  top: -5cqw;
+  width: 10cqw;
+  height: 10cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--card) 0%, var(--givre) 34%, color-mix(in oklab, var(--givre-vif) 60%, transparent) 55%, transparent 70%);
+  opacity: 0;
+  animation: tir_charge 340ms ease-out both;
+}
+
+.tir[data-camp='rival'] .tirCharge {
+  left: -3.5cqw;
+  top: -3.5cqw;
+  width: 7cqw;
+  height: 7cqw;
+}
+
+@keyframes tir_charge {
+  0% { opacity: 0; transform: scale(0.15); }
+  25% { opacity: 0.85; transform: scale(0.45); }
+  70% { opacity: 1; transform: scale(1); }
+  76% { opacity: 1; transform: scale(1.5); }
+  100% { opacity: 0; transform: scale(2.3); }
+}
+
+/* 2. la détente : un anneau écrasé dans l'axe du tir */
+.tirDetente {
+  position: absolute;
+  left: -1.5cqw;
+  top: -7cqw;
+  width: 3cqw;
+  height: 14cqw;
+  border-radius: 50%;
+  border: 0.7cqw solid var(--card);
+  opacity: 0;
+  animation: tir_detente 260ms ease-out 250ms both;
+}
+
+@keyframes tir_detente {
+  0% { opacity: 0.95; transform: translateX(0) scale(0.3); }
+  100% { opacity: 0; transform: translateX(160%) scale(1.25); }
+}
+
+/* 3. le sillage : un trait de lumière qui suit la flèche et s'éteint */
+.tirSillage {
+  position: absolute;
+  left: 0;
+  top: -0.4cqw;
+  width: 100%;
+  height: 0.8cqw;
+  border-radius: 999px;
+  background: linear-gradient(to right, transparent 0%, var(--givre) 35%, var(--card) 100%);
+  transform-origin: 0 50%;
+  opacity: 0;
+  animation: tir_sillage 430ms linear 250ms both;
+}
+
+.tir[data-fort='true'] .tirSillage {
+  top: -0.8cqw;
+  height: 1.6cqw;
+}
+
+@keyframes tir_sillage {
+  0% { opacity: 0.95; transform: scaleX(0); }
+  44% { opacity: 0.95; transform: scaleX(1); }
+  100% { opacity: 0; transform: scaleX(1); }
+}
+
+/* 4. la flèche : elle parcourt le trajet (190 ms), touche à MS_IMPACT (440 ms) */
+.tirCourse {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 0;
+  opacity: 0;
+  animation: tir_vol 190ms cubic-bezier(0.35, 0, 0.75, 0.5) 250ms both;
+}
+
+.tir[data-rate='true'] .tirCourse {
+  animation: tir_vol_rate 420ms cubic-bezier(0.35, 0, 0.75, 0.5) 250ms both;
+}
+
+@keyframes tir_vol {
+  0% { opacity: 1; transform: translateX(4%); }
+  96% { opacity: 1; transform: translateX(98%); }
+  100% { opacity: 0; transform: translateX(100%); }
+}
+
+@keyframes tir_vol_rate {
+  0% { opacity: 1; transform: translateX(4%); }
+  70% { opacity: 1; transform: translateX(150%); }
+  100% { opacity: 0; transform: translateX(210%); }
+}
+
+/* La perspective : ma flèche rapetisse en s'éloignant, la sienne grossit en arrivant. */
+.tirEchelle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+}
+
+.tir[data-camp='moi'] .tirEchelle {
+  animation: tir_loin 190ms linear 250ms both;
+}
+
+.tir[data-camp='rival'] .tirEchelle {
+  animation: tir_pres 190ms linear 250ms both;
+}
+
+@keyframes tir_loin {
+  0% { transform: scale(1); }
+  100% { transform: scale(0.6); }
+}
+
+@keyframes tir_pres {
+  0% { transform: scale(0.6); }
+  100% { transform: scale(1.1); }
+}
+
+.tirFleche {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 23cqw;
+  height: 1.3cqw;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, color-mix(in oklab, var(--bois) 70%, var(--card)), var(--bois));
+  box-shadow: 0 0 0 0.3cqw var(--prune);
+  transform: translate(-100%, -50%);
+}
+
+.tirPointe {
+  position: absolute;
+  right: -1.6cqw;
+  top: 50%;
+  width: 4.6cqw;
+  height: 3.6cqw;
+  background: linear-gradient(to bottom, var(--card), var(--givre-vif));
+  clip-path: polygon(0 0, 100% 50%, 0 100%, 22% 50%);
+  transform: translateY(-50%);
+}
+
+.tirPlumes {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 5.5cqw;
+  height: 3.8cqw;
+  background: var(--card);
+  clip-path: polygon(0 0, 68% 0, 100% 50%, 68% 100%, 0 100%, 24% 50%);
+  transform: translateY(-50%);
+}
+
+.tirLueur {
+  position: absolute;
+  left: -7cqw;
+  top: -7cqw;
+  width: 14cqw;
+  height: 14cqw;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--card) 0%, color-mix(in oklab, var(--givre) 80%, transparent) 30%, transparent 66%);
+}
+
+.tirTrainee {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 44cqw;
+  height: 4.4cqw;
+  background: linear-gradient(to right, transparent 0%, color-mix(in oklab, var(--givre) 60%, transparent) 55%, var(--card) 100%);
+  clip-path: polygon(0 50%, 100% 0, 100% 100%);
+  transform: translate(-100%, -50%);
+  opacity: 0.85;
+}
+
+.tir[data-fort='true'] .tirLueur {
+  left: -11cqw;
+  top: -11cqw;
+  width: 22cqw;
+  height: 22cqw;
+}
+
+.tir[data-fort='true'] .tirTrainee {
+  width: 62cqw;
+  height: 8cqw;
+}
+
+/* --- l'impact, les dégâts : sur le buste mesuré de la cible ---------------------- */
+
+.arene[data-scene='studio'] .impact[data-cible='rival'],
+.arene[data-scene='studio'] .eclat[data-cible='rival'] {
+  left: calc(var(--r-coeur-x) - 17cqw);
+  top: calc(var(--r-coeur-y) - 17cqw);
+  width: 34cqw;
+}
+
+.arene[data-scene='studio'] .impact[data-cible='moi'],
+.arene[data-scene='studio'] .eclat[data-cible='moi'] {
+  left: calc(var(--m-coeur-x) - 24cqw);
+  top: calc(var(--m-coeur-y) - 24cqw);
+  width: 48cqw;
+}
+
+.arene[data-scene='studio'] .impactFort[data-cible='rival'],
+.arene[data-scene='studio'] .eclatFort[data-cible='rival'] {
+  left: calc(var(--r-coeur-x) - 24cqw);
+  top: calc(var(--r-coeur-y) - 24cqw);
+  width: 48cqw;
+}
+
+.arene[data-scene='studio'] .impactFort[data-cible='moi'],
+.arene[data-scene='studio'] .eclatFort[data-cible='moi'] {
+  left: calc(var(--m-coeur-x) - 31cqw);
+  top: calc(var(--m-coeur-y) - 31cqw);
+  width: 62cqw;
+}
+
+/* Calé par la DROITE : un « −150 » en grand ne sort plus de la lice. */
+.arene[data-scene='studio'] .degats[data-cible='rival'] {
+  left: auto;
+  right: max(3cqw, calc(100cqw - var(--r-coeur-x) - 15cqw));
+  transform-origin: 100% 50%;
+  top: calc(var(--r-coeur-y) - 31cqw);
+}
+
+.arene[data-scene='studio'] .degats[data-cible='moi'] {
+  left: calc(var(--m-coeur-x) + 2cqw);
+  top: calc(var(--m-coeur-y) - 38cqw);
+}
+
+.arene[data-scene='studio'] .motEsquive[data-camp='rival'] {
+  left: calc(var(--r-coeur-x) - 12cqw);
+  top: calc(var(--r-coeur-y) - 30cqw);
+}
+
+.arene[data-scene='studio'] .motEsquive[data-camp='moi'] {
+  left: calc(var(--m-coeur-x) - 4cqw);
+  top: calc(var(--m-coeur-y) - 38cqw);
+}
+
+/* Le gros plan du K.O. vise le vaincu là où il est vraiment. */
+.arene[data-scene='studio'] .camera[data-ko='rival'] {
+  transform-origin: var(--r-coeur-x) var(--r-coeur-y);
+}
+
+.arene[data-scene='studio'] .camera[data-ko='moi'] {
+  transform-origin: var(--m-coeur-x) var(--m-coeur-y);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tirCharge,
+  .tirDetente,
+  .tirSillage {
+    animation: none;
+  }
+}
+
+/* Le choc : à l'impact (440 ms), le corps se tasse et repart — deux copies pour rejouer d'un coup à l'autre. */
+.choc_a {
+  animation: choc_a 300ms cubic-bezier(0.2, 0.9, 0.3, 1) 440ms both;
+}
+
+.choc_b {
+  animation: choc_b 300ms cubic-bezier(0.2, 0.9, 0.3, 1) 440ms both;
+}
+
+@keyframes choc_a {
+  0% { transform: scale(1, 1); }
+  18% { transform: scale(1.07, 0.92); }
+  55% { transform: scale(0.97, 1.04); }
+  100% { transform: scale(1, 1); }
+}
+
+@keyframes choc_b {
+  0% { transform: scale(1, 1); }
+  18% { transform: scale(1.07, 0.92); }
+  55% { transform: scale(0.97, 1.04); }
+  100% { transform: scale(1, 1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .choc_a,
+  .choc_b {
+    animation: none;
+  }
 }

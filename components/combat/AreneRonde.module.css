@@ -288,3 +288,73 @@
     animation: none;
   }
 }
+
+/* --- LA LUMIÈRE DE STUDIO (22/11/2026) : calques FIXES posés sur la peinture ; seuls
+   les rais du soleil respirent, en opacité (valeurs littérales). ------------------ */
+
+/* La nappe : le sable s'éclaire sous les deux combattants. */
+.nappe {
+  position: absolute;
+  left: 8%;
+  top: 60%;
+  width: 84%;
+  height: 22%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse at center, color-mix(in oklab, var(--card) 46%, transparent) 0%, color-mix(in oklab, var(--accent) 22%, transparent) 45%, transparent 72%);
+}
+
+/* Les rais : trois bandes de lumière qui tombent du haut à gauche. */
+.rais {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.rai {
+  position: absolute;
+  left: -30%;
+  top: 18%;
+  width: 150%;
+  height: 7%;
+  background: linear-gradient(to bottom, transparent 0%, color-mix(in oklab, var(--accent) 34%, transparent) 50%, transparent 100%);
+  transform-origin: 0 50%;
+  transform: rotate(27deg);
+  animation: rai_respire 7s ease-in-out infinite;
+}
+
+.rai[data-rang='1'] {
+  top: 27%;
+  height: 4.5%;
+  animation-duration: 9s;
+  animation-delay: -3s;
+}
+
+.rai[data-rang='2'] {
+  top: 8%;
+  height: 10%;
+  animation-duration: 11s;
+  animation-delay: -6s;
+}
+
+@keyframes rai_respire {
+  0% { opacity: 0.35; }
+  50% { opacity: 0.9; }
+  100% { opacity: 0.35; }
+}
+
+/* La vignette : les bords tombent dans l'encre prune, le centre reste clair. */
+.vignette {
+  position: absolute;
+  inset: 0;
+  --prune: color-mix(in oklch, var(--primary), black 70%);
+  background:
+    linear-gradient(to right, color-mix(in oklab, var(--prune) 26%, transparent) 0%, transparent 24%),
+    linear-gradient(to left, color-mix(in oklab, var(--prune) 26%, transparent) 0%, transparent 24%),
+    linear-gradient(to top, color-mix(in oklab, var(--prune) 20%, transparent) 0%, transparent 20%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rai {
+    animation: none;
+  }
+}

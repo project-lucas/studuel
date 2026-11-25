@@ -1,0 +1,538 @@
+/* LA PROFONDEUR (25/11/2026) — vignettes d'objets et de reliques, pistes,
+   jardin, Tour. Tokens seulement (pas de hex) : la qualité se lit à un liseré
+   — encre douce, argent (muted-foreground), or (highlight). */
+
+.vignette {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1rem;
+  background: var(--card);
+  border: 2px solid var(--carte-liseret);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--primary) 22%, transparent);
+}
+.vignette img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
+.q2 {
+  border-color: color-mix(in oklch, var(--muted-foreground) 70%, transparent);
+  background: color-mix(in oklch, var(--muted) 55%, var(--card));
+}
+.q3 {
+  border-color: var(--highlight);
+  background: color-mix(in oklch, var(--highlight) 16%, var(--card));
+}
+.r4 {
+  border-color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 12%, var(--card));
+}
+.r5 {
+  border-color: var(--highlight);
+  background: color-mix(in oklch, var(--highlight) 20%, var(--card));
+}
+.vide {
+  opacity: 0.38;
+  filter: grayscale(1);
+}
+.choisie {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+.compte {
+  position: absolute;
+  right: -0.25rem;
+  bottom: -0.3rem;
+  min-width: 1.5rem;
+  padding: 0.05rem 0.35rem;
+  border-radius: 999px;
+  background: var(--foreground);
+  color: var(--background);
+  font-size: 0.7rem;
+  font-weight: 800;
+  line-height: 1.2rem;
+  text-align: center;
+}
+.niveau {
+  position: absolute;
+  left: -0.25rem;
+  top: -0.3rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  font-size: 0.65rem;
+  font-weight: 800;
+  line-height: 1.15rem;
+}
+.porteur {
+  position: absolute;
+  right: -0.3rem;
+  top: -0.35rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  overflow: hidden;
+  border-radius: 999px;
+  border: 2px solid var(--card);
+  background: var(--muted);
+}
+.porteur img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* La teinte de série d'une relique : un point de couleur, jamais le seul repère
+   (le nom de la série est toujours écrit dans la fiche). */
+.serie {
+  position: absolute;
+  left: 50%;
+  bottom: -0.3rem;
+  width: 0.7rem;
+  height: 0.7rem;
+  transform: translateX(-50%);
+  border-radius: 999px;
+  border: 2px solid var(--card);
+}
+.lettres { background: var(--chart-1); }
+.nombres { background: var(--chart-2); }
+.nature { background: var(--success); }
+.monde { background: var(--warning); }
+.langues { background: var(--chart-4); }
+.arts { background: var(--highlight); }
+
+/* ---------------------------------------------------------------- onglets */
+
+.onglets {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 10%, var(--card));
+}
+.onglet {
+  position: relative;
+  height: 2.5rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: var(--muted-foreground);
+}
+.onglet[aria-selected='true'] {
+  background: var(--card);
+  color: var(--foreground);
+  box-shadow: 0 2px 0 color-mix(in oklch, var(--primary) 25%, transparent);
+}
+.pastille {
+  position: absolute;
+  right: 0.45rem;
+  top: 0.3rem;
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--destructive);
+}
+
+/* ------------------------------------------------------------------ barre */
+
+.barre {
+  height: 0.7rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 14%, var(--card));
+}
+.barre > span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary);
+  transition: width 400ms ease;
+}
+.barreOr > span {
+  background: var(--highlight);
+}
+.barreRouge > span {
+  background: var(--destructive);
+}
+
+/* ---------------------------------------------------------- scène en tête */
+
+.scene {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--carte-rayon);
+  box-shadow: var(--carte-ombre);
+  background: var(--carte-sombre-fond);
+  color: var(--ink-on-dark);
+}
+.scene > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sceneVoile {
+  position: relative;
+  display: flex;
+  min-height: 11rem;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  padding: 1rem;
+  background: linear-gradient(to top, color-mix(in oklch, black 72%, transparent) 0%, transparent 70%);
+}
+
+/* ----------------------------------------------------------------- jardin */
+
+.parcelles {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+.parcelle {
+  position: relative;
+  display: flex;
+  aspect-ratio: 1 / 1.05;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  overflow: hidden;
+  padding: 0.75rem;
+  border-radius: var(--carte-rayon);
+  border: 2px solid var(--carte-liseret);
+  background: color-mix(in oklch, var(--success) 14%, var(--card));
+  box-shadow: var(--carte-socle);
+  text-align: center;
+}
+.parcelle img {
+  position: absolute;
+  left: 50%;
+  top: 8%;
+  width: 62%;
+  height: 62%;
+  transform: translateX(-50%);
+  object-fit: contain;
+}
+.parcelleFermee {
+  background: var(--muted);
+  box-shadow: none;
+}
+.mure img {
+  animation: balance 2.4s ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes balance {
+  0%,
+  100% {
+    transform: translateX(-50%) rotate(-4deg);
+  }
+  50% {
+    transform: translateX(-50%) rotate(4deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .mure img {
+    animation: none;
+  }
+}
+
+/* ------------------------------------------------------------------- tour */
+
+.etages {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 0.6rem;
+}
+.etage {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: 1.25rem;
+  border: 2px solid var(--carte-liseret);
+  background: var(--card);
+  box-shadow: var(--carte-socle);
+  text-align: left;
+}
+.etageFerme {
+  opacity: 0.55;
+  box-shadow: none;
+}
+.etageCourant {
+  border-color: var(--primary);
+}
+.numero {
+  display: flex;
+  width: 2.25rem;
+  height: 2.25rem;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 14%, var(--card));
+  font-weight: 800;
+}
+
+/* ------------------------------------------------------------------ piste */
+
+.piste {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 4.6rem;
+  gap: 0.5rem;
+  overflow-x: auto;
+  padding: 0.5rem 0.25rem 0.75rem;
+  scroll-snap-type: x proximity;
+}
+.colonnePalier {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  scroll-snap-align: center;
+}
+.palier {
+  display: flex;
+  width: 1.9rem;
+  height: 1.9rem;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.palierAtteint {
+  background: var(--highlight);
+  color: var(--foreground);
+}
+.case {
+  position: relative;
+  width: 100%;
+}
+.caseAReclamer {
+  animation: pouls 1.6s ease-in-out infinite;
+}
+.casePrise {
+  opacity: 0.45;
+}
+.coche {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--success);
+}
+@keyframes pouls {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.06);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caseAReclamer {
+    animation: none;
+  }
+}
+
+/* --------------------------------------------------------------- feuille */
+
+.fond {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: color-mix(in oklch, black 55%, transparent);
+}
+.feuille {
+  width: 100%;
+  max-width: 34rem;
+  max-height: 88dvh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.25rem 1rem calc(env(safe-area-inset-bottom) + 1.25rem);
+  border-radius: 1.75rem 1.75rem 0 0;
+  background: var(--background);
+}
+
+/* ------------------------------------------------------------- élévation */
+
+.ceremonie {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1.25rem;
+  overflow: hidden;
+  padding: 1.5rem 1.25rem calc(env(safe-area-inset-bottom) + 1.5rem);
+  background: color-mix(in oklch, var(--foreground) 90%, black);
+  color: var(--ink-on-dark);
+  text-align: center;
+  animation: ceremonieEntree 0.35s ease-out both;
+}
+.ceremonieDecor {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.32;
+  filter: blur(10px);
+  transform: scale(1.12);
+}
+.ceremonieRayons {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 180vmax;
+  height: 180vmax;
+  margin: -90vmax 0 0 -90vmax;
+  background: repeating-conic-gradient(
+    from 0deg,
+    color-mix(in oklch, var(--highlight) 26%, transparent) 0deg 9deg,
+    transparent 9deg 24deg
+  );
+  mask-image: radial-gradient(circle, black 0%, transparent 62%);
+  animation: ceremonieTourne 28s linear infinite;
+}
+.ceremonieHalo {
+  position: absolute;
+  top: 38%;
+  left: 50%;
+  width: 22rem;
+  height: 22rem;
+  margin: -11rem 0 0 -11rem;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklch, var(--highlight) 70%, transparent) 0%, transparent 68%);
+  animation: ceremonieSouffle 2.4s ease-in-out infinite;
+}
+.ceremoniePortrait {
+  position: relative;
+  width: min(62vw, 15rem);
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border: 4px solid var(--highlight);
+  border-radius: 1.75rem;
+  animation: ceremonieMonte 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) 0.1s both;
+}
+.ceremoniePortrait > img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.ceremonieTexte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  animation: ceremonieMonte 0.5s ease-out 0.45s both;
+}
+.ceremonieSceau {
+  display: block;
+  margin-bottom: -0.35rem;
+}
+.ceremonieSceau > img {
+  width: 5.5rem;
+  height: 5.5rem;
+}
+.ceremonieRang {
+  font-family: var(--font-heading);
+  font-size: 2.5rem;
+  line-height: 1;
+  font-weight: 800;
+  color: var(--highlight);
+}
+.ceremonieEtoiles {
+  display: flex;
+  gap: 0.4rem;
+  margin-top: 0.4rem;
+}
+.ceremonieEtoiles > li {
+  width: 1.5rem;
+  height: 1.5rem;
+  background: var(--ink-on-dark);
+  opacity: 0.25;
+  clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+}
+.ceremonieEtoiles > li[data-pleine='true'] {
+  background: var(--highlight);
+  animation: ceremonieEtoile 0.4s cubic-bezier(0.2, 1.6, 0.4, 1) both;
+}
+.ceremonieBouton {
+  position: relative;
+  width: min(100%, 20rem);
+  animation: ceremonieMonte 0.4s ease-out 1.2s both;
+}
+@keyframes ceremonieEntree {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ceremonieTourne {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ceremonieSouffle {
+  0%,
+  100% {
+    transform: scale(0.92);
+    opacity: 0.7;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 1;
+  }
+}
+@keyframes ceremonieMonte {
+  from {
+    transform: translateY(2.5rem) scale(0.9);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+@keyframes ceremonieEtoile {
+  from {
+    transform: scale(0) rotate(-40deg);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ceremonie,
+  .ceremonieRayons,
+  .ceremonieHalo,
+  .ceremoniePortrait,
+  .ceremonieTexte,
+  .ceremonieBouton,
+  .ceremonieEtoiles > li[data-pleine='true'] {
+    animation: none;
+  }
+}

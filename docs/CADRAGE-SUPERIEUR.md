@@ -151,7 +151,7 @@ La 606 passe avant la 608 et la 609, qui supposent la matière en base.
 - ⬜ La scène et le talon peints de Quel tribunal ? (`GAME_SCENE_IDS`, `GAME_TALON_IDS`). Sans eux, le billet affiche la vignette de la matière et l'emoji ⚖️.
 
 **F. Après la vague 1**
-- ⬜ Vague 2 : biologie, LEA, histoire, AES, informatique, sociologie.
+- 🟡 Vague 2 (25/11/2026) : Sciences de la vie, Informatique, Histoire, LEA anglais-espagnol, AES, Sociologie — six cursus L1 → L3, 54 matières (migration 631), 54 vignettes (Google Flow, planches de neuf), gardiens du lycée repris. Contenu rédigé de la L1 à la L3 : 484 chapitres, 5 808 questions (L1 : 632 → 637 ; L2 et L3 : 639 → 650, une migration par cursus et par année). Écrit par des agents, puis relu chapitre par chapitre par une seconde passe d'agents le 25/11/2026 (environ 70 corrections, calculs refaits, SQL régénérés) : une relecture par quelqu'un du métier reste souhaitable (droit et RH en AES, chiffres de démographie). Restent les jeux de salon et les masters.
 - ⬜ La boutique et Studuel+ côté étudiant : prix, prépa des concours (déjà la piste « prépa du supérieur » dans `docs/CADRAGE-STUDUEL-PLUS.md`).
 
 ## 7. Les points de droit relus

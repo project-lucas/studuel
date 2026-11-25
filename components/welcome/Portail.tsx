@@ -1,7 +1,15 @@
 'use client'
 
 import Link from 'next/link'
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+  type CSSProperties,
+  type ReactNode,
+} from 'react'
 import {
   Award,
   Backpack,
@@ -31,32 +39,31 @@ import {
   type LucideIcon,
 } from 'lucide-react'
 import ChoixHeros from '@/components/heros/ChoixHeros'
-import { herosEleve, type HerosKey } from '@/lib/heros/eleves'
+import { herosEleve, isHerosKey, type HerosKey } from '@/lib/heros/eleves'
 import { sfx } from '@/lib/sounds'
 import { getMusiqueOnServer, isMusiqueOn, setMusiqueOn, subscribeMusique } from '@/lib/musique'
 import { useMusique } from '@/components/son/MusiqueDeFond'
 import {
   ACCUEIL_MARCEL,
-  ARCHE_SOLEIL,
-  GRILLE,
   MS_PAR_MOT,
   PARCOURS_PORTAIL,
+  PAYSAGE,
   PEINTURE,
   POSES_MARCEL,
   RANG_PREMIERE_QUESTION,
-  REPERES,
+  TEMPS_ENTREE,
   TEMPS_PASSAGE,
-  TEMPS_PORTAIL,
   avancement,
-  decoupeOuverture,
   dureeDeParole,
-  finOuverture,
+  finEntree,
   jalonPrecedent,
   paroleDeMarcel,
+  porteDuPaysage,
   repliqueAuRang,
   reponsesDuPortail,
   type Boite,
   type ChoixDuPortail,
+  type DepartPortail,
   type IconePortail,
   type PoseMarcel,
   type QuestionPortail,
@@ -67,25 +74,22 @@ import { cn } from '@/lib/utils'
 import s from './portail.module.css'
 
 /**
- * LE PORTAIL DE STUDUEL (19/11/2026, modèle) — l'entrée de l'app.
+ * L'ENTRÉE DE STUDUEL (23/11/2026) — ce que voit tout nouvel élève, à
+ * l'ouverture de /bienvenue.
  *
- *  1. `attente`   la grille de métal fermée, le soleil éblouissant derrière
- *                 (rayons qui tournent, halo qui respire, poussières d'or,
- *                 pétales) jusqu'à ce que l'élève la touche ;
- *  2. `ouverture` les deux vantaux tournent, la lumière déborde, blanc ;
- *  3. la suite, selon `mode` :
- *       `nouveau`  → `marcel` : du blanc sort Marcel adossé à l'arche, il
- *                    accueille puis il questionne ;
- *       `retour`   → `leve` : le blanc se lève sur l'app, déjà là dessous.
- *
- * La grille est UNE image détourée, montrée deux fois (moitié gauche, moitié
- * droite), chaque moitié tournant autour de son montant ; ce qui dépasse du
- * cintre de pierre est coupé par `clip-path` (lib/welcome/portail).
+ *  1. `paysage`  l'académie au soir rose, vivante en boucle (une vidéo muette
+ *                de la peinture : brume, lanternes, oiseaux, fanions ; la
+ *                peinture fixe dessous en affiche), le nom, « Entrer » ;
+ *  2. `entree`   on file le long du chemin vers la porte du château (zoom qui
+ *                accélère), le blanc monte ;
+ *  3. `marcel`   du blanc sort Marcel adossé au mur de la cour : il accueille,
+ *                questionne, envoie choisir le héros, puis rend la main au
+ *                compte (`onFin`).
  *
  * Marcel PARLE : tant qu'il dit sa phrase, une boucle vidéo muette de la pose
  * (bouche, yeux, tête, main — décor figé) joue en pastille fondue sur la
- * peinture ; puis elle s'efface sur la pose peinte, bouche fermée — c'est à
- * l'élève (lib/welcome/portail, `paroleDeMarcel`).
+ * peinture ; puis elle s'efface sur la pose peinte — c'est à l'élève
+ * (lib/welcome/portail, `paroleDeMarcel`).
  *
  * Tout ce qui tourne en continu n'anime que `transform` et `opacity`.
  */
@@ -118,123 +122,92 @@ const ICONES: Record<IconePortail, LucideIcon> = {
   epees: Swords,
 }
 
-type Phase = 'attente' | 'ouverture' | 'marcel' | 'leve'
+type Phase = 'paysage' | 'entree' | 'marcel'
 
-type Props =
-  | {
-      mode: 'nouveau'
-      /** Marcel a tout demandé, le héros est choisi : la suite est le compte. */
-      onFin: (reponses: ReponsesPortail) => void
-      /** Développement : entrer droit dans le parcours, à ce rang (captures). */
-      rangInitial?: number
-      lienCompte?: string
-    }
-  | {
-      mode: 'retour'
-      /** Le blanc s'est levé : le portail peut être retiré, l'app est dessous. */
-      onEntrer: () => void
-    }
+type Props = {
+  /** Marcel a tout demandé, le héros est choisi : la suite est le compte. */
+  onFin: (reponses: ReponsesPortail) => void
+  /** Entrer droit chez Marcel, sans le paysage (retour depuis le compte, captures). */
+  depart?: DepartPortail
+  /** Où mène « J'ai déjà un compte ». */
+  lienCompte?: string
+  /** Les petites portes sous les boutons du paysage (parent, code de coach). */
+  portes?: ReactNode
+}
 
-export default function Portail(props: Props) {
-  const rangInitial = props.mode === 'nouveau' ? props.rangInitial : undefined
-  const [phase, setPhase] = useState<Phase>(rangInitial === undefined ? 'attente' : 'marcel')
+export default function Portail({ onFin, depart, lienCompte = '/login', portes }: Props) {
+  const [phase, setPhase] = useState<Phase>(depart ? 'marcel' : 'paysage')
   const minuteries = useRef<number[]>([])
-  const nouveau = props.mode === 'nouveau'
-  // LA MUSIQUE DE L'ACCUEIL : demandée dès le portail, elle ne part qu'au
-  // premier tap (lib/musique attend le geste) et s'arrête quand le portail se
-  // démonte — l'élève entre dans l'app. Un élève qui revient n'en a pas.
-  useMusique('accueil', true, nouveau)
+  // LA MUSIQUE DE L'ACCUEIL : demandée dès le paysage, elle ne part qu'au
+  // premier tap (lib/musique attend le geste) et s'arrête quand l'entrée se
+  // démonte — l'élève passe au compte.
+  useMusique('accueil', true, true)
   const musiqueOn = useSyncExternalStore(subscribeMusique, isMusiqueOn, getMusiqueOnServer)
-  const onEntrer = props.mode === 'retour' ? props.onEntrer : null
 
   useEffect(() => {
-    // Les poses de Marcel se chargent pendant que l'élève regarde le portail.
-    if (nouveau) {
-      const bouches = POSES.map((pose) => paroleDeMarcel(pose).fermee)
-      for (const src of [...Object.values(POSES_MARCEL), ...bouches]) {
-        const image = new window.Image()
-        image.src = src
-      }
+    // Les poses de Marcel se chargent pendant que l'élève regarde le paysage.
+    for (const src of Object.values(POSES_MARCEL)) {
+      const image = new window.Image()
+      image.src = src
     }
     const aNettoyer = minuteries.current
     return () => aNettoyer.forEach((m) => window.clearTimeout(m))
-  }, [nouveau])
+  }, [])
 
-  const ouvrir = useCallback(() => {
-    if (phase !== 'attente') return
+  const entrer = useCallback(() => {
+    if (phase !== 'paysage') return
     // Le premier tap de l'élève : le son a le droit de commencer ici.
     sfx.scintillement()
-    setPhase('ouverture')
+    setPhase('entree')
     const sansMouvement = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    const fin = sansMouvement ? 500 : finOuverture()
     minuteries.current.push(
-      window.setTimeout(() => sfx.flash(), sansMouvement ? 0 : TEMPS_PORTAIL.blancDebut),
-      window.setTimeout(() => setPhase(nouveau ? 'marcel' : 'leve'), fin),
+      window.setTimeout(() => sfx.flash(), sansMouvement ? 0 : TEMPS_ENTREE.blancDebut),
+      window.setTimeout(() => setPhase('marcel'), sansMouvement ? 500 : finEntree()),
     )
-    if (onEntrer) {
-      minuteries.current.push(window.setTimeout(onEntrer, fin + TEMPS_PORTAIL.levee))
-    }
-  }, [phase, nouveau, onEntrer])
+  }, [phase])
 
+  const porte = porteDuPaysage()
   const variables = {
+    '--paysage-ratio': `${PAYSAGE.largeur} / ${PAYSAGE.hauteur}`,
+    '--paysage-ratio-nombre': PAYSAGE.largeur / PAYSAGE.hauteur,
+    '--ancre': PAYSAGE.ancre,
+    '--porte-x': `${porte.x}%`,
+    '--porte-y': `${porte.y}%`,
     '--ratio': `${PEINTURE.largeur} / ${PEINTURE.hauteur}`,
     '--ratio-nombre': PEINTURE.largeur / PEINTURE.hauteur,
-    '--gauche': `${REPERES.gauche}%`,
-    '--droite': `${REPERES.droite}%`,
-    '--jointure': `${REPERES.jointure}%`,
-    '--sommet': `${REPERES.sommet}%`,
-    '--seuil': `${REPERES.seuil}%`,
-    '--haut-grille': `${REPERES.hautGrille}%`,
-    '--soleil-x': `${REPERES.soleilX}%`,
-    '--soleil-y': `${REPERES.soleilY}%`,
-    '--t-vantaux': `${TEMPS_PORTAIL.vantaux}ms`,
-    '--t-blanc-debut': `${TEMPS_PORTAIL.blancDebut}ms`,
-    '--t-blanc': `${TEMPS_PORTAIL.blancPlein - TEMPS_PORTAIL.blancDebut}ms`,
-    '--t-levee': `${TEMPS_PORTAIL.levee}ms`,
+    '--t-zoom': `${TEMPS_ENTREE.zoom}ms`,
+    '--t-blanc-debut': `${TEMPS_ENTREE.blancDebut}ms`,
+    '--t-blanc': `${TEMPS_ENTREE.blancPlein - TEMPS_ENTREE.blancDebut}ms`,
+    '--t-levee': `${TEMPS_ENTREE.levee}ms`,
     '--t-passage-montee': `${TEMPS_PASSAGE.montee}ms`,
     '--t-passage-levee': `${TEMPS_PASSAGE.levee}ms`,
   } as CSSProperties
 
-  const devantLePortail = phase === 'attente' || phase === 'ouverture'
-  const decoupe = decoupeOuverture()
-  const grille = { backgroundImage: `url(${GRILLE.src})` }
-
   return (
     <div className={s.racine} data-phase={phase} style={variables}>
-      {devantLePortail ? (
+      {phase === 'marcel' ? (
+        <MarcelALArche
+          rangInitial={depart?.rang ?? 0}
+          choixInitiaux={depart?.choix ?? {}}
+          avatarInitial={isHerosKey(depart?.avatar) ? depart.avatar : null}
+          onFin={onFin}
+        />
+      ) : (
         <>
-          <div className={s.scene}>
+          <div className={s.scene} aria-hidden="true">
             <div className={s.zoom}>
-              {/* L'arche ouverte sur la cour ; la lumière n'y monte qu'à l'ouverture. */}
-              <div className={s.peinture} style={{ backgroundImage: `url(${ARCHE_SOLEIL})` }} />
-              <div className={s.ciel} style={{ clipPath: decoupe }} aria-hidden="true">
-                <div className={s.rayons} />
-                <div className={s.coeur} />
-              </div>
-              {/* La grille de métal : deux vantaux. */}
-              <div className={s.porte} style={{ clipPath: decoupe }}>
-                <div className={cn(s.vantail, s.vantailGauche)} style={grille} />
-                <div className={cn(s.vantail, s.vantailDroit)} style={grille} />
-              </div>
-              {/* Le soleil passe DEVANT les barreaux : c'est lui qui éblouit. */}
-              <div className={s.eblouissement} aria-hidden="true" />
-              <div className={s.poussieres} aria-hidden="true">
-                {Array.from({ length: 9 }, (_, i) => (
-                  <span key={i} />
-                ))}
-              </div>
-              <div className={s.petales} aria-hidden="true">
-                {Array.from({ length: 6 }, (_, i) => (
-                  <span key={i} />
-                ))}
+              <div className={s.respire}>
+                <div className={s.peinture} style={{ backgroundImage: `url(${PAYSAGE.image})` }} />
+                <BoucleDuPaysage />
               </div>
             </div>
           </div>
+          <div className={s.voileBas} aria-hidden="true" />
 
           <button
             type="button"
             className={s.toucher}
-            onClick={ouvrir}
+            onClick={entrer}
             aria-label="Entrer à Studuel, l’académie de duel"
           >
             <span className={s.haut}>
@@ -244,40 +217,70 @@ export default function Portail(props: Props) {
             <span className={s.invite}>Entrer</span>
           </button>
 
-          {props.mode === 'nouveau' ? (
-            <Link href={props.lienCompte ?? '/login'} className={s.dejaCompte}>
+          <div className={s.bas}>
+            <Link href={lienCompte} className={s.dejaCompte}>
               J’ai déjà un compte
             </Link>
-          ) : null}
+            {portes ? <div className={s.portes}>{portes}</div> : null}
+          </div>
         </>
-      ) : null}
+      )}
 
-      {phase === 'marcel' && props.mode === 'nouveau' ? <MarcelALArche rangInitial={rangInitial ?? 0} onFin={props.onFin} /> : null}
+      <button
+        type="button"
+        className={s.son}
+        onClick={() => setMusiqueOn(!musiqueOn)}
+        aria-pressed={!musiqueOn}
+        aria-label={musiqueOn ? 'Couper la musique' : 'Remettre la musique'}
+      >
+        {musiqueOn ? (
+          <Volume2 className="size-5" strokeWidth={2.4} aria-hidden="true" />
+        ) : (
+          <VolumeX className="size-5" strokeWidth={2.4} aria-hidden="true" />
+        )}
+      </button>
 
-      {nouveau ? (
-        <button
-          type="button"
-          className={s.son}
-          onClick={() => setMusiqueOn(!musiqueOn)}
-          aria-pressed={!musiqueOn}
-          aria-label={musiqueOn ? 'Couper la musique' : 'Remettre la musique'}
-        >
-          {musiqueOn ? (
-            <Volume2 className="size-5" strokeWidth={2.4} aria-hidden="true" />
-          ) : (
-            <VolumeX className="size-5" strokeWidth={2.4} aria-hidden="true" />
-          )}
-        </button>
-      ) : null}
-
-      {/* Le blanc : il monte pendant l'ouverture, il se lève sur la suite. */}
+      {/* Le blanc : il monte pendant l'entrée, il se lève sur Marcel. */}
       <div className={s.blanc} aria-hidden="true" />
     </div>
   )
 }
 
+/**
+ * LA BOUCLE DU PAYSAGE : muette et en ligne, le navigateur la laisse partir
+ * sans geste ; elle paraît en fondu sur l'affiche dès qu'elle joue vraiment.
+ * En mouvement réduit, ou si le navigateur refuse (économie d'énergie), reste
+ * la peinture fixe — la même image, au pixel.
+ */
+function BoucleDuPaysage() {
+  const video = useRef<HTMLVideoElement>(null)
+  const [visible, setVisible] = useState(false)
+  useEffect(() => {
+    const v = video.current
+    if (!v) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    v.play().catch(() => setVisible(false))
+  }, [])
+  return (
+    <video
+      ref={video}
+      className={s.boucle}
+      data-visible={visible ? '' : undefined}
+      src={PAYSAGE.boucle}
+      muted
+      loop
+      playsInline
+      preload="auto"
+      disablePictureInPicture
+      aria-hidden="true"
+      tabIndex={-1}
+      onPlaying={() => setVisible(true)}
+    />
+  )
+}
+
 // ---------------------------------------------------------------------------
-// MARCEL À L'ARCHE — tout le parcours, du blanc du portail au compte
+// MARCEL À L'ARCHE — tout le parcours, du blanc de l'entrée au compte
 // (lib/welcome/portail, `PARCOURS_PORTAIL`) : il accueille, il questionne et
 // il répond à chaque choix ; l'élève passe l'arche pour choisir son héros,
 // revient, règle son rythme, et Marcel lui ouvre le registre.
@@ -291,14 +294,19 @@ type Voile = 'aucun' | 'monte' | 'leve'
 
 function MarcelALArche({
   rangInitial,
+  choixInitiaux,
+  avatarInitial,
   onFin,
 }: {
   rangInitial: number
+  /** Les réponses déjà données (retour depuis le compte) : Marcel les a en tête. */
+  choixInitiaux: ChoixDuPortail
+  avatarInitial: HerosKey | null
   onFin: (reponses: ReponsesPortail) => void
 }) {
   const [rang, setRang] = useState(rangInitial)
-  const [choix, setChoix] = useState<ChoixDuPortail>({})
-  const [avatar, setAvatar] = useState<HerosKey | null>(null)
+  const [choix, setChoix] = useState<ChoixDuPortail>(choixInitiaux)
+  const [avatar, setAvatar] = useState<HerosKey | null>(avatarInitial)
   const [voile, setVoile] = useState<Voile>('aucun')
   const minuteries = useRef<number[]>([])
   useEffect(() => {
@@ -516,8 +524,8 @@ function enPourcent(boite: Boite): CSSProperties {
 }
 
 /**
- * Une pose : la peinture, la pastille « bouche fermée » du repos, et la boucle
- * où il parle. La boucle ne joue que pour la pose à l'écran, tant qu'il parle ;
+ * Une pose : la peinture (bouche fermée : c'est le repos) et la boucle où il
+ * parle. La boucle ne joue que pour la pose à l'écran, tant qu'il parle ;
  * elle reprend où elle s'était arrêtée (jamais deux répliques qui commencent
  * par la même grimace).
  */
@@ -564,10 +572,6 @@ function PoseDeMarcel({ pose, active, parle }: { pose: PoseMarcel; active: boole
       data-active={active}
       style={{ backgroundImage: `url(${POSES_MARCEL[pose]})` }}
     >
-      <span
-        className={s.bouche}
-        style={{ ...enPourcent(parole.boiteBouche), backgroundImage: `url(${parole.fermee})` }}
-      />
       <video
         ref={video}
         className={s.parole}

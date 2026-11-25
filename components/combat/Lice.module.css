@@ -337,3 +337,9 @@
     animation: none;
   }
 }
+
+/* LA SCÈNE STUDIO (22/11/2026) : mon héros occupe le bas-gauche, le bouton du super passe à droite. */
+.lice[data-scene='studio'] .superPlace {
+  left: auto;
+  right: 0.4rem;
+}

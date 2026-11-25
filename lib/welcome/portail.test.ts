@@ -3,21 +3,18 @@ import path from 'node:path'
 import { describe, expect, it } from 'vitest'
 import {
   ACCUEIL_MARCEL,
-  ARCHE_SOLEIL,
-  GRILLE,
-  OUVERTURE,
+  PAYSAGE,
   POSES_MARCEL,
   QUESTION_CLASSE,
-  REPERES,
-  TEMPS_PORTAIL,
+  TEMPS_ENTREE,
   PAROLE_MAX_MS,
-  PEINTURE,
   MS_PAR_MOT,
+  RANG_DERNIER_JALON,
   paroleDeMarcel,
   dureeDeParole,
-  contourOuverture,
-  decoupeOuverture,
-  finOuverture,
+  choixDesReponses,
+  finEntree,
+  porteDuPaysage,
   reponseDeMarcel,
   PARCOURS_PORTAIL,
   RANG_PREMIERE_QUESTION,
@@ -31,46 +28,48 @@ import { FAST_PATH } from '../welcome'
 
 const PUBLIC = path.join(__dirname, '..', '..', 'public')
 
-describe('le portail de Studuel', () => {
+describe('l’entrée de Studuel', () => {
   it('sert des peintures qui existent', () => {
-    for (const src of [ARCHE_SOLEIL, GRILLE.src, ...Object.values(POSES_MARCEL)]) {
+    for (const src of [PAYSAGE.image, PAYSAGE.boucle, ...Object.values(POSES_MARCEL)]) {
       expect(existsSync(path.join(PUBLIC, src)), src).toBe(true)
     }
   })
 
-  it('garde le contour de l’ouverture entre le sommet et le seuil, d’un montant à l’autre', () => {
-    const contour = contourOuverture()
-    for (const [x, y] of contour) {
-      expect(x).toBeGreaterThanOrEqual(REPERES.gauche)
-      expect(x).toBeLessThanOrEqual(REPERES.droite)
-      expect(y).toBeGreaterThanOrEqual(REPERES.sommet)
-      expect(y).toBeLessThanOrEqual(REPERES.seuil)
-    }
-    expect(contour[0]).toEqual([REPERES.gauche, REPERES.seuil])
-    expect(contour[contour.length - 1]).toEqual([REPERES.droite, REPERES.seuil])
-    // Le sommet du cintre est sur la jointure.
-    const plusHaut = contour.reduce((a, b) => (b[1] < a[1] ? b : a))
-    expect(plusHaut).toEqual([REPERES.jointure, REPERES.sommet])
+  it('garde le paysage léger : il est le tout premier écran d’un nouvel élève', () => {
+    expect(statSync(path.join(PUBLIC, PAYSAGE.image)).size).toBeLessThan(120 * 1024)
+    expect(statSync(path.join(PUBLIC, PAYSAGE.boucle)).size).toBeLessThan(900 * 1024)
   })
 
-  it('pose la jointure des vantaux entre les deux montants', () => {
-    expect(OUVERTURE.gauche).toBeLessThan(OUVERTURE.milieu)
-    expect(OUVERTURE.milieu).toBeLessThan(OUVERTURE.droite)
-    // Deux vantaux de même largeur, à peu de chose près : la grille est symétrique.
-    const ecart = Math.abs(OUVERTURE.milieu - OUVERTURE.gauche - (OUVERTURE.droite - OUVERTURE.milieu))
-    expect(ecart).toBeLessThanOrEqual(6)
+  it('pose la porte du château dans la peinture, sous le ciel où s’écrit le titre', () => {
+    const porte = porteDuPaysage()
+    expect(porte.x).toBeGreaterThan(20)
+    expect(porte.x).toBeLessThan(80)
+    // Le titre occupe le ciel : la porte est dans la moitié basse.
+    expect(porte.y).toBeGreaterThan(50)
+    expect(porte.y).toBeLessThan(85)
+    expect(PAYSAGE.ancre).toBeGreaterThanOrEqual(0)
+    expect(PAYSAGE.ancre).toBeLessThanOrEqual(1)
   })
 
-  it('écrit un polygone lisible par clip-path', () => {
-    expect(decoupeOuverture()).toMatch(/^polygon\((\d+(\.\d+)?% \d+(\.\d+)?%(, )?)+\)$/)
+  it('remplit le blanc avant la fin du zoom, et reste vif', () => {
+    expect(TEMPS_ENTREE.blancDebut).toBeLessThan(TEMPS_ENTREE.blancPlein)
+    expect(TEMPS_ENTREE.blancPlein).toBeLessThan(TEMPS_ENTREE.zoom)
+    expect(finEntree()).toBeGreaterThan(TEMPS_ENTREE.blancPlein)
+    // Le geste doit rester vif : moins de deux secondes du tap à Marcel.
+    expect(finEntree()).toBeLessThan(2000)
   })
 
-  it('remplit le blanc avant que les vantaux ne s’arrêtent', () => {
-    expect(TEMPS_PORTAIL.blancDebut).toBeLessThan(TEMPS_PORTAIL.blancPlein)
-    expect(TEMPS_PORTAIL.blancPlein).toBeLessThan(TEMPS_PORTAIL.vantaux)
-    expect(finOuverture()).toBeGreaterThan(TEMPS_PORTAIL.vantaux)
-    // Le geste doit rester vif : moins de deux secondes du tap à la suite.
-    expect(finOuverture()).toBeLessThan(2000)
+  it('rend à Marcel les réponses déjà données, et ramène au rythme', () => {
+    const choix = choixDesReponses({ grade: '4e', source: 'tiktok', age: null, dailyGoalMinutes: 10 })
+    expect(choix).toEqual({ grade: '4e', source: 'tiktok', dailyGoalMinutes: '10' })
+    const etape = PARCOURS_PORTAIL[RANG_DERNIER_JALON]
+    expect(etape.genre === 'question' ? etape.question.cle : etape.genre).toBe('dailyGoalMinutes')
+    // L'aller-retour ne perd rien.
+    const reponses = reponsesDuPortail(
+      { grade: '4e', source: 'tiktok', age: '14-15', frustration: 'oubli', goal: 'moyenne', dailyGoalMinutes: '10' },
+      null,
+    )
+    expect(reponsesDuPortail(choixDesReponses(reponses), null)).toEqual(reponses)
   })
 
   it('fait parler Marcel assez pour qu’on l’aime, court, et sans mot banni du lore', () => {
@@ -105,24 +104,16 @@ describe('le portail de Studuel', () => {
     )
   })
 
-  it('donne à chaque pose sa boucle où il parle et sa bouche fermée, dans la peinture', () => {
+  it('donne à chaque pose sa boucle où il parle, posée dans la peinture', () => {
     for (const pose of Object.keys(POSES_MARCEL) as (keyof typeof POSES_MARCEL)[]) {
       const parole = paroleDeMarcel(pose)
       expect(existsSync(path.join(PUBLIC, parole.video)), parole.video).toBe(true)
-      expect(existsSync(path.join(PUBLIC, parole.fermee)), parole.fermee).toBe(true)
-      for (const boite of [parole.boiteVideo, parole.boiteBouche]) {
-        expect(boite.gauche).toBeGreaterThanOrEqual(0)
-        expect(boite.gauche + boite.largeur).toBeLessThan(100)
-        expect(boite.haut + boite.hauteur).toBeLessThan(100)
-      }
-      // La bouche du repos est DANS la zone que la vidéo recouvre.
-      expect(parole.boiteBouche.gauche).toBeGreaterThan(parole.boiteVideo.gauche)
-      expect(parole.boiteBouche.haut).toBeGreaterThan(parole.boiteVideo.haut)
-      // La pastille garde ses proportions quand la peinture change de taille.
-      const ratio =
-        (parole.boiteBouche.largeur * PEINTURE.largeur) /
-        (parole.boiteBouche.hauteur * PEINTURE.hauteur)
-      expect(ratio).toBeCloseTo(150 / 116, 1)
+      const boite = parole.boiteVideo
+      expect(boite.gauche).toBeGreaterThanOrEqual(0)
+      expect(boite.gauche + boite.largeur).toBeLessThan(100)
+      expect(boite.haut + boite.hauteur).toBeLessThan(100)
+      // Marcel est dans la moitié basse : la bulle a le ciel pour elle.
+      expect(boite.haut).toBeGreaterThan(30)
     }
   })
 

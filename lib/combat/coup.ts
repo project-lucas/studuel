@@ -90,12 +90,14 @@ export function coupDuGardien(input: {
   atMs: number
   /** Le boss frappe en grand (lib/combat/boss-scene : superDuGardien). Ne change rien aux cœurs. */
   superBoss?: boolean
+  /** Les quarts que MA frappe arrache (le combat à la force du héros) ; un demi-cœur par défaut. */
+  quartsPerdus?: number
 }): Coup {
   return {
     id: input.id,
     camp: input.bonne ? 'moi' : 'rival',
     degats: null,
-    quartsPerdus: input.bonne ? 2 : 4,
+    quartsPerdus: input.bonne ? Math.max(0, input.quartsPerdus ?? 2) : 4,
     critique: false,
     super: input.bonne ? estSuper(input.serieApres) : Boolean(input.superBoss),
     rate: false,

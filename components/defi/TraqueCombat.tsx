@@ -19,9 +19,15 @@ import { CLOCK_STEP_MS, useClock } from '@/lib/use-clock'
 import { Hourglass } from 'lucide-react'
 import {
   claimTraqueVictory,
+  claimTraqueVictoryRang,
   recordTraqueDefeat,
   type TraqueVictory,
 } from '@/app/defi/traque-actions'
+import ChoixDuRang from '@/components/profondeur/ChoixDuRang'
+import { RangeeButin } from '@/components/profondeur/Vignettes'
+import { rangOuvert, reglesDuRang, type Rang } from '@/lib/profondeur/gardiens'
+import type { ForceHeros } from '@/lib/profondeur/heros'
+import { appliquerMutateur, type Mutateur } from '@/lib/profondeur/mutateur'
 
 /**
  * Le combat de LA TRAQUE. La mécanique (PV, cœurs, SRS, XP) est celle de
@@ -46,6 +52,7 @@ export default function TraqueCombat({
   chapter,
   endsAt,
   heros,
+  profondeur = null,
 }: {
   boss: Boss
   rank: BossRank
@@ -63,8 +70,17 @@ export default function TraqueCombat({
   chapter: { title: string; href: string } | null
   /** L'élève et son héros : le combat se joue dans la lice (CombatGardien). */
   heros?: { moi: JoueurCombat; cle: HerosKey }
+  /**
+   * LA PROFONDEUR (25/11/2026, migration 628) : la force du héros incarné et
+   * le plus haut rang déjà battu. Présente, l'élève choisit son rang (I à V)
+   * et le combat se joue à la force du héros. `null` (628 pas passée) : le
+   * combat d'avant, au rang de la Traque.
+   */
+  profondeur?: { force: ForceHeros; rangBattu: number; mutateur?: Mutateur | null } | null
 }) {
   const router = useRouter()
+  const [rang, setRang] = useState<Rang>(() => rangOuvert(profondeur?.rangBattu ?? 0))
+  const [rangBattu, setRangBattu] = useState(profondeur?.rangBattu ?? 0)
   const { ouvrirRuban } = useRecompenses()
   const [result, setResult] = useState<TraqueVictory | null>(null)
 
@@ -82,9 +98,10 @@ export default function TraqueCombat({
       recordTraqueDefeat(boss.id).catch(() => {})
       return
     }
-    claimTraqueVictory(boss.id)
+    ;(profondeur ? claimTraqueVictoryRang(boss.id, rang) : claimTraqueVictory(boss.id))
       .then((r) => {
         setResult(r)
+        if (r.won && r.rangJoue) setRangBattu((n) => Math.max(n, r.rangJoue ?? 0))
         if (r.xp > 0) {
           sfx.complete()
           // Le ruban « Récompenses » (25/10/2026) : un gardien abattu se fête
@@ -101,6 +118,15 @@ export default function TraqueCombat({
   const rewardSlot = result?.won ? (
     <div className="flex w-full max-w-sm flex-col items-center gap-3">
       <PanneauRecompenses gains={[{ unite: 'xp', montant: result.xp }]} titre="Gagné" className="w-full" sansVol />
+      {/* Le butin du rang : insignes et, parfois, une relique (628). */}
+      {result.butin && result.butin.length > 0 ? (
+        <div className="carte flex w-full flex-col items-center gap-2 p-3">
+          <RangeeButin butin={result.butin} />
+          <Link href="/atelier" onClick={() => sfx.tap()} className="text-xs font-extrabold text-primary underline-offset-2 hover:underline">
+            Voir à l’Atelier
+          </Link>
+        </div>
+      ) : null}
 
       {/* LE geste qui referme la boucle : la gemme ouvre les supports écrits
           d'un chapitre, à vie. On le propose là, à chaud, sur le chapitre que
@@ -147,6 +173,12 @@ export default function TraqueCombat({
         pool={pool}
         onOutcome={onOutcome}
         heros={heros}
+        regles={profondeur ? appliquerMutateur(reglesDuRang(rang, profondeur.force), profondeur.mutateur ?? null) : undefined}
+        introSlot={
+          profondeur ? (
+            <ChoixDuRang rang={rang} rangBattu={rangBattu} force={profondeur.force} mutateur={profondeur.mutateur ?? null} onChoisir={setRang} />
+          ) : null
+        }
         rewardSlot={rewardSlot}
         // Perdre ne consomme plus la fenêtre : tant qu'elle court, la revanche
         // est là, tout de suite, sans repasser par l'arène.

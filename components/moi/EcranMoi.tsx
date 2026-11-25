@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from 'next/link'
 import { Settings } from 'lucide-react'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
@@ -35,7 +36,8 @@ import styles from '@/components/moi/carnet/Bureau.module.css'
 // Les pages tournent au doigt ou à l'onglet (components/moi/carnet/Carnet) ;
 // chaque page ouvre son détail complet dans une feuille, comme les tuiles du
 // tableau de bord qu'il remplace (02/10/2026). Les gemmes et l'engrenage du
-// compte restent en haut, de part et d'autre de l'étiquette « Moi ».
+// compte restent en haut, de part et d'autre de l'étiquette « Moi » ; la porte
+// de l'Atelier (25/11/2026) s'y ajoute, à gauche de l'engrenage.
 // -----------------------------------------------------------------------------
 
 export type EcranMoiProps = {
@@ -106,10 +108,19 @@ export default function EcranMoi(props: EcranMoiProps) {
           {gemmes.toLocaleString('fr-FR').replace(/ /g, ' ')}
         </Link>
         <p className={styles.etiquette}>Moi</p>
-        <Link href="/compte" className={styles.reglages}>
-          <Settings className="size-[18px]" strokeWidth={2.4} aria-hidden="true" />
-          <span className="sr-only">Réglages du compte</span>
-        </Link>
+        {/* L'ATELIER (25/11/2026) : la porte de la profondeur — héros, reliques,
+            sac, jardin — posée sur le bureau, HORS du carnet (qui reste tel
+            que Lucas l'a validé), à côté de l'engrenage. */}
+        <div className={styles.droite}>
+          <Link href="/atelier" className={styles.atelier}>
+            <Image src="/images/profondeur/relique-grimoire.webp" alt="" width={56} height={56} className="size-7 object-contain" />
+            <span className="sr-only">L’Atelier : héros, reliques, sac et jardin</span>
+          </Link>
+          <Link href="/compte" className={styles.reglages}>
+            <Settings className="size-[18px]" strokeWidth={2.4} aria-hidden="true" />
+            <span className="sr-only">Réglages du compte</span>
+          </Link>
+        </div>
       </header>
 
       <div className={styles.place}>

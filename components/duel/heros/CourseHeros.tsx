@@ -12,7 +12,7 @@ import b from '@/components/duel/heros/BoutonSuper.module.css'
 import { LAST_SECONDS, type CourseView } from '@/components/duel/useCourse'
 import { coeursDuDuel, PV_DUEL } from '@/lib/combat/coeurs'
 import { imagesAnime } from '@/lib/combat/anime'
-import { combattantHeros, imagesDuCombat, rodeurEn3d } from '@/lib/combat/combattants'
+import { combattantHeros, imagesDuCombat, rodeurEn3d, type RenduRodeur } from '@/lib/combat/combattants'
 import { coupDeLaCourse, type Camp, type Coup, type InstantCourse } from '@/lib/combat/coup'
 import { courseClock, GOAL_POINTS } from '@/lib/duel/course'
 import { SUPER_SERIE } from '@/lib/duel/super'
@@ -90,10 +90,11 @@ export default function CourseHeros({
    *  /dev/duel-3d seulement) — les deux camps jouent le Rôdeur animé. Le décor,
    *  lui, est l'arène ronde pour TOUS les duels depuis le 12/11/2026 (choix de
    *  Lucas) ; les héros du catalogue gardent leurs poses peintes. */
-  rendu3d?: boolean
+  rendu3d?: boolean | RenduRodeur
 }) {
-  const monHeros = rendu3d ? rodeurEn3d() : combattantHeros(moi.heros)
-  const sonHeros = rendu3d ? rodeurEn3d() : combattantHeros(rival.heros)
+  const variante = rendu3d === true ? 'trait' : rendu3d || undefined
+  const monHeros = variante ? rodeurEn3d(variante) : combattantHeros(moi.heros)
+  const sonHeros = variante ? rodeurEn3d(variante) : combattantHeros(rival.heros)
   const coup = useCoupDeLaCourse(view)
   const enCourse = view.phase === 'playing' || view.phase === 'finish'
   const urgent = enCourse && view.msLeft <= LAST_SECONDS * 1000
@@ -140,12 +141,13 @@ export default function CourseHeros({
         </span>
       </header>
 
-      <div className={s.lice}>
+      <div className={s.lice} data-scene={monHeros.studio && sonHeros.studio ? 'studio' : undefined}>
         <div className={s.fond} aria-hidden="true">
           <AreneRonde
             impact={coup && !coup.rate ? { id: coup.id, fort: Boolean(coup.critique || coup.super) } : null}
             fete={ko !== null}
             ko={ko}
+            lumiere={Boolean(monHeros.studio && sonHeros.studio)}
           />
         </div>
         <ArenaCombat

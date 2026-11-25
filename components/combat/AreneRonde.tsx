@@ -109,6 +109,13 @@ type Props = {
   fete?: boolean
   /** Le camp mis K.O. : le décor suit le gros plan de la caméra sur lui. */
   ko?: 'moi' | 'rival' | null
+  /**
+   * LA LUMIÈRE DE STUDIO (22/11/2026, scène studio du pilote) : le soleil entre
+   * par le haut à gauche (trois rais qui respirent), une nappe claire éclaire le
+   * sable sous les combattants, les bords de l'image s'assombrissent — le regard
+   * tombe sur le duel. Des calques fixes ; seuls les rais changent d'opacité.
+   */
+  lumiere?: boolean
 }
 
 /** La salve de confettis de la fin : d'où ils partent (en % de la plaque), durée et retard. */
@@ -121,7 +128,7 @@ const SALVE = Array.from({ length: 16 }, (_, k) => ({
   or: k % 3 === 0,
 }))
 
-export default function AreneRonde({ cadrage = 'lice', impact = null, fete = false, ko = null }: Props) {
+export default function AreneRonde({ cadrage = 'lice', impact = null, fete = false, ko = null, lumiere = false }: Props) {
   // Deux noms pour les mêmes images-clés : changer de nom relance l'animation
   // sans rien remonter (la parité du coup).
   const parite = impact ? (impact.id % 2 === 0 ? 'a' : 'b') : undefined
@@ -181,6 +188,17 @@ export default function AreneRonde({ cadrage = 'lice', impact = null, fete = fal
             style={{ left: `${c.x}%`, top: `${c.y}%`, animationDuration: `${c.duree}s`, animationDelay: `${c.avance}s` }}
           />
         ))}
+        {lumiere ? (
+          <>
+            <span className={s.nappe} />
+            <span className={s.rais}>
+              <span className={s.rai} data-rang="0" />
+              <span className={s.rai} data-rang="1" />
+              <span className={s.rai} data-rang="2" />
+            </span>
+            <span className={s.vignette} />
+          </>
+        ) : null}
         {POUSSIERES.map((p, k) => (
           <span
             key={`poussiere-${k}`}

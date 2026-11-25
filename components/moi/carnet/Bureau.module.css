@@ -73,6 +73,7 @@
 }
 
 .gemmes,
+.atelier,
 .reglages {
   display: flex;
   align-items: center;
@@ -88,6 +89,7 @@
   transition: scale 0.15s ease;
 }
 .gemmes:active,
+.atelier:active,
 .reglages:active {
   scale: 0.94;
 }
@@ -100,8 +102,14 @@
   font-weight: 800;
   font-variant-numeric: tabular-nums;
 }
-.reglages {
+.droite {
+  display: flex;
+  align-items: center;
   justify-self: end;
+  gap: 0.55rem;
+}
+.atelier,
+.reglages {
   justify-content: center;
   width: 2.25rem;
   color: var(--primary);

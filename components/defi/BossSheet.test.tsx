@@ -299,6 +299,10 @@ describe('BossSheet — les tanières', () => {
   })
 
   it('affiche les 7 jours de la semaine (Lundi à Dimanche) avec le jour actuel actif par défaut et filtre au clic', () => {
+    // Un LUNDI figé : le jour d'aujourd'hui montre aussi les gardiens en chasse,
+    // le test échouait donc chaque mardi et chaque mercredi.
+    vi.useFakeTimers({ toFake: ['Date'] })
+    vi.setSystemTime(new Date('2026-11-23T10:00:00Z'))
     render(<BossSheet cards={[atlas(), plasma(), nox(), grammatork()]} />)
     const nav = screen.getByRole('navigation', { name: /Jours de chasse de la semaine/i })
     const boutonsJours = within(nav).getAllByRole('button')
@@ -325,6 +329,7 @@ describe('BossSheet — les tanières', () => {
       .getAllByRole('article')
       .map((a) => within(a).getByRole('heading', { level: 3 }).textContent)
     expect(nomsMercredi).toEqual(['Atlas'])
+    vi.useRealTimers()
   })
 })
 

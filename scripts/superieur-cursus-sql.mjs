@@ -22,15 +22,29 @@ if (!numero || !idCursus || !fichier) {
 const jiti = createJiti(import.meta.url, { alias: { '@': process.cwd() } })
 const { CURSUS, classesDeMatiere } = await jiti.import('../lib/superieur/cursus.ts')
 
-const cursus = CURSUS.find((c) => c.id === idCursus)
-if (!cursus) {
-  console.error(`Cursus inconnu : ${idCursus}`)
+// Plusieurs cursus d'un coup (« bio,info,histoire ») : une seule migration,
+// les matières à la suite (631, la vague 2).
+const ids = idCursus.split(',')
+const choisis = ids.map((id) => CURSUS.find((c) => c.id === id))
+if (choisis.some((c) => !c)) {
+  console.error(`Cursus inconnu dans : ${idCursus}`)
   process.exit(1)
 }
+const cursus =
+  choisis.length === 1
+    ? choisis[0]
+    : {
+        id: ids.join(', '),
+        nom: choisis.map((c) => c.court).join(', '),
+        court: 'de la vague',
+        annees: [],
+        matieres: choisis.flatMap((c) => c.matieres),
+      }
+const cursusDe = new Map(choisis.flatMap((c) => c.matieres.map((m) => [m.slug, c])))
 
 /** L'émoji de secours (colonne `icon`) : celui du secteur. L'app sert la vignette. */
-const EMOJI = { droit: '⚖️', eco: '📈', psycho: '🧠', staps: '🏃', sante: '🩺', sportbiz: '🏆' }
-if (!EMOJI[cursus.id]) {
+const EMOJI = { droit: '⚖️', eco: '📈', psycho: '🧠', staps: '🏃', sante: '🩺', sportbiz: '🏆', bio: '🧬', info: '💻', histoire: '🏛️', lea: '🌍', aes: '🏢', socio: '👥' }
+if (choisis.some((c) => !EMOJI[c.id])) {
   console.error(`Ajoute l'émoji du cursus ${cursus.id} dans EMOJI.`)
   process.exit(1)
 }
@@ -40,11 +54,11 @@ const tableau = (xs) => `'{${xs.map((x) => `"${x}"`).join(',')}}'`
 
 const lignes = cursus.matieres.map(
   (m) =>
-    `  (${q(m.slug)}, ${q(m.nom)}, ${q(EMOJI[cursus.id])}, ${q(m.couleur)}, 'tronc_commun', ${tableau(classesDeMatiere(m.slug))})`,
+    `  (${q(m.slug)}, ${q(m.nom)}, ${q(EMOJI[cursusDe.get(m.slug).id])}, ${q(m.couleur)}, 'tronc_commun', ${tableau(classesDeMatiere(m.slug))})`,
 )
 const slugs = cursus.matieres.map((m) => m.slug)
 const n = slugs.length
-const classes = cursus.annees.map((a) => `« ${a} ${cursus.id} »`).join(', ')
+const classes = choisis.flatMap((c) => c.annees.map((a) => `« ${a} ${c.id} »`)).join(', ')
 
 const sql = `-- =============================================================================
 -- Studuel ET Scolaria — Migration ${numero} : LE CURSUS « ${cursus.nom.toUpperCase()} »

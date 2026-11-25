@@ -1,6 +1,7 @@
 import { toutLire } from '@/lib/postgrest-pages'
 import LoupeGlobale from '@/components/reviser/LoupeGlobale'
 import LienModeExamen from '@/components/examen/LienModeExamen'
+import LienTableauRevision from '@/components/examen/LienTableauRevision'
 import Link from 'next/link'
 import { contentLevelFor } from '@/lib/grades'
 import { redirect } from 'next/navigation'
@@ -756,6 +757,8 @@ export default async function OngletReviser() {
               {/* 4. Le mode examen (15/10/2026), en 3e, 1re et Terminale
                       seulement : une ligne, le compte à rebours et la phase. */}
               <LienModeExamen classe={grade} />
+              {/* 5. Le tableau de révision (25/11/2026, migration 630) : mêmes classes. */}
+              <LienTableauRevision classe={grade} />
             </>
           }
         />

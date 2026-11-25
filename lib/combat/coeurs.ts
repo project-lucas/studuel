@@ -61,6 +61,20 @@ export function coeursDuBoss(pv: number, pvMax: number): Coeurs {
   }
 }
 
+/** La rangée d'un gardien dont les PV se comptent en centaines (rangs I à V, la Tour). */
+export const COEURS_A_L_ECHELLE = 5
+
+/**
+ * Les cœurs d'un gardien combattu À LA FORCE DU HÉROS (lib/profondeur) : ses
+ * PV, quelle qu'en soit la somme, se lisent sur cinq cœurs. Arrondi au quart
+ * SUPÉRIEUR, comme le duel : tant qu'il reste un PV, il reste un bout de cœur.
+ */
+export function coeursALEchelle(pv: number, pvMax: number): Coeurs {
+  const total = Math.max(1, entier(pvMax))
+  const quartsMax = COEURS_A_L_ECHELLE * QUARTS_PAR_COEUR
+  return { quarts: Math.ceil((Math.min(total, entier(pv)) / total) * quartsMax), max: COEURS_A_L_ECHELLE }
+}
+
 /** Le remplissage de chaque cœur de la rangée, de gauche à droite (0 à 4 quarts). */
 export function remplissages(c: Coeurs): number[] {
   return Array.from({ length: c.max }, (_, i) =>

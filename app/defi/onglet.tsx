@@ -39,6 +39,7 @@ import DuelHistory from '@/components/defi/DuelHistory'
 import ParametresPopup from '@/components/defi/ParametresPopup'
 import CoffreSemaine from '@/components/quetes/CoffreSemaine'
 import { lireEtatSemaine } from '@/lib/quetes-semaine-server'
+import { lireDus, type Dus } from '@/lib/profondeur/server'
 import { entreeMenuSemaine, vueSemaine, type EtatSemaine } from '@/lib/quetes-semaine'
 import { MOCK_TROPHIES } from '@/lib/defi/mock-data'
 import { createClient } from '@/lib/supabase/server'
@@ -134,6 +135,9 @@ export default async function OngletDefi() {
   // Le coffre de la semaine (617) : null pour un visiteur ou tant que la
   // migration dort — l'entrée du menu dit alors « bientôt ».
   let etatSemaine: EtatSemaine | null = null
+  // LA PROFONDEUR (629) : ce qui attend l'élève à la saison et au jardin, en
+  // une lecture. null tant que la migration dort : les entrées restent, sans pastille.
+  let dus: Dus | null = null
   // Série, gemmes, niveau, boost et multiplicateur ne se lisent plus ici : la
   // carte du joueur est partie le 03/10/2026, le bandeau du haut (TopHudLoader)
   // les porte sur l'arène comme ailleurs.
@@ -217,6 +221,7 @@ export default async function OngletDefi() {
       placeLigue,
       adminRow,
       semaine,
+      dusLus,
     ] = await Promise.all([
       vague1P,
       getSubjectsCached(),
@@ -242,9 +247,11 @@ export default async function OngletDefi() {
         .maybeSingle<{ is_admin?: boolean }>(),
       // Le coffre de la semaine (617) : jours bouclés, coffre, constellation.
       lireEtatSemaine(supabase),
+      lireDus(supabase),
     ])
     maPlace = placeLigue
     etatSemaine = semaine
+    dus = dusLus
 
     const {
       profile,
@@ -435,6 +442,41 @@ export default async function OngletDefi() {
             image: '/images/fiche/rouleau.webp',
             pastilleChronique: true,
             href: '/chronique',
+          },
+          {
+            // LA PROFONDEUR (25/11/2026, migrations 626 → 629) : la saison
+            // (défis de la semaine, carnet du mois, Proviseur du mois), la Tour
+            // aux douze étages et l'Atelier (héros, reliques, sac, jardin).
+            // Pastille corail : une récompense à prendre, une fleur mûre.
+            id: 'saison',
+            label: 'La saison',
+            image: '/images/profondeur/sceau.webp',
+            badge: dus && dus.saison > 0 ? String(dus.saison) : undefined,
+            badgeTone: 'alert' as const,
+            dividerBefore: true,
+            href: '/saison',
+          },
+          {
+            // LE DÉFI DU JOUR (25/11/2026, migration 638) : un prof par jour,
+            // la même grille pour toute la classe, à force égale.
+            id: 'defi-du-jour',
+            label: 'Défi du jour',
+            image: '/images/profondeur/journal.webp',
+            href: '/defi-du-jour',
+          },
+          {
+            id: 'tour',
+            label: 'La Tour',
+            image: '/images/profondeur/tour-icone.webp',
+            href: '/tour',
+          },
+          {
+            id: 'atelier',
+            label: 'L’Atelier',
+            image: '/images/profondeur/relique-grimoire.webp',
+            badge: dus && dus.jardin > 0 ? String(dus.jardin) : undefined,
+            badgeTone: 'alert' as const,
+            href: dus && dus.jardin > 0 ? '/atelier?onglet=jardin' : '/atelier',
           },
         ]
       : []),

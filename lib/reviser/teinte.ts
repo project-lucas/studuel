@@ -43,6 +43,12 @@ const PAR_MATIERE: Record<string, TeinteMatiere> = {
   'arts-plastiques': 'rose',
   // Le supérieur (03/11/2026) : la L1 droit et son salon, Quel tribunal ?
   'institutions-juridictionnelles': 'ambre',
+  // Les autres salons du supérieur (miroir de TEINTE_MATIERE, 25/11/2026).
+  'droit-penal': 'corail',
+  macroeconomie: 'ambre',
+  'psychologie-cognitive': 'violet',
+  physiologie: 'turquoise',
+  'physiologie-de-l-exercice': 'vert',
 }
 
 /** Les autres suivent la couleur que la base leur donne (`subjects.color`). */

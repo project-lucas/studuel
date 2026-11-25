@@ -10,6 +10,7 @@ import { permuteQuizOptions } from '@/lib/quiz-shuffle'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { fetchGauges } from '@/lib/traque-server'
+import { forceDansLAtelier, lireAtelier, lireCarnetChasse, mutateurDuMoment } from '@/lib/profondeur/server'
 import {
   gaugeStatus,
   poolChapters,
@@ -203,11 +204,18 @@ export default async function TraquePage({
 
   const rank = Math.min(1 + gauge.victories, 3) as BossRank
 
-  const { data: profile } = await supabase
-    .from('profiles')
-    .select('grade_level, full_name, avatar')
-    .eq('id', user.id)
-    .maybeSingle<{ grade_level: string | null; full_name: string | null; avatar: unknown }>()
+  // LA PROFONDEUR (628) : le carnet de chasse et la force du héros incarné,
+  // lus avec le profil. Sans la migration, les deux rendent null : le combat
+  // d'avant, au rang de la Traque.
+  const [{ data: profile }, carnet, atelier] = await Promise.all([
+    supabase
+      .from('profiles')
+      .select('grade_level, full_name, avatar')
+      .eq('id', user.id)
+      .maybeSingle<{ grade_level: string | null; full_name: string | null; avatar: unknown }>(),
+    lireCarnetChasse(supabase),
+    lireAtelier(supabase, 0),
+  ])
   const grade = profile?.grade_level ?? null
   if (!grade) redirect('/onboarding')
 
@@ -276,6 +284,11 @@ export default async function TraquePage({
         endsAt={windowEndMs(gauge)}
         attempts={gauge.attempts}
         heros={heros}
+        profondeur={
+          carnet && atelier
+            ? { force: forceDansLAtelier(atelier, heros.cle), rangBattu: carnet[boss.id] ?? 0, mutateur: mutateurDuMoment() }
+            : null
+        }
         chapter={
           freshest && chapterHref
             ? { title: freshest.title, href: chapterHref }

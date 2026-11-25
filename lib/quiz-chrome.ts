@@ -88,6 +88,9 @@ const PREFIXES_PLEIN_ECRAN = [
   '/dev/duel-3d',
   // L'APERÇU DE « MES ERREURS » (05/11/2026) : plein écran comme la session.
   '/dev/erreurs',
+  // L'APERÇU DE L'ENTRÉE (23/11/2026) : le paysage et Marcel, plein écran
+  // comme /bienvenue — un compte connecté y voyait la barre d'onglets.
+  '/dev/portail',
   // L'APERÇU D'UNE PARTIE DE SALON (05/11/2026) : plein écran comme la partie.
   '/dev/jeu',
 ] as const

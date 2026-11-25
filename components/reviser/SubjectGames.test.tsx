@@ -72,8 +72,8 @@ describe('SubjectGames', () => {
     expect(
       screen.getByRole('link', { name: /Chasse à la faute — .* 5 étoiles sur 15/ }),
     ).toBeInTheDocument()
-    // L'autre jeu de la matière n'a pas encore d'étoile.
-    expect(screen.getAllByRole('link', { name: /0 étoiles sur 15/ })).toHaveLength(1)
+    // Les deux autres jeux du Français n'ont pas encore d'étoile.
+    expect(screen.getAllByRole('link', { name: /0 étoiles sur 15/ })).toHaveLength(2)
   })
 
   it('sans Studuel+ : un jeu ouvert, les autres sous cadenas vers la Boutique', () => {
@@ -84,7 +84,7 @@ describe('SubjectGames', () => {
       '/defi/jeux/chasse-faute',
     )
     const verrous = screen.getAllByRole('link', { name: /réservé à Studuel\+/ })
-    expect(verrous).toHaveLength(1)
+    expect(verrous).toHaveLength(2)
     for (const v of verrous) expect(v).toHaveAttribute('href', '/tresor')
   })
 })

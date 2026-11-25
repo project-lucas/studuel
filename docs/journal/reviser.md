@@ -49,3 +49,15 @@ Lucas : « pour affronter un boss on doit avant revoir ses erreurs, or c'est une
 - **Le visuel** sur la grammaire du quiz : croix + barre de progression + son ; la PLAQUE DE LA REVANCHE (carte sombre, l'illustration `supports/erreurs`, « 3 erreurs à venger » dont le chiffre retombe au moment du « Vengée ! ») ; la question dans une `.carte`, les réponses sur `AnswerBoard` ; le verdict dans `QuizFeedbackMascotte` (« Vengée ! » / « Elle revient demain », bonne réponse, explication) ; la fin en carte sombre (« Toutes vengées ! ») puis ce qui a été versé. Titre « Mes erreurs » (le nom de la tuile de chapitre et de l'outil de Marcel). L'enregistrement (`finishReviewSession`) n'a pas bougé. Aperçu `/dev/erreurs` (`?vue=carte`, `?vue=vide`).
 
 - **LA COCHE DU COURS (05/11/2026)** : lu jusqu'au bout (durée minimale tenue), le cours coche sa tuile « Cours » dans le sommaire. Dans un chapitre à plusieurs leçons, la tuile mène à la première NON LUE et ne se coche que quand tout est lu (`buildChapterSupports`) ; `LessonCompleteButton` appelle `signalerSupportsPerimes` (`lib/supports-perimes.ts`), et `useSupportsDeFiche` oublie son cache et relit la fiche ouverte, même si le sommaire est resté monté.
+
+## Le tableau de révision (25/11/2026)
+
+Lucas : « la liste des matières à la verticale avec leurs chapitres et une notation par l'élève de son degré de maîtrise, avec la possibilité de supprimer, d'ajouter, de renommer un chapitre ; une vue de son avancée sur ses examens, en 3e, Terminale et Première (Première = les textes de français) ».
+
+- Migration 630 (À EXÉCUTER) : `tableau_revision` (une ligne = un chapitre ou un texte, maîtrise 0 à 4, position, `ON DELETE CASCADE`), `tableau_revision_init`, RPC `_etat`, `_initialiser`, `_noter`, `_renommer`, `_supprimer`, `_ajouter`, plafond de 400 lignes ; 26 vérifications PGlite.
+- `lib/tableau-revision.ts` (pur, 11 tests) : examen de la classe, matières d'examen par `examsForProfile`, lignes par défaut depuis le catalogue, sections, bilan.
+- Écran `components/examen/TableauRevision.tsx` : bande de bilan, une carte par matière, quatre pastilles par ligne (un tap note, retaper la même efface), mode « modifier » au crayon ; tout est optimiste, l'erreur du serveur remet l'état d'avant.
+- En Première, rien n'est posé d'office : quatre objets d'étude vides (`OBJETS_D_ETUDE`), l'élève ajoute les textes de sa liste d'oral.
+- Feu tricolore (corail, ambre, or, vert) : même dérogation que le tableau Progrès de Marcel, un écran de bilan.
+- Porte : `LienTableauRevision` sur l'accueil Réviser, sous le mode examen. Sans la 630 : « très bientôt ».
+

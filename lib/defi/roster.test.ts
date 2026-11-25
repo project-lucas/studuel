@@ -18,7 +18,13 @@ describe('buildRoster', () => {
     // Sans classe : les salons du supérieur restent cachés (lib/jeux/catalog).
     expect(roster).toHaveLength(salonsPour(null).length)
     expect(roster.map((r) => r.subject)).toEqual(salonsPour(null).map((s) => s.subject))
-    expect(buildRoster(EMPTY, { classe: 'L1 droit' })).toHaveLength(SALONS.length)
+    // Un étudiant voit en plus les salons de SON cursus, pas ceux des autres.
+    const droit = buildRoster(EMPTY, { classe: 'L1 droit' }).map((r) => r.subject)
+    expect(droit).toEqual(salonsPour('L1 droit').map((s) => s.subject))
+    expect(droit).toContain('Droit pénal')
+    expect(droit).not.toContain('Macroéconomie')
+    expect(droit.length).toBeGreaterThan(salonsPour(null).length)
+    expect(droit.length).toBeLessThan(SALONS.length)
   })
 
   it('donne à chaque matière au moins un jeu de salon, plus son Programme', () => {

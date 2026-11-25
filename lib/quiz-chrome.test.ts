@@ -166,6 +166,7 @@ describe('estPleinEcran — l’aperçu de la fin de duel', () => {
   })
   it('ouvre aussi l’aperçu du duel des héros en plein écran', () => {
     expect(estPleinEcran('/dev/duel-heros')).toBe(true)
+    expect(estPleinEcran('/dev/portail')).toBe(true)
   })
   it('ouvre le pilote du duel en 3D en plein écran', () => {
     expect(estPleinEcran('/dev/duel-3d')).toBe(true)

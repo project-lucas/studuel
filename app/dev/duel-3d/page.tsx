@@ -18,14 +18,19 @@ export const dynamic = 'force-dynamic'
 // /dev/course-heros. Rien de tout cela n'est branché en production.
 //
 //   /dev/duel-3d?bot=malo&trophees=900     (plus de trophées : le robot répond plus vite et plus juste)
-export default async function ApercuDuel3d({ searchParams }: { searchParams: Promise<{ bot?: string; trophees?: string }> }) {
+//   /dev/duel-3d?rendu=tripo3d             (21/11 : le Rôdeur modelé, gréé et animé dans Tripo Studio, rendu 3D brut)
+//   /dev/duel-3d?rendu=tripo-peint         (21/11 : le rival repeint dans Google Flow sur les poses Tripo)
+//   /dev/duel-3d?rendu=pro                 (21/11 soir : le Rôdeur de Tripo Pro, monté et rendu dans Blender)
+export default async function ApercuDuel3d({ searchParams }: { searchParams: Promise<{ bot?: string; trophees?: string; rendu?: string }> }) {
   if (process.env.NODE_ENV === 'production' && process.env.VERCEL_ENV !== 'preview') notFound()
-  const { bot = 'malo', trophees } = await searchParams
+  const { bot = 'malo', trophees, rendu } = await searchParams
+  const variante = rendu === 'tripo3d' || rendu === 'tripo-peint' || rendu === 'pro' || rendu === 'studio' ? rendu : true
   // Par défaut un robot qui rend les coups : l'aperçu doit montrer les deux camps.
   const niveau = Math.max(0, Math.min(3000, Math.floor(Number(trophees) || 900)))
   const opponent = botOpponent(bot, niveau) ?? botOpponent('malo', niveau)
   if (!opponent) notFound()
   const rival = opponent.identity
+  const retour = variante === true ? '/dev/duel-3d' : `/dev/duel-3d?rendu=${variante}`
   return (
     <DuelCourse
       pool={[...QUESTIONS_DEMO]}
@@ -35,9 +40,9 @@ export default async function ApercuDuel3d({ searchParams }: { searchParams: Pro
       seed={`duel3d#${bot}`}
       opponent={opponent}
       me={{ name: 'Toi', avatar: DEFAULT_AVATAR, trophies: niveau }}
-      hrefs={{ revanche: '/dev/duel-3d', nouveau: '/dev/duel-3d', arene: '/defi' }}
+      hrefs={{ revanche: retour, nouveau: retour, arene: '/defi' }}
       heros={{
-        rendu3d: true,
+        rendu3d: variante,
         moi: {
           heros: 'elfe-rodeur',
           joueur: { nom: 'Toi', photo: avatarAffiche(DEFAULT_AVATAR, 160), rang: null, rangLabel: `${niveau} trophées` },

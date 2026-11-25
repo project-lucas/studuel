@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect } from 'react'
+import { useEffect, type CSSProperties } from 'react'
 import Image from 'next/image'
 import AvatarRang from '@/components/AvatarRang'
 import type { AvatarAffiche } from '@/lib/avatar-affiche'
@@ -42,6 +42,8 @@ import s from './ArenaCombat.module.css'
 export const MS_IMPACT = 440
 /** L'instant où la corde est lâchée, dans le clip du tir d'un héros animé. */
 const MS_ARC = 230
+/** Dans la scène studio, le tir lâche sa flèche à la 6e image de son clip (24 i/s). */
+const MS_ARC_STUDIO = 250
 
 /** Qui se bat : son nom, son avatar, son rang (un élève) ou son rang de gardien. */
 export type JoueurCombat = {
@@ -113,17 +115,35 @@ export default function ArenaCombat({
   // L'arc d'un héros ANIMÉ : la corde claque quand la flèche part (un peu avant l'impact).
   const tireur = coup ? (coup.camp === 'moi' ? moi : rival).combattant : null
   const tireALArc = Boolean(tireur?.anime)
+  // LA SCÈNE STUDIO (22/11/2026) : les deux combattants ont leurs repères mesurés
+  // dans le rendu — plaques en haut, héros dégagés, flèche sur sa vraie trajectoire.
+  const reperes = moi.combattant.studio && rival.combattant.studio ? { moi: moi.combattant.studio.moi, rival: rival.combattant.studio.rival } : null
+  const msArc = reperes ? MS_ARC_STUDIO : MS_ARC
   useEffect(() => {
     if (coupId === null || !tireALArc) return
-    const m = window.setTimeout(() => sfx.arc(), MS_ARC)
+    const m = window.setTimeout(() => sfx.arc(), msArc)
     return () => window.clearTimeout(m)
-  }, [coupId, tireALArc])
+  }, [coupId, tireALArc, msArc])
+  const styleStudio = reperes
+    ? ({
+        '--m-dx': reperes.moi.depart.x,
+        '--m-dy': reperes.moi.depart.y,
+        '--m-cx': reperes.moi.coeur.x,
+        '--m-cy': reperes.moi.coeur.y,
+        '--r-dx': reperes.rival.depart.x,
+        '--r-dy': reperes.rival.depart.y,
+        '--r-cx': reperes.rival.coeur.x,
+        '--r-cy': reperes.rival.coeur.y,
+      } as CSSProperties)
+    : undefined
 
   return (
     <section
       className={s.arene}
       data-variante={variante}
       data-rendu={moi.combattant.anime ? '3d' : undefined}
+      data-scene={reperes ? 'studio' : undefined}
+      style={styleStudio}
       data-entree={entree ? 'true' : undefined}
       data-replique={replique ? 'true' : undefined}
       aria-label={recherche ? 'Recherche d’un adversaire' : `Combat : ${moi.joueur.nom} contre ${rival.joueur.nom}`}
@@ -150,7 +170,7 @@ export default function ArenaCombat({
           <Combattant camp="moi" c={moi.combattant} ko={ko === 'moi'} coup={coup} parite={parite} etourdi={etourdi === 'moi' && !ko} />
         )}
         {coup && parite ? (
-          <Attaque coup={coup} parite={parite} c={(coup.camp === 'moi' ? moi : rival).combattant} />
+          <Attaque coup={coup} parite={parite} c={(coup.camp === 'moi' ? moi : rival).combattant} studio={Boolean(reperes)} />
         ) : null}
         {coup && parite && coup.rate ? <MotEsquive camp={coup.camp === 'moi' ? 'rival' : 'moi'} parite={parite} /> : null}
       </div>
@@ -167,7 +187,7 @@ export default function ArenaCombat({
         <span className={cn(s.cutin, s[`cutin_${parite}`])} data-camp={coup.camp} aria-hidden="true">
           {/* eslint-disable-next-line @next/next/no-img-element -- portrait dessiné, servi tel quel */}
           <img src={tireur.portraits.garde} alt="" draggable={false} className={s.cutinPortrait} />
-          <span className={cn(s.cutinMot, 'font-heading font-extrabold')}>Super !</span>
+          <span className={cn(s.cutinMot, 'font-heading font-extrabold')}>{(tireur.superAttaque ?? tireur.attaque).nom}</span>
         </span>
       ) : null}
 
@@ -426,6 +446,8 @@ function CombattantAnime({
               s.gesteAnime,
               dessine && !ko && role === 'attaque' && parite && s[`elan_${camp}_${parite}`],
               dessine && !ko && role === 'touche' && parite && s[`recul_${camp}_${parite}`],
+              // Scène studio : le corps ENCAISSE (un tassement bref à l'impact), en plus du clip.
+              Boolean(c.studio) && !ko && role === 'touche' && parite && s[`choc_${parite}`],
             )}
           >
             <div className={s.voileVainqueur} data-vainqueur={poseVictoire ? 'true' : undefined}>
@@ -466,7 +488,7 @@ function CombattantAnime({
 
 // --- l'attaque : le projectile, l'impact, les dégâts, le critique ------------
 
-function Attaque({ coup, parite, c }: { coup: Coup; parite: 'a' | 'b'; c: Combattant }) {
+function Attaque({ coup, parite, c, studio = false }: { coup: Coup; parite: 'a' | 'b'; c: Combattant; studio?: boolean }) {
   // Le super d'un boss refait a SON effet, son nom, son cri (lib/combat/boss-scene).
   const fetiche = coup.super && c.superAttaque ? c.superAttaque : c.attaque
   const { projectile, projectileVers = 'droite', impact } = fetiche.effet
@@ -476,7 +498,8 @@ function Attaque({ coup, parite, c }: { coup: Coup; parite: 'a' | 'b'; c: Combat
   const versDessin = coup.camp === 'moi' ? 'droite' : 'gauche'
   return (
     <>
-      {projectile ? (
+      {studio ? <TirStudio key={`tir-${coup.id}`} coup={coup} /> : null}
+      {projectile && !studio ? (
         <span className={cn(s.trajet, s[`vol_${coup.camp}${coup.rate ? '_rate' : ''}_${parite}`])} data-camp={coup.camp} aria-hidden="true">
           <span className={cn(s.projectile, coup.super && s.projectileSuper)} data-camp={coup.camp}>
             <span className={cn(s.dessin, projectileVers !== versDessin && s.miroir)}>
@@ -508,13 +531,49 @@ function Attaque({ coup, parite, c }: { coup: Coup; parite: 'a' | 'b'; c: Combat
           −{coup.degats}
         </span>
       ) : null}
-      {coup.critique || coup.super ? (
+      {/* Le super d'un héros à portraits est annoncé par son bandeau (le nom y est écrit). */}
+      {coup.critique || (coup.super && !c.portraits) ? (
         <span className={cn(s.annonce, s[`annonce_${parite}`], 'font-heading font-extrabold')} data-super={coup.super ? 'true' : undefined} aria-hidden="true">
           {coup.critique ? 'Coup critique !' : fetiche.nom}
           <small>{fetiche.cri}</small>
         </span>
       ) : null}
     </>
+  )
+}
+
+/**
+ * LE TIR DE LA SCÈNE STUDIO (22/11/2026) — la flèche de givre du Rôdeur, de la
+ * pointe de SA flèche en joue au buste de l'autre (repères mesurés dans le
+ * rendu : la géométrie est écrite par la feuille de style, en unités de
+ * conteneur). Quatre temps, calés sur le clip : le givre se CHARGE à la pointe
+ * pendant qu'il arme, la corde claque (un anneau), la flèche FILE avec sa
+ * traînée, et son sillage reste une fraction de seconde dans l'air.
+ * Remonté à chaque coup (`key`) : une seule copie des images-clés.
+ */
+function TirStudio({ coup }: { coup: Coup }) {
+  return (
+    <span
+      className={s.tir}
+      data-camp={coup.camp}
+      data-rate={coup.rate ? 'true' : undefined}
+      data-fort={coup.super || coup.critique ? 'true' : undefined}
+      aria-hidden="true"
+    >
+      <span className={s.tirCharge} />
+      <span className={s.tirDetente} />
+      <span className={s.tirSillage} />
+      <span className={s.tirCourse}>
+        <span className={s.tirEchelle}>
+          <span className={s.tirTrainee} />
+          <span className={s.tirFleche}>
+            <span className={s.tirPlumes} />
+            <span className={s.tirPointe} />
+          </span>
+          <span className={s.tirLueur} />
+        </span>
+      </span>
+    </span>
   )
 }
 

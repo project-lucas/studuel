@@ -21,8 +21,16 @@
 import { isHerosKey, type HerosKey } from '@/lib/heros/eleves'
 import type { AnimeCombattant } from './anime'
 import rodeur3d from './rodeur-3d.json'
+import rodeurTripo3d from './rodeur-tripo3d.json'
+import rodeurTripoPeint from './rodeur-tripo-peint.json'
+import rodeurPro from './rodeur-pro.json'
+import rodeurStudio from './rodeur-studio.json'
 
 export type Sens = 'gauche' | 'droite'
+
+/** Les rendus du Rôdeur des pilotes (/dev/duel-3d) : redessiné au trait sur la 3D Blender, Tripo brut,
+ *  ou le rival repeint dans Google Flow d'après les poses Tripo (le joueur, vu de dos, reste en 3D Tripo). */
+export type RenduRodeur = 'trait' | 'tripo3d' | 'tripo-peint' | 'pro' | 'studio'
 
 export type PosesCombat = {
   /** Au repos, de trois-quarts face : l'adversaire. */
@@ -82,7 +90,14 @@ export type Combattant = {
   /** Sa pose de VICTOIRE dessinée, de dos (moi) et de face (rival) : son cadre
    *  depuis l'ancre, en hauteurs de personnage, comme un clip. */
   victoire?: Record<'moi' | 'rival', PoseLibre>
+  /** LA SCÈNE « STUDIO » (22/11/2026) : ses repères mesurés dans le rendu, depuis l'ancre et en
+   *  hauteurs de personnage — d'où part sa flèche, où il se fait toucher. Présents des deux côtés,
+   *  l'arène passe en mise en scène studio (plaques en haut, flèche sur sa vraie trajectoire). */
+  studio?: Record<'moi' | 'rival', ReperesStudio>
 }
+
+export type PointStudio = { x: number; y: number }
+export type ReperesStudio = { depart: PointStudio; coeur: PointStudio }
 
 export type PoseLibre = { src: string; x: number; y: number; l: number; h: number }
 
@@ -263,7 +278,48 @@ export function herosDuPortrait(portrait: unknown): HerosKey {
  * et rendu par Blender (scripts/combat-3d.mjs). Il n'est PAS au catalogue des
  * héros : seul l'aperçu /dev/duel-3d le joue, des deux côtés de la lice.
  */
-export function rodeurEn3d(): Combattant {
+export function rodeurEn3d(variante: RenduRodeur = 'trait'): Combattant {
+  if (variante === 'studio') {
+    // LE RÔDEUR « STUDIO » (22/11/2026) : le modèle de Tripo Pro, ses poses refaites dans Blender
+    // (assets-sources/heros/3d/pro/rendre2.py) — la garde tournée VERS l'adversaire, une flèche sur la
+    // corde, le tir qui recharge au carquois ; les deux camps filmés du côté de l'arc puis retournés.
+    const { victoire, points, ...anime } = rodeurStudio
+    return {
+      ...combattantHeros('elfe-rodeur'),
+      id: 'elfe-rodeur-studio',
+      anime: anime as AnimeCombattant,
+      victoire,
+      studio: points,
+      // Ses visages PEINTS (ceux de l'écran de fin) : la plaque change d'humeur au
+      // K.O. et le bandeau du super a son portrait — le modèle 3D n'a qu'une expression.
+      portraits: {
+        garde: '/images/heros/eleves/elfe-rodeur-visage2.webp',
+        victoire: '/images/heros/eleves/humeurs/elfe-rodeur-victoire.webp',
+        defaite: '/images/heros/eleves/humeurs/elfe-rodeur-defaite.webp',
+      },
+    }
+  }
+  if (variante === 'pro') {
+    // LE RÔDEUR DE TRIPO PRO (21/11/2026 soir) : modèle fin d'après trois vues (texture peinte 4K),
+    // squelette Mixamo et clips exportés de Tripo, puis Blender — cape rattachée à la colonne, arc et
+    // corde, tir en cinématique inverse, rendu peint cerné d'encre (assets-sources/heros/3d/pro/).
+    const { victoire, ...anime } = rodeurPro
+    return { ...combattantHeros('elfe-rodeur'), id: 'elfe-rodeur-pro', anime: anime as AnimeCombattant, victoire }
+  }
+  if (variante === 'tripo-peint') {
+    // 21/11/2026 : le rival REPEINT dans Google Flow (Nano Banana Pro) sur dix poses-guides Tripo
+    // (assets-sources/heros/3d/elfe-rodeur-tripo/dessins/), calé par dessins.py ; le joueur, vu de dos,
+    // garde le rendu Tripo brut (sous la cape, ses poses sont illisibles pour le redessin).
+    const { victoire, ...anime } = rodeurTripoPeint
+    return { ...combattantHeros('elfe-rodeur'), id: 'elfe-rodeur-tripo-peint', anime: anime as AnimeCombattant, victoire }
+  }
+  if (variante === 'tripo3d') {
+    // LE RÔDEUR DE TRIPO (21/11/2026) : modèle, squelette et mouvements faits dans
+    // Tripo Studio, rendus dans sa visionneuse avec la caméra de la lice, servis
+    // tels quels (assets-sources/heros/3d/tripo_cadrer.py). Pas de portraits à lui.
+    const { victoire, ...anime } = rodeurTripo3d
+    return { ...combattantHeros('elfe-rodeur'), id: 'elfe-rodeur-tripo3d', anime: anime as AnimeCombattant, victoire }
+  }
   return {
     ...combattantHeros('elfe-rodeur'),
     id: 'elfe-rodeur-3d',

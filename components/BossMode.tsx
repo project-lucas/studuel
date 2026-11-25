@@ -53,6 +53,7 @@ import { toDayKey } from '@/lib/streak'
 import { claimWeeklyTrophy } from '@/app/defi/actions'
 import { recordReviewAnswers } from '@/app/reviser/actions'
 import type { ReviewAnswer } from '@/lib/srs'
+import { apresReponse, type ReglesCombat } from '@/lib/profondeur/gardiens'
 
 type Phase = 'intro' | 'playing' | 'done'
 
@@ -91,6 +92,9 @@ export default function BossMode({
   canRetry = false,
   scene = null,
   heros,
+  regles,
+  introSlot,
+  titreLice,
 }: {
   pool: ModeQuestion[]
   onExit: () => void
@@ -109,7 +113,7 @@ export default function BossMode({
   /** Impose le rang (lu en base) au lieu du compteur localStorage. */
   rank?: BossRank
   /** Issue du combat, pour que l'appelant la persiste côté serveur. */
-  onOutcome?: (result: 'won' | 'lost') => void
+  onOutcome?: (result: 'won' | 'lost', detail: { erreurs: number }) => void
   /** Bandeau de récompense de l'appelant, affiché sur l'écran de fin. */
   rewardSlot?: ReactNode
   /**
@@ -130,6 +134,17 @@ export default function BossMode({
    * mêmes règles, autre peau. Le boss de la semaine garde l'écran d'avant.
    */
   heros?: { moi: JoueurCombat; cle: HerosKey }
+  /**
+   * LA PROFONDEUR (25/11/2026) : le combat à la FORCE DU HÉROS. Présentes, ce
+   * sont elles qui fixent les PV du gardien, mes cœurs et ce que frappe une
+   * bonne réponse (lib/profondeur/gardiens : rangs I à V, étages de la Tour).
+   * Absentes (626-629 pas passées, boss de la semaine), les règles d'avant.
+   */
+  regles?: ReglesCombat
+  /** Posé sur l'accueil, au-dessus du bouton : le choix du rang, la force du héros. */
+  introSlot?: ReactNode
+  /** Le titre de la lice (« Traque · Nom » par défaut) : la Tour dit son étage. */
+  titreLice?: string
 }) {
   // Le Boss sonne CUIVRE : fanfare courte et franche, dents de scie. Un combat
   // de boss doit s'annoncer à l'oreille comme un événement, pas comme un quiz.
@@ -159,7 +174,13 @@ export default function BossMode({
     }
     load()
   }, [subjectBoss.id, forcedRank])
-  const stats = eventFight ? WEEKLY_BOSS_STATS : RANK_STATS[rank]
+  const statsDe = (event: boolean) =>
+    event ? WEEKLY_BOSS_STATS : regles ? { hp: regles.pv, lives: regles.coeurs } : RANK_STATS[rank]
+  const stats = statsDe(eventFight)
+  // À la force du héros, le rang se dit en toutes lettres (I à V) : plus d'étoiles sur 3.
+  const reglesActives = eventFight ? undefined : regles
+  const libelleRang = reglesActives?.libelle ?? RANK_LABELS[rank]
+  const erreursRef = useRef(0)
 
   const [phase, setPhase] = useState<Phase>('intro')
   const [boss, setBoss] = useState<BossState>({ hp: stats.hp, lives: stats.lives })
@@ -226,7 +247,8 @@ export default function BossMode({
   const start = (event: boolean) => {
     streakRef.current = 0
     setEventFight(event)
-    const s = event ? WEEKLY_BOSS_STATS : RANK_STATS[rank]
+    const s = statsDe(event)
+    erreursRef.current = 0
     setBoss({ hp: s.hp, lives: s.lives })
     setQIndex((n) => n + 1)
     setSelected(null)
@@ -256,7 +278,7 @@ export default function BossMode({
     if (variant === 'traque') {
       if (result === 'won') sfx.levelUp()
       else audio.lose()
-      onOutcome?.(result)
+      onOutcome?.(result, { erreurs: erreursRef.current })
     } else if (result === 'won' && eventFight) {
       // Boss de la semaine vaincu : trophée exclusif + pièces, versés côté
       // serveur (l'identité du boss y est recalculée depuis la date).
@@ -322,7 +344,22 @@ export default function BossMode({
     if (good) audio.correct(streakRef.current + 1)
     else audio.lifeLost()
     streakRef.current = good ? streakRef.current + 1 : 0
-    const newBoss = bossAfterAnswer(boss, good)
+    // À la force du héros : la bonne réponse frappe de son attaque (critique
+    // tiré ici), l'erreur coûte un cœur — sauf la première, si une série l'offre.
+    let newBoss: BossState
+    if (reglesActives) {
+      const pas = apresReponse(
+        { pv: boss.hp, coeurs: boss.lives, erreurs: erreursRef.current },
+        reglesActives,
+        good,
+        Math.random(),
+      )
+      newBoss = { hp: pas.etat.pv, lives: pas.etat.coeurs }
+      erreursRef.current = pas.etat.erreurs
+    } else {
+      newBoss = bossAfterAnswer(boss, good)
+      if (!good) erreursRef.current += 1
+    }
     const newCorrect = correct + (good ? 1 : 0)
     const newAnswered = answeredCount + 1
     setBoss(newBoss)
@@ -342,7 +379,7 @@ export default function BossMode({
   }
 
   // Étoiles de rang — partagées entre l'intro et l'arène.
-  const rankStars = (
+  const rankStars = reglesActives ? null : (
     <span
       className="flex items-center gap-0.5"
       aria-label={`${RANK_LABELS[rank]} sur ${MAX_BOSS_RANK}`}
@@ -414,7 +451,7 @@ export default function BossMode({
                 {character.name} {rankStars}
               </span>
             }
-            sousTitre={surTableau ? RANK_LABELS[rank] : `${character.epithet} · ${RANK_LABELS[rank]}`}
+            sousTitre={surTableau ? libelleRang : `${character.epithet} · ${libelleRang}`}
             replique={character.intro}
           />
         ) : (
@@ -433,7 +470,7 @@ export default function BossMode({
                   {rankStars}
                 </div>
                 <p className="text-xs font-extrabold tracking-wide text-highlight uppercase">
-                  {character.epithet} · {RANK_LABELS[rank]}
+                  {character.epithet} · {libelleRang}
                 </p>
               </div>
             </div>
@@ -449,7 +486,7 @@ export default function BossMode({
             {
               icone: <Swords className="size-6 text-primary" strokeWidth={2.6} aria-hidden="true" />,
               valeur: `${stats.hp} PV`,
-              regle: '1 bonne réponse = 1 coup',
+              regle: reglesActives ? `${reglesActives.attaque} par bonne réponse` : '1 bonne réponse = 1 coup',
             },
             {
               icone: <Heart className="size-6 fill-destructive text-destructive" aria-hidden="true" />,
@@ -485,6 +522,8 @@ export default function BossMode({
             </li>
           ))}
         </ol>
+
+        {introSlot}
 
         {/* L'action unique de l'écran : le gros bouton de l'app, plus le rond
             « GO » maison (audit du 23/09/2026). */}
@@ -763,6 +802,8 @@ export default function BossMode({
       <CombatGardien
         gardien={character}
         rang={rank}
+        libelleRang={reglesActives ? libelleRang : undefined}
+        titre={titreLice}
         pv={boss.hp}
         pvMax={stats.hp}
         vies={boss.lives}

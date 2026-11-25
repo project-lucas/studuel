@@ -1,7 +1,6 @@
 'use client'
 
 import { useCallback, useEffect, useRef, useState } from 'react'
-import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import type { Subject } from '@/lib/types'
 import { toast } from '@/lib/toast'
@@ -29,12 +28,18 @@ import {
 } from '@/app/bienvenue/actions'
 import type { PlacementQuestion } from '@/lib/placement'
 import Image from 'next/image'
-import accueilImage from '@/public/images/onboarding/accueil.webp'
 import OnbButton from './OnbButton'
 import { marquerChapitreVu } from '@/app/chronique/actions'
 import { noterVuLocal } from '@/lib/lore/chronique-vus'
-import Cinematique, { PrechargeCinematique } from './Cinematique'
-import MarcelParle, { POSES } from './MarcelParle'
+import Cinematique from './Cinematique'
+import Portail from './Portail'
+import {
+  RANG_DERNIER_JALON,
+  choixDesReponses,
+  type DepartPortail,
+  type ReponsesPortail,
+} from '@/lib/welcome/portail'
+import { POSES } from './MarcelParle'
 import { ProgressHeader } from './OnbBits'
 import ChoixHeros from '@/components/heros/ChoixHeros'
 import type { HerosKey } from '@/lib/heros/eleves'
@@ -140,6 +145,9 @@ export default function WelcomeFlow({
   // Le héros choisi à l'écran « Choisis ton héros » (components/heros/ChoixHeros).
   const choisirHeros = useCallback((avatar: HerosKey) => setAnswers((a) => ({ ...a, avatar })), [])
   const [draftLoaded, setDraftLoaded] = useState(false)
+  // L'élève a déjà répondu à Marcel : revenir du compte le ramène devant lui
+  // (au rythme, ses choix en tête), pas devant le paysage.
+  const [chezMarcel, setChezMarcel] = useState(false)
   const [questions, setQuestions] = useState<PlacementQuestion[]>([])
   const [loadingQuiz, setLoadingQuiz] = useState(false)
   const [finishing, setFinishing] = useState(false)
@@ -188,7 +196,15 @@ export default function WelcomeFlow({
       }
       if (oauthFailed || etapeInitiale) return
       const reprise = resumeStep(lireLocal(STORAGE_STEP_KEY), draft)
-      if (reprise && reprise !== 'intro') {
+      // Depuis l'entrée de Studuel (23/11/2026), un élève répond à Marcel
+      // DANS l'écran d'accueil : le seul écran d'élève où reprendre est le
+      // compte (les questions faites), et revenir en arrière ramène à Marcel.
+      // Un brouillon arrêté sur une ancienne question repart du paysage.
+      if (reprise === 'signup' && draft.profileType !== 'parent') {
+        setStep('signup')
+        setHistory(['intro'])
+        setChezMarcel(true)
+      } else if (reprise === 'parentIntro' || reprise === 'signup') {
         setStep(reprise)
         setHistory(pathTo(reprise, draft))
       }
@@ -301,6 +317,12 @@ export default function WelcomeFlow({
       })
   }
 
+  /** Revenir chez Marcel (depuis le compte) : au rythme, ses réponses en tête. */
+  function departChezMarcel(): DepartPortail | undefined {
+    if (!chezMarcel) return undefined
+    return { rang: RANG_DERNIER_JALON, choix: choixDesReponses(answers), avatar: answers.avatar }
+  }
+
   const progress = stepProgress(step)
   const showFlowHeader = progress !== null && step !== 'placementQuiz' && step !== 'avatar'
 
@@ -325,7 +347,37 @@ export default function WelcomeFlow({
         <ProgressHeader progress={progress} onBack={back} />
       ) : null}
 
-      {step === 'tuto' ? (
+      {step === 'intro' ? (
+        // L'ENTRÉE DE STUDUEL (23/11/2026) : le paysage vivant, « Entrer »,
+        // puis Marcel adossé au mur qui pose les questions de l'élève et
+        // l'envoie choisir son héros (components/welcome/Portail). Il rend
+        // tout ce que les anciens écrans demandaient (classe, source, âge,
+        // blocage, objectif, héros, rythme) : la suite est le compte. La
+        // cinématique ne se joue plus ici (son premier tableau EST le
+        // paysage) : elle reste le prologue de la Chronique.
+        <Portail
+          depart={departChezMarcel()}
+          onFin={(reponses) => {
+            setAnswers((a) => avecReponsesDeMarcel(a, reponses, subjects))
+            setChezMarcel(true)
+            go('signup')
+          }}
+          portes={
+            <PortesSecondaires
+              onParent={() => {
+                setAnswers((a) => ({ ...a, profileType: 'parent' }))
+                go('parentIntro')
+              }}
+              coachGroupe={answers.coachGroupe}
+              onCode={(code, libelle) =>
+                // Un code de coach, c'est un élève.
+                setAnswers((a) => ({ ...a, coachCode: code, coachGroupe: libelle, profileType: 'eleve' }))
+              }
+              onRetrait={() => setAnswers((a) => ({ ...a, coachCode: null, coachGroupe: null }))}
+            />
+          }
+        />
+      ) : step === 'tuto' ? (
         // LA CINÉMATIQUE D'OUVERTURE (25/10/2026) remplace les trois diapos du
         // tuto, qui disaient la même chose. L'étape garde sa clé `tuto` (le
         // chemin, la reprise et les tests n'y voient rien) ; elle se joue
@@ -388,31 +440,8 @@ export default function WelcomeFlow({
   function renderStep() {
     switch (step) {
       case 'intro':
-        return (
-          <>
-            {/* Les tableaux de la cinématique se chargent pendant que l'élève
-                lit l'accueil : au tap, le premier fondu est net. */}
-            <PrechargeCinematique />
-            <IntroStep
-              onStart={() => {
-                // Sans écran profil (13/10/2026), l'élève est le défaut.
-                setAnswers((a) => ({ ...a, profileType: a.profileType ?? 'eleve' }))
-                go(nextStep('intro', { ...answers, profileType: answers.profileType ?? 'eleve' }) ?? 'tuto')
-              }}
-              onParent={() => {
-                setAnswers((a) => ({ ...a, profileType: 'parent' }))
-                go('parentIntro')
-              }}
-              coachGroupe={answers.coachGroupe}
-              onCode={(code, libelle) =>
-                // Un code de coach, c'est un élève : on le présuppose, l'écran
-                // suivant le laisse encore changer.
-                setAnswers((a) => ({ ...a, coachCode: code, coachGroupe: libelle, profileType: 'eleve' }))
-              }
-              onRetrait={() => setAnswers((a) => ({ ...a, coachCode: null, coachGroupe: null }))}
-            />
-          </>
-        )
+        // Rendu hors du <main>, en plein écran : voir <Portail> plus haut.
+        return null
       case 'profil':
         return (
           <ProfilStep
@@ -578,87 +607,56 @@ export default function WelcomeFlow({
 
 }
 
-// Écran d'accueil de l'onboarding. Défini au niveau module (et non dans le corps
-// de WelcomeFlow) pour garder une identité de composant STABLE : sinon chaque
-// rendu du parent recréait la fonction, React remontait l'écran entier et
-// l'animation du logo repartait de zéro (flicker sur l'écran le plus critique J1).
-// L'ACCUEIL (13/10/2026, Lucas : « la première page avant le logo numérisé ne
-// va pas » ; « l'app doit montrer qu'elle promet de belles choses »). Plus de
-// logo plat sur le mur crème : l'ACADÉMIE plein écran — la cour d'honneur au
-// soir, les crayons croisés dorés au-dessus du portail, peinte dans le monde de
-// l'arène (scripts/onboarding-illustrations.mjs) —, le nom en Baloo cerné, la
-// promesse en Caveat, et les trois portes en bas sur un voile d'encre : jouer,
-// se connecter, et (en petit) le parent et le code de coach.
-function IntroStep({
-  onStart,
+// Les réponses que Marcel a recueillies, posées sur le brouillon de
+// l'onboarding. Une classe NOUVELLE (ou pas encore de matières) remet la
+// sélection sur les matières obligatoires de cette classe — comme le faisait
+// l'ancien écran de la classe.
+function avecReponsesDeMarcel(
+  a: OnboardingAnswers,
+  r: ReponsesPortail,
+  matieres: Subject[],
+): OnboardingAnswers {
+  const suivant: OnboardingAnswers = { ...a, profileType: a.profileType ?? 'eleve' }
+  if (r.grade) suivant.grade = r.grade
+  if (r.source) suivant.source = r.source
+  if (r.age) suivant.age = r.age
+  if (r.frustration) suivant.frustration = r.frustration
+  if (r.goal) suivant.goal = r.goal
+  suivant.dailyGoalMinutes = r.dailyGoalMinutes
+  if (r.avatar) suivant.avatar = r.avatar
+  if (suivant.grade && (suivant.grade !== a.grade || suivant.subjects.length === 0)) {
+    suivant.subjects = defaultSelectedForGrade(matieres, suivant.grade)
+  }
+  return suivant
+}
+
+// Les petites portes du paysage, sous « J'ai déjà un compte » (13/10/2026) :
+// le parent a son chemin à lui ; le joueur d'un centre de formation saisit le
+// code de son coach, puis entre comme tout le monde.
+function PortesSecondaires({
   onParent,
   coachGroupe,
   onCode,
   onRetrait,
 }: {
-  onStart: () => void
-  /** « Je suis parent » : son chemin à lui (présentation, puis le compte). */
   onParent: () => void
   coachGroupe: string | null
   onCode: (code: string, libelle: string) => void
   onRetrait: () => void
 }) {
   return (
-    <div className="flex flex-1 flex-col">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
-        <Image
-          src={accueilImage}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-[50%_40%]"
-        />
-        <div
-          className="absolute inset-0"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(43,35,80,0) 38%, rgba(43,35,80,0.55) 62%, rgba(43,35,80,0.9) 100%)',
-          }}
-        />
-      </div>
-      <div className="flex flex-col items-center pt-8 text-center">
-        <p
-          className="onb-word text-[34px] leading-none text-white"
-          style={{ textShadow: '0 3px 0 rgba(43,35,80,0.55), 0 8px 22px rgba(43,35,80,0.35)' }}
-        >
-          Studuel
-        </p>
-      </div>
-      {/* MARCEL ACCUEILLE, comme Duo (13/10/2026) : c'est le prof particulier de l'élève, devant l'académie. */}
-      <div className="flex flex-1 flex-col justify-end pb-3">
-        <MarcelParle
-          grand
-          clair
-          pose="salut"
-          titre="Salut, moi c’est Marcel !"
-          sous="Ton prof particulier. Je t’accompagne chaque jour pour cartonner tes contrôles et tes examens."
-        />
-      </div>
-      <div className="mt-auto flex flex-col gap-2.5 pt-2">
-        <OnbButton onClick={onStart}>C&apos;est parti</OnbButton>
-        <OnbButton variant="ghost" asChild className="border-white/80 bg-white/95">
-          <Link href="/login">J&apos;ai déjà un compte</Link>
-        </OnbButton>
-        {/* flex-wrap : ouvert (champ du code) ou rempli (« Tu rejoins … »), le
-            bloc du code passe SOUS la rangée, en pleine largeur — sur la rangée,
-            il débordait à droite et « Rejoindre » sortait de l'écran (17/10). */}
-        <div className="flex flex-wrap items-center justify-center gap-x-4 text-[13px] font-extrabold text-white/85 has-[form]:[&>.sep]:hidden has-[.badge-code]:[&>.sep]:hidden">
-          <button type="button" onClick={onParent} className="min-h-11 underline underline-offset-4">
-            Je suis parent
-          </button>
-          <span aria-hidden="true" className="sep">·</span>
-          {/* « J'ai un code » (13/10/2026) : le joueur d'un centre de formation
-              saisit le code de son coach ici, puis continue comme tout le monde. */}
-          <div className="[&>button]:text-white/85 [&>button]:underline-offset-4 has-[form]:order-first has-[form]:mb-1 has-[form]:w-full has-[.badge-code]:order-first has-[.badge-code]:mb-1 has-[.badge-code]:w-full">
-            <CodeCoach groupe={coachGroupe} onCode={onCode} onRetrait={onRetrait} />
-          </div>
-        </div>
+    // flex-wrap : ouvert (champ du code) ou rempli (« Tu rejoins … »), le bloc
+    // du code passe SOUS la rangée, en pleine largeur — sur la rangée, il
+    // débordait à droite et « Rejoindre » sortait de l'écran (17/10).
+    <div className="flex flex-wrap items-center justify-center gap-x-4 text-[13px] font-extrabold text-white/90 has-[form]:[&>.sep]:hidden has-[.badge-code]:[&>.sep]:hidden">
+      <button type="button" onClick={onParent} className="min-h-11 underline underline-offset-4">
+        Je suis parent
+      </button>
+      <span aria-hidden="true" className="sep">
+        ·
+      </span>
+      <div className="[&>button]:text-white/90! [&>button]:underline-offset-4 has-[form]:order-first has-[form]:mb-1 has-[form]:w-full has-[.badge-code]:order-first has-[.badge-code]:mb-1 has-[.badge-code]:w-full">
+        <CodeCoach groupe={coachGroupe} onCode={onCode} onRetrait={onRetrait} />
       </div>
     </div>
   )

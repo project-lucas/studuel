@@ -9,7 +9,7 @@ import RepaireBoss from '@/components/combat/RepaireBoss'
 import QuestionCard from '@/components/duel/QuestionCard'
 import { RANK_LABELS, type Boss, type BossRank } from '@/lib/bosses'
 import { enRage, sceneDuBoss, sonsDuBoss, superDuGardien } from '@/lib/combat/boss-scene'
-import { coeursDeVies, coeursDuBoss } from '@/lib/combat/coeurs'
+import { coeursALEchelle, coeursDeVies, coeursDuBoss } from '@/lib/combat/coeurs'
 import { combattantBoss, combattantHeros, imagesDuCombat } from '@/lib/combat/combattants'
 import { coupDuGardien, type Camp, type Coup } from '@/lib/combat/coup'
 import type { ModeQuestion } from '@/lib/defi-modes'
@@ -67,6 +67,8 @@ type Suivi = {
 export default function CombatGardien({
   gardien,
   rang,
+  libelleRang,
+  titre,
   pv,
   pvMax,
   vies,
@@ -81,6 +83,14 @@ export default function CombatGardien({
 }: {
   gardien: Boss
   rang: BossRank
+  /**
+   * LA PROFONDEUR (25/11/2026) : le combat à la force du héros. Présent, le
+   * rang se dit ainsi (« Rang IV », « Étage 7 ») et les PV, qui se comptent
+   * alors en centaines, se LISENT sur cinq cœurs (lib/combat/coeurs).
+   */
+  libelleRang?: string
+  /** Le titre de la lice ; « Traque · Nom » par défaut. */
+  titre?: string
   pv: number
   pvMax: number
   vies: number
@@ -127,6 +137,10 @@ export default function CombatGardien({
       coup: coupDuGardien({
         id: repondues,
         bonne,
+        // À la force du héros, le coup arrache ce que la rangée a VRAIMENT perdu.
+        quartsPerdus: libelleRang
+          ? coeursALEchelle(suivi.pv, pvMax).quarts - coeursALEchelle(pv, pvMax).quarts
+          : undefined,
         serieApres: serie,
         atMs: 0,
         // Seul un boss refait a sa pose et son effet de super.
@@ -191,7 +205,7 @@ export default function CombatGardien({
     nom: gardien.name,
     photo: { src: gardien.image ?? sonCombattant.poses.face, visage: false },
     rang: null,
-    rangLabel: RANK_LABELS[rang],
+    rangLabel: libelleRang ?? RANK_LABELS[rang],
   }
 
   return (
@@ -200,7 +214,7 @@ export default function CombatGardien({
         <button type="button" onClick={onAbandon} aria-label="Abandonner le combat" className={d.retour}>
           <ArrowLeft className="size-5" strokeWidth={2.6} aria-hidden="true" />
         </button>
-        <span className={cn(d.titre, 'font-heading font-extrabold')}>Traque · {gardien.name}</span>
+        <span className={cn(d.titre, 'font-heading font-extrabold')}>{titre ?? `Traque · ${gardien.name}`}</span>
       </header>
 
       <div className={d.lice}>
@@ -222,7 +236,7 @@ export default function CombatGardien({
         )}
         <ArenaCombat
           moi={{ joueur: moi, combattant: monHeros, coeurs: coeursDeVies(vies, viesMax) }}
-          rival={{ joueur: bossJoueur, combattant: sonCombattant, coeurs: coeursDuBoss(pv, pvMax) }}
+          rival={{ joueur: bossJoueur, combattant: sonCombattant, coeurs: libelleRang ? coeursALEchelle(pv, pvMax) : coeursDuBoss(pv, pvMax) }}
           coup={suivi.coup}
           ko={ko}
           entree={entree}

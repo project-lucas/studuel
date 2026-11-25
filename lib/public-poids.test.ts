@@ -179,7 +179,16 @@ describe('poids de public/', () => {
   // tenues du Rôdeur (0,85 Mo, scripts/evolution-modele.mjs) ; les 14 chambres
   // de jour remplacent celles de nuit (rangées dans assets-sources/). La série
   // (~800 images) ira sur R2, pas ici.
-  const TOTAL_MAX_MO = 64
+  // 75 Mo le 25/11/2026 : le plafond n'avait plus été relevé depuis le 13/11 et
+  // public/ pesait 75,0 Mo. Ce qui est entré depuis : les repaires, tableaux et
+  // scènes des chantiers commités du 19/11 (lore, Marcel qui parle, coffre),
+  // LE RÔDEUR EN RENDU STUDIO (public/images/combat3d/elfe-rodeur, 7,5 Mo, pilote
+  // du 22/11 : si Lucas ne le retient pas, il se supprime et le plafond
+  // redescend d'autant), le paysage d'entrée du 23/11 (1,6 Mo), les 54 vignettes
+  // des six cursus de la vague 2 du supérieur (1 Mo) et les 27 images de la
+  // profondeur (0,46 Mo), puis le sceau animé de la cérémonie d'élévation (0,4 Mo,
+  // scripts/flamme-animee.mjs --source assets-sources/profondeur/anime/sceau.mp4).
+  const TOTAL_MAX_MO = 75
 
   it(`garde public/ sous ${TOTAL_MAX_MO} Mo au total`, () => {
     const totalMo = fichiers.reduce((s, f) => s + f.ko, 0) / 1024

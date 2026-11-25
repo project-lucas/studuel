@@ -254,6 +254,9 @@ describe('cliquet REVOKE — aucun fichier neuf ne ferme à moitié', () => {
     '215_marcel_jetons.sql', '221_abonnements_v0.sql', '222_oral_echelle.sql',
     '223_percentile_niveau.sql', '317_carnet_dans_le_monde.sql',
     '320_rls_initplan_permanent.sql',
+    // 616 (déjà exécutée, on n'y touche plus) : rente_jour_montant() est une
+    // constante publique, rouverte à authenticated à la ligne suivante.
+    '616_rente_du_jour.sql',
   ])
 
   it('aucun REVOKE incomplet hors héritage', () => {

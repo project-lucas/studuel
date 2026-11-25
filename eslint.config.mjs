@@ -25,6 +25,9 @@ const eslintConfig = defineConfig([
     // mal formée (puis `_ASSOCIE/sonde-annales.mjs` qui vérifie, en base, que
     // chaque chapitre cité existe bien).
     "scripts/annales/**",
+    // Les sources des illustrations (scripts de détourage jetables en CommonJS,
+    // hors de l'app et hors du déploiement).
+    "assets-sources/**",
   ]),
 ]);
 

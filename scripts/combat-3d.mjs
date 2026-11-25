@@ -66,7 +66,10 @@ async function cadreCommun(fichiers, retourner) {
   const tampons = []
   for (const f of fichiers) {
     // Un peu plus de couleur : sur un décor détaillé, le personnage doit ressortir.
-    let img = sharp(f).modulate({ saturation: 1.14, brightness: 1.03 })
+    // RODEUR_COULEUR=0 : le rendu peint de Tripo Pro garde ses couleurs telles quelles.
+    let img = process.env.RODEUR_COULEUR === '0' ? sharp(f) : sharp(f).modulate({ saturation: 1.14, brightness: 1.03 })
+    // RODEUR_NET=1 : un léger accent de netteté (la texture peinte s'adoucit au rendu).
+    if (process.env.RODEUR_NET === '1') img = img.sharpen({ sigma: 0.7, m1: 0.6, m2: 1.6 })
     if (retourner) img = img.flop()
     const { data, info } = await img.ensureAlpha().raw().toBuffer({ resolveWithObject: true })
     tampons.push({ data, info })
@@ -104,12 +107,22 @@ async function rodeur() {
     const m = ligne.match(/^ANCRE (\w+) (\w+) (\d+) ([\d.]+) ([\d.]+) px_m ([\d.]+)/)
     if (m) ancres[m[1]] = { res: Number(m[3]), x: Number(m[4]), y: Number(m[5]), pxM: Number(m[6]) }
   }
+  // POINT <camp> <nom> <x> <y> : un repère du personnage dans l'image rendue (rendre2.py) —
+  // `depart`, la pointe de la flèche en joue ; `coeur`, le milieu du buste en garde.
+  const points = {}
+  for (const ligne of readFileSync(join(SRC_RODEUR, 'ancres.txt'), 'utf8').split(/\r?\n/)) {
+    const m = ligne.match(/^POINT (\w+) (\w+) ([\d.-]+) ([\d.-]+)/)
+    if (m) (points[m[1]] ??= {})[m[2]] = { x: Number(m[3]), y: Number(m[4]) }
+  }
+  // RODEUR_RETOURNER : les camps filmés de l'autre côté puis retournés (par défaut le rival seul ;
+  // « moi,rival » depuis le 22/11/2026 : de dos aussi, on voit le bras d'arc tendu vers l'autre).
+  const RETOURNES = (process.env.RODEUR_RETOURNER ?? 'rival').split(',')
   const manifeste = {}
   for (const camp of ['moi', 'rival']) {
     const a = ancres[camp]
     if (!a) throw new Error(`pas d'ancre pour ${camp}`)
     // Le rival est filmé de son côté droit, puis RETOURNÉ : on voit son torse.
-    const retourner = camp === 'rival'
+    const retourner = RETOURNES.includes(camp)
     const ancreX = retourner ? a.res - a.x : a.x
     const perso = HAUTEUR_M * a.pxM
     manifeste[camp] = {}
@@ -139,7 +152,44 @@ async function rodeur() {
       console.log(`${nom}  ${images.length} images ${cadre.width}×${cadre.height}  grille ${p.cols}×${p.rows}  ${p.ko} ko (q${p.qualite})`)
     }
   }
-  writeFileSync(join(RACINE, 'lib/combat/rodeur-3d.json'), JSON.stringify(manifeste, null, 2) + '\n')
+  // La pose de VICTOIRE (victoire_00.png), quand la source en a une : une pose libre,
+  // son cadre depuis l'ancre en hauteurs de personnage (Combattant.victoire).
+  for (const camp of ['moi', 'rival']) {
+    const a = ancres[camp]
+    const f = join(SRC_RODEUR, camp, 'victoire_00.png')
+    if (!a || !readdirSync(join(SRC_RODEUR, camp)).includes('victoire_00.png')) continue
+    const retourner = RETOURNES.includes(camp)
+    const ancreX = retourner ? a.res - a.x : a.x
+    const perso = HAUTEUR_M * a.pxM
+    const { cadre, images } = await cadreCommun([f], retourner)
+    const nom = `${camp}-victoire${process.env.RODEUR_SUFFIXE ?? ''}.webp`
+    await planche(images, { largeur: cadre.width, hauteur: cadre.height }, join(sortie, nom))
+    manifeste.victoire = manifeste.victoire ?? {}
+    manifeste.victoire[camp] = {
+      src: `/images/combat3d/elfe-rodeur/${nom}`,
+      x: arrondi((cadre.left - ancreX) / perso),
+      y: arrondi((cadre.top - a.y) / perso),
+      l: arrondi(cadre.width / perso),
+      h: arrondi(cadre.height / perso),
+    }
+    console.log(`${nom}  victoire ${cadre.width}×${cadre.height}`)
+  }
+  // Les repères (en hauteurs de personnage depuis l'ancre, y vers le bas) : d'où part la flèche, où elle frappe.
+  for (const camp of ['moi', 'rival']) {
+    const a = ancres[camp]
+    if (!points[camp]) continue
+    const retourner = RETOURNES.includes(camp)
+    const perso = HAUTEUR_M * a.pxM
+    manifeste.points = manifeste.points ?? {}
+    manifeste.points[camp] = Object.fromEntries(
+      Object.entries(points[camp]).map(([nom, pt]) => [
+        nom,
+        { x: arrondi(((retourner ? a.res - pt.x : pt.x) - (retourner ? a.res - a.x : a.x)) / perso), y: arrondi((pt.y - a.y) / perso) },
+      ]),
+    )
+  }
+  // RODEUR_MANIFESTE : un autre manifeste (le Rôdeur de Tripo, lib/combat/rodeur-tripo.json).
+  writeFileSync(join(RACINE, process.env.RODEUR_MANIFESTE ?? 'lib/combat/rodeur-3d.json'), JSON.stringify(manifeste, null, 2) + '\n')
 }
 
 async function arene() {

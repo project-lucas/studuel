@@ -14,7 +14,7 @@
 // Logique PURE : aucun import de Supabase ni du catalogue en base.
 // -----------------------------------------------------------------------------
 
-export type IdCursus = 'droit' | 'eco' | 'psycho' | 'staps' | 'sante' | 'sportbiz'
+export type IdCursus = 'droit' | 'eco' | 'psycho' | 'staps' | 'sante' | 'sportbiz' | 'bio' | 'info' | 'histoire' | 'lea' | 'aes' | 'socio'
 
 /** Les années d'un cursus universitaire : Licence (L1-L3), Master (M1-M2) et PASS. */
 export type Annee = 'L1' | 'L2' | 'L3' | 'M1' | 'M2' | 'PASS'
@@ -3054,6 +3054,1278 @@ export const CURSUS: readonly Cursus[] = [
             'Tendances et société',
             'Antidopage et corruption',
             'Culture juridique'
+          ]
+        }
+      }
+    ]
+  },
+  // SCIENCES DE LA VIE — licence de biologie (vague 2 du cadrage, 25/11/2026).
+  // Gardien : Mitochondrix, celui des SVT.
+  {
+    id: 'bio',
+    nom: 'Sciences de la vie',
+    court: 'Biologie',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'mitochondrix',
+    matieres: [
+      {
+        slug: 'bio-cellulaire',
+        nom: 'Biologie de la cellule',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'La cellule eucaryote et ses compartiments',
+            'La membrane plasmique et les échanges',
+            'Le cytosquelette',
+            'Le cycle cellulaire et la mitose'
+          ],
+          L2: [
+            'Le trafic intracellulaire',
+            'La signalisation cellulaire',
+            'L’adhérence et la matrice extracellulaire',
+            'L’apoptose'
+          ],
+          L3: [
+            'Les cellules souches et la différenciation',
+            'La cellule cancéreuse',
+            'Les techniques d’imagerie cellulaire'
+          ]
+        }
+      },
+      {
+        slug: 'bio-biochimie',
+        nom: 'Biochimie structurale et métabolique',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'Les glucides',
+            'Les lipides',
+            'Les acides aminés et les protéines',
+            'Les acides nucléiques'
+          ],
+          L2: [
+            'L’enzymologie et la cinétique de Michaelis-Menten',
+            'La glycolyse et le cycle de Krebs',
+            'La chaîne respiratoire et l’ATP',
+            'Le métabolisme des lipides'
+          ],
+          L3: [
+            'La régulation du métabolisme',
+            'La structure et le repliement des protéines',
+            'Les techniques de purification et d’analyse'
+          ]
+        }
+      },
+      {
+        slug: 'bio-genetique',
+        nom: 'Génétique et hérédité',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'Les lois de Mendel',
+            'La méiose et le brassage génétique',
+            'La liaison génétique et les cartes',
+            'L’hérédité liée au sexe'
+          ],
+          L2: [
+            'La génétique bactérienne',
+            'Les mutations et la réparation de l’ADN',
+            'La génétique des populations : Hardy-Weinberg'
+          ],
+          L3: [
+            'La génétique quantitative',
+            'La génomique et le séquençage',
+            'L’épigénétique'
+          ]
+        }
+      },
+      {
+        slug: 'bio-moleculaire',
+        nom: 'Biologie moléculaire',
+        annees: ['L2', 'L3'],
+        couleur: 'indigo',
+        programme: {
+          L2: [
+            'La réplication de l’ADN',
+            'La transcription',
+            'La traduction et le code génétique',
+            'La régulation de l’expression chez les procaryotes'
+          ],
+          L3: [
+            'La régulation de l’expression chez les eucaryotes',
+            'Le clonage, la PCR et le génie génétique',
+            'CRISPR et l’édition du génome',
+            'Les ARN non codants'
+          ]
+        }
+      },
+      {
+        slug: 'bio-physiologie-animale',
+        nom: 'Physiologie animale',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'red',
+        programme: {
+          L1: [
+            'L’organisation des animaux : tissus et organes',
+            'La circulation et la respiration',
+            'La nutrition et la digestion'
+          ],
+          L2: [
+            'Le neurone et le potentiel d’action',
+            'Le système endocrinien',
+            'L’excrétion et l’équilibre hydrique',
+            'Le muscle et la contraction'
+          ],
+          L3: [
+            'La physiologie de la reproduction',
+            'La neurophysiologie sensorielle',
+            'Les adaptations aux milieux extrêmes'
+          ]
+        }
+      },
+      {
+        slug: 'bio-physiologie-vegetale',
+        nom: 'Biologie et physiologie végétales',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'teal',
+        programme: {
+          L1: [
+            'L’organisation de la plante : racine, tige, feuille',
+            'La cellule végétale',
+            'Les grands groupes de végétaux'
+          ],
+          L2: [
+            'La photosynthèse',
+            'La nutrition hydrique et minérale',
+            'Les hormones végétales',
+            'La reproduction des plantes à fleurs'
+          ],
+          L3: [
+            'Le développement et la floraison',
+            'Les réponses au stress',
+            'Les biotechnologies végétales'
+          ]
+        }
+      },
+      {
+        slug: 'bio-ecologie-evolution',
+        nom: 'Écologie et évolution',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'La théorie de l’évolution : de Darwin à la synthèse',
+            'La biodiversité et la classification du vivant',
+            'Les écosystèmes et les flux d’énergie'
+          ],
+          L2: [
+            'La dynamique des populations',
+            'Les interactions entre espèces',
+            'La sélection naturelle et l’adaptation',
+            'La phylogénie'
+          ],
+          L3: [
+            'L’écologie des communautés',
+            'La spéciation',
+            'La biologie de la conservation',
+            'Les changements globaux'
+          ]
+        }
+      },
+      {
+        slug: 'bio-microbiologie-immunologie',
+        nom: 'Microbiologie et immunologie',
+        annees: ['L2', 'L3'],
+        couleur: 'pink',
+        programme: {
+          L2: [
+            'La cellule bactérienne',
+            'La croissance et le métabolisme bactériens',
+            'Les virus',
+            'L’immunité innée'
+          ],
+          L3: [
+            'L’immunité adaptative : lymphocytes B et T',
+            'Les anticorps et la vaccination',
+            'Les antibiotiques et la résistance',
+            'Les interactions hôte-pathogène'
+          ]
+        }
+      },
+      {
+        slug: 'bio-chimie-vivant',
+        nom: 'Chimie pour le vivant',
+        annees: ['L1', 'L2'],
+        couleur: 'yellow',
+        programme: {
+          L1: [
+            'L’atome et la liaison chimique',
+            'Les solutions aqueuses, les acides et les bases',
+            'La chimie organique : fonctions et isomérie',
+            'La thermodynamique chimique'
+          ],
+          L2: [
+            'La cinétique chimique',
+            'Les réactions d’oxydoréduction',
+            'Les mécanismes réactionnels en chimie organique'
+          ]
+        }
+      },
+      {
+        slug: 'bio-statistiques',
+        nom: 'Statistiques pour la biologie',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'Les statistiques descriptives',
+            'Les probabilités et les lois usuelles',
+            'L’échantillonnage et l’estimation'
+          ],
+          L2: [
+            'Les tests d’hypothèse',
+            'Le test du khi-deux',
+            'La comparaison de moyennes : Student et ANOVA'
+          ],
+          L3: [
+            'La régression linéaire',
+            'Le plan d’expérience',
+            'L’analyse de données avec R'
+          ]
+        }
+      }
+    ]
+  },
+  // INFORMATIQUE — licence d’informatique (vague 2 du cadrage, 25/11/2026).
+  // Gardien : Bugzilla, celui de la NSI.
+  {
+    id: 'info',
+    nom: 'Informatique',
+    court: 'Informatique',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'bugzilla',
+    matieres: [
+      {
+        slug: 'info-algorithmique',
+        nom: 'Algorithmique et structures de données',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'Variables, conditions et boucles',
+            'Les tableaux et les algorithmes de tri simples',
+            'La récursivité',
+            'La complexité : la notation O'
+          ],
+          L2: [
+            'Les listes, piles et files',
+            'Les arbres binaires de recherche',
+            'Les tables de hachage',
+            'Diviser pour régner : tri fusion et tri rapide'
+          ],
+          L3: [
+            'Les graphes : parcours et plus courts chemins',
+            'La programmation dynamique',
+            'Les algorithmes gloutons',
+            'La NP-complétude'
+          ]
+        }
+      },
+      {
+        slug: 'info-programmation',
+        nom: 'Programmation',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'Les bases de Python',
+            'Les fonctions et la portée des variables',
+            'Les chaînes, listes et dictionnaires',
+            'Les fichiers et les exceptions'
+          ],
+          L2: [
+            'La programmation orientée objet : classes et objets',
+            'L’héritage et le polymorphisme',
+            'Le langage C : pointeurs et mémoire',
+            'Les tests unitaires'
+          ],
+          L3: [
+            'La programmation fonctionnelle',
+            'La programmation concurrente',
+            'Les patrons de conception'
+          ]
+        }
+      },
+      {
+        slug: 'info-architecture-systemes',
+        nom: 'Architecture et systèmes d’exploitation',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'Le codage de l’information : binaire, entiers, flottants',
+            'Les portes logiques et les circuits',
+            'L’architecture de von Neumann'
+          ],
+          L2: [
+            'Le processeur et l’assembleur',
+            'La hiérarchie mémoire et le cache',
+            'Les processus et l’ordonnancement',
+            'Le shell et les commandes Unix'
+          ],
+          L3: [
+            'La mémoire virtuelle',
+            'Les systèmes de fichiers',
+            'La synchronisation : verrous et sémaphores'
+          ]
+        }
+      },
+      {
+        slug: 'info-bases-de-donnees',
+        nom: 'Bases de données',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'teal',
+        programme: {
+          L1: [
+            'Le modèle relationnel',
+            'Les requêtes SQL simples'
+          ],
+          L2: [
+            'Le modèle entité-association',
+            'Les jointures et les sous-requêtes',
+            'Les formes normales',
+            'L’algèbre relationnelle'
+          ],
+          L3: [
+            'Les transactions et les propriétés ACID',
+            'Les index et l’optimisation des requêtes',
+            'Les bases NoSQL'
+          ]
+        }
+      },
+      {
+        slug: 'info-reseaux',
+        nom: 'Réseaux',
+        annees: ['L2', 'L3'],
+        couleur: 'orange',
+        programme: {
+          L2: [
+            'Le modèle en couches : OSI et TCP/IP',
+            'L’adressage IP et les sous-réseaux',
+            'Ethernet et la couche liaison',
+            'TCP et UDP'
+          ],
+          L3: [
+            'Le routage',
+            'DNS, HTTP et les protocoles applicatifs',
+            'La sécurité des réseaux : chiffrement et TLS',
+            'La programmation par sockets'
+          ]
+        }
+      },
+      {
+        slug: 'info-maths-discretes',
+        nom: 'Mathématiques pour l’informatique',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'indigo',
+        programme: {
+          L1: [
+            'La logique propositionnelle',
+            'Les ensembles, relations et fonctions',
+            'Le raisonnement par récurrence',
+            'Le dénombrement'
+          ],
+          L2: [
+            'L’arithmétique modulaire',
+            'L’algèbre linéaire : matrices et systèmes',
+            'Les probabilités discrètes',
+            'La théorie des graphes'
+          ],
+          L3: [
+            'La logique du premier ordre',
+            'La cryptographie : RSA',
+            'Les codes correcteurs'
+          ]
+        }
+      },
+      {
+        slug: 'info-web',
+        nom: 'Développement web',
+        annees: ['L1', 'L2'],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'HTML et la structure d’une page',
+            'CSS et la mise en page',
+            'JavaScript et le DOM'
+          ],
+          L2: [
+            'Le protocole HTTP et les API REST',
+            'Le côté serveur',
+            'Les formulaires, les sessions et l’authentification',
+            'La sécurité web : XSS, injections SQL, CSRF'
+          ]
+        }
+      },
+      {
+        slug: 'info-genie-logiciel',
+        nom: 'Génie logiciel',
+        annees: ['L2', 'L3'],
+        couleur: 'green',
+        programme: {
+          L2: [
+            'Le cycle de vie d’un logiciel',
+            'Git et le travail collaboratif',
+            'UML : classes, séquences, cas d’utilisation',
+            'Les tests et la qualité du code'
+          ],
+          L3: [
+            'Les méthodes agiles : Scrum',
+            'L’intégration et le déploiement continus',
+            'L’architecture logicielle',
+            'La conduite de projet'
+          ]
+        }
+      },
+      {
+        slug: 'info-langages-compilation',
+        nom: 'Théorie des langages et compilation',
+        annees: ['L2', 'L3'],
+        couleur: 'red',
+        programme: {
+          L2: [
+            'Les automates finis',
+            'Les expressions régulières',
+            'Les grammaires algébriques'
+          ],
+          L3: [
+            'Les automates à pile',
+            'L’analyse lexicale et syntaxique',
+            'La machine de Turing et la calculabilité',
+            'La génération de code'
+          ]
+        }
+      },
+      {
+        slug: 'info-ia-donnees',
+        nom: 'Intelligence artificielle et science des données',
+        annees: ['L3'],
+        couleur: 'yellow',
+        programme: {
+          L3: [
+            'L’apprentissage supervisé : régression et classification',
+            'Les arbres de décision et les forêts aléatoires',
+            'Les réseaux de neurones',
+            'L’apprentissage non supervisé : le clustering',
+            'L’évaluation d’un modèle et le surapprentissage',
+            'L’éthique et les biais des données'
+          ]
+        }
+      }
+    ]
+  },
+  // HISTOIRE — licence d’histoire, les quatre périodes (vague 2 du cadrage, 25/11/2026).
+  // Gardien : Chronos, celui de l’histoire-géographie.
+  {
+    id: 'histoire',
+    nom: 'Histoire',
+    court: 'Histoire',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'chronos',
+    matieres: [
+      {
+        slug: 'hist-ancienne',
+        nom: 'Histoire ancienne',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'yellow',
+        programme: {
+          L1: [
+            'Le monde grec des cités',
+            'Athènes et la démocratie au Ve siècle',
+            'Rome : de la royauté à la République',
+            'Les sources de l’histoire ancienne'
+          ],
+          L2: [
+            'Alexandre et le monde hellénistique',
+            'La crise de la République romaine',
+            'Auguste et le principat',
+            'La religion des Grecs et des Romains'
+          ],
+          L3: [
+            'L’Empire romain et ses provinces',
+            'L’Antiquité tardive',
+            'Économie et société dans le monde romain'
+          ]
+        }
+      },
+      {
+        slug: 'hist-medievale',
+        nom: 'Histoire médiévale',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'red',
+        programme: {
+          L1: [
+            'Des royaumes barbares à l’empire carolingien',
+            'La féodalité et la seigneurie',
+            'L’Église et la société médiévale',
+            'Byzance et l’Islam'
+          ],
+          L2: [
+            'L’essor des villes et du commerce',
+            'La construction de l’État royal en France',
+            'Les croisades',
+            'Les sources médiévales : chartes et chroniques'
+          ],
+          L3: [
+            'Les crises de la fin du Moyen Âge',
+            'La guerre de Cent Ans',
+            'Cultures et savoirs : les universités'
+          ]
+        }
+      },
+      {
+        slug: 'hist-moderne',
+        nom: 'Histoire moderne',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'indigo',
+        programme: {
+          L1: [
+            'La Renaissance et l’humanisme',
+            'Les Grandes Découvertes',
+            'Les Réformes protestante et catholique',
+            'La société d’Ancien Régime'
+          ],
+          L2: [
+            'La monarchie absolue de Louis XIV',
+            'Les guerres de Religion',
+            'L’Europe des Lumières',
+            'Les empires coloniaux et la traite'
+          ],
+          L3: [
+            'La Révolution française',
+            'Le Consulat et l’Empire',
+            'Économie et population à l’époque moderne'
+          ]
+        }
+      },
+      {
+        slug: 'hist-contemporaine',
+        nom: 'Histoire contemporaine',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'La France de 1815 à 1870',
+            'L’industrialisation de l’Europe',
+            'La IIIe République',
+            'La colonisation'
+          ],
+          L2: [
+            'La Première Guerre mondiale',
+            'Les totalitarismes de l’entre-deux-guerres',
+            'La Seconde Guerre mondiale',
+            'Vichy, la collaboration et la Résistance'
+          ],
+          L3: [
+            'La guerre froide',
+            'Les décolonisations',
+            'La Ve République',
+            'La construction européenne'
+          ]
+        }
+      },
+      {
+        slug: 'hist-historiographie',
+        nom: 'Historiographie et méthodes',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'Qu’est-ce que l’histoire ?',
+            'Le commentaire de document',
+            'La dissertation d’histoire'
+          ],
+          L2: [
+            'L’école méthodique et les Annales',
+            'La critique des sources',
+            'La bibliographie et les notes'
+          ],
+          L3: [
+            'Les renouvellements : histoire culturelle, histoire globale',
+            'Mémoire et histoire',
+            'Construire un sujet de recherche'
+          ]
+        }
+      },
+      {
+        slug: 'hist-geographie',
+        nom: 'Géographie',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'Les grands repères de la géographie',
+            'Lire une carte et un paysage',
+            'La population mondiale',
+            'Les territoires de la France'
+          ],
+          L2: [
+            'Les villes et la métropolisation',
+            'La mondialisation',
+            'Les espaces ruraux',
+            'Les risques et l’environnement'
+          ],
+          L3: [
+            'La géopolitique',
+            'L’aménagement du territoire',
+            'Le croquis et la composition de géographie'
+          ]
+        }
+      },
+      {
+        slug: 'hist-art-archeologie',
+        nom: 'Histoire de l’art et archéologie',
+        annees: ['L1', 'L2'],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'L’art grec et romain',
+            'L’art roman et l’art gothique',
+            'Les méthodes de l’archéologie'
+          ],
+          L2: [
+            'La Renaissance italienne',
+            'Du baroque au néoclassicisme',
+            'Du romantisme aux avant-gardes'
+          ]
+        }
+      },
+      {
+        slug: 'hist-sciences-auxiliaires',
+        nom: 'Sources et sciences auxiliaires',
+        annees: ['L2', 'L3'],
+        couleur: 'orange',
+        programme: {
+          L2: [
+            'La paléographie',
+            'L’épigraphie',
+            'Les archives et leur classement'
+          ],
+          L3: [
+            'La numismatique',
+            'La diplomatique',
+            'Les humanités numériques'
+          ]
+        }
+      }
+    ]
+  },
+  // LEA — langues étrangères appliquées, le couple anglais-espagnol, le plus suivi
+  // (vague 2 du cadrage, 25/11/2026). Gardien : Big Ben, celui de l’anglais.
+  {
+    id: 'lea',
+    nom: 'Langues étrangères appliquées (anglais-espagnol)',
+    court: 'LEA',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'bigben',
+    matieres: [
+      {
+        slug: 'lea-anglais-langue',
+        nom: 'Anglais : langue et traduction',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'Les temps et les aspects',
+            'Le groupe nominal et les déterminants',
+            'La version : traduire vers le français',
+            'Le thème : traduire vers l’anglais'
+          ],
+          L2: [
+            'Les modaux',
+            'Le passif et les structures causatives',
+            'La traduction économique et de presse',
+            'La phonétique et l’accentuation'
+          ],
+          L3: [
+            'La traduction spécialisée : juridique et commerciale',
+            'La rédaction professionnelle',
+            'La synthèse de documents'
+          ]
+        }
+      },
+      {
+        slug: 'lea-anglais-civilisation',
+        nom: 'Anglais : civilisation et monde des affaires',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'red',
+        programme: {
+          L1: [
+            'Les institutions du Royaume-Uni',
+            'Les institutions des États-Unis',
+            'Les grandes dates de l’histoire britannique'
+          ],
+          L2: [
+            'L’économie britannique depuis 1945',
+            'L’économie et la société américaines',
+            'Le Commonwealth et le monde anglophone'
+          ],
+          L3: [
+            'Le Brexit et ses suites',
+            'Les entreprises et la culture d’affaires anglo-saxonnes',
+            'Les États-Unis dans la mondialisation'
+          ]
+        }
+      },
+      {
+        slug: 'lea-espagnol-langue',
+        nom: 'Espagnol : langue et traduction',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'Les temps de l’indicatif',
+            'Ser et estar',
+            'La version espagnole',
+            'Le thème espagnol'
+          ],
+          L2: [
+            'Le subjonctif et la concordance des temps',
+            'Les tournures affectives et l’obligation',
+            'La traduction de presse économique'
+          ],
+          L3: [
+            'La traduction spécialisée',
+            'La correspondance commerciale',
+            'L’espagnol d’Amérique'
+          ]
+        }
+      },
+      {
+        slug: 'lea-espagnol-civilisation',
+        nom: 'Espagnol : civilisation et monde des affaires',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'yellow',
+        programme: {
+          L1: [
+            'L’Espagne contemporaine : de la Transition à nos jours',
+            'Les communautés autonomes',
+            'Les repères de l’Amérique latine'
+          ],
+          L2: [
+            'L’économie espagnole',
+            'Les économies d’Amérique latine',
+            'Les grandes entreprises du monde hispanique'
+          ],
+          L3: [
+            'Les intégrations régionales : Mercosur, Alliance du Pacifique',
+            'Les relations entre l’Union européenne et l’Amérique latine',
+            'La culture d’affaires hispanique'
+          ]
+        }
+      },
+      {
+        slug: 'lea-economie-entreprise',
+        nom: 'Économie et gestion de l’entreprise',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'Les grands mécanismes économiques',
+            'L’entreprise et son environnement',
+            'L’initiation à la comptabilité'
+          ],
+          L2: [
+            'La macroéconomie ouverte',
+            'L’analyse financière',
+            'Le management des organisations'
+          ],
+          L3: [
+            'L’économie internationale',
+            'La stratégie d’entreprise',
+            'Le contrôle de gestion'
+          ]
+        }
+      },
+      {
+        slug: 'lea-droit-affaires',
+        nom: 'Droit des affaires internationales',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'L’introduction au droit',
+            'Les personnes et les biens',
+            'Le contrat'
+          ],
+          L2: [
+            'Le droit commercial',
+            'Le droit des sociétés',
+            'Le droit de l’Union européenne'
+          ],
+          L3: [
+            'Le droit du commerce international',
+            'Les contrats internationaux et les Incoterms',
+            'Le droit du travail'
+          ]
+        }
+      },
+      {
+        slug: 'lea-commerce-international',
+        nom: 'Marketing et commerce international',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'Les fondamentaux du marketing',
+            'L’étude de marché'
+          ],
+          L2: [
+            'Le marketing mix',
+            'Les techniques du commerce international',
+            'La logistique et la douane'
+          ],
+          L3: [
+            'Le marketing international',
+            'La négociation interculturelle',
+            'Le financement et les risques à l’export',
+            'Le marketing digital'
+          ]
+        }
+      },
+      {
+        slug: 'lea-communication-interculturelle',
+        nom: 'Communication et outils professionnels',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'Les techniques d’expression écrite et orale',
+            'Les outils bureautiques et le tableur'
+          ],
+          L2: [
+            'La communication d’entreprise',
+            'La communication interculturelle',
+            'Le projet professionnel et le CV en langue étrangère'
+          ],
+          L3: [
+            'La conduite de réunion et la prise de parole',
+            'La gestion de projet',
+            'Le rapport de stage et la soutenance'
+          ]
+        }
+      }
+    ]
+  },
+  // AES — administration économique et sociale, la licence pluridisciplinaire
+  // (vague 2 du cadrage, 25/11/2026). Gardien : Krach, celui de l’économie.
+  {
+    id: 'aes',
+    nom: 'Administration économique et sociale',
+    court: 'AES',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'krach',
+    matieres: [
+      {
+        slug: 'aes-droit',
+        nom: 'Droit public et privé',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'slate',
+        programme: {
+          L1: [
+            'L’introduction au droit et les sources du droit',
+            'Le droit constitutionnel : la Ve République',
+            'Le droit des personnes et de la famille',
+            'L’organisation juridictionnelle'
+          ],
+          L2: [
+            'Le droit des obligations',
+            'Le droit administratif',
+            'Le droit commercial'
+          ],
+          L3: [
+            'Le droit des sociétés',
+            'Le droit fiscal',
+            'Le droit de l’Union européenne'
+          ]
+        }
+      },
+      {
+        slug: 'aes-economie',
+        nom: 'Économie générale',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'Les grands courants de la pensée économique',
+            'La microéconomie : le consommateur et le producteur',
+            'La macroéconomie : le circuit et les agrégats',
+            'La monnaie et le financement'
+          ],
+          L2: [
+            'Le marché du travail et le chômage',
+            'Les politiques économiques',
+            'L’économie internationale'
+          ],
+          L3: [
+            'L’économie publique',
+            'L’économie sociale et solidaire',
+            'Croissance, développement et environnement'
+          ]
+        }
+      },
+      {
+        slug: 'aes-gestion-comptabilite',
+        nom: 'Gestion et comptabilité',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'Les principes de la comptabilité générale',
+            'Le bilan et le compte de résultat',
+            'Les opérations courantes'
+          ],
+          L2: [
+            'Les opérations d’inventaire',
+            'L’analyse financière',
+            'La comptabilité de gestion : les coûts'
+          ],
+          L3: [
+            'Le contrôle de gestion et les budgets',
+            'La gestion financière',
+            'Le management stratégique'
+          ]
+        }
+      },
+      {
+        slug: 'aes-science-politique',
+        nom: 'Sociologie et science politique',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'L’introduction à la sociologie',
+            'L’introduction à la science politique',
+            'Les institutions politiques comparées'
+          ],
+          L2: [
+            'La sociologie des organisations',
+            'La vie politique française',
+            'Les grands enjeux sociaux contemporains'
+          ],
+          L3: [
+            'La sociologie du travail',
+            'Les politiques publiques',
+            'Les relations internationales'
+          ]
+        }
+      },
+      {
+        slug: 'aes-histoire-economique',
+        nom: 'Histoire économique et sociale',
+        annees: ['L1', 'L2'],
+        couleur: 'red',
+        programme: {
+          L1: [
+            'La révolution industrielle',
+            'Les crises économiques : 1929 et 2008',
+            'Les Trente Glorieuses'
+          ],
+          L2: [
+            'L’histoire du mouvement ouvrier',
+            'L’État-providence',
+            'La mondialisation depuis 1945'
+          ]
+        }
+      },
+      {
+        slug: 'aes-statistiques',
+        nom: 'Mathématiques et statistiques',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'indigo',
+        programme: {
+          L1: [
+            'Les pourcentages, indices et taux de croissance',
+            'Les statistiques descriptives à une variable',
+            'Les fonctions usuelles en économie'
+          ],
+          L2: [
+            'Les statistiques à deux variables et la corrélation',
+            'Les probabilités',
+            'Les mathématiques financières'
+          ],
+          L3: [
+            'L’échantillonnage et l’estimation',
+            'Les tests statistiques',
+            'L’enquête et le traitement des données'
+          ]
+        }
+      },
+      {
+        slug: 'aes-rh-droit-social',
+        nom: 'Ressources humaines et droit social',
+        annees: ['L2', 'L3'],
+        couleur: 'pink',
+        programme: {
+          L2: [
+            'Le contrat de travail',
+            'La gestion des ressources humaines',
+            'La protection sociale'
+          ],
+          L3: [
+            'La rupture du contrat de travail',
+            'Les relations collectives de travail',
+            'Le recrutement et la formation',
+            'La paie'
+          ]
+        }
+      },
+      {
+        slug: 'aes-administration-publique',
+        nom: 'Administration et action publique',
+        annees: ['L2', 'L3'],
+        couleur: 'teal',
+        programme: {
+          L2: [
+            'L’organisation administrative de la France',
+            'Les collectivités territoriales',
+            'Les finances publiques'
+          ],
+          L3: [
+            'La fonction publique',
+            'Les concours administratifs : la note de synthèse',
+            'Les politiques sociales',
+            'Le secteur sanitaire et social'
+          ]
+        }
+      }
+    ]
+  },
+  // SOCIOLOGIE — licence de sociologie (vague 2 du cadrage, 25/11/2026).
+  // Gardien : le Sphinx, celui de la philosophie.
+  {
+    id: 'socio',
+    nom: 'Sociologie',
+    court: 'Sociologie',
+    annees: ['L1', 'L2', 'L3'],
+    gardien: 'sphinx',
+    matieres: [
+      {
+        slug: 'socio-theories',
+        nom: 'Théories sociologiques',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'purple',
+        programme: {
+          L1: [
+            'La naissance de la sociologie',
+            'Durkheim et le fait social',
+            'Weber et la sociologie compréhensive',
+            'Marx et les classes sociales'
+          ],
+          L2: [
+            'L’école de Chicago et l’interactionnisme',
+            'Bourdieu : habitus, champs et capitaux',
+            'L’individualisme méthodologique de Boudon',
+            'Le fonctionnalisme'
+          ],
+          L3: [
+            'Les sociologies contemporaines',
+            'La sociologie pragmatique',
+            'Lire un texte sociologique'
+          ]
+        }
+      },
+      {
+        slug: 'socio-methodes-quantitatives',
+        nom: 'Méthodes quantitatives',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'indigo',
+        programme: {
+          L1: [
+            'Lire un tableau statistique',
+            'Les statistiques descriptives',
+            'Les grandes sources : INSEE et enquêtes publiques'
+          ],
+          L2: [
+            'Le questionnaire',
+            'L’échantillonnage',
+            'Les tableaux croisés et le khi-deux'
+          ],
+          L3: [
+            'La régression',
+            'L’analyse des correspondances',
+            'Traiter une enquête avec R'
+          ]
+        }
+      },
+      {
+        slug: 'socio-methodes-qualitatives',
+        nom: 'Enquête de terrain',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'orange',
+        programme: {
+          L1: [
+            'La démarche d’enquête',
+            'L’observation',
+            'La prise de notes et le journal de terrain'
+          ],
+          L2: [
+            'L’entretien',
+            'La grille d’entretien et la retranscription',
+            'L’analyse des matériaux'
+          ],
+          L3: [
+            'L’ethnographie',
+            'Les archives et les documents',
+            'Rédiger un mémoire de recherche'
+          ]
+        }
+      },
+      {
+        slug: 'socio-stratification',
+        nom: 'Classes, inégalités et mobilité sociale',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'red',
+        programme: {
+          L1: [
+            'Les catégories socioprofessionnelles',
+            'Les inégalités économiques et sociales',
+            'La mobilité sociale'
+          ],
+          L2: [
+            'Les classes sociales aujourd’hui',
+            'La pauvreté et l’exclusion',
+            'Les inégalités scolaires'
+          ],
+          L3: [
+            'Les élites',
+            'Les inégalités de santé',
+            'L’intersectionnalité'
+          ]
+        }
+      },
+      {
+        slug: 'socio-famille-genre',
+        nom: 'Famille et genre',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'pink',
+        programme: {
+          L1: [
+            'Les transformations de la famille',
+            'La socialisation',
+            'Sexe et genre'
+          ],
+          L2: [
+            'Le couple et la conjugalité',
+            'Le partage des tâches domestiques',
+            'Les âges de la vie'
+          ],
+          L3: [
+            'Les politiques familiales',
+            'Genre et travail',
+            'Les sexualités'
+          ]
+        }
+      },
+      {
+        slug: 'socio-travail-organisations',
+        nom: 'Sociologie du travail et des organisations',
+        annees: ['L2', 'L3'],
+        couleur: 'slate',
+        programme: {
+          L2: [
+            'Du taylorisme au management moderne',
+            'L’analyse stratégique de Crozier et Friedberg',
+            'Les professions'
+          ],
+          L3: [
+            'L’emploi, le chômage et la précarité',
+            'Les relations professionnelles et le syndicalisme',
+            'Les transformations numériques du travail'
+          ]
+        }
+      },
+      {
+        slug: 'socio-anthropologie',
+        nom: 'Anthropologie',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'teal',
+        programme: {
+          L1: [
+            'Qu’est-ce que l’anthropologie ?',
+            'La culture et l’ethnocentrisme',
+            'Le don : Mauss'
+          ],
+          L2: [
+            'La parenté',
+            'Le rite et le sacré',
+            'Lévi-Strauss et le structuralisme'
+          ],
+          L3: [
+            'L’anthropologie du contemporain',
+            'L’anthropologie de la nature'
+          ]
+        }
+      },
+      {
+        slug: 'socio-politique',
+        nom: 'Sociologie politique',
+        annees: ['L1', 'L2', 'L3'],
+        couleur: 'blue',
+        programme: {
+          L1: [
+            'Le pouvoir et la domination',
+            'L’État',
+            'Le vote et la participation politique'
+          ],
+          L2: [
+            'Les partis politiques',
+            'Les mouvements sociaux',
+            'La socialisation politique'
+          ],
+          L3: [
+            'L’action publique',
+            'Les médias et l’opinion',
+            'La sociologie des migrations'
+          ]
+        }
+      },
+      {
+        slug: 'socio-demographie',
+        nom: 'Démographie',
+        annees: ['L1', 'L2'],
+        couleur: 'green',
+        programme: {
+          L1: [
+            'La population et ses mesures',
+            'La natalité et la fécondité',
+            'La mortalité et l’espérance de vie'
+          ],
+          L2: [
+            'La transition démographique',
+            'Les migrations',
+            'Le vieillissement de la population'
+          ]
+        }
+      },
+      {
+        slug: 'socio-education-culture',
+        nom: 'Sociologie de l’éducation et de la culture',
+        annees: ['L2', 'L3'],
+        couleur: 'yellow',
+        programme: {
+          L2: [
+            'L’école et la reproduction sociale',
+            'Les pratiques culturelles',
+            'La déviance : Becker'
+          ],
+          L3: [
+            'La sociologie urbaine',
+            'La sociologie de la jeunesse',
+            'La sociologie du numérique'
           ]
         }
       }

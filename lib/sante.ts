@@ -4984,6 +4984,210 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 622.',
     sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '77b1caec-2957-5f0a-bb83-9ec32d250f8a' },
   },
+  {
+    id: '626',
+    fichier: '626_sac_recolte_jardin.sql',
+    feature:
+      'LA PROFONDEUR, 1/4 (25/11/2026) : le SAC (essences de six familles de matières en trois qualités, fleurs, insignes, poussière d’étoile), la RÉCOLTE (chaque révision fait tomber les essences de sa matière, plafonnée par jour), la fusion 3 → 1 et le change 2 → 1, et le JARDIN (quatre parcelles, une graine fleurit en 4 heures, à planter après avoir révisé). docs/CADRAGE-PROFONDEUR.md.',
+    siAbsente:
+      'Réviser ne fait tomber aucune essence, /atelier dit « très bientôt ». Rien ne casse : la Traque, les quêtes et l’XP continuent comme avant.',
+    sonde: { type: 'rpc', fn: 'jardin_etat', args: {} },
+  },
+  {
+    id: '627',
+    fichier: '627_heros_elevation_reliques.sql',
+    feature:
+      'LA PROFONDEUR, 2/4 (25/11/2026) : chaque HÉROS a son niveau (1 à 60, nourri d’essences), ses cinq ÉLÉVATIONS (fleurs du jardin, insignes des profs) et son TALENT (1 à 6) ; les RELIQUES (quatre emplacements, 3 à 5 étoiles, six séries à bonus 2 et 4 pièces) s’équipent, se renforcent, se recyclent et se forgent. `atelier_etat` lit tout en une fois.',
+    siAbsente:
+      '/atelier dit « très bientôt » ; les combats de gardiens se jouent aux règles d’avant (rangs I à III, 10 à 18 PV). À passer APRÈS la 626.',
+    sonde: { type: 'rpc', fn: 'atelier_etat', args: {} },
+  },
+  {
+    id: '628',
+    fichier: '628_gardiens_rangs_tour.sql',
+    feature:
+      'LA PROFONDEUR, 3/4 (25/11/2026) : les gardiens se combattent du RANG I au RANG V à la force du héros (butin d’insignes et de reliques, carnet de chasse), et LA TOUR ouvre douze étages par mois, trois étoiles chacun.',
+    siAbsente:
+      'La Traque garde son combat d’avant, sans choix de rang ni butin ; /tour et /chasse disent « très bientôt ». À passer APRÈS la 627.',
+    sonde: { type: 'rpc', fn: 'tour_etat', args: {} },
+  },
+  {
+    id: '629',
+    fichier: '629_quetes_hebdo_saison_raid.sql',
+    feature:
+      'LA PROFONDEUR, 4/4 (25/11/2026) : les huit DÉFIS DE LA SEMAINE, le CARNET DE SAISON (30 paliers par mois, voie libre et voie Studuel+), le PROVISEUR DU MOIS (12 000 PV entamés par tout ce que fait l’élève, quatre butins, la part de chaque ami) et `profondeur_dus`, qui pose les pastilles du menu de l’arène.',
+    siAbsente:
+      '/saison dit « très bientôt » et le menu de l’arène n’a pas de pastille sur « La saison » ni « L’Atelier ». À passer APRÈS la 628.',
+    sonde: { type: 'rpc', fn: 'profondeur_dus', args: {} },
+  },
+  {
+    id: '630',
+    fichier: '630_tableau_revision.sql',
+    feature:
+      'LE TABLEAU DE RÉVISION (25/11/2026) : en 3e, 1re et Terminale, les matières d’examen de l’élève avec leurs chapitres (en 1re : les textes de sa liste d’oral), la maîtrise qu’il se donne sur quatre degrés, et la liberté de renommer, supprimer, ajouter un chapitre ou une matière. /examen/tableau.',
+    siAbsente: 'La ligne « Mon tableau de révision » de l’accueil Réviser mène à un écran « très bientôt ». Rien d’autre ne change.',
+    sonde: { type: 'rpc', fn: 'tableau_revision_etat', args: { p_examen: 'brevet' } },
+  },
+  {
+    id: '631',
+    fichier: '631_matieres_superieur_vague_2.sql',
+    feature:
+      'LA VAGUE 2 DU SUPÉRIEUR (25/11/2026) : six licences de plus — Sciences de la vie, Informatique, Histoire, LEA anglais-espagnol, AES, Sociologie —, 54 matières pour les classes « L1 bio » à « L3 socio », générées depuis lib/superieur/cursus.ts par scripts/superieur-cursus-sql.mjs. Même fichier pour Studuel et Scolaria.',
+    siAbsente: 'Un étudiant qui choisit l’une de ces six licences à l’onboarding n’a aucune matière : Réviser est vide. Rien ne casse pour les autres classes.',
+    sonde: { type: 'ligne', table: 'subjects', colonne: 'slug', valeur: 'socio-theories' },
+  },
+  {
+    id: '632',
+    fichier: '632_sup_bio_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE — SCIENCES DE LA VIE (25/11/2026) : 28 chapitres, 28 cours rédigés avec cas pratique et 336 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-bio-*-l1.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'b9b3ae66-7dda-506b-9151-5b7e80249d26' },
+  },
+  {
+    id: '633',
+    fichier: '633_sup_info_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE — INFORMATIQUE (25/11/2026) : 20 chapitres, 20 cours rédigés avec cas pratique et 240 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-info-*-l1.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'ddc0ec1c-d60f-50e9-93a2-a44e8dbb547a' },
+  },
+  {
+    id: '634',
+    fichier: '634_sup_histoire_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE — HISTOIRE (25/11/2026) : 26 chapitres, 26 cours rédigés avec cas pratique et 312 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-hist-*-l1.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '591b5f0f-3ee6-53e4-9d51-92875309219a' },
+  },
+  {
+    id: '635',
+    fichier: '635_sup_lea_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE — LEA ANGLAIS-ESPAGNOL (25/11/2026) : 24 chapitres, 24 cours rédigés avec cas pratique et 288 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-lea-*-l1.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '7ba72f1a-e2a3-5c28-b857-6942c68518f3' },
+  },
+  {
+    id: '636',
+    fichier: '636_sup_aes_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE — AES (25/11/2026) : 20 chapitres, 20 cours rédigés avec cas pratique et 240 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-aes-*-l1.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '17db4613-d118-5f42-97a3-f2cda0979713' },
+  },
+  {
+    id: '637',
+    fichier: '637_sup_socio_l1.sql',
+    feature:
+      'LES COURS DE 1re ANNÉE — SOCIOLOGIE (25/11/2026) : 25 chapitres, 25 cours rédigés avec cas pratique et 300 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-socio-*-l1.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '42a4aa46-5b90-5f5c-ac1b-73c580789896' },
+  },
+  {
+    id: '638',
+    fichier: '638_defi_du_jour.sql',
+    feature:
+      'LE DÉFI DU JOUR (25/11/2026) : un prof par jour, la même grille de questions pour toute la classe, à force égale ; trois étoiles, essences de la famille du jour par étoile nouvelle, 3 gemmes tous les sept jours d’affilée (table defi_jour, RPC defi_jour_etat et defi_jour_valider). Le mutateur de la semaine, lui, ne demande aucune migration.',
+    siAbsente: '/defi-du-jour dit « très bientôt ». Rien d’autre ne change. À passer APRÈS les 626 et 628.',
+    sonde: { type: 'rpc', fn: 'defi_jour_etat', args: {} },
+  },
+  {
+    id: '639',
+    fichier: '639_sup_bio_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE — SCIENCES DE LA VIE (25/11/2026) : 37 chapitres, 37 cours rédigés avec cas pratique et 444 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-bio-*-l2.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'a440e924-86b1-55c8-bff5-3ec0a3ed71b4' },
+  },
+  {
+    id: '640',
+    fichier: '640_sup_info_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE — INFORMATIQUE (25/11/2026) : 35 chapitres, 35 cours rédigés avec cas pratique et 420 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-info-*-l2.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '242509eb-7077-50ef-865c-d81c919d8b73' },
+  },
+  {
+    id: '641',
+    fichier: '641_sup_bio_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE — SCIENCES DE LA VIE (25/11/2026) : 30 chapitres, 30 cours rédigés avec cas pratique et 360 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-bio-*-l3.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'edbb0e65-0160-5022-af26-6cb0b27b448e' },
+  },
+  {
+    id: '642',
+    fichier: '642_sup_info_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE — INFORMATIQUE (25/11/2026) : 34 chapitres, 34 cours rédigés avec cas pratique et 408 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-info-*-l3.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'ec74b9ed-dd57-545f-96e2-c21ab7af5f45' },
+  },
+  {
+    id: '643',
+    fichier: '643_sup_histoire_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE — HISTOIRE (25/11/2026) : 29 chapitres, 29 cours rédigés avec cas pratique et 348 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-hist-*-l2.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '72f4b9ea-0fb7-5ed6-b6db-87b55d72b09c' },
+  },
+  {
+    id: '644',
+    fichier: '644_sup_lea_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE — LEA ANGLAIS-ESPAGNOL (25/11/2026) : 25 chapitres, 25 cours rédigés avec cas pratique et 300 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-lea-*-l2.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '262c4f15-d069-5b05-a259-7e0e9b02e076' },
+  },
+  {
+    id: '645',
+    fichier: '645_sup_histoire_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE — HISTOIRE (25/11/2026) : 22 chapitres, 22 cours rédigés avec cas pratique et 264 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-hist-*-l3.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '162ecf0f-3391-5653-8f9f-c246fff1befa' },
+  },
+  {
+    id: '646',
+    fichier: '646_sup_lea_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE — LEA ANGLAIS-ESPAGNOL (25/11/2026) : 25 chapitres, 25 cours rédigés avec cas pratique et 300 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-lea-*-l3.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '1a6f7e21-8892-5226-9f9f-1b2fada1ed48' },
+  },
+  {
+    id: '647',
+    fichier: '647_sup_aes_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE — AES (25/11/2026) : 24 chapitres, 24 cours rédigés avec cas pratique et 288 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-aes-*-l2.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '08f5298f-7ea3-55d1-a263-20848687f55b' },
+  },
+  {
+    id: '648',
+    fichier: '648_sup_socio_l2.sql',
+    feature:
+      'LES COURS DE 2e ANNÉE — SOCIOLOGIE (25/11/2026) : 31 chapitres, 31 cours rédigés avec cas pratique et 372 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-socio-*-l2.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'e01478b3-3863-5197-920c-26560bb232c5' },
+  },
+  {
+    id: '649',
+    fichier: '649_sup_aes_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE — AES (25/11/2026) : 23 chapitres, 23 cours rédigés avec cas pratique et 276 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-aes-*-l3.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'e6fa657d-f6e2-5b24-81a6-f61ab27eeaac' },
+  },
+  {
+    id: '650',
+    fichier: '650_sup_socio_l3.sql',
+    feature:
+      'LES COURS DE 3e ANNÉE — SOCIOLOGIE (25/11/2026) : 26 chapitres, 26 cours rédigés avec cas pratique et 312 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/sup-socio-*-l3.mjs ; fichier IDENTIQUE dans les deux apps.',
+    siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '83a7671c-44ba-5dcf-b83e-0ad5fcf13813' },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

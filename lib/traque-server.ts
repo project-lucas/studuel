@@ -5,6 +5,8 @@ import {
   getQuizLessonPairsCached,
 } from '@/lib/catalog'
 import { toDayKey } from '@/lib/streak'
+import { crediterRecolte } from '@/lib/profondeur/server'
+import type { Recolte } from '@/lib/profondeur/recolte'
 import {
   chaptersBySubject,
   emptyGauge,
@@ -48,6 +50,8 @@ export type TraqueCredit = {
   justDebusque: boolean
   /** Heure de sortie (ms epoch), d'où se déduit la fin de la fenêtre. */
   debusqueAt: number | null
+  /** LA RÉCOLTE (626) : les essences que ce travail vient de faire tomber, ou null. */
+  recolte?: Recolte | null
 }
 
 /**
@@ -63,11 +67,16 @@ export async function creditTraque(
   if (points <= 0) return null
 
   const boss = bossForSubject(contribution.subject)
-  const { data, error } = await supabase.rpc('traque_credit', {
-    p_boss_id: boss.id,
-    p_points: points,
-    p_chapters: poolChapters(contribution.chapterIds ?? [], 5),
-  })
+  // LA RÉCOLTE (25/11/2026) : là où la Traque avance, on récolte les essences
+  // de la famille de la matière. Même geste, mêmes points, re-bornés par la 626.
+  const [{ data, error }, recolte] = await Promise.all([
+    supabase.rpc('traque_credit', {
+      p_boss_id: boss.id,
+      p_points: points,
+      p_chapters: poolChapters(contribution.chapterIds ?? [], 5),
+    }),
+    crediterRecolte(supabase, contribution.subject, points),
+  ])
   if (error) {
     // Migration 212 pas encore passée : la session reste valide, seule la
     // traque n'avance pas. On ne fait jamais échouer le travail pour ça.
@@ -87,6 +96,7 @@ export async function creditTraque(
     points: Math.max(0, Number(row?.points) || 0),
     justDebusque: row?.just_debusque === true,
     debusqueAt: Number.isFinite(debusqueAt) ? debusqueAt : null,
+    recolte,
   }
 }
 

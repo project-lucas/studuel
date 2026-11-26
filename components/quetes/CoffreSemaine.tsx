@@ -3,7 +3,7 @@
 import { useEffect, useState, useTransition } from 'react'
 import { useRouter } from 'next/navigation'
 import { Check, Lock } from 'lucide-react'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { useRecompenses } from '@/components/recompenses/RecompensesProvider'
 import { ouvrirCoffreSemaine } from '@/app/defi/hebdo-actions'
 import {
@@ -174,7 +174,7 @@ export default function CoffreSemaine({
             </p>
           </div>
           <span className={cn(s.prix, 'font-heading font-extrabold tabular-nums')} aria-label={`${BAREME_SEMAINE.gemmes} gemmes`}>
-            <GemIcon className="size-5" />
+            <CristalIcon className="size-5 shrink-0" />
             {BAREME_SEMAINE.gemmes}
           </span>
         </div>
@@ -280,7 +280,7 @@ function Constellation({ vue }: { vue: VueConstellation }) {
           Chaque coffre de la semaine allume une étoile. À la huitième :
         </span>
         <span className={cn(s.prix, 'font-heading font-extrabold tabular-nums')}>
-          <GemIcon className="size-5" />
+          <CristalIcon className="size-5 shrink-0" />
           {BAREME_SEMAINE.gemmesConstellation}
         </span>
       </div>

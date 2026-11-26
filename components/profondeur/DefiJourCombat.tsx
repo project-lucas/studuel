@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation'
 import { Flame, Users } from 'lucide-react'
 import BossMode from '@/components/BossMode'
 import DecorTraque from '@/components/defi/DecorTraque'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import type { JoueurCombat } from '@/components/combat/ArenaCombat'
 import { sfx } from '@/lib/sounds'
 import type { Boss } from '@/lib/bosses'
@@ -54,7 +54,7 @@ export default function DefiJourCombat({
       {bilan.butin.length > 0 ? <RangeeButin butin={bilan.butin} /> : null}
       {bilan.gemmes > 0 ? (
         <p className="flex items-center gap-1 font-heading text-lg font-extrabold">
-          <GemIcon className="size-5" /> +{bilan.gemmes}
+          <CristalIcon className="size-5 shrink-0" /> +{bilan.gemmes}
         </p>
       ) : null}
       <p className="flex items-center gap-1.5 text-sm font-extrabold">
@@ -82,22 +82,24 @@ export default function DefiJourCombat({
         titreLice="Défi du jour"
         rewardSlot={rewardSlot}
         canRetry
+        // L'AFFICHE ÉPURÉE (25/11/2026, revue « à la place d'un élève ») : plus
+        // de phrases de règle par-dessus la peinture (« Les mêmes questions pour
+        // toute ta classe… », « Par étoile nouvelle… ») — des chiffres à leur
+        // place, sur une pastille sombre qui se lit sur n'importe quel tableau.
         introSlot={
-          <div className="flex w-full max-w-sm flex-col items-center gap-2 text-center text-sm font-bold text-white/85">
-            <p>Les mêmes questions pour toute ta classe. Ni niveau ni relique : seul ce que tu sais compte.</p>
+          <div className="flex w-full max-w-sm flex-col items-center gap-2 text-center text-sm font-bold text-white">
             {defi.etoiles > 0 ? (
               <p className="flex items-center gap-2">
                 Aujourd’hui <Etoiles n={defi.etoiles} sur={3} />
               </p>
             ) : null}
-            <ul className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1 text-xs">
+            <ul className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl bg-black/45 px-3 py-1.5 text-xs">
               <li className="flex items-center gap-1">
                 <Flame className="size-3.5 text-highlight" aria-hidden="true" />
                 {defi.serie} jour{defi.serie > 1 ? 's' : ''} d’affilée
               </li>
               <li className="flex items-center gap-1">
-                <GemIcon className="size-3.5" />
-                {GEMMES_DE_SERIE} dans {reste} jour{reste > 1 ? 's' : ''}
+                +{GEMMES_DE_SERIE} <CristalIcon className="size-3.5 shrink-0" /> dans {reste} jour{reste > 1 ? 's' : ''}
               </li>
               {defi.joueurs > 0 ? (
                 <li className="flex items-center gap-1">
@@ -106,10 +108,7 @@ export default function DefiJourCombat({
                 </li>
               ) : null}
             </ul>
-            <div className="flex flex-col items-center gap-1">
-              <p className="text-xs">Par étoile nouvelle, et une essence d’argent aux trois étoiles</p>
-              <RangeeButin butin={[...parEtoile, bonusParfaitDuJour(defi.jour)]} />
-            </div>
+            <RangeeButin butin={[...parEtoile, bonusParfaitDuJour(defi.jour)]} />
           </div>
         }
         onOutcome={(issue, detail) => {

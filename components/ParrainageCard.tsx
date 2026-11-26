@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import { useState } from 'react'
 import { Check, Copy, Share2 } from 'lucide-react'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { sfx } from '@/lib/sounds'
 import {
   REFERRAL_GEM_REWARD,
@@ -109,7 +109,7 @@ export default function ParrainageCard({
         <div className="min-w-0 flex-1">
           <h2 className="titre-section">Invite un ami</h2>
           <p className="mt-0.5 flex items-center gap-1 text-sm font-bold text-primary">
-            <GemIcon className="size-4" aria-hidden="true" />+{gemsLabel(REFERRAL_GEM_REWARD)}{' '}
+            <CristalIcon className="size-4 shrink-0" />+{gemsLabel(REFERRAL_GEM_REWARD)}{' '}
             pour toi et pour lui
           </p>
         </div>

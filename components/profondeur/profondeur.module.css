@@ -248,7 +248,9 @@
 
 .etages {
   display: flex;
-  flex-direction: column-reverse;
+  /* De haut en bas, l'étage 1 en tête (25/11/2026) : l'étage à jouer se voit
+     sans défiler. */
+  flex-direction: column;
   gap: 0.6rem;
 }
 .etage {

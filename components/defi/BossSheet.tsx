@@ -188,6 +188,18 @@ export default function BossSheet({ cards }: { cards: TraqueCard[] }) {
           </li>
         ))}
       </ul>
+
+      {/* LE CARNET DE CHASSE (628) : le plus haut rang battu de chaque gardien.
+          Il vivait sur l'écran de la Tour, qui ne joue pas aux rangs : il est
+          revenu ici, avec les gardiens qu'il compte (25/11/2026). */}
+      <Link
+        href="/chasse"
+        onClick={() => sfx.tap()}
+        className="carte olympe-press flex min-h-12 items-center justify-between gap-3 px-4 py-2.5 font-heading text-sm font-extrabold"
+      >
+        Mon carnet de chasse
+        <ChevronRight className="size-4.5 text-muted-foreground" strokeWidth={2.8} aria-hidden="true" />
+      </Link>
     </div>
   )
 }

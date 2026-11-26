@@ -6,7 +6,7 @@ import { useState } from 'react'
 import { Check, ChevronRight, Lock } from 'lucide-react'
 import EnTetePage from '@/components/reviser/EnTetePage'
 import BossPortrait from '@/components/defi/BossPortrait'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import XpIcon from '@/components/ui/XpIcon'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -51,7 +51,7 @@ function VignetteRecompense({ recompense, className }: { recompense: Recompense;
   if (recompense.type === 'gemmes') {
     return (
       <span className={cn(s.vignette, s.q3, className)} title={`${recompense.gemmes} gemmes`}>
-        <GemIcon className="size-3/5" />
+        <CristalIcon className="size-3/5 shrink-0" />
         <span className={s.compte}>{recompense.gemmes}</span>
       </span>
     )
@@ -233,7 +233,7 @@ export default function EcranSaison({
             <p className="mt-3 flex items-center justify-center gap-4 font-heading text-lg font-extrabold">
               {verse.gemmes > 0 ? (
                 <span className="flex items-center gap-1">
-                  <GemIcon className="size-5" /> +{verse.gemmes}
+                  <CristalIcon className="size-5 shrink-0" /> +{verse.gemmes}
                 </span>
               ) : null}
               {verse.xp > 0 ? (

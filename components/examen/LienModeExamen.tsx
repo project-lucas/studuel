@@ -4,10 +4,15 @@ import { compteARebours, examenDe, joursAvantExamen, phaseDe } from '@/lib/exame
 import { toDayKey } from '@/lib/streak'
 
 /**
- * LA PORTE DU MODE EXAMEN sur l'accueil Réviser (15/10/2026) : une seule ligne,
- * seulement en 3e, 1re et Terminale — « Le brevet · J-252 · Les fondations ».
- * Le compte à rebours et la phase disent à l'élève où il en est sans qu'il ait
- * à le demander ; le détail est dans l'onglet Examen du bureau de Marcel.
+ * LA PORTE DU MODE EXAMEN sur l'accueil Réviser (15/10/2026), seulement en 3e,
+ * 1re et Terminale.
+ *
+ * UNE PASTILLE, PLUS UN BLOC (25/11/2026, Lucas : « le nombre de jours avant
+ * le brevet est bien, mais ne doit pas prendre un bloc horizontal — trop de
+ * place ; le mettre discrètement tout en haut »). Elle se pose en tête de
+ * l'accueil, au-dessus de la série : « Le brevet · J-211 ». La phase (« Les
+ * fondations ») ne s'écrit plus — elle se lit dans l'onglet Examen du bureau
+ * de Marcel, où la pastille mène ; elle reste dans l'aria-label.
  */
 export default function LienModeExamen({ classe }: { classe: string | null }) {
   const examen = examenDe(classe)
@@ -18,21 +23,14 @@ export default function LienModeExamen({ classe }: { classe: string | null }) {
   return (
     <Link
       href="/marcel?onglet=examen"
-      className="carte flex min-h-14 items-center gap-3 px-3.5 py-2.5 transition active:translate-y-px"
+      className="font-heading text-foreground -mb-1.5 inline-flex h-8 items-center gap-1.5 self-start rounded-full bg-white pr-2 pl-2.5 text-[13px] leading-none font-extrabold shadow-sm ring-1 ring-black/5 transition active:translate-y-px"
       aria-label={`Mode examen : ${examen.nom}, ${compteARebours(jours)}, phase ${phase.titre}`}
     >
-      <span className="bg-secondary text-primary grid size-10 shrink-0 place-items-center rounded-2xl">
-        <GraduationCap aria-hidden="true" className="size-5" strokeWidth={2.4} />
+      <GraduationCap aria-hidden="true" className="text-primary size-4 shrink-0" strokeWidth={2.4} />
+      <span>
+        {examen.nom} · <span className="text-primary tabular-nums">{compteARebours(jours)}</span>
       </span>
-      <span className="min-w-0 flex-1">
-        <span className="font-heading block text-[15px] leading-tight font-extrabold">
-          {examen.nom} · {compteARebours(jours)}
-        </span>
-        <span className="text-muted-foreground block truncate text-xs font-semibold">
-          {phase.titre} — ton chemin jusqu’au jour J
-        </span>
-      </span>
-      <ChevronRight aria-hidden="true" className="text-muted-foreground size-5 shrink-0" />
+      <ChevronRight aria-hidden="true" className="text-muted-foreground size-3.5 shrink-0" strokeWidth={2.6} />
     </Link>
   )
 }

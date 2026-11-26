@@ -61,3 +61,7 @@ Lucas : « la liste des matières à la verticale avec leurs chapitres et une no
 - Feu tricolore (corail, ambre, or, vert) : même dérogation que le tableau Progrès de Marcel, un écran de bilan.
 - Porte : `LienTableauRevision` sur l'accueil Réviser, sous le mode examen. Sans la 630 : « très bientôt ».
 
+
+## L'EXAMEN EN PASTILLE, LE TABLEAU EN ROND (25/11/2026, au soir — rien commité)
+
+Lucas, sur sa capture de l'accueil Réviser : « l'icône tableau de révision : garde l'icône (to do) et mets-la à côté de l'icône stylo » ; « le nombre de jours avant le brevet est bien mais ne doit pas prendre un bloc horizontal (trop de place), peut-être le mettre discrètement tout en haut ». Fait : `LienModeExamen` est une pastille blanche (« Le brevet · J-211 », toque, chevron) posée en tête de l'accueil, au-dessus de la série — la phase ne s'écrit plus (aria-label seulement) ; `LienTableauRevision` est le même disque blanc que le crayon et l'étoile, posé juste à leur gauche par le nouveau `outilsSlot` de `SubjectsHome`. Les deux restent en 3e, 1re et Terminale seulement.

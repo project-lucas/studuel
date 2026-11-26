@@ -11,7 +11,7 @@ import { mindMapPlaceholder } from '@/lib/mind-map'
 import { mindMapFromLessons, type LessonForMap } from '@/lib/mind-map-auto'
 import { chapterHasMindMap, fetchMindMap } from '@/lib/mind-map-access'
 import SubjectIcon from '@/components/SubjectIcon'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import Image from 'next/image'
 import BoutonTelecharger from '@/components/natif/BoutonTelecharger'
 import LecteurPdf from '@/components/annales/LecteurPdf'
@@ -133,7 +133,7 @@ export default async function MindMapPage({
           // Badge réservé au déblocage à la gemme : il rappelle que CE
           // chapitre appartient à l'élève (un abonné, lui, a déjà tout).
           <p className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1 text-xs font-bold">
-            <GemIcon className="size-3.5" aria-hidden="true" />
+            <CristalIcon className="size-3.5 shrink-0" />
             Débloquée
           </p>
         ) : null}

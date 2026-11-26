@@ -243,6 +243,21 @@
   font-size: 1.4rem;
 }
 
+/* L'AFFICHE AJUSTÉE À L'ÉCRAN (25/11/2026, Lucas : « je peux déplacer le
+   bloc ») : quand l'affiche a reçu la hauteur exacte de l'écran
+   (components/defi/useIntroAjustee), le lieu du gardien ne garde plus une
+   hauteur fixe — il prend la place libre, et la plaque, les pastilles et
+   « C'est parti » tiennent au-dessus de la barre d'onglets, sans défiler. */
+:global([data-intro-ajuste]) > .scene[data-moment='garde'] {
+  flex: 1 1 0;
+  min-height: 0;
+}
+:global([data-intro-ajuste]) > .scene[data-moment='garde'] .lieu {
+  flex: 1 1 0;
+  height: auto;
+  min-height: 0;
+}
+
 /* LA SCÈNE DE FIN (12/11/2026 au soir) : la scène de sa carte de l'onglet
    Boss, dans l'humeur de l'issue, en grand ; la plaque mord sur son bord bas.
    Fixe : elle entre, puis ne bouge plus. */

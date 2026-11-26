@@ -64,6 +64,7 @@ import type { ChapitreProgression } from '@/lib/progression'
 import { GRADE_LEVELS, type GradeLevel, type Subject } from '@/lib/types'
 import { GRADE_FULL_LABELS } from '@/lib/grades'
 import type { Habit, HabitLog, CommuteSlot } from '@/lib/types'
+import { lireDus } from '@/lib/profondeur/server'
 
 
 // Les colonnes du profil que cet écran affiche, toutes migrations confondues.
@@ -251,6 +252,7 @@ export default async function OngletMoi() {
     classementAmisBrut,
     gems,
     gelsSerie,
+    dus,
   ] = await Promise.all([
     profileP,
     // La carte de joueur : pseudo, bannière, badges, blason, école, stats de
@@ -312,6 +314,9 @@ export default async function OngletMoi() {
     // Les gels de série achetés en boutique (368) : les jours qu'ils ont
     // pontés comptent dans la flamme, comme dans le bandeau du haut.
     lireGelsSerie(supabase, user.id),
+    // Les fleurs mûres du jardin (629) : la pastille de la porte de l'Atelier,
+    // qui a quitté le burger de l'arène le 25/11/2026. null si la 629 dort.
+    lireDus(supabase),
   ])
 
   // Mission fixe pour tous : « Planifier ma semaine ». Idempotente, et son
@@ -482,6 +487,7 @@ export default async function OngletMoi() {
       {/* LE TABLEAU DE BORD (refonte du 02/10/2026) : une ligne d'identité,
           puis des tuiles — détaillé dans components/moi/EcranMoi. */}
       <EcranMoi
+        fleursMures={dus?.jardin ?? 0}
         identite={
           profilJeu
             ? {

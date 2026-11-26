@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Settings } from 'lucide-react'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
+import { cn } from '@/lib/utils'
 import Carnet, { type OngletCarnet } from '@/components/moi/carnet/Carnet'
 import { pagesDuCarnet } from '@/components/moi/carnet/pagesMoi'
 import type { IdentiteMoi } from '@/components/moi/carnet/PageIdentite'
@@ -81,6 +82,8 @@ export type EcranMoiProps = {
   amis: { joueurs: readonly AmiClasse[]; complet: boolean; monAvatar: AvatarAffiche | null }
   /** Null : aucune note, rien à projeter. */
   trajectoire: { trajectory: BacTrajectory; needsMigration: boolean } | null
+  /** Fleurs mûres au jardin de l'Atelier : la pastille de sa porte (25/11/2026). */
+  fleursMures?: number
 }
 
 /** Les intercalaires, dans l'ordre des doubles pages (la page de garde n'en a pas). */
@@ -93,6 +96,7 @@ const ONGLETS: readonly OngletCarnet[] = [
 export default function EcranMoi(props: EcranMoiProps) {
   const { identite } = props
   const gemmes = identite?.gemmes ?? 0
+  const fleurs = props.fleursMures ?? 0
 
   return (
     <div className={styles.bureau}>
@@ -112,9 +116,21 @@ export default function EcranMoi(props: EcranMoiProps) {
             sac, jardin — posée sur le bureau, HORS du carnet (qui reste tel
             que Lucas l'a validé), à côté de l'engrenage. */}
         <div className={styles.droite}>
-          <Link href="/atelier" className={styles.atelier}>
+          {/* La pastille des fleurs mûres (le dû du jardin) : elle était sur
+              l'entrée « L'Atelier » du burger de l'arène, partie le 25/11/2026. */}
+          <Link href={fleurs > 0 ? '/atelier?onglet=jardin' : '/atelier'} className={cn(styles.atelier, 'relative')}>
             <Image src="/images/profondeur/relique-grimoire.webp" alt="" width={56} height={56} className="size-7 object-contain" />
-            <span className="sr-only">L’Atelier : héros, reliques, sac et jardin</span>
+            <span className="sr-only">
+              L’Atelier : héros, reliques, sac et jardin{fleurs > 0 ? `, ${fleurs} fleur${fleurs > 1 ? 's' : ''} à cueillir` : ''}
+            </span>
+            {fleurs > 0 ? (
+              <span
+                aria-hidden="true"
+                className="bg-destructive absolute -top-1.5 -right-1.5 grid h-[1.125rem] min-w-[1.125rem] place-items-center rounded-full px-1 text-[0.65rem] leading-none font-extrabold text-white ring-2 ring-white"
+              >
+                {fleurs}
+              </span>
+            ) : null}
           </Link>
           <Link href="/compte" className={styles.reglages}>
             <Settings className="size-[18px]" strokeWidth={2.4} aria-hidden="true" />

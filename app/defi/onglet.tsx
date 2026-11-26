@@ -37,17 +37,12 @@ import { fetchAreneVague1 } from '@/lib/arene-vague1'
 import { reviewQueue } from '@/lib/srs'
 import DuelHistory from '@/components/defi/DuelHistory'
 import ParametresPopup from '@/components/defi/ParametresPopup'
-import CoffreSemaine from '@/components/quetes/CoffreSemaine'
-import { lireEtatSemaine } from '@/lib/quetes-semaine-server'
 import { lireDus, type Dus } from '@/lib/profondeur/server'
-import { entreeMenuSemaine, vueSemaine, type EtatSemaine } from '@/lib/quetes-semaine'
 import { MOCK_TROPHIES } from '@/lib/defi/mock-data'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
-import {
-  buildLiveSessions,
-  mapFriendsOverview,
-} from '@/lib/social'
+import { buildLiveSessions, mapFriendsOverview } from '@/lib/social'
+import AnnonceDemandesAmis from '@/components/amis/AnnonceDemandesAmis'
 import BossSheet from '@/components/defi/BossSheet'
 import BossFlash from '@/components/defi/BossFlash'
 import {
@@ -132,9 +127,9 @@ export default async function OngletDefi() {
   // Présence sociale : le prénom d'UN ami en session (RPC friends_live) pour
   // le chip au-dessus du CTA duel. Rien si personne n'est en ligne.
   let onlineFriendName: string | undefined
-  // Le coffre de la semaine (617) : null pour un visiteur ou tant que la
-  // migration dort — l'entrée du menu dit alors « bientôt ».
-  let etatSemaine: EtatSemaine | null = null
+  // Demandes d'amis REÇUES : un dû, qui remonte sur la pastille de l'onglet
+  // Amis de la barre du bas (AnnonceDemandesAmis, 25/11/2026).
+  let friendRequests = 0
   // LA PROFONDEUR (629) : ce qui attend l'élève à la saison et au jardin, en
   // une lecture. null tant que la migration dort : les entrées restent, sans pastille.
   let dus: Dus | null = null
@@ -145,10 +140,6 @@ export default async function OngletDefi() {
   // la migration n'est pas passée — la tuile Boss affiche alors une carte
   // d'invitation à réviser, jamais une erreur.
   let traqueBoard: TraqueCard[] = []
-  // Demandes d'amis REÇUES : la pastille du jeton Amis de l'angle haut-droit.
-  // Une demande en attente est un dû, comme un coffre — elle doit se voir
-  // depuis l'arène, pas seulement en ouvrant l'onglet Amis.
-  let friendRequests = 0
   // Abonné Studuel+ ? Décide de la pastille d'appel du HUD. `false` par défaut :
   // un visiteur non connecté est justement la cible du message.
   let isPremium = false
@@ -220,7 +211,6 @@ export default async function OngletDefi() {
       [chapterRes, gradeChapters],
       placeLigue,
       adminRow,
-      semaine,
       dusLus,
     ] = await Promise.all([
       vague1P,
@@ -245,12 +235,9 @@ export default async function OngletDefi() {
         .select('is_admin')
         .eq('id', user.id)
         .maybeSingle<{ is_admin?: boolean }>(),
-      // Le coffre de la semaine (617) : jours bouclés, coffre, constellation.
-      lireEtatSemaine(supabase),
       lireDus(supabase),
     ])
     maPlace = placeLigue
-    etatSemaine = semaine
     dus = dusLus
 
     const {
@@ -280,11 +267,9 @@ export default async function OngletDefi() {
     palierAbonnement = profile.subscription_tier ?? 'free'
     estAdmin = adminRow.data?.is_admin === true
     estCoach = estAdmin || profile.profile_type === 'coach'
-    const apercuAmis = mapFriendsOverview(
+    friendRequests = mapFriendsOverview(
       Array.isArray(overviewRes.data) ? overviewRes.data : [],
-    )
-    friendRequests = apercuAmis.incoming.length
-
+    ).incoming.length
     duelEntries = normalizeRankedHistory(matchesRes.data)
     reviewCount = reviewQueue(reviews, todayKey).length
     palmaresLignes = palmaresRes
@@ -368,14 +353,21 @@ export default async function OngletDefi() {
     onlineFriendName = buildLiveSessions(liveRes.data)[0]?.friend.name
   }
 
-  // LE BURGER — la porte unique du second rang, façon Clash Royale. La colonne
-  // droite portait une cartouche de rang, une grappe de deux objets ET un
-  // rouleau : quatre cibles empilées sur le bord d'un écran de jeu. Le rang est
-  // parti rejoindre le niveau à gauche (colonne d'identité), et TOUT le reste
-  // est ici, en deux groupes : ce qui se LIT (historique, ligue), puis le
-  // compte (amis, réglages — l'engrenage a quitté le bandeau du haut). Le
-  // tournoi des écoles et le coffre du clan en sont partis le 17/10/2026.
-  const menuSemaine = entreeMenuSemaine(etatSemaine ? vueSemaine(etatSemaine) : null)
+  // LE BURGER — la porte unique du second rang, façon Clash Royale.
+  //
+  // ALLÉGÉ LE 25/11/2026 (Lucas : « beaucoup, beaucoup d'onglets dans le
+  // burger : soit en sortir, soit en supprimer »). Onze entrées → sept, en
+  // trois groupes : ce qui se LIT (historique, courrier, chronique), ce qui se
+  // JOUE en plus du duel (saison, défi du jour, Tour), puis les paramètres.
+  // Sont partis :
+  //   · « Ligue » et « Amis » : tous deux menaient à l'onglet Amis, qui est
+  //     déjà dans la barre du bas (avec sa pastille de demandes reçues) ;
+  //   · « Quêtes de la semaine » : le coffre des 5 jours sur 7 vit désormais
+  //     au pied de la feuille des QUÊTES DU JOUR qui le remplissent
+  //     (components/quetes/FeuilleQuetes, ligne « Quêtes de la semaine ») ;
+  //   · « L'Atelier » : c'est la progression du héros, sa porte est dans
+  //     l'onglet Moi (le grimoire à côté de l'engrenage, avec la pastille des
+  //     fleurs mûres).
   const menuItems: OrbItem[] = [
     {
       id: 'historique',
@@ -391,41 +383,12 @@ export default async function OngletDefi() {
         />
       ),
     },
-    {
-      // Médaille (pas une couronne : la couronne appartient à la SAISON —
-      // le bandeau du haut — et deux couronnes pour deux concepts se lisaient
-      // comme un doublon).
-      //
-      // LA LIGUE VIT DANS L'ONGLET AMIS depuis le 24/09/2026 (la ligue de la
-      // semaine façon Duolingo, lib/ligue) : l'entrée y mène au lieu d'ouvrir
-      // l'ancienne feuille, qui en faisait une seconde, concurrente.
-      id: 'ligue',
-      label: 'Ligue',
-      image: '/images/defi/icones/ligues-v3.webp',
-      href: '/amis',
-    },
     ...(user
       ? [
           {
-            // LES QUÊTES DE LA SEMAINE (19/11/2026, migration 617) : boucler ses
-            // quêtes du jour 5 jours sur 7 ouvre le coffre de la semaine, qui
-            // allume une étoile de la constellation (Genshin Impact). Le jeton
-            // dit l'avancement « 3/5 » ; la pastille corail, un coffre à ouvrir.
-            id: 'quetes-semaine',
-            label: 'Quêtes de la semaine',
-            image: '/images/quetes/coffre-ferme.webp',
-            sub: menuSemaine.sub,
-            badge: menuSemaine.badge,
-            badgeTone: 'alert' as const,
-            sheetTitle: 'Quêtes de la semaine',
-            sheetFormat: 'popup' as const,
-            sheetContent: <CoffreSemaine initial={etatSemaine} />,
-          },
-          {
-            // LE COURRIER (19/11/2026) : l'enveloppe flottante a quitté l'arène
-            // pour le menu ; sa pastille corail (non lus : une lettre, un cadeau,
-            // un DÉFI D'AMI à relever) se relit dans le navigateur et remonte
-            // sur le burger fermé (ArenaHud, `pastilleCourrier`).
+            // LE COURRIER (19/11/2026) : sa pastille corail (non lus : une
+            // lettre, un cadeau, un DÉFI D'AMI à relever) se relit dans le
+            // navigateur et remonte sur le burger fermé (ArenaHud, `pastilleCourrier`).
             id: 'courrier',
             label: 'Courrier',
             image: '/images/courrier/enveloppe.webp',
@@ -433,10 +396,8 @@ export default async function OngletDefi() {
             href: '/courrier',
           },
           {
-            // LA CHRONIQUE DE HAUTECIME (19/11/2026, saison 1 « La première année ») :
-            // l'histoire de l'Académie en chapitres et le grimoire des
-            // profs ; pastille corail quand un chapitre s'ouvre
-            // (components/chronique/store).
+            // LA CHRONIQUE DE HAUTECIME (19/11/2026, saison 1 « La première
+            // année ») : pastille corail quand un chapitre s'ouvre.
             id: 'chronique',
             label: 'La Chronique',
             image: '/images/fiche/rouleau.webp',
@@ -444,10 +405,8 @@ export default async function OngletDefi() {
             href: '/chronique',
           },
           {
-            // LA PROFONDEUR (25/11/2026, migrations 626 → 629) : la saison
-            // (défis de la semaine, carnet du mois, Proviseur du mois), la Tour
-            // aux douze étages et l'Atelier (héros, reliques, sac, jardin).
-            // Pastille corail : une récompense à prendre, une fleur mûre.
+            // LA SAISON (25/11/2026, 629) : défis de la semaine, carnet du mois,
+            // Proviseur du mois. Pastille corail : une récompense à prendre.
             id: 'saison',
             label: 'La saison',
             image: '/images/profondeur/sceau.webp',
@@ -465,41 +424,22 @@ export default async function OngletDefi() {
             href: '/defi-du-jour',
           },
           {
+            // LA TOUR DU MOIS (25/11/2026) : douze étages, un gardien chacun.
             id: 'tour',
             label: 'La Tour',
             image: '/images/profondeur/tour-icone.webp',
             href: '/tour',
           },
-          {
-            id: 'atelier',
-            label: 'L’Atelier',
-            image: '/images/profondeur/relique-grimoire.webp',
-            badge: dus && dus.jardin > 0 ? String(dus.jardin) : undefined,
-            badgeTone: 'alert' as const,
-            href: dus && dus.jardin > 0 ? '/atelier?onglet=jardin' : '/atelier',
-          },
         ]
       : []),
     {
-      // AMIS REVIENT DANS LE MENU (Lucas, 16/09/2026 : « supprime ce bloc ») :
-      // sa plaque de l'angle droit est retirée. Le dû qu'elle portait (une
-      // demande reçue) ne se perd pas : la pastille remonte sur le burger tant
-      // que le menu est fermé (menuAlertCount), et se lit ici dès qu'il s'ouvre.
-      id: 'amis',
-      label: 'Amis',
-      image: '/images/defi/icones/amis-v3.webp',
-      badge: friendRequests > 0 ? String(friendRequests) : undefined,
-      badgeTone: 'alert',
-      dividerBefore: true,
-      href: '/amis',
-    },
-    {
       // L'engrenage du bandeau a déménagé ici (lib/top-hud-routes) : sur
-      // l'arène, le haut de l'écran est rendu au jeu. S'ouvre désormais en
-      // pop-up compact façon Clash Royale par-dessus le fond d'écran de l'accueil.
+      // l'arène, le haut de l'écran est rendu au jeu. S'ouvre en pop-up
+      // compact façon Clash Royale par-dessus le fond d'écran de l'accueil.
       id: 'reglages',
       label: user ? 'Paramètres' : 'Se connecter',
       image: '/images/defi/icones/reglages-v3.webp',
+      dividerBefore: true,
       ...(user
         ? {
             sheetTitle: 'Paramètres',
@@ -518,7 +458,6 @@ export default async function OngletDefi() {
         : { href: '/login' }),
     },
   ]
-
 
   // Rail GAUCHE — le duo missions, tuiles libres. Les quêtes du jour ne se
   // lisent plus ici (03/10/2026) : la tuile ouvre LA feuille des quêtes de
@@ -590,6 +529,7 @@ export default async function OngletDefi() {
     <div className="-mx-4 -mt-16 -mb-24 flex h-dvh flex-col overflow-hidden px-3 pt-14 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:mx-0 md:-my-10 md:pt-4 md:pb-4">
       {/* L'arène ne défile pas : le document est figé le temps de cet écran. */}
       <FigerArene />
+      {user ? <AnnonceDemandesAmis nombre={friendRequests} /> : null}
       {/* Rythme vertical : gap-4 (2x) entre la scène/le podium et le groupe
           d'action du bas, qui règle son espacement interne sur gap-2 (x).
 

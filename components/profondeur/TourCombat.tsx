@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import BossMode from '@/components/BossMode'
 import DecorTraque from '@/components/defi/DecorTraque'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import type { JoueurCombat } from '@/components/combat/ArenaCombat'
 import { sfx } from '@/lib/sounds'
 import type { Boss } from '@/lib/bosses'
@@ -53,7 +53,7 @@ export default function TourCombat({
       {bilan.butin.length > 0 ? <RangeeButin butin={bilan.butin} /> : null}
       {bilan.gemmes > 0 ? (
         <p className="flex items-center gap-1 font-heading text-lg font-extrabold">
-          <GemIcon className="size-5" /> +{bilan.gemmes}
+          <CristalIcon className="size-5 shrink-0" /> +{bilan.gemmes}
         </p>
       ) : null}
       {bilan.nouvelles === 0 ? (
@@ -83,14 +83,15 @@ export default function TourCombat({
         rewardSlot={rewardSlot}
         canRetry
         introSlot={
-          <div className="flex flex-col items-center gap-1 text-sm font-bold text-white/85">
+          <div className="flex flex-col items-center gap-1 text-sm font-bold text-white">
             {etoilesAvant > 0 ? (
               <p className="flex items-center gap-2">
                 Déjà <Etoiles n={etoilesAvant} sur={3} />
               </p>
             ) : null}
             {mutateur ? (
-              <p className="text-center text-xs">
+              // Sur une pastille sombre : la règle se lit sur n'importe quel tableau.
+              <p className="rounded-2xl bg-black/45 px-3 py-1.5 text-center text-xs">
                 <span className="font-extrabold text-highlight">{mutateur.nom}.</span> {mutateur.effet}
               </p>
             ) : null}

@@ -3,7 +3,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
-import { Heart, Lock, Sparkles, Sprout, Swords, Zap } from 'lucide-react'
+import { Crosshair, Heart, Lock, Sparkles, Sprout, Swords } from 'lucide-react'
 import EnTetePage from '@/components/reviser/EnTetePage'
 import { Button } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -203,7 +203,7 @@ function OngletHeros({
               <button
                 type="button"
                 aria-pressed={h.cle === heros}
-                aria-label={`${h.titre}, niveau ${barreDeNiveau(p).niveau}${h.cle === atelier.actif ? ', incarné' : ''}`}
+                aria-label={`${h.titre}, niveau ${barreDeNiveau(p).niveau}${h.cle === atelier.actif ? ', ton héros' : ''}`}
                 onClick={() => {
                   sfx.tap()
                   geste.effacer()
@@ -230,7 +230,7 @@ function OngletHeros({
         <div className={s.sceneVoile} style={{ minHeight: '15rem' }}>
           <p className="text-xs font-extrabold tracking-wide text-highlight uppercase">
             {nomElevation(progres.elevation)}
-            {heros === atelier.actif ? ' · incarné' : ''}
+            {heros === atelier.actif ? ' · ton héros' : ''}
           </p>
           <h2 className="font-heading text-2xl leading-tight font-extrabold">{fiche.titre}</h2>
           <p className="text-sm font-bold opacity-90">
@@ -246,7 +246,7 @@ function OngletHeros({
         {[
           { icone: <Swords className="size-5 text-primary" aria-hidden="true" />, valeur: force.attaque, nom: 'Attaque' },
           { icone: <Heart className="size-5 fill-destructive text-destructive" aria-hidden="true" />, valeur: force.coeurs, nom: 'Cœurs' },
-          { icone: <Zap className="size-5 text-highlight" aria-hidden="true" />, valeur: `${force.critique / 10} %`, nom: 'Critique' },
+          { icone: <Crosshair className="size-5 text-destructive" aria-hidden="true" />, valeur: `${(force.critique / 10).toLocaleString('fr-FR')} %`, nom: 'Critique' },
           { icone: <Sparkles className="size-5 text-primary" aria-hidden="true" />, valeur: force.puissance, nom: 'Puissance' },
         ].map((c) => (
           <li key={c.nom} className="carte flex flex-col items-center gap-0.5 px-1 py-2.5">

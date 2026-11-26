@@ -356,3 +356,16 @@ Lucas : « fais le maximum pour la profondeur et la durée de vie du jeu (Genshi
 - **Pièges** : `Date.now()` dans le rendu d'un composant serveur est refusé par le lint (`lireDus` prend l'heure lui-même) ; un patch par `String.replace` mange un `$` sur deux dans du SQL (`$$`) : passer par `split/join`.
 - **Reste** : verdict de Lucas sur les barèmes après une vraie session ; défi du jour et mutateur de la semaine ; porte depuis Moi.
 
+
+## LA REVUE « À LA PLACE D'UN ÉLÈVE » (25/11/2026, au soir — rien commité, verdict de Lucas attendu)
+
+Demande de Lucas (captures de l'étage 1 de la Tour et de l'accueil Réviser) : « review à la place d'un utilisateur toutes les dernières features, beaucoup de détails à corriger, voire à supprimer ». Fait, sans lui (il dormait) :
+
+- **Le burger de l'arène : onze entrées → sept** (`app/defi/onglet.tsx`), en trois groupes : Historique · Courrier · La Chronique / La saison · Défi du jour · La Tour / Paramètres. Partis : « Ligue » et « Amis » (tous deux menaient à l'onglet Amis de la barre du bas) ; « Quêtes de la semaine » (le coffre des 5 jours sur 7 vit au pied de la feuille des quêtes du jour, ligne `LigneSemaine` de `FeuilleQuetes`, qui ouvre la vue de la semaine sur place, flèche de retour) ; « L'Atelier » (sa porte est dans l'en-tête de Moi, qui porte désormais la pastille des fleurs mûres, `fleursMures` lu par `lireDus` dans la vague de Moi).
+- **Les demandes d'amis reçues** remontent sur la pastille de l'onglet Amis (`lib/amis/demandes-signal.ts`, annoncées par l'arène via `AnnonceDemandesAmis`, lues par `NavAmisBadge`) : la pastille de l'entrée « Amis » du burger ne se perd pas.
+- **L'affiche d'un gardien ne bouge plus** (`components/defi/useIntroAjustee.ts`) : les pages de combat posaient `min-h-dvh` sous les marges du gabarit, le document dépassait l'écran de 7,5 rem plus le lieu du gardien (jusqu'à 28 rem), la plaque et « C'est parti » glissaient sous le pouce et finissaient sous la barre d'onglets. L'affiche reçoit la hauteur exacte entre son haut et la barre d'onglets, le lieu du gardien prend la place libre (`[data-intro-ajuste]` dans `BossEnPied.module.css`) et le document est figé (`html.arene-figee`) le temps de l'affiche ; écran trop petit : rien n'est figé. Vaut pour la Tour, la Traque et le défi du jour.
+- **La gemme au trait (`GemIcon`, violet monochrome) est supprimée** : ses dix usages (quêtes du jour, coffre de la semaine, saison, Tour, défi du jour, paliers, parrainage, supports, carte de chapitre) prennent l'illustration `CristalIcon`.
+- **La Tour** : étages de HAUT EN BAS, l'étage 1 en tête (de bas en haut, on ouvrait sur huit étages fermés en rouge) ; la règle de la semaine en une ligne dans l'affiche ; le carnet de chasse est reparti dans la feuille de la Traque (« Mon carnet de chasse », retour de `/chasse` vers l'arène).
+- **Le défi du jour** : plus de phrases de règle sur la peinture, des chiffres sur une pastille sombre (« +3 💎 dans 3 jours ») ; la règle de la Tour aussi sur pastille sombre.
+- **L'Atelier** : « incarné » → « ton héros » ; le critique en virgule française et à la mire (l'éclair, c'est l'XP).
+- **Réviser** (voir `docs/journal/reviser.md`) : le compte à rebours de l'examen en pastille tout en haut, le tableau de révision en rond à gauche du crayon.

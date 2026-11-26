@@ -10,6 +10,7 @@ import XpIcon from '@/components/ui/XpIcon'
 import { BAREME_XP } from '@/lib/economie'
 import BossPortrait from '@/components/defi/BossPortrait'
 import BossEnPied, { aUnePresenceEnPied } from '@/components/defi/BossEnPied'
+import { useIntroAjustee } from '@/components/defi/useIntroAjustee'
 import { tableauDuBoss } from '@/lib/combat/boss-scene'
 import { Button } from '@/components/ui/button'
 import AnswerBoard from '@/components/jeux/AnswerBoard'
@@ -216,6 +217,10 @@ export default function BossMode({
   // en bas, des pastilles icône + valeur, le bouton (12/11/2026, Lucas :
   // « beaucoup de texte par-dessus l'illustration »).
   const surTableau = enPied && tableauDuBoss(character.id, 'garde') !== null
+  // L'affiche du gardien tient dans l'écran et ne défile plus (25/11/2026,
+  // Lucas : « je peux déplacer le bloc ») — components/defi/useIntroAjustee.
+  const introRef = useRef<HTMLDivElement>(null)
+  useIntroAjustee(introRef, phase === 'intro' && enPied)
   const panel = onDark
     ? 'rounded-3xl border border-white/10 bg-card p-4 shadow-[0_20px_45px_rgba(18,8,45,0.55)]'
     : ''
@@ -425,6 +430,7 @@ export default function BossMode({
   if (phase === 'intro') {
     return (
       <div
+        ref={introRef}
         className={cn(
           'mx-auto flex max-w-xl flex-col items-center gap-6 pt-4 text-center',
           onDark && 'text-white',
@@ -509,7 +515,7 @@ export default function BossMode({
               )}
             >
               {c.icone}
-              <span className={cn('font-heading leading-none font-extrabold', surTableau ? 'text-base' : 'text-lg')}>
+              <span className={cn('font-heading leading-none font-extrabold whitespace-nowrap', surTableau ? 'text-base' : 'text-lg')}>
                 {c.valeur}
               </span>
               <span

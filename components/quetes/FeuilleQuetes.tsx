@@ -2,12 +2,12 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
-import { Fragment, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
-import { Check, ChevronRight, Clock } from 'lucide-react'
+import { Fragment, useEffect, useRef, useState, useSyncExternalStore, type ReactNode } from 'react'
+import { Check, ChevronLeft, ChevronRight, Clock } from 'lucide-react'
 import { plusQueCourt } from '@/lib/boucle-ouverte'
 import Feuille from '@/components/boutique/Feuille'
 import XpIcon from '@/components/ui/XpIcon'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { origineUnique, useRecompenses } from '@/components/recompenses/RecompensesProvider'
 import { claimDailyQuest, openDailyChest } from '@/app/defi/hebdo-actions'
 import {
@@ -30,6 +30,8 @@ import { cn } from '@/lib/utils'
 import { iconeQuete } from './icone'
 import { BoutonEncaisser, type HumeurPiece } from './BoutonsQuete'
 import CoffreDuJourDessin from './CoffreDuJourDessin'
+import CoffreSemaine from './CoffreSemaine'
+import { entreeMenuSemaine, normaliserEtatSemaine, vueSemaine, type EtatSemaine } from '@/lib/quetes-semaine'
 import s from './FeuilleQuetes.module.css'
 import {
   fermerFeuilleQuetes,
@@ -192,6 +194,38 @@ function ContenuQuetes({ etat }: { etat: QuetesDuJour }) {
   const humeur = (id: string): HumeurPiece =>
     enCours.has(id) ? 'charge' : prochaine?.id === id ? 'appel' : 'repos'
 
+  // LES QUÊTES DE LA SEMAINE, DANS LA MÊME FEUILLE (25/11/2026, revue
+  // « à la place d'un élève ») : le coffre des 5 jours sur 7 vivait derrière
+  // le burger de l'arène, loin des quêtes du jour qui le remplissent. Il est
+  // désormais une ligne au pied de cette feuille, qui ouvre la vue de la
+  // semaine sur place (retour par la flèche).
+  const [vue, setVue] = useState<'jour' | 'semaine'>('jour')
+  const etatSemaine = useEtatSemaine()
+
+  if (vue === 'semaine') {
+    return (
+      <div className="flex flex-col gap-1 pt-1">
+        <div className="flex items-center gap-1 pr-12">
+          <button
+            type="button"
+            onClick={() => {
+              sfx.back()
+              setVue('jour')
+            }}
+            aria-label="Revenir aux quêtes du jour"
+            className="-ml-2 flex size-10 shrink-0 items-center justify-center rounded-full text-primary transition active:translate-y-px"
+          >
+            <ChevronLeft className="size-6" strokeWidth={2.6} aria-hidden="true" />
+          </button>
+          <h2 className="font-heading text-2xl leading-tight font-extrabold">Quêtes de la semaine</h2>
+        </div>
+        <div className="-mx-4 -mb-4">
+          <CoffreSemaine initial={etatSemaine} />
+        </div>
+      </div>
+    )
+  }
+
   return (
     <div className="flex flex-col gap-3 pt-1">
       <h2 className="font-heading pr-12 text-2xl leading-tight font-extrabold">Quêtes du jour</h2>
@@ -225,7 +259,68 @@ function ContenuQuetes({ etat }: { etat: QuetesDuJour }) {
           />
         ))}
       </ul>
+
+      <LigneSemaine
+        etat={etatSemaine}
+        onOuvrir={() => {
+          sfx.tap()
+          setVue('semaine')
+        }}
+      />
     </div>
+  )
+}
+
+/** L'état du coffre de la semaine, relu à l'ouverture de la feuille (route GET, 617). */
+function useEtatSemaine(): EtatSemaine | null {
+  const [etat, setEtat] = useState<EtatSemaine | null>(null)
+  useEffect(() => {
+    let vivant = true
+    void (async () => {
+      try {
+        const r = await fetch('/api/quetes-semaine', { cache: 'no-store' })
+        if (!r.ok) return
+        const frais = normaliserEtatSemaine(((await r.json()) as { etat?: unknown }).etat)
+        if (vivant && frais) setEtat(frais)
+      } catch {
+        // Hors ligne : la ligne reste sans compte, la vue relira à l'ouverture.
+      }
+    })()
+    return () => {
+      vivant = false
+    }
+  }, [])
+  return etat
+}
+
+/** La ligne du pied : le coffre de la semaine, son avancement (« 3/5 ») ou sa pastille. */
+function LigneSemaine({ etat, onOuvrir }: { etat: EtatSemaine | null; onOuvrir: () => void }) {
+  const entree = entreeMenuSemaine(etat ? vueSemaine(etat) : null)
+  return (
+    <button
+      type="button"
+      onClick={onOuvrir}
+      className="carte flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left transition active:translate-y-px"
+    >
+      <Image
+        src="/images/quetes/coffre-ferme.webp"
+        alt=""
+        aria-hidden="true"
+        width={96}
+        height={96}
+        unoptimized
+        className="size-10 shrink-0 object-contain"
+      />
+      <span className="font-heading min-w-0 flex-1 text-[15px] leading-tight font-extrabold">Quêtes de la semaine</span>
+      {entree.badge ? (
+        <span className="bg-destructive grid size-6 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white">
+          {entree.badge}
+        </span>
+      ) : entree.sub ? (
+        <span className="text-primary shrink-0 text-sm font-extrabold tabular-nums">{entree.sub}</span>
+      ) : null}
+      <ChevronRight aria-hidden="true" className="text-muted-foreground size-5 shrink-0" />
+    </button>
   )
 }
 
@@ -313,7 +408,7 @@ function CoffreDuJour({
         </span>
         {butin.gemmes > 0 ? (
           <span className="font-heading inline-flex items-center gap-1 text-[24px] leading-none font-extrabold tabular-nums">
-            <GemIcon className="size-7" />
+            <CristalIcon className="size-7 shrink-0" />
             {butin.resteGemmes > 0 ? butin.resteGemmes : butin.gemmes}
           </span>
         ) : null}

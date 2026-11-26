@@ -5,7 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { motion, useReducedMotion } from 'framer-motion'
 import { Infinity as InfinityIcon, Lock, Play, Star } from 'lucide-react'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import ModeStage from '@/components/defi/ModeStage'
 import ModeHero from '@/components/defi/ModeHero'
 import XpIcon from '@/components/ui/XpIcon'
@@ -561,7 +561,7 @@ function PalierRow({
                 <XpIcon className="ml-0.5 size-5" />+{recompense.xp}
                 {recompense.gemmes > 0 ? (
                   <>
-                    <GemIcon className="ml-1 size-4" />+{recompense.gemmes}
+                    <CristalIcon className="ml-1 size-4 shrink-0" />+{recompense.gemmes}
                   </>
                 ) : null}
               </>

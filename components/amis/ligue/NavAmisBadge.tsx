@@ -2,9 +2,13 @@
 
 import { useSyncExternalStore } from 'react'
 import { bilanLigueEnAttente, coffrePretEnAttente, ecouterBilanLigue, ecouterCoffrePret } from '@/lib/ligue'
+import { demandesAmisEnAttente, ecouterDemandesAmis } from '@/lib/amis/demandes-signal'
 
 const sAbonnerBilan = (prevenir: () => void) => ecouterBilanLigue(prevenir)
 const sAbonnerCoffre = (prevenir: () => void) => ecouterCoffrePret(prevenir)
+// Les demandes d'amis reçues (25/11/2026) : l'entrée « Amis » du burger de
+// l'arène est partie, son dû remonte ici (lib/amis/demandes-signal).
+const sAbonnerDemandes = (prevenir: () => void) => ecouterDemandesAmis(prevenir)
 
 /**
  * La pastille de l'onglet Amis : le bilan de la semaine attend d'être joué
@@ -18,7 +22,8 @@ const sAbonnerCoffre = (prevenir: () => void) => ecouterCoffrePret(prevenir)
 export default function NavAmisBadge() {
   const bilan = useSyncExternalStore(sAbonnerBilan, bilanLigueEnAttente, () => false)
   const coffre = useSyncExternalStore(sAbonnerCoffre, coffrePretEnAttente, () => false)
-  if (!bilan && !coffre) return null
+  const demandes = useSyncExternalStore(sAbonnerDemandes, demandesAmisEnAttente, () => 0)
+  if (!bilan && !coffre && demandes === 0) return null
   return (
     <span aria-hidden="true" className="absolute -top-1 -right-1.5 flex size-2.5">
       <span className="bg-destructive/70 absolute inline-flex size-full animate-ping rounded-full motion-reduce:hidden" />

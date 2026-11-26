@@ -29,7 +29,7 @@ export default async function ChassePage() {
   const { supabase, user } = await getServerAuth()
   if (!user) redirect('/login?next=/chasse')
   const carnet = await lireCarnetChasse(supabase)
-  if (!carnet) return <Bientot titre="Carnet de chasse" retour="/tour" />
+  if (!carnet) return <Bientot titre="Carnet de chasse" retour="/defi" />
 
   const profs = ALL_BOSSES.filter((b) => FAMILLE_DU_GARDIEN[b.id])
   const bilan = bilanCarnet(carnet, profs.map((b) => b.id))
@@ -38,7 +38,7 @@ export default async function ChassePage() {
   return (
     <div className="mx-auto flex w-full max-w-2xl flex-col gap-4 pb-8">
       <EnTetePage
-        retour={{ fallback: '/tour' }}
+        retour={{ fallback: '/defi' }}
         titre="Carnet de chasse"
         sousTitre={`${bilan.battus} prof${bilan.battus > 1 ? 's' : ''} sur ${bilan.total} · ${bilan.argent} argent · ${bilan.or} or`}
         enLigne

@@ -3,7 +3,6 @@
 import Image, { type StaticImageData } from 'next/image'
 import Link from 'next/link'
 import { Check, Crown } from 'lucide-react'
-import GemIcon from '@/components/ui/GemIcon'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
@@ -243,7 +242,7 @@ function Tuile({ chip, grid }: { chip: SupportChip; grid: boolean }) {
             {/* La gemme ne vaut que pour le verrou par gemme (la fiche) ; un
                 verrou par abonnement a déjà sa couronne dans l'angle. */}
             {chip.locked && !chip.premium ? (
-              <GemIcon className="size-3 shrink-0" aria-hidden="true" />
+              <CristalIcon className="size-3 shrink-0" />
             ) : null}
             {chip.done ? 'Fait' : chip.badge}
           </span>
@@ -265,7 +264,7 @@ function Tuile({ chip, grid }: { chip: SupportChip; grid: boolean }) {
         {grid ? null : (
           <span className="mt-0.5 flex items-center gap-1 text-[11px] leading-tight font-semibold text-muted-foreground">
             {chip.locked && !chip.premium ? (
-              <GemIcon className="size-3 shrink-0" aria-hidden="true" />
+              <CristalIcon className="size-3 shrink-0" />
             ) : null}
             {chip.done ? (
               <Check className="size-3 shrink-0" strokeWidth={3} aria-hidden="true" />

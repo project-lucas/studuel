@@ -542,6 +542,7 @@ export default function SubjectsHome({
   topSlot,
   commandesSlot,
   classeSlot,
+  outilsSlot,
 }: {
   subjects: Subject[]
   selected: string[] | null
@@ -577,6 +578,8 @@ export default function SubjectsHome({
   commandesSlot?: React.ReactNode
   /** La puce de classe, posée à l'extrémité GAUCHE de la rangée des commandes. */
   classeSlot?: React.ReactNode
+  /** Posé juste à GAUCHE du crayon (25/11/2026 : le rond du tableau de révision). */
+  outilsSlot?: React.ReactNode
 }) {
   // UNE horloge pour toute la liste, et pas une par carte : c'est elle qui
   // égrène le compte à rebours des gardiens et qui éteint un dossier dès que sa
@@ -705,6 +708,7 @@ export default function SubjectsHome({
               `justify-between` pousse quand même les commandes à droite. */}
           <div className="flex items-center">{classeSlot ?? null}</div>
           <div className="flex items-center gap-2">
+            {outilsSlot}
             {/* Le crayon SEUL : « Modifier mes matières » écrit en toutes
                 lettres au-dessus d'une grille qui ne contient que des matières,
                 c'était nommer deux fois ce que l'on voit. Le libellé reste dans

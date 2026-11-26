@@ -703,6 +703,10 @@ export default async function OngletReviser() {
           /* La classe à l'extrémité GAUCHE de la rangée (26/10/2026, Lucas),
              les réglages de la grille à droite. */
           classeSlot={<ClasseChip court current={isGradeLevel(grade) ? grade : null} />}
+          /* Le TABLEAU DE RÉVISION (3e, 1re, Tle) en rond, juste à gauche du
+             crayon (25/11/2026, Lucas : « garde l'icône et mets-la à côté de
+             l'icône stylo ») — il était une ligne pleine largeur. */
+          outilsSlot={<LienTableauRevision classe={grade} />}
           commandesSlot={
             /* La loupe GLOBALE (12/10/2026) : une fiche, dans toutes les
                matières de la classe — avant, la loupe ne vivait que dans
@@ -717,6 +721,11 @@ export default async function OngletReviser() {
                    première matière, sur l'écran que l'élève ouvre le plus
                    souvent. */
             <>
+              {/* 0. Le COMPTE À REBOURS DE L'EXAMEN (3e, 1re, Tle) en pastille,
+                      tout en haut (25/11/2026, Lucas : « ne doit pas prendre un
+                      bloc horizontal ») — c'était une ligne pleine largeur sous
+                      les sessions. */}
+              <LienModeExamen classe={grade} />
               {/* 1. La série : la semaine, l'historique de l'année, et le
                       seul geste d'organisation gardé ici (annoncer un
                       contrôle). */}
@@ -754,11 +763,6 @@ export default async function OngletReviser() {
               {/* 3. « On s'y remet ? » — deux sessions à reprendre, pas une
                       réserve qui défile. */}
               <ResumeSessions items={resumeItems} />
-              {/* 4. Le mode examen (15/10/2026), en 3e, 1re et Terminale
-                      seulement : une ligne, le compte à rebours et la phase. */}
-              <LienModeExamen classe={grade} />
-              {/* 5. Le tableau de révision (25/11/2026, migration 630) : mêmes classes. */}
-              <LienTableauRevision classe={grade} />
             </>
           }
         />

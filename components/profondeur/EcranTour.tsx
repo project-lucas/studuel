@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { Lock, Swords } from 'lucide-react'
 import EnTetePage from '@/components/reviser/EnTetePage'
-import GemIcon from '@/components/ui/GemIcon'
+import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { cn } from '@/lib/utils'
 import { bossById } from '@/lib/bosses'
 import type { ForceHeros } from '@/lib/profondeur/heros'
@@ -13,8 +13,16 @@ import s from './profondeur.module.css'
 
 /**
  * LA TOUR (25/11/2026, migration 628) : douze étages par mois, un prof par
- * étage, trois étoiles à prendre sur chacun. La liste se lit de bas en haut
- * (le rez-de-chaussée en bas de l'écran), l'étage à jouer cerné de violet.
+ * étage, trois étoiles à prendre sur chacun. L'étage à jouer cerné de violet.
+ *
+ * REVUE « À LA PLACE D'UN ÉLÈVE » (25/11/2026, au soir) :
+ *   · la liste se lit de HAUT EN BAS, l'étage 1 en tête : de bas en haut,
+ *     l'élève ouvrait la Tour sur huit étages fermés (« Le Proviseur ·
+ *     Puissance 540 » en rouge) et devait défiler jusqu'en bas pour trouver
+ *     le seul qu'il pouvait jouer ;
+ *   · la règle de la semaine tient en une ligne dans l'affiche, plus un bloc ;
+ *   · le carnet de chasse est reparti avec les gardiens (feuille de la Traque) :
+ *     la Tour ne joue pas aux rangs qu'il compte.
  */
 export default function EcranTour({ tour, force, jour }: { tour: Tour; force: ForceHeros; jour: string }) {
   const jours = joursAvantRemise(jour)
@@ -37,25 +45,16 @@ export default function EcranTour({ tour, force, jour }: { tour: Tour; force: Fo
           <p className="flex items-center gap-1.5 text-sm font-bold opacity-90">
             <Swords className="size-4" aria-hidden="true" /> Puissance de ton héros : {force.puissance}
           </p>
+          {/* La règle de la semaine (elle change chaque lundi, à la Tour comme à
+              la Traque), en une ligne dans l'affiche. */}
+          <p
+            className="mt-1 text-xs leading-snug font-bold opacity-90"
+            aria-label={`Règle de la semaine, encore ${resteMutateur} jour${resteMutateur > 1 ? 's' : ''} : ${mutateur.nom}. ${mutateur.effet}`}
+          >
+            <span className="text-highlight font-extrabold">{mutateur.nom}.</span> {mutateur.effet}
+          </p>
         </div>
       </section>
-
-      {/* La règle de la semaine : elle change chaque lundi, à la Tour comme à la Traque. */}
-      <section className="carte flex flex-col gap-1 px-4 py-3" aria-label="Règle de la semaine">
-        <p className="flex items-center justify-between gap-3 text-xs font-extrabold tracking-wide text-primary uppercase">
-          Règle de la semaine
-          <span className="text-muted-foreground normal-case">
-            encore {resteMutateur} jour{resteMutateur > 1 ? 's' : ''}
-          </span>
-        </p>
-        <p className="font-heading text-base font-extrabold">{mutateur.nom}</p>
-        <p className="text-sm text-muted-foreground">{mutateur.effet}</p>
-      </section>
-
-      <Link href="/chasse" className="carte olympe-press flex items-center justify-between gap-3 px-4 py-3 text-sm font-extrabold">
-        Carnet de chasse des profs
-        <span className="text-primary">Voir</span>
-      </Link>
 
       <ol className={s.etages}>
         {tour.etages.map((e) => {
@@ -79,7 +78,7 @@ export default function EcranTour({ tour, force, jour }: { tour: Tour; force: Fo
                   {prix.relique ? <span>· relique {prix.relique}★</span> : null}
                   {prix.gemmes > 0 ? (
                     <span className="flex items-center gap-0.5">
-                      · {prix.gemmes} <GemIcon className="size-3" />
+                      · {prix.gemmes} <CristalIcon className="size-3 shrink-0" />
                     </span>
                   ) : null}
                 </span>

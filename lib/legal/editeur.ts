@@ -21,11 +21,13 @@ export const EDITEUR = {
   directeurPublication: 'Lucas Potier',
   email: 'contact@studuel.app',
   site: 'studuel.app',
-  mediateur: `${A_COMPLETER} : médiateur de la consommation (nom et site)`,
+  // Obligatoire dès la première vente à un consommateur (art. L612-1 du Code
+  // de la consommation). Pressenti : CM2C — adhésion À FAIRE par Lucas.
+  mediateur: `${A_COMPLETER} : adhésion au médiateur de la consommation en cours (CM2C, cm2c.net)`,
 } as const
 
 /** La date de la dernière mise à jour des pages légales, affichée en tête. */
-export const MISE_A_JOUR_LEGALE = '25 octobre 2026'
+export const MISE_A_JOUR_LEGALE = '27 novembre 2026'
 
 export type Prestataire = {
   nom: string
@@ -75,6 +77,12 @@ export const PRESTATAIRES: readonly Prestataire[] = [
     role: 'le dessin de l’avatar',
     lieu: 'États-Unis',
     donnees: 'la description choisie pour l’avatar, sans photo ni nom',
+  },
+  {
+    nom: 'Stripe Payments Europe Ltd',
+    role: 'le paiement de Studuel+ sur le site (carte, factures, résiliation)',
+    lieu: 'Irlande ; société du groupe Stripe aux États-Unis',
+    donnees: 'l’adresse e-mail, le nom et la carte du payeur (saisie chez Stripe, jamais chez nous), l’identifiant du compte Studuel',
   },
   {
     nom: 'Anthropic (Claude)',

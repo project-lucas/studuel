@@ -37,9 +37,9 @@ export default function PageLegale({
   )
 }
 
-export function Section({ titre, children }: { titre: string; children: ReactNode }) {
+export function Section({ titre, id, children }: { titre: string; id?: string; children: ReactNode }) {
   return (
-    <section className="space-y-2">
+    <section id={id} className="scroll-mt-20 space-y-2">
       <h2 className="font-heading text-lg font-extrabold">{titre}</h2>
       {children}
     </section>

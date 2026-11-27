@@ -92,7 +92,7 @@ export default async function CguPage() {
           <p>Cette version de l’app ne propose aucun achat.</p>
         </Section>
       ) : (
-      <Section titre="6. Studuel+ et les achats">
+      <Section titre="6. Studuel+ et les achats" id="achats">
         <ul className="list-disc space-y-1 pl-5">
           <li>Studuel+ et les recharges sont achetés par un adulte, le plus souvent un parent.</li>
           <li>
@@ -103,9 +103,33 @@ export default async function CguPage() {
             pour la période suivante.
           </li>
           <li>
-            Droit de rétractation : tu disposes de 14 jours après l’achat. Si tu commences à utiliser Studuel+ pendant
-            ces 14 jours, tu acceptes que le service démarre tout de suite, et tu renonces au droit de rétractation
-            pour la partie déjà fournie.
+            Sur le site, Studuel+ se paie par carte bancaire, sur une page sécurisée de notre prestataire Stripe :
+            nous ne voyons jamais les numéros de carte. Trois formules : 9,99 € par mois, 47,99 € par an, ou 27,99 €
+            par an au tarif Bourse élève (proposé une seule fois), toutes taxes comprises.
+          </li>
+          <li>
+            Les 7 premiers jours sont gratuits, une seule fois par compte. Sans résiliation avant la fin de l’essai,
+            le premier paiement est prélevé le 8e jour, puis l’abonnement se renouvelle seul chaque mois ou chaque
+            année, au même prix, jusqu’à ce que tu l’arrêtes.
+          </li>
+          <li>
+            Résilier : depuis Mon compte, « Gérer mon abonnement », à tout moment et en quelques clics. L’abonnement
+            reste ouvert jusqu’à la fin de la période déjà payée, puis s’arrête ; rien n’est plus prélevé. Un reçu et
+            une facture sont envoyés par e-mail à chaque paiement.
+          </li>
+          <li>
+            Si un paiement échoue, nous réessayons pendant quelques jours ; s’il échoue toujours, l’abonnement s’arrête
+            et le compte repasse à la version gratuite, sans rien perdre de sa progression.
+          </li>
+          <li>
+            Droit de rétractation : Studuel+ est un contenu numérique fourni tout de suite. Au moment de payer, tu
+            demandes expressément qu’il démarre immédiatement et tu renonces à ton droit de rétractation de 14 jours
+            (article L221-28 13° du Code de la consommation) ; c’est la case à cocher avant le paiement, et la
+            confirmation t’est envoyée par e-mail. L’essai gratuit, lui, s’annule sans frais jusqu’à son dernier jour.
+          </li>
+          <li>
+            Un abonnement pris sur le site s’ouvre sur ton compte : tu le retrouves en te connectant avec le même
+            compte, sur le site comme dans l’app.
           </li>
           <li>
             Un achat fait dans une boutique d’applications (Google Play, App Store) suit en plus les règles de

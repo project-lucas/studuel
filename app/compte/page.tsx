@@ -16,6 +16,7 @@ import NotificationsOptIn from '@/components/NotificationsOptIn'
 import GradeSelector from '@/components/GradeSelector'
 import MonCoach from '@/components/compte/MonCoach'
 import SupprimerCompte from '@/components/compte/SupprimerCompte'
+import GererAbonnement from '@/components/compte/GererAbonnement'
 import JoueursBloques from '@/components/compte/JoueursBloques'
 import AccordIa from '@/components/compte/AccordIa'
 import { lireConsentementIa } from '@/app/compte/ia-actions'
@@ -64,9 +65,17 @@ export default async function ComptePage() {
     }>()
 
   const tier = profile?.subscription_tier ?? 'free'
-  const offreCachee = tier === 'free' && (await estAppPlay())
   // Les joueurs bloqués (619) ; `null` tant que la migration n'est pas en base.
-  const [bloques, accordIa] = await Promise.all([lireJoueursBloques(), lireConsentementIa()])
+  // L'abonnement payé sur le site (651) : « Gérer mon abonnement » ouvre le
+  // portail Stripe — jamais dans la version d'un store (lib/canal).
+  const [appStore, bloques, accordIa, { data: abonnementsWeb }] = await Promise.all([
+    estAppPlay(),
+    lireJoueursBloques(),
+    lireConsentementIa(),
+    supabase.from('abonnements').select('id').eq('user_id', user.id).eq('fournisseur', 'stripe').limit(1),
+  ])
+  const offreCachee = tier === 'free' && appStore
+  const portailWeb = !appStore && (abonnementsWeb?.length ?? 0) > 0
   // Un coach (560) ou un admin : l'espace coach, et la bascule Studuel+ pour
   // vérifier les deux faces de l'app avec un seul compte (561). Miroir de
   // `est_coach()`.
@@ -124,6 +133,7 @@ export default async function ComptePage() {
               </Link>
             </p>
           )}
+          {portailWeb ? <GererAbonnement /> : null}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <form action={signOut}>

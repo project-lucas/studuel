@@ -18,6 +18,8 @@ import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
 import { toast } from '@/lib/toast'
 import { declarerInteret } from '@/app/tresor/actions'
+import { ouvrirPaiement } from '@/app/plus/paiement-actions'
+import { offreDuPaywall, TEXTE_RENONCIATION } from '@/lib/stripe/catalogue'
 import MarcelParle from '@/components/welcome/MarcelParle'
 import OnbButton from '@/components/welcome/OnbButton'
 import type { OnboardingAnswers } from '@/lib/welcome'
@@ -369,6 +371,12 @@ export function PaywallStuduelPlus({
   const [contactParent, setContactParent] = useState('')
   const [envoiEnCours, setEnvoiEnCours] = useState(false)
   const [demandeEnregistree, setDemandeEnregistree] = useState(false)
+  // PAIEMENT WEB (27/11/2026) : la case de renonciation au droit de
+  // rétractation, exigée avant Stripe (et revérifiée par le serveur). Si le
+  // paiement n'est pas possible (pas connecté, Stripe pas configuré), l'écran
+  // retombe sur la demande que l'admin confirme.
+  const [renonce, setRenonce] = useState(false)
+  const [paiementWeb, setPaiementWeb] = useState(true)
 
   const mineur = estProfilMineur(answers ?? {})
 
@@ -412,8 +420,49 @@ export function PaywallStuduelPlus({
     }
   }
 
+  async function payerEnLigne(idOffre: OffrePaywallId): Promise<boolean> {
+    const offre = offreDuPaywall(idOffre)
+    if (!offre || !paiementWeb) return false
+    if (!renonce) {
+      toast('Coche la case pour continuer vers le paiement.', 'error')
+      return true
+    }
+    setEnvoiEnCours(true)
+    try {
+      const r = await ouvrirPaiement(offre, true)
+      if (r.statut === 'ok') {
+        window.location.assign(r.url)
+        return true
+      }
+      if (r.statut === 'deja-abonne') {
+        toast('Ton compte a déjà Studuel+.', 'success')
+        setEnvoiEnCours(false)
+        return true
+      }
+      if (r.statut === 'erreur') {
+        toast('Le paiement ne s’ouvre pas. Réessaie dans un instant.', 'error')
+        setEnvoiEnCours(false)
+        return true
+      }
+    } catch {
+      // repli ci-dessous
+    }
+    // Pas connecté, ou paiement pas encore branché : l'ancienne demande.
+    setPaiementWeb(false)
+    setEnvoiEnCours(false)
+    setAfficherFormParent(true)
+    return true
+  }
+
+  async function demarrer(idOffre: OffrePaywallId) {
+    sfx.correct()
+    if (await payerEnLigne(idOffre)) return
+    setAfficherFormParent(true)
+  }
+
   async function soumettreActivation(idOffre: OffrePaywallId) {
     sfx.correct()
+    if (offreDuPaywall(idOffre) && paiementWeb && (await payerEnLigne(idOffre))) return
     setEnvoiEnCours(true)
     const tier = idOffre === 'famille' ? 'tier3' : 'tier1'
     const note = `Paywall ${idOffre} (${answers?.grade ?? 'sans-classe'}, age=${answers?.age ?? '?'}, blocage=${answers?.frustration ?? '?'})`
@@ -694,14 +743,14 @@ export function PaywallStuduelPlus({
                 </div>
               </div>
             ) : (
-              <OnbButton
-                onClick={() => {
-                  sfx.correct()
-                  setAfficherFormParent(true)
-                }}
-              >
-                Commencer mon essai gratuit (0 €)
-              </OnbButton>
+              <>
+                {offreDuPaywall(offreChoisie) && paiementWeb ? (
+                  <CaseRenonciation coche={renonce} onChange={setRenonce} />
+                ) : null}
+                <OnbButton disabled={envoiEnCours} onClick={() => void demarrer(offreChoisie)}>
+                  {envoiEnCours ? '...' : 'Commencer mon essai gratuit (0 €)'}
+                </OnbButton>
+              </>
             )}
 
             {/* Argument décisif pour les mineurs : envoyer le pitch tout prêt aux parents */}
@@ -827,6 +876,7 @@ export function PaywallStuduelPlus({
             </div>
 
             <div className="mt-3.5 flex flex-col gap-2">
+              {paiementWeb ? <CaseRenonciation coche={renonce} onChange={setRenonce} /> : null}
               <OnbButton
                 disabled={envoiEnCours}
                 onClick={() => void soumettreActivation('exit_42')}
@@ -863,3 +913,31 @@ export function PaywallStuduelPlus({
 }
 
 export default PaywallStuduelPlus
+
+/**
+ * La case de renonciation au droit de rétractation (art. L221-28 13° du Code de
+ * la consommation) : Studuel+ est un contenu numérique fourni tout de suite.
+ * Son texte est gardé tel quel dans les métadonnées Stripe.
+ */
+function CaseRenonciation({ coche, onChange }: { coche: boolean; onChange: (v: boolean) => void }) {
+  return (
+    <label
+      className="flex cursor-pointer items-start gap-2 text-left text-[10.5px] leading-snug font-bold"
+      style={{ color: 'var(--onb-mut)' }}
+    >
+      <input
+        type="checkbox"
+        checked={coche}
+        onChange={(e) => onChange(e.target.checked)}
+        className="mt-0.5 size-4 shrink-0 accent-[var(--onb-pp)]"
+      />
+      <span>
+        {TEXTE_RENONCIATION} J’accepte les{' '}
+        <Link href="/cgu#achats" className="underline" target="_blank">
+          conditions de vente
+        </Link>
+        . Paiement sécurisé par Stripe, résiliable à tout moment.
+      </span>
+    </label>
+  )
+}

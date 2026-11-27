@@ -5188,6 +5188,14 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: 'Les matières de cette année affichent le programme avec un cours générique et aucun quiz. À passer APRÈS la 631.',
     sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '83a7671c-44ba-5dcf-b83e-0ad5fcf13813' },
   },
+  {
+    id: '651',
+    fichier: '651_abonnements_web_stripe.sql',
+    feature:
+      'STUDUEL+ SE PAIE SUR LE WEB (27/11/2026) : la table `abonnements` (une ligne par abonnement payé, fournisseur stripe puis revenuecat) et la RPC `abonnement_appliquer`, réservée à service_role, qui en déduit `profiles.subscription_tier` (retombe sur un octroi à la main encore valable) ; appelée par le webhook /api/stripe/webhook et la page /abonnement/retour.',
+    siAbsente: 'Un paiement Stripe passe mais le compte reste gratuit : le webhook répond 500 et Stripe rejoue pendant trois jours.',
+    sonde: { type: 'table', table: 'abonnements' },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

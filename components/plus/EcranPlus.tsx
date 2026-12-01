@@ -7,6 +7,7 @@ import { ArrowRight, BookOpenCheck, Crown, GraduationCap, Landmark, Sparkles } f
 import type { LucideIcon } from 'lucide-react'
 import EnTetePage from '@/components/reviser/EnTetePage'
 import CarteRenteJour from '@/components/plus/CarteRenteJour'
+import AchatApple from '@/components/plus/AchatApple'
 import { PaywallStuduelPlus } from '@/components/plus/PaywallConversion'
 import { Button } from '@/components/ui/button'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
@@ -42,9 +43,21 @@ export type DonneesEcranPlus = {
   renteApercu?: boolean
   /** L'app Android du Play Store ne vend pas Studuel+ (lib/canal). */
   achatPossible: boolean
+  /**
+   * L'app iPhone vend Studuel+ par l'App Store (27/11/2026) : la clé publique
+   * RevenueCat et le compte acheteur. `null` partout ailleurs.
+   */
+  achatApple?: { cle: string; userId: string } | null
 }
 
-export default function EcranPlus({ abonne, etatDe, rente, renteApercu = false, achatPossible }: DonneesEcranPlus) {
+export default function EcranPlus({
+  abonne,
+  etatDe,
+  rente,
+  renteApercu = false,
+  achatPossible,
+  achatApple = null,
+}: DonneesEcranPlus) {
   const [paywallOuvert, setPaywallOuvert] = useState(false)
   const router = useRouter()
 
@@ -56,7 +69,9 @@ export default function EcranPlus({ abonne, etatDe, rente, renteApercu = false, 
         sousTitre={
           abonne
             ? 'Ce que ton abonnement fait pour toi'
-            : 'Ton prof particulier 24h/24 · Gratuit pendant 7 jours.'
+            : achatApple
+              ? 'Ton prof particulier 24h/24.'
+              : 'Ton prof particulier 24h/24 · Gratuit pendant 7 jours.'
         }
       />
 
@@ -79,7 +94,12 @@ export default function EcranPlus({ abonne, etatDe, rente, renteApercu = false, 
             {abonne ? 'Ton abonnement' : 'Ce que comprend Studuel+'}
           </h2>
           <ul className="flex flex-col gap-2.5">
-            {PILIERS.filter((p) => !(abonne && p.id === 'rente')).map((p) => {
+            {/* La version d'un store ne montre que ce qui est ouvert : pas de
+                pilier « Bientôt » sous le bouton de l'App Store ni chez l'abonné
+                de l'iPhone (règle 2.1 d'Apple). */}
+            {PILIERS.filter(
+              (p) => !(abonne && p.id === 'rente') && !((achatApple || !achatPossible) && p.statut === 'bientot'),
+            ).map((p) => {
               const Icone = ICONES[p.id]
               return (
                 <li key={p.id}>
@@ -114,6 +134,8 @@ export default function EcranPlus({ abonne, etatDe, rente, renteApercu = false, 
             })}
           </ul>
         </section>
+
+        {!abonne && achatApple ? <AchatApple cle={achatApple.cle} userId={achatApple.userId} /> : null}
 
         {!abonne && achatPossible ? (
           <div className="flex flex-col gap-2">

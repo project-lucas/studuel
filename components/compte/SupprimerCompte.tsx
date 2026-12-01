@@ -14,7 +14,7 @@ import { texteCanal } from '@/lib/canal'
  * écrire. Après la suppression, la page est RECHARGÉE (pas une navigation
  * client) : les onglets gardés vivants tiennent encore le compte effacé.
  */
-export default function SupprimerCompte({ abonne }: { abonne: boolean }) {
+export default function SupprimerCompte({ abonne, apple = false }: { abonne: boolean; apple?: boolean }) {
   const [ouvert, setOuvert] = useState(false)
   const [mot, setMot] = useState('')
   const [erreur, setErreur] = useState<string | null>(null)
@@ -52,6 +52,14 @@ export default function SupprimerCompte({ abonne }: { abonne: boolean }) {
             'Ton Studuel+ s’arrête avec le compte, sans remboursement de la période en cours.',
             'Ton Studuel+ s’arrête avec le compte.',
           )}
+        </p>
+      ) : null}
+      {/* Pris sur l'App Store (27/11/2026) : Apple continue de facturer tant
+          qu'on ne résilie pas chez lui, compte supprimé ou non. */}
+      {apple ? (
+        <p className="mt-2 text-sm font-bold">
+          Un abonnement pris sur l’App Store ne s’arrête pas avec le compte : résilie-le dans les Réglages de ton
+          iPhone (ton nom, puis Abonnements).
         </p>
       ) : null}
       <p className="mt-2 text-xs font-semibold text-muted-foreground">

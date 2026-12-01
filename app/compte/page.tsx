@@ -26,7 +26,9 @@ import { getCurrentUser } from '@/lib/supabase/user'
 import { signOut } from '@/app/login/actions'
 import { GRADE_LEVELS, type GradeLevel } from '@/lib/types'
 import { gradeLabel } from '@/lib/grades'
-import { estAppPlay } from '@/lib/canal-server'
+import { estAppIos, estAppPlay } from '@/lib/canal-server'
+import { SiAchatsApple } from '@/components/canal/AchatsApple'
+import { URL_ABONNEMENTS_APPLE } from '@/lib/revenuecat/catalogue'
 
 export const metadata = { title: 'Mon compte — Studuel' }
 export const dynamic = 'force-dynamic'
@@ -67,15 +69,23 @@ export default async function ComptePage() {
   const tier = profile?.subscription_tier ?? 'free'
   // Les joueurs bloqués (619) ; `null` tant que la migration n'est pas en base.
   // L'abonnement payé sur le site (651) : « Gérer mon abonnement » ouvre le
-  // portail Stripe — jamais dans la version d'un store (lib/canal).
-  const [appStore, bloques, accordIa, { data: abonnementsWeb }] = await Promise.all([
+  // portail Stripe — jamais dans la version d'un store (lib/canal). Payé sur
+  // l'App Store (27/11/2026) : il se gère chez Apple, sur l'iPhone comme ici.
+  const [appStore, appIos, bloques, accordIa, { data: abonnementsPayes }] = await Promise.all([
     estAppPlay(),
+    estAppIos(),
     lireJoueursBloques(),
     lireConsentementIa(),
-    supabase.from('abonnements').select('id').eq('user_id', user.id).eq('fournisseur', 'stripe').limit(1),
+    supabase.from('abonnements').select('fournisseur').eq('user_id', user.id).limit(10),
   ])
   const offreCachee = tier === 'free' && appStore
-  const portailWeb = !appStore && (abonnementsWeb?.length ?? 0) > 0
+  // L'app iPhone qui vend par l'App Store : le compte gratuit retrouve l'offre
+  // ici, toujours ouverte (la Boutique se découvre au niveau 3, lib/decouverte),
+  // et seulement si la coque sait vendre (`SiAchatsApple`).
+  const offreApple = offreCachee && appIos && Boolean(process.env.REVENUECAT_IOS_PUBLIC_KEY?.trim())
+  const fournisseurs = (abonnementsPayes ?? []).map((a: { fournisseur: string }) => a.fournisseur)
+  const portailWeb = !appStore && fournisseurs.includes('stripe')
+  const gereParApple = fournisseurs.includes('revenuecat')
   // Un coach (560) ou un admin : l'espace coach, et la bascule Studuel+ pour
   // vérifier les deux faces de l'app avec un seul compte (561). Miroir de
   // `est_coach()`.
@@ -123,6 +133,18 @@ export default async function ComptePage() {
               modifier
             </Link>
           </p>
+          {offreApple ? (
+            <SiAchatsApple>
+              <p>
+                <Link
+                  href="/plus"
+                  className="-my-2 inline-block py-2 font-medium text-primary underline underline-offset-4"
+                >
+                  Ce que comprend Studuel+
+                </Link>
+              </p>
+            </SiAchatsApple>
+          ) : null}
           {offreCachee ? null : (
             <p>
               <Link
@@ -134,6 +156,21 @@ export default async function ComptePage() {
             </p>
           )}
           {portailWeb ? <GererAbonnement /> : null}
+          {gereParApple ? (
+            <p>
+              <a
+                href={URL_ABONNEMENTS_APPLE}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="-my-2 inline-block py-2 font-medium text-primary underline underline-offset-4"
+              >
+                Gérer mon abonnement sur l’App Store
+              </a>
+              <span className="block text-xs font-semibold text-muted-foreground">
+                Pris sur iPhone : il se résilie dans les Réglages (ton nom, puis Abonnements).
+              </span>
+            </p>
+          ) : null}
         </div>
         <div className="mt-4 flex flex-wrap gap-2">
           <form action={signOut}>
@@ -208,7 +245,7 @@ export default async function ComptePage() {
         <Link href="/mentions-legales" className="py-2 underline underline-offset-4">Mentions légales</Link>
       </nav>
 
-      <SupprimerCompte abonne={tier !== 'free'} />
+      <SupprimerCompte abonne={tier !== 'free'} apple={gereParApple} />
 
       {/* LES CRÉDITS — ce que la licence demande, là où l'élève ne le cherche
           pas mais où il est honnête de le mettre : la flamme animée de la

@@ -1,7 +1,7 @@
 import Link from 'next/link'
 import PageLegale, { Section, Valeur } from '@/components/legal/PageLegale'
 import { EDITEUR } from '@/lib/legal/editeur'
-import { estAppPlay } from '@/lib/canal-server'
+import { estAppIos, estAppPlay } from '@/lib/canal-server'
 
 export const metadata = { title: 'Conditions d’utilisation — Studuel' }
 
@@ -12,8 +12,11 @@ export const metadata = { title: 'Conditions d’utilisation — Studuel' }
 // Version d'un store (lib/canal, 20/11/2026) : l'app n'y vend rien, la page ne
 // parle donc ni de l'abonnement, ni d'achat, ni d'une boutique d'applications
 // (règle 3.1.1 d'Apple : aucun renvoi vers un paiement extérieur).
+//
+// App iPhone (27/11/2026) : Studuel+ s'y achète par l'App Store ; la page y
+// donne les conditions de CET achat (règle 3.1.2 d'Apple), et seulement elles.
 export default async function CguPage() {
-  const versionStore = await estAppPlay()
+  const [versionStore, appIos] = await Promise.all([estAppPlay(), estAppIos()])
   return (
     <PageLegale
       titre="Conditions d’utilisation"
@@ -87,7 +90,51 @@ export default async function CguPage() {
         </p>
       </Section>
 
-      {versionStore ? (
+      {appIos ? (
+        <Section titre="6. Studuel+ dans l’app iPhone" id="achats">
+          <ul className="list-disc space-y-1 pl-5">
+            <li>
+              Dans l’app iPhone, Studuel+ s’achète par l’App Store, avec ton identifiant Apple : un abonnement d’un mois
+              ou d’un an. Le prix, dans ta devise et toutes taxes comprises, est affiché par l’App Store avant l’achat.
+              Si tu as moins de 18 ans, demande l’accord d’un parent.
+            </li>
+            <li>
+              Une semaine d’essai gratuit pour un premier abonnement. Sans résiliation au moins 24 heures avant la fin
+              de l’essai, l’abonnement payant démarre et le prix est débité sur ton compte Apple.
+            </li>
+            <li>
+              L’abonnement se renouvelle automatiquement, au même prix, pour la même durée, sauf si tu le résilies au
+              moins 24 heures avant la fin de la période en cours. Apple débite le renouvellement dans les 24 heures
+              qui précèdent cette fin.
+            </li>
+            <li>
+              Gérer ou résilier : dans les Réglages de ton iPhone (ton nom, puis Abonnements), ou depuis Mon compte,
+              « Gérer mon abonnement sur l’App Store ». Studuel+ reste ouvert jusqu’à la fin de la période déjà payée.
+              Supprimer ton compte {EDITEUR.marque} n’arrête pas un abonnement pris sur l’App Store : résilie-le aussi
+              chez Apple.
+            </li>
+            <li>
+              Le paiement, les reçus et les remboursements sont gérés par Apple, selon ses propres conditions.
+            </li>
+            <li>
+              L’abonnement s’ouvre sur ton compte {EDITEUR.marque} : tu le retrouves partout où tu te connectes avec
+              ce compte. « Restaurer mes achats » retrouve un abonnement pris avec ton identifiant Apple.
+            </li>
+            <li>
+              Le{' '}
+              <a
+                href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/"
+                className="font-bold text-primary underline underline-offset-4"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                contrat de licence d’Apple pour les apps
+              </a>{' '}
+              s’applique aussi, avec ces conditions.
+            </li>
+          </ul>
+        </Section>
+      ) : versionStore ? (
         <Section titre="6. Les achats">
           <p>Cette version de l’app ne propose aucun achat.</p>
         </Section>

@@ -1,7 +1,9 @@
 "use client";
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import TeteParlante from "@/components/marcel/TeteParlante";
 
 /**
  * Feuille de retour après une question : un panneau clair (menthe si c'est
@@ -35,6 +37,8 @@ export default function QuizFeedbackMascotte({
   explanation,
   ctaLabel,
   onContinue,
+  signaler,
+  onMarcel,
 }: {
   open: boolean;
   good: boolean;
@@ -46,6 +50,16 @@ export default function QuizFeedbackMascotte({
   explanation?: string | null;
   ctaLabel: string;
   onContinue: () => void;
+  /**
+   * « Signaler » (30/11/2026) : posé à droite du verdict (`SignalerQuestion`).
+   * Absent sur les écrans qui n'ont pas de question du catalogue.
+   */
+  signaler?: ReactNode;
+  /**
+   * La tête de Marcel au « ? », à droite de « Continuer » (30/11/2026, d'après
+   * Wilgo) : elle ouvre Marcel SUR CETTE QUESTION sans quitter la manche.
+   */
+  onMarcel?: () => void;
 }) {
   const reduce = useReducedMotion();
   const teinte = good ? "var(--success)" : "var(--destructive)";
@@ -80,7 +94,7 @@ export default function QuizFeedbackMascotte({
               largeur de lecture — la mascotte et le bouton sautaient
               latéralement à l'instant où la feuille montait. */}
           <div className="px-4 md:px-8">
-            <div className="mx-auto w-full max-w-xl">
+            <div className="mx-auto flex w-full max-w-xl items-end justify-between">
               <motion.img
                 key={imageSrc}
                 src={imageSrc}
@@ -110,6 +124,27 @@ export default function QuizFeedbackMascotte({
                     "drop-shadow(0 6px 10px color-mix(in oklch, var(--foreground), transparent 70%))",
                 }}
               />
+              {onMarcel ? (
+                <button
+                  type="button"
+                  onClick={onMarcel}
+                  aria-label="Demander à Marcel sur cette question"
+                  className="relative mr-1 shrink-0 rounded-full p-0.5 transition-transform active:scale-95"
+                  // À cheval sur le bord haut de la feuille, AU-DESSUS d'elle
+                  // (zIndex 2 contre 1) : la moitié basse de la tête mord sur
+                  // le panneau, comme la mascotte à gauche.
+                  style={{ zIndex: 2, marginBottom: "-1.75rem" }}
+                >
+                  <TeteParlante vivant taille={60} />
+                  {/* La bulle « ? » sur son épaule gauche. */}
+                  <span
+                    aria-hidden="true"
+                    className="font-heading absolute -top-1.5 -left-2 grid size-7 place-items-center rounded-full bg-card text-sm font-extrabold text-foreground shadow-md ring-1 ring-black/10"
+                  >
+                    ?
+                  </span>
+                </button>
+              ) : null}
             </div>
           </div>
 
@@ -147,12 +182,15 @@ export default function QuizFeedbackMascotte({
                 style={{ paddingTop: "0.9rem", paddingBottom: "1rem" }}
               >
                 <div role="status">
-                  <p
-                    className="font-heading font-extrabold text-balance"
-                    style={{ fontSize: "1.125rem", color: teinte }}
-                  >
-                    {title}
-                  </p>
+                  <div className="flex flex-wrap items-center justify-between gap-x-2">
+                    <p
+                      className="font-heading min-w-0 flex-1 font-extrabold text-balance"
+                      style={{ fontSize: "1.125rem", color: teinte }}
+                    >
+                      {title}
+                    </p>
+                    {signaler}
+                  </div>
 
                   {!good && correctAnswer ? (
                     <p

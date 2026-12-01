@@ -22,7 +22,12 @@ import {
   formatChrono,
   tempsEcoule,
 } from '@/lib/quiz-chrono'
-import { motion, useReducedMotion } from 'framer-motion'
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
+import PretQuiz from '@/components/quiz/PretQuiz'
+import BarreManche, { type EnvolXp } from '@/components/quiz/BarreManche'
+import SignalerQuestion from '@/components/quiz/SignalerQuestion'
+import MarcelSurQuestion from '@/components/quiz/MarcelSurQuestion'
+import { xpMinimumQuiz, xpReponseQuiz } from '@/lib/economie'
 import { compteAcquises, type QuizSuivant } from '@/lib/quiz-suivant'
 import {
   chronoDeReprise,
@@ -278,6 +283,13 @@ export default function QuizPlayer({
   const [budget, setBudget] = useState(secondesRestantes)
   // Le chrono est tombé à zéro : la manche est abandonnée, rien n'est écrit.
   const [horsDelai, setHorsDelai] = useState(false)
+  // « PRÊT ? » (30/11/2026) : le décompte 3 · 2 · 1 avant la première
+  // question. Le chrono attend qu'il soit levé.
+  const [pret, setPret] = useState(false)
+  // L'XP de la dernière réponse, qui jaillit de la pastille « 1/5 ».
+  const [envol, setEnvol] = useState<EnvolXp | null>(null)
+  // Marcel sur la question, par-dessus la manche (la flèche y ramène).
+  const [marcelOuvert, setMarcelOuvert] = useState(false)
   // La case « Gagné » du bilan sert de point de DÉPART aux jetons : c'est d'elle
   // qu'ils jaillissent pour rejoindre le bandeau du haut.
   const caseGainRef = useRef<HTMLLIElement>(null)
@@ -395,7 +407,7 @@ export default function QuizPlayer({
   // Suspendu aussi tant que la manche inachevée est proposée : le choix
   // « reprendre ou recommencer » ne coûte pas de secondes.
   useEffect(() => {
-    if (!chrono || finished || valide || horsDelai || propositionOuverte) return
+    if (!chrono || !pret || finished || valide || horsDelai || propositionOuverte) return
     const id = setInterval(() => {
       if (typeof document !== 'undefined' && document.visibilityState !== 'visible')
         return
@@ -413,7 +425,7 @@ export default function QuizPlayer({
       }
     }, 1000)
     return () => clearInterval(id)
-  }, [chrono, finished, valide, horsDelai, propositionOuverte, record, quizId])
+  }, [chrono, pret, finished, valide, horsDelai, propositionOuverte, record, quizId])
 
   // Verrou synchrone anti double-tap sur une option : `selected` (state) ne se
   // met à jour qu'au prochain rendu ; sans ce ref, deux taps rapprochés
@@ -504,6 +516,9 @@ export default function QuizPlayer({
     setBest((b) => bestStreak(b, nextStreak))
     if (good) sfx.correctCombo(nextStreak)
     else sfx.wrong()
+    if (record && !isPartial) {
+      setEnvol({ id: Date.now(), montant: xpReponseQuiz(good), juste: good })
+    }
     buzz(good, nextStreak)
     // Une bonne réponse rend du temps ; une erreur n'en retire pas (elle a
     // déjà coûté le point). Cf. lib/quiz-chrono.
@@ -546,6 +561,7 @@ export default function QuizPlayer({
    */
   const reprendre = (b: BrouillonQuiz, paquet: QuizQuestion[]) => {
     setRepriseTranchee(true)
+    setPret(true)
     setQuestions(paquet)
     setChoices(b.choix)
     setIndex(b.choix.length)
@@ -597,6 +613,7 @@ export default function QuizPlayer({
     else {
       setIndex((i) => i + 1)
       setValide(false)
+      setMarcelOuvert(false)
       lockedRef.current = false
     }
   }
@@ -644,6 +661,9 @@ export default function QuizPlayer({
     setSecondesRestantes(nouveauBudget)
     setBudget(nouveauBudget)
     setHorsDelai(false)
+    setEnvol(null)
+    setMarcelOuvert(false)
+    setPret(false)
   }
 
   const restart = () => replay(allQuestions)
@@ -1281,122 +1301,62 @@ export default function QuizPlayer({
           </QuitGuardButton>
           <span className="sr-only">{title}</span>
 
-          {/* LA BARRE — plus courte, violette sur son rail neutre : la
-              progression est un rôle de l'app, pas une teinte de matière (elle
-              a pris `--jeu-accent` un temps, et un quiz de maths avançait en
-              bleu-gris). Elle raccourcit pour laisser sa place au chrono. */}
-          <div
-            role="progressbar"
-            aria-valuemin={0}
-            aria-valuemax={questions.length}
-            aria-valuenow={index + (valide ? 1 : 0)}
-            aria-label={`Question ${index + 1} sur ${questions.length}`}
-            className="h-4 min-w-0 flex-1 overflow-hidden rounded-full bg-muted ring-1 ring-black/5 ring-inset"
-          >
-            <div
-              className="h-full rounded-full bg-primary transition-[width] duration-300 ease-out"
-              style={{
-                width: `${((index + (valide ? 1 : 0)) / questions.length) * 100}%`,
-              }}
-            >
-              {/* Le reflet : la jauge a la même épaisseur que les plaques, elle
-                  en prend le biseau. Sans lui, un aplat sur un aplat. */}
-              <span
-                aria-hidden="true"
-                className="block h-1/2 rounded-full bg-white/30"
+          {/* LA BARRE DE LA MANCHE (30/11/2026, d'après Wilgo) : une barrette
+              par question, verte cochée ou corail barrée dès qu'elle est
+              corrigée, puis la pastille violette « 1/5 » d'où jaillit l'XP de
+              la réponse (« +10 » juste, « +5 » faux — `xpReponseQuiz`). */}
+          <BarreManche
+            total={questions.length}
+            resultats={
+              valide
+                ? [...choices.map((c, i) => c === questions[i]?.correct_index), selected === question.correct_index]
+                : choices.map((c, i) => c === questions[i]?.correct_index)
+            }
+            courante={index}
+            envol={envol}
+          />
+        </div>
+
+        {/* LA JAUGE DU TEMPS, sous la rangée : elle fond en continu, à la
+            couleur de la récompense (or) puis en corail sous 10 s, le compte
+            des secondes à son bout (il quittait sa pilule de la rangée du haut
+            le 30/11/2026, pour laisser la place à la pastille « 1/5 »). Sans
+            chrono, le temps de révision total s'y lit. */}
+        {chrono ? (
+          <div className="mt-2 flex items-center gap-2">
+            <div aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-black/10">
+              <div
+                className={cn(
+                  'h-full rounded-full transition-[width] duration-1000 ease-linear',
+                  chronoEnAlerte(secondesRestantes) ? 'bg-destructive' : 'bg-highlight',
+                )}
+                style={{ width: `${chronoRatio(secondesRestantes, budget) * 100}%` }}
               />
             </div>
-          </div>
-
-          {/* LE CHRONO DE RÉVISION, à la place du bouton son.
-              Le temps travaillé était compté en silence et ne se voyait qu'en
-              fin de quiz. Ici il TOURNE : le total du profil plus la session en
-              cours, seconde par seconde. C'est le seul chiffre de l'écran qui
-              monte quoi qu'il arrive — même sur une mauvaise réponse.
-
-              C'EST UN COMPTEUR, PAS UN BOUTON : une plaque neutre
-              (`.quiz-compteur`, globals.css) — pilule blanche, bord fin, tranche
-              à peine marquée, et pas d'enfoncement au tap. Elle a emprunté la
-              plaque des boutons du quiz tant qu'ils avaient la leur ; depuis
-              qu'ils sont ceux de la maison, elle garde juste un corps.
-
-              Le cadran est un JETON violet : il donne au chrono le seul point
-              de couleur saturée du bandeau, et sépare l'icône du nombre au
-              lieu de les laisser flotter côte à côte.
-
-              ⚠️ Le bouton de coupure du son quitte donc cet écran. Comme le
-              bandeau du haut est masqué pendant la session, il n'y a plus de
-              moyen de couper le son SANS sortir du quiz. Arbitrage assumé. */}
-          {/* LE CHRONO DE LA MANCHE (16/09/2026) prend la place du total de
-              révision, qui ne se lit plus qu'au bilan. Deux chiffres qui
-              bougent dans le même coin, l'un qui monte et l'autre qui descend,
-              ne se lisaient pas ; et celui qui compte pendant la question,
-              c'est celui qui DESCEND. Sous 10 s, il passe en corail et le
-              jeton avec lui : la manche se tend, comme la fin d'une course. */}
-          {chrono ? (
             <span
               role="timer"
               aria-live="off"
               aria-label={`${secondesRestantes} secondes restantes`}
-              className="quiz-compteur h-9 shrink-0 gap-1.5 pr-3 pl-1"
               title="Temps restant pour la manche"
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  'flex size-7 items-center justify-center rounded-full text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)]',
-                  chronoEnAlerte(secondesRestantes) ? 'bg-destructive' : 'bg-primary',
-                )}
-              >
-                <Hourglass className="size-4" strokeWidth={2.6} />
-              </span>
-              <span
-                className={cn(
-                  'font-heading text-sm font-extrabold tabular-nums',
-                  chronoEnAlerte(secondesRestantes)
-                    ? 'text-destructive'
-                    : 'text-foreground',
-                )}
-              >
-                {formatChrono(secondesRestantes)}
-              </span>
-            </span>
-          ) : (
-            <span
-              className="quiz-compteur h-9 shrink-0 gap-1.5 pr-3 pl-1"
-              title="Ton temps de révision total"
-            >
-              <span
-                aria-hidden="true"
-                className="flex size-7 items-center justify-center rounded-full bg-primary text-white shadow-[inset_0_-2px_0_rgba(0,0,0,0.18)]"
-              >
-                <Clock className="size-4" strokeWidth={2.6} />
-              </span>
-              <span className="font-heading text-sm font-extrabold text-foreground tabular-nums">
-                {formatDureeTotale(tempsTotalSecondes + secondesTravail)}
-              </span>
-              <span className="sr-only">de révision au total</span>
-            </span>
-          )}
-        </div>
-
-        {/* LA JAUGE DU TEMPS, sous la rangée : elle fond en continu, à la
-            couleur de la récompense (or) puis en corail sous 10 s. C'est la
-            barre du duel, en plus fin — on la voit sans la regarder. */}
-        {chrono ? (
-          <div
-            aria-hidden="true"
-            className="mt-1.5 h-1 w-full overflow-hidden rounded-full bg-black/10"
-          >
-            <div
               className={cn(
-                'h-full rounded-full transition-[width] duration-1000 ease-linear',
-                chronoEnAlerte(secondesRestantes) ? 'bg-destructive' : 'bg-highlight',
+                'font-heading inline-flex shrink-0 items-center gap-1 text-sm font-extrabold tabular-nums',
+                chronoEnAlerte(secondesRestantes) ? 'text-destructive' : 'text-foreground/70',
               )}
-              style={{ width: `${chronoRatio(secondesRestantes, budget) * 100}%` }}
-            />
+            >
+              <Hourglass aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
+              {formatChrono(secondesRestantes)}
+            </span>
           </div>
-        ) : null}
+        ) : (
+          <p
+            className="font-heading mt-2 inline-flex items-center gap-1 self-end text-sm font-extrabold text-foreground/70 tabular-nums"
+            title="Ton temps de révision total"
+          >
+            <Clock aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
+            {formatDureeTotale(tempsTotalSecondes + secondesTravail)}
+            <span className="sr-only">de révision au total</span>
+          </p>
+        )}
 
         {/* Badge de SÉRIE : n'apparaît qu'à partir de 2 bonnes réponses
             d'affilée, grossit avec le palier, et disparaît net à la première
@@ -1624,7 +1584,36 @@ export default function QuizPlayer({
           explanation={question.explanation}
           ctaLabel={isLast ? 'Voir mon score' : 'Continuer'}
           onContinue={advance}
+          signaler={record ? <SignalerQuestion key={question.id} questionId={question.id} /> : null}
+          onMarcel={() => {
+            sfx.open()
+            setMarcelOuvert(true)
+          }}
         />
+        <MarcelSurQuestion
+          key={question.id}
+          ouvert={answered && marcelOuvert}
+          onFermer={() => setMarcelOuvert(false)}
+          juste={isCorrect}
+          matiereSlug={subjectSlug}
+          question={{
+            matiere: subject,
+            enonce: question.question,
+            options: question.options,
+            bonne: question.correct_index,
+            choisie: selected,
+            explication: question.explanation,
+          }}
+        />
+        <AnimatePresence>
+          {!pret && !propositionOuverte ? (
+            <PretQuiz
+              total={questions.length}
+              xpMin={record && !isPartial ? xpMinimumQuiz(questions.length) : 0}
+              onFini={() => setPret(true)}
+            />
+          ) : null}
+        </AnimatePresence>
       </div>
     </div>
   )

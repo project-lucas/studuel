@@ -15,21 +15,43 @@
 // C'est le sens prudent — jamais l'inverse.
 //
 // L'app iPhone (03/11/2026) suit la même voie : Apple exige aussi son propre
-// paiement. Elle démarre sur `/lancement.html?canal=ios` et reçoit le même
-// cookie « play » (= version d'un store, sans euros). Son WebView a ses
+// paiement. Elle démarre sur `/lancement.html?canal=ios`. Son WebView a ses
 // propres cookies : Safari n'est pas touché.
+//
+// STUDUEL+ PAR L'APP STORE (27/11/2026, Lucas : « Studuel+ doit y être »). La
+// règle 3.1.3(b) d'Apple : ce qui s'achète sur le site doit AUSSI s'acheter
+// dans l'app, par l'achat intégré d'Apple. L'app iPhone pose donc son propre
+// cookie, « ios » (toujours une version d'un store : `estCanalPlay` dit oui),
+// et vend Studuel+ par RevenueCat (`lib/natif/achats.ts`) : les prix y viennent
+// de l'App Store, jamais de nous. Rien d'autre ne change : ni Stripe, ni
+// gemmes, ni recharges en euros dans aucune des deux apps. L'achat n'apparaît
+// que si la coque porte l'extension d'achat (build 3 et suivants) : une
+// coque plus ancienne reste exactement la version neutre.
 
 export const COOKIE_CANAL = 'studuel_canal'
 export const CANAL_PLAY = 'play'
+export const CANAL_IOS = 'ios'
+
+/** Le canal d'un lancement : l'app Android du Play Store, l'app iPhone, ou le site. */
+export function canalDuLancement(search: string, referrer: string): typeof CANAL_PLAY | typeof CANAL_IOS | null {
+  if (/(?:^|[?&])canal=ios(?:&|$)/.test(search)) return CANAL_IOS
+  if (/(?:^|[?&])canal=play(?:&|$)/.test(search) || referrer.startsWith('android-app://')) return CANAL_PLAY
+  return null
+}
 
 /** Le lancement vient-il d'une app de store (Android du Play Store ou iPhone) ? */
 export function doitMarquerPlay(search: string, referrer: string): boolean {
-  return /(?:^|[?&])canal=(?:play|ios)(?:&|$)/.test(search) || referrer.startsWith('android-app://')
+  return canalDuLancement(search, referrer) !== null
 }
 
-/** La valeur du cookie dit-elle « version Play » ? */
+/** La valeur du cookie dit-elle « version d'un store » (Android ou iPhone) ? */
 export function estCanalPlay(valeur: string | undefined): boolean {
-  return valeur === CANAL_PLAY
+  return valeur === CANAL_PLAY || valeur === CANAL_IOS
+}
+
+/** La valeur du cookie dit-elle « app iPhone » ? */
+export function estCanalIos(valeur: string | undefined): boolean {
+  return valeur === CANAL_IOS
 }
 
 /** Un catalogue sans prix en euros : la carte disparaît, les gemmes restent. */

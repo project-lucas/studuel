@@ -48,6 +48,10 @@ const PREFIXES_PLEIN_ECRAN = [
   // sa croix et sa feuille de verdict — le bandeau recouvrait son retour et la
   // barre d'onglets volait la place des réponses. Page exacte (sans barre).
   '/reviser/revoir',
+  // APPELER MARCEL (30/11/2026) : l'appel couvre l'écran, comme un vrai appel
+  // — on raccroche par le bouton rouge, pas par un onglet. Page exacte.
+  '/marcel/appel',
+  '/dev/appel',
   // Une DICTÉE — présentation et session. Elles portent leur propre héros
   // sombre et leur propre bouton en bas d'écran : gardées dans le gabarit de
   // l'app, elles héritaient de ses marges (pt-16, pb-24) par-dessus leur

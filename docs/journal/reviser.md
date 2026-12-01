@@ -65,3 +65,13 @@ Lucas : « la liste des matières à la verticale avec leurs chapitres et une no
 ## L'EXAMEN EN PASTILLE, LE TABLEAU EN ROND (25/11/2026, au soir — rien commité)
 
 Lucas, sur sa capture de l'accueil Réviser : « l'icône tableau de révision : garde l'icône (to do) et mets-la à côté de l'icône stylo » ; « le nombre de jours avant le brevet est bien mais ne doit pas prendre un bloc horizontal (trop de place), peut-être le mettre discrètement tout en haut ». Fait : `LienModeExamen` est une pastille blanche (« Le brevet · J-211 », toque, chevron) posée en tête de l'accueil, au-dessus de la série — la phase ne s'écrit plus (aria-label seulement) ; `LienTableauRevision` est le même disque blanc que le crayon et l'étoile, posé juste à leur gauche par le nouveau `outilsSlot` de `SubjectsHome`. Les deux restent en 3e, 1re et Terminale seulement.
+
+## Le quiz façon Wilgo (30/11/2026)
+
+Lucas a montré l'appli concurrente Wilgo et voulu en reprendre le quiz. Fait :
+- **« Prêt ? » 3·2·1** (`components/quiz/PretQuiz.tsx`) : plein écran violet, disque blanc, « N questions » et « X+ XP » (`xpMinimumQuiz`), un tap n'importe où lance tout de suite ; le chrono du quiz n'avance qu'après (`pret` dans `QuizPlayer`). Il revient à chaque « Rejouer ».
+- **Barre en segments** (`components/quiz/BarreManche.tsx`) : un segment par question (vert / corail / en cours), au-delà de 12 une barre continue ; pilule « 1/5 » ; à chaque réponse « +10 XP » ou « +5 XP » s'envole vers la pilule — SEULEMENT si le quiz compte (`record && !isPartial`) : un quiz rejoué le même jour ne repaie pas, mais l'animation l'annoncerait (choix assumé, le bilan dit vrai).
+- **Barème** : 10 par bonne réponse, 5 par erreur, +10 si tout est juste, 120 au plus par partie, 300 par jour (`BAREME_XP.quiz`, champ `parQuestion` ; miroir SQL 652, le test relit la dernière définition — pas de GRANT qui nomme `xp_activite_bareme` dans une migration, il trompe `derniereDefinition`).
+- **Signaler** (653) : drapeau à droite du titre de la feuille de correction, trois raisons (faux, mal posée, autre), 30 par jour ; l'admin traite dans `/admin/signalements-questions`.
+- **Marcel « ? »** : sa tête à cheval sur le bord haut de la feuille de correction ouvre `MarcelSurQuestion` (portail plein écran, flèche « Revenir au quiz », le quiz reste monté dessous) ; la question, les options, la réponse choisie et la bonne partent en contexte (`demandeSurQuestion`) ; un café comme une demande à Marcel. « Continuer » garde la largeur de « Valider » (règle de la plaque).
+Vérifié le 30/11 : barème 652 et signalements 653 rejoués dans PGlite (idempotence, RLS admin, cascade) ; quiz contrôlé à l'écran sur `/dev/boucle?jouer=1` (« Prêt ? », segments, « 1/6 », Signaler, Marcel « ? » et retour au quiz).

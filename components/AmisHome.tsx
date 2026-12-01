@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
+import ConcoursEtablissement from '@/components/amis/ConcoursEtablissement'
+import ChoixClassement from '@/components/amis/ChoixClassement'
 import { Check, UserPlus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import SquadSection from '@/components/SquadSection'
@@ -218,6 +220,9 @@ export default function AmisHome({
   const router = useRouter()
   const [duelNotice, setDuelNotice] = useState(false)
   const [invitation, setInvitation] = useState(false)
+  // LIGUE | ÉTABLISSEMENT (30/11/2026, d'après Wilgo) : le concours des
+  // établissements est lu à la demande, au premier passage sur sa vue.
+  const [vueClassement, setVueClassement] = useState<'ligue' | 'etablissement'>('ligue')
   useFermeAuMasquage(setInvitation, false)
   const fermerInvitation = useCallback(() => setInvitation(false), [])
 
@@ -296,7 +301,17 @@ export default function AmisHome({
 
       <DemandesRecues demandes={pendingRequests} />
 
-      <LigueSemaine etat={ligue} apercu={ligueApercu} maintenantIso={maintenantIso} monAvatar={monAvatar} />
+      {connecte && !ligueApercu ? (
+        <ChoixClassement vue={vueClassement} onChange={setVueClassement} />
+      ) : null}
+
+      {vueClassement === 'etablissement' && connecte ? (
+        <section aria-label="Concours des établissements">
+          <ConcoursEtablissement maintenantIso={maintenantIso} />
+        </section>
+      ) : (
+        <LigueSemaine etat={ligue} apercu={ligueApercu} maintenantIso={maintenantIso} monAvatar={monAvatar} />
+      )}
 
       {/* Le visiteur voit une ligue d'exemple : on lui dit comment avoir la sienne. */}
       {!connecte ? (

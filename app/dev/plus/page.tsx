@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation'
 import EcranPlus from '@/components/plus/EcranPlus'
 import RayonRecharges from '@/components/boutique/RayonRecharges'
 import CarteFiliere from '@/components/plus/CarteFiliere'
+import FausseCoqueApple from './FausseCoqueApple'
 import { etatsDesPiliers } from '@/lib/studuel-plus/etats'
 import { RENTE_JOUR_GEMMES } from '@/lib/studuel-plus/rente-jour'
 import { examenDe, joursAvantExamen } from '@/lib/examen/parcours'
@@ -20,15 +21,17 @@ export const dynamic = 'force-dynamic'
 //   /dev/plus?vue=recharges      le rayon « Recharger Marcel » de la Boutique
 //                                (&date=2026-05-20 : en période d'examens)
 //   /dev/plus?vue=prepa          les huit filières de la prépa du supérieur
+//   /dev/plus?apple=1            le gratuit dans l'app iPhone : l'achat par
+//                                l'App Store (fausse coque, prix de la France)
 // « Ouvrir ma bourse » verse pour de faux ; « Ça m'intéresse » appelle la vraie action : sans
 // session, elles refusent poliment.
 export default async function ApercuPlus({
   searchParams,
 }: {
-  searchParams: Promise<{ abonne?: string; rente?: string; classe?: string; vue?: string; date?: string }>
+  searchParams: Promise<{ abonne?: string; rente?: string; classe?: string; vue?: string; date?: string; apple?: string }>
 }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { abonne = '1', rente = 'arecevoir', classe = '3e', vue, date } = await searchParams
+  const { abonne = '1', rente = 'arecevoir', classe = '3e', vue, date, apple } = await searchParams
 
   if (vue === 'recharges') {
     return (
@@ -49,6 +52,28 @@ export default async function ApercuPlus({
   }
 
   const examen = examenDe(classe)
+
+  if (apple === '1') {
+    return (
+      <>
+        <FausseCoqueApple />
+        <EcranPlus
+          abonne={false}
+          achatPossible={false}
+          achatApple={{ cle: 'appl_apercu', userId: 'apercu' }}
+          rente={null}
+          etatDe={etatsDesPiliers({
+            abonne: false,
+            classe,
+            creditsRestants: 0,
+            creditsRecharge: 0,
+            examen: examen ? { nom: examen.nom, jours: joursAvantExamen(examen, toDayKey(new Date())) } : null,
+            annales: 42,
+          })}
+        />
+      </>
+    )
+  }
 
   return (
     <EcranPlus

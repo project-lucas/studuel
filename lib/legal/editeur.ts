@@ -27,7 +27,7 @@ export const EDITEUR = {
 } as const
 
 /** La date de la dernière mise à jour des pages légales, affichée en tête. */
-export const MISE_A_JOUR_LEGALE = '27 novembre 2026'
+export const MISE_A_JOUR_LEGALE = '30 novembre 2026'
 
 export type Prestataire = {
   nom: string
@@ -79,10 +79,27 @@ export const PRESTATAIRES: readonly Prestataire[] = [
     donnees: 'la description choisie pour l’avatar, sans photo ni nom',
   },
   {
+    // 30/11/2026 : « Appeler Marcel », l'appel vocal — la voix de l'élève
+    // devient du texte, la réponse de Marcel devient une voix. Rien n'est gardé.
+    nom: 'ElevenLabs',
+    role: 'la voix de Marcel et l’écoute de l’élève pendant un appel à Marcel',
+    lieu: 'États-Unis',
+    donnees: 'la voix de l’élève pendant l’appel et le texte que Marcel lui répond, sans nom ni e-mail ; rien n’est gardé par Studuel',
+  },
+  {
     nom: 'Stripe Payments Europe Ltd',
     role: 'le paiement de Studuel+ sur le site (carte, factures, résiliation)',
     lieu: 'Irlande ; société du groupe Stripe aux États-Unis',
     donnees: 'l’adresse e-mail, le nom et la carte du payeur (saisie chez Stripe, jamais chez nous), l’identifiant du compte Studuel',
+  },
+  {
+    // 27/11/2026 : Studuel+ s'achète aussi dans l'app iPhone, par l'App Store.
+    // Apple encaisse (vendeur, responsable de son propre traitement) ;
+    // RevenueCat tient pour nous l'état des abonnements.
+    nom: 'RevenueCat, Inc.',
+    role: 'le suivi des abonnements Studuel+ pris dans l’app iPhone (le paiement, lui, est fait par Apple)',
+    lieu: 'États-Unis',
+    donnees: 'l’identifiant du compte Studuel et les reçus d’achat transmis par Apple (formule, dates, pays), sans nom, ni e-mail, ni moyen de paiement',
   },
   {
     nom: 'Anthropic (Claude)',

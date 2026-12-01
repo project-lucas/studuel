@@ -5196,6 +5196,38 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: 'Un paiement Stripe passe mais le compte reste gratuit : le webhook répond 500 et Stripe rejoue pendant trois jours.',
     sonde: { type: 'table', table: 'abonnements' },
   },
+  {
+    id: '652',
+    fichier: '652_quiz_xp_par_reponse.sql',
+    feature:
+      'LE QUIZ PAIE CHAQUE RÉPONSE (30/11/2026, d’après Wilgo) : barème du quiz à 10 XP par bonne réponse et 5 par erreur (+10 si tout est juste, 120 au plus par partie, 300 par jour) dans `xp_activite_bareme` (6e colonne « par question ») et `xp_activite_plafond`, et `xp_quiz_reponse` pour l’écran.',
+    siAbsente: 'Le quiz annonce +10 / +5 XP par réponse mais la base paie encore l’ancien barème : le bilan montre moins que l’animation.',
+    sonde: { type: 'rpc', fn: 'xp_quiz_reponse', args: { p_juste: true } },
+  },
+  {
+    id: '653',
+    fichier: '653_questions_signalements.sql',
+    feature:
+      'SIGNALER UNE QUESTION (30/11/2026) : la table `question_signalements` (une par élève et par question) et la RPC `question_signaler` (30 par jour) ; lue par /admin/signalements-questions.',
+    siAbsente: '« Signaler » sous une correction répond une erreur : rien n’arrive à l’admin.',
+    sonde: { type: 'table', table: 'question_signalements' },
+  },
+  {
+    id: '654',
+    fichier: '654_concours_etablissements.sql',
+    feature:
+      'LE CONCOURS DES ÉTABLISSEMENTS (30/11/2026) : `etablissement_concours()` rend le classement de la semaine des élèves de mon établissement et celui des établissements du même niveau (XP de la semaine de ligue).',
+    siAbsente: 'L’onglet « Établissement » des Amis affiche « Le classement n’est pas encore ouvert ».',
+    sonde: { type: 'rpc', fn: 'etablissement_concours', args: {} },
+  },
+  {
+    id: '655',
+    fichier: '655_marcel_appel.sql',
+    feature:
+      'APPELER MARCEL (30/11/2026) : la table `marcel_appel_usage` (secondes d’appel par semaine) et les RPC `marcel_appel_etat` / `marcel_appel_decompter` (30 min par semaine pour Studuel+, 5 min d’essai une fois pour le gratuit).',
+    siAbsente: '/marcel/appel dit « L’appel n’est pas encore ouvert » et le bouton Appeler reste grisé.',
+    sonde: { type: 'table', table: 'marcel_appel_usage' },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

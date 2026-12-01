@@ -1,7 +1,8 @@
 # Studuel sur l'App Store (iPhone)
 
-État au 20/11/2026. La version 1.0 a été refusée par Apple (règle 2.1, « informations manquantes ») :
-la coque a été durcie avant le renvoi, voir « La coque depuis le 20/11/2026 ».
+État au 27/11/2026. La version 1.0 a été refusée par Apple (règle 2.1, « informations manquantes ») :
+la coque a été durcie avant le renvoi, voir « La coque depuis le 20/11/2026 », et Studuel+ se vend
+désormais par l'App Store (build 3). Le renvoi se prépare avec `docs/apple-notes-revue.md`.
 
 ## Ce qui existe
 
@@ -15,12 +16,36 @@ la coque a été durcie avant le renvoi, voir « La coque depuis le 20/11/2026 �
     seule quand le réseau revient.
   - Icône : l'icône Play (`assets-sources/play-store/icone-512.png`) agrandie à 1024 px. Pour la refaire : `natif/ios/assets/`, puis `npm run icones` dans `natif/ios`.
 
-## Le canal « ios » : aucun achat en euros
+## Le canal « ios » : Studuel+ par l'App Store, rien en euros (27/11/2026)
 
-Apple exige son propre paiement pour tout contenu numérique, comme Google. L'app iPhone suit donc la voie A
-du Play Store (`lib/canal.ts`) : `?canal=ios` pose le même cookie `studuel_canal=play`, et le serveur cache
-Studuel+, les packs de gemmes, les recharges de Marcel et le paiement des capsules par carte. Le WebView de
-l'app a ses propres cookies : Safari n'est pas touché.
+Apple exige son propre paiement pour tout contenu numérique, et la règle 3.1.3(b) veut que ce qui se vend
+sur le site (Studuel+, Stripe) soit AUSSI vendu dans l'app. `?canal=ios` pose le cookie
+`studuel_canal=ios` (`lib/canal.ts`, `public/lancement.html`) : `estAppPlay()` reste vrai (version d'un
+store : ni packs de gemmes, ni recharges de Marcel, ni carte bancaire), et `estAppIos()` ouvre Studuel+
+par l'achat intégré.
+
+- **Coque** : `@revenuecat/purchases-capacitor` 15 dans `natif/ios` (depuis le build 3). Le site l'appelle
+  par `window.Capacitor.Plugins.Purchases` (`lib/natif/achats.ts`). Une coque sans l'extension (build 2)
+  reste neutre : ni carte, ni lien, `/plus` renvoie à « Moi » (`PorteAchatsApple`, `SiAchatsApple`).
+- **Où l'élève achète** : Boutique → carte Studuel+ (`CartePlusApple`, sans prix) → « Découvrir Studuel+ »,
+  ou Moi → Mon compte → « Ce que comprend Studuel+ » (toujours ouvert : la Boutique se découvre au
+  niveau 3). `/plus` montre `AchatApple` : formules et prix de l'App Store, essai d'une semaine si
+  l'identifiant Apple y a droit, mentions de la règle 3.1.2, CGU, confidentialité, « Restaurer mes achats ».
+- **Produits** (groupe « Studuel+ », App Store Connect) : `app.studuel.plus.annuel` (47,99 €/an) et
+  `app.studuel.plus.mensuel` (9,99 €/mois), semaine d'essai gratuite, 175 pays. RevenueCat (projet
+  « studuel », app « Studuel iOS ») : droit `studuel_plus`, offre `default` (`$rc_annual`, `$rc_monthly`),
+  achats du bac à sable ouverts à tous (vérification, TestFlight).
+- **Le serveur ne croit jamais l'app** : après l'achat, `synchroniserAchatsApple` relit RevenueCat
+  (`GET /v1/subscribers`, `lib/revenuecat/`) et écrit dans `abonnements` (651, fournisseur `revenuecat`) ;
+  le webhook `/api/revenuecat/webhook` fait de même à chaque renouvellement, expiration, remboursement ou
+  transfert.
+- **Mon compte** : « Gérer mon abonnement sur l'App Store » ; supprimer le compte ne résilie pas
+  l'abonnement Apple, l'écran le dit. CGU iOS § 6 (EULA standard d'Apple).
+- **Variables Vercel** : `REVENUECAT_IOS_PUBLIC_KEY` (appl_…), `REVENUECAT_SECRET_KEY` (clé secrète V1,
+  sk_…), `REVENUECAT_WEBHOOK_SECRET` (le même texte que l'en-tête Authorization du webhook). Sans la clé
+  publique, rien ne s'affiche : l'app reste neutre.
+
+Le WebView de l'app a ses propres cookies : Safari n'est pas touché.
 
 ## Captures iPhone
 
@@ -193,14 +218,14 @@ Supabase Dashboard → SQL Editor → Run. Toutes rejouables. L'app marche avant
 
 ## Reste à faire
 
-1. **Déployer le site** avec `lib/natif/`, puis lancer Codemagic (build 2) et dérouler la liste de tests
-   ci-dessus dans TestFlight.
-2. **Répondre à Apple** (règle 2.1) dans App Store Connect : compte élève de démonstration (identifiant et
-   mot de passe dans « Informations sur la revue de l'app »), et une note qui dit ce que l'app a de
-   natif : vibrations, rappel quotidien (Compte → Rappels), partage, photo d'exercice pour Marcel, oral
-   au micro. Le compte de démonstration doit avoir Marcel ouvert pour que la revue voie la photo.
-3. **Contrat « Apps payantes »** (App Store Connect → Business). Il n'est pas obligatoire pour une app gratuite
-   sans achat intégré, mais il faut renseigner le statut de commerçant (règlement européen DSA).
+1. **Renvoi à Apple avec Studuel+** : tout le déroulé (variables Vercel, webhook, build 3, vidéo, notes,
+   abonnements joints à la version) est dans `docs/apple-notes-revue.md`.
+2. **Le compte de démonstration est GRATUIT** (27/11/2026, `supabase/outils/compte-demo-apple.sql`) :
+   l'examinateur doit pouvoir acheter Studuel+ dans le bac à sable ; un compte déjà abonné ne voit ni la
+   carte ni le bouton d'achat. Ne plus rejouer la requête enregistrée « demoapple.sql » du SQL Editor :
+   elle le repasse en tier3.
+3. **Contrat « Apps payantes »** (App Store Connect → Business) : actif depuis le 18/11/2026 (banque et
+   fiscalité actives).
 4. **Fiche** : captures iPhone prêtes (ci-dessus), description (reprendre `docs/google-play.md`),
    URL de confidentialité `https://studuel.app/confidentialite`, catégorie Éducation, classification d'âge,
    questionnaire de confidentialité (données collectées). Ne pas cocher la catégorie « Enfants » : elle

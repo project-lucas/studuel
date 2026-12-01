@@ -48,6 +48,12 @@ export type RegleXp = {
   base: number
   /** Par bonne réponse (ou par point de note sur 20 pour une épreuve notée). */
   parPoint: number
+  /**
+   * Par question JOUÉE, juste ou non (30/11/2026, le quiz façon Wilgo : une
+   * bonne réponse rapporte 10, une erreur 5 — on ne repart jamais les mains
+   * vides). Absent = 0.
+   */
+  parQuestion?: number
   /** Bonus d'un sans-faute (toutes les réponses justes). */
   parfait: number
   /** Le plus qu'une seule partie peut verser. */
@@ -65,7 +71,7 @@ export type RegleXp = {
  * seul plafonne vite (~160 XP par jour), le travail scolaire non.
  */
 export const BAREME_XP: Readonly<Record<ActiviteXp, RegleXp>> = {
-  quiz: { base: 10, parPoint: 2, parfait: 10, maxPartie: 50, plafondJour: 250, libelle: '10 + 2 par bonne réponse, +10 si tout est juste' },
+  quiz: { base: 0, parQuestion: 5, parPoint: 5, parfait: 10, maxPartie: 120, plafondJour: 300, libelle: '10 par bonne réponse, 5 par erreur, +10 si tout est juste' },
   revision: { base: 0, parPoint: 2, parfait: 0, maxPartie: 40, plafondJour: 120, libelle: '2 par carte retrouvée' },
   examen_blanc: { base: 20, parPoint: 2, parfait: 20, maxPartie: 100, plafondJour: 200, libelle: '20 + 2 par bonne réponse' },
   controle: { base: 20, parPoint: 2, parfait: 0, maxPartie: 60, plafondJour: 180, libelle: '20 + 2 par point de la note sur 20' },
@@ -97,7 +103,24 @@ export function xpActivite(activite: ActiviteXp, points: number, total: number):
   const p = entier(points)
   const t = entier(total)
   const parfait = t > 0 && p >= t ? r.parfait : 0
-  return Math.min(r.maxPartie, r.base + r.parPoint * Math.min(p, t > 0 ? t : p) + parfait)
+  const parQuestion = (r.parQuestion ?? 0) * t
+  return Math.min(r.maxPartie, r.base + parQuestion + r.parPoint * Math.min(p, t > 0 ? t : p) + parfait)
+}
+
+/**
+ * L'XP qu'UNE réponse du quiz fait monter à l'écran (la pastille « 1/5 » qui
+ * reçoit « +10 » ou « +5 ») : la part par question, plus la part par bonne
+ * réponse. Le bonus du sans-faute et les plafonds se règlent à la fin — le
+ * bilan montre toujours ce que la base a VERSÉ.
+ */
+export function xpReponseQuiz(juste: boolean): number {
+  const r = BAREME_XP.quiz
+  return (r.parQuestion ?? 0) + (juste ? r.parPoint : 0)
+}
+
+/** Le « 25+ XP » de l'écran « Prêt ? » : ce qu'une manche de `n` questions rapporte au moins. */
+export function xpMinimumQuiz(n: number): number {
+  return xpActivite('quiz', 0, n)
 }
 
 /** Ce qu'il reste à verser aujourd'hui, `dejaVerse` XP de base étant passés. */

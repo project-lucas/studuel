@@ -49,3 +49,40 @@ Compte Stripe prod `acct_1UbP8fCnW6zfvq12` (activation des paiements à remplir 
 - **Installation** : `STRIPE_SECRET_KEY=sk_test_… npm run stripe:setup` (`scripts/stripe-setup.mjs`, idempotent, `--live`
   exigé pour une clé réelle) crée le produit `studuel_plus`, trois prix (lookup_key), le portail, le webhook, et affiche
   les variables. Les variables sont décrites dans `.env.example` (fichier ignoré par git, non versionné).
+
+## STUDUEL+ PAR L'APP STORE (27/11/2026, non commité)
+
+Demande de Lucas : « Studuel+ doit y être, fais le nécessaire », puis « tout doit être carré pour Apple ». La règle
+3.1.3(b) d'Apple : ce qui se vend sur le site (Stripe) doit AUSSI se vendre dans l'app iPhone par l'achat intégré.
+RevenueCat, comme Montgo.
+
+- **Canal** : `?canal=ios` pose `studuel_canal=ios` (`lib/canal.ts`, `public/lancement.html`) ; `estAppPlay()` reste vrai
+  (version d'un store), `estAppIos()` ouvre l'achat Apple. Android garde `play`, sans rien en euros.
+- **Coque** : `@revenuecat/purchases-capacitor` 15 dans `natif/ios` → build 3. Le site appelle
+  `window.Capacitor.Plugins.Purchases` avec les arguments du natif (`lib/natif/achats.ts` : configure, logIn,
+  getOfferings, éligibilité à l'essai, purchasePackage, restorePurchases). Une coque sans l'extension (build 2) reste
+  neutre : `SiAchatsApple` cache carte et lien, `PorteAchatsApple` renvoie `/plus` à « Moi ».
+- **Écrans** : Boutique → `CartePlusApple` (sans prix) → `/plus` → `AchatApple` (formules et prix de l'App Store,
+  l'annuel d'abord, essai d'une semaine si l'identifiant Apple y a droit, mentions 3.1.2 de `mentionsAbonnement`, CGU,
+  confidentialité, « Restaurer mes achats ») ; Mon compte → « Ce que comprend Studuel+ » pour un compte gratuit (la
+  Boutique d'un compte neuf s'ouvre au niveau 3) ; « Gérer mon abonnement sur l'App Store » ; la suppression du compte
+  dit que l'abonnement Apple continue. Aucun pilier « Bientôt » dans une version store (règle 2.1), abonné compris.
+- **Serveur** : il relit RevenueCat (`GET /v1/subscribers/{id}`, `lib/revenuecat/abonne.ts` pur, `revenuecat-server.ts`)
+  et écrit `abonnements` (fournisseur `revenuecat`, id `rc:<produit>:<compte>`, client `app_store` ou
+  `app_store:sandbox`) par `abonnement_appliquer` ; lignes absentes de la réponse fermées (transferts). Après l'achat :
+  `synchroniserAchatsApple` (3 essais) ; ensuite le webhook `/api/revenuecat/webhook` (secret à temps constant, 500 =
+  RevenueCat rejoue). Le bac à sable ouvre l'accès (examinateurs, TestFlight).
+- **Apple et RevenueCat** (faits le 27/11) : groupe « Studuel+ », `app.studuel.plus.annuel` 47,99 €, `…mensuel` 9,99 €,
+  semaine d'essai, 175 pays ; RevenueCat app « Studuel iOS », droit `studuel_plus`, offre `default`. RevenueCat ajouté aux
+  prestataires (`lib/legal/editeur.ts`), CGU iOS § 6 (EULA standard d'Apple).
+- **Compte démo** : il était en tier3 (requête enregistrée « demoapple.sql ») et sans ami : l'examinateur n'aurait vu ni
+  le bouton d'achat ni personne à signaler. Repassé gratuit avec deux amis de test par
+  `supabase/outils/compte-demo-apple.sql` (à recoller après chaque tournage).
+- **Reste à Lucas** : clés RevenueCat et secret du webhook sur Vercel, webhook RevenueCat, commit, déploiement,
+  build 3, la vidéo et le renvoi — tout le déroulé dans `docs/apple-notes-revue.md`.
+
+## Appeler Marcel (30/11/2026)
+
+D'après Wilgo (« Appeler Wilgo », 30 min/semaine). Chemin d'un tour : le navigateur enregistre l'élève (MediaRecorder, coupe à 1,3 s de silence, 45 s au plus) → `POST /api/marcel/appel` → accord IA → minutes restantes (655) → transcription ElevenLabs Scribe → modèle de Marcel (`consigneAppel` : 1 à 3 phrases orales, toujours une relance ; en langue, uniquement la langue choisie) → voix ElevenLabs Flash v2.5 (voix des dictées, ou `MARCEL_VOIX_ID`) → l'écran joue le mp3 pendant que `TeteParlante` parle, sous-titre. Décroché écrit d'avance (`phraseDeDecroche`, ne coûte pas de modèle). Le compteur ne monte qu'après une réponse dite (`secondesDuTour` : parole de l'élève + texte de Marcel à 14 car./s, 120 s au plus par tour). Quotas : Studuel+ 30 min par semaine, gratuit 5 min d'essai une seule fois (upsell `/plus` dans `HorsStore` seulement). Coût estimé : ~0,10 $ la minute tout compris, soit ~3 $ par mois pour un abonné qui use ses 30 min chaque semaine ; passer à 1 h = changer `APPEL_SECONDES_PLUS` ET `marcel_appel_plafond` (nouvelle migration). Rien de l'appel n'est gardé. ElevenLabs ajouté à `lib/legal/editeur.ts` et à l'accord IA (`NOMS_IA_ELEVE`).
+
+Vérifié le 30/11 au soir : migration 655 rejouée deux fois dans PGlite (quotas, borne de 120 s, essai à vie, semaine pour l'abonné, RLS, cascade) ; un tour réel hors base avec la clé ElevenLabs et le modèle de `.env.local` : décroché dit en 0,5 s, phrase retranscrite mot pour mot par Scribe en 0,4 s, réponse du modèle (relance correcte sur 1789) en 1,2 s, voix en 0,3 s — environ 1,8 s d'attente pour l'élève. Le micro n'a pas pu être testé dans le navigateur de l'outil (bloqué) : le premier vrai appel se fait sur un téléphone. Aperçu sans compte : `/dev/appel` (`?etat=plus`, `?etat=fini`). Phrase du micro iOS (`Info.plist`) complétée : elle part au prochain build.

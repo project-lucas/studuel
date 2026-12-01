@@ -10,7 +10,8 @@ import { lireRenteJour } from '@/lib/studuel-plus/rente-jour-server'
 import { etatsDesPiliers } from '@/lib/studuel-plus/etats'
 import { examenDe, joursAvantExamen } from '@/lib/examen/parcours'
 import { ANNALES_CORRIGEES } from '@/lib/annales-corrigees/registre'
-import { estAppPlay } from '@/lib/canal-server'
+import { estAppIos, estAppPlay } from '@/lib/canal-server'
+import { PorteAchatsApple } from '@/components/canal/AchatsApple'
 
 export const metadata = { title: 'Studuel+ — Studuel' }
 export const dynamic = 'force-dynamic'
@@ -23,26 +24,33 @@ export default async function PagePlus() {
   if (!user) redirect('/login')
   const supabase = await createClient()
 
-  const [profil, tier, rente, { data: credits }, appPlay] = await Promise.all([
+  const [profil, tier, rente, { data: credits }, appPlay, appIos] = await Promise.all([
     readRowTolerant<{ grade_level: string | null }>(supabase, 'profiles', 'id', user.id, ['grade_level']),
     getUserTierFor(supabase, user.id),
     lireRenteJour(supabase),
     supabase.rpc('credits_etat'),
     estAppPlay(),
+    estAppIos(),
   ])
 
   const abonne = isPremiumTier(tier)
-  // Version d'un store : la page de l'offre n'existe que pour qui l'a déjà
-  // (lib/canal) — aucun argumentaire sans achat derrière.
-  if (appPlay && !abonne) redirect('/moi')
+  // L'app iPhone vend Studuel+ par l'App Store (27/11/2026) : la clé PUBLIQUE
+  // iOS de RevenueCat (« appl_… ») ; sans elle, l'iPhone reste neutre.
+  const cleApple = process.env.REVENUECAT_IOS_PUBLIC_KEY?.trim() || null
+  const achatApple = appIos && !abonne && cleApple ? { cle: cleApple, userId: user.id } : null
+  // Version d'un store : la page de l'offre n'existe que pour qui l'a déjà, ou
+  // pour l'iPhone qui sait la vendre (lib/canal) — aucun argumentaire sans
+  // achat derrière.
+  if (appPlay && !abonne && !achatApple) redirect('/moi')
   const classe = profil?.grade_level ?? null
   const examen = examenDe(classe)
   const c = (credits ?? {}) as { restants?: number; jetons?: number }
 
-  return (
+  const ecran = (
     <EcranPlus
       abonne={abonne}
       achatPossible={!appPlay}
+      achatApple={achatApple}
       rente={rente}
       etatDe={etatsDesPiliers({
         abonne,
@@ -54,4 +62,7 @@ export default async function PagePlus() {
       })}
     />
   )
+  // Coque iPhone sans l'extension d'achat (build 2 et avant) : retour à « Moi »,
+  // comme toute version d'un store.
+  return achatApple ? <PorteAchatsApple>{ecran}</PorteAchatsApple> : ecran
 }

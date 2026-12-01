@@ -9,6 +9,7 @@ import BossPortrait from '@/components/defi/BossPortrait'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import XpIcon from '@/components/ui/XpIcon'
 import { Button } from '@/components/ui/button'
+import { useVersionStore } from '@/components/canal/CanalStore'
 import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
 import { bossById } from '@/lib/bosses'
@@ -294,6 +295,11 @@ function Carnet({
   const atteint = palierAtteint(saison.points)
   const cases = piste(saison)
   const fini = atteint >= BAREME_SAISON.paliers
+  // Version d'un store (lib/canal, règles 3.1.1 et 3.1.3) : un compte sans
+  // Studuel+ ne voit que la voie libre, sans nom d'offre, cadenas ni lien.
+  // Un abonné (payé sur le web) garde ses deux voies.
+  const versionStore = useVersionStore()
+  const voiePlus = saison.abonne || !versionStore
   return (
     <>
       <section className="carte flex flex-col gap-2 p-4">
@@ -325,7 +331,7 @@ function Carnet({
       <section className="carte p-3" aria-label="Les trente paliers">
         <div className="mb-1 flex items-center justify-between px-1 text-xs font-extrabold">
           <span>Voie libre</span>
-          {saison.abonne ? (
+          {!voiePlus ? null : saison.abonne ? (
             <span className="text-primary">Voie Studuel+</span>
           ) : (
             <Link href="/plus" onClick={() => sfx.tap()} className="flex items-center gap-1 text-primary">
@@ -338,7 +344,7 @@ function Carnet({
             <li key={p.palier} className={s.colonnePalier}>
               <Case c={p.libre} enCours={enCours} onReclamer={onReclamer} />
               <span className={cn(s.palier, p.palier <= atteint && s.palierAtteint)}>{p.palier}</span>
-              <Case c={p.plus} enCours={enCours} onReclamer={onReclamer} />
+              {voiePlus ? <Case c={p.plus} enCours={enCours} onReclamer={onReclamer} /> : null}
             </li>
           ))}
         </ol>

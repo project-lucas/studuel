@@ -5,7 +5,9 @@ import {
   PHRASE_VERROU_STORE,
   REFUS_ACHAT_STORE,
   VERROU_STORE,
+  canalDuLancement,
   doitMarquerPlay,
+  estCanalIos,
   estCanalPlay,
   sansPrixEuros,
   texteCanal,
@@ -32,11 +34,31 @@ describe('doitMarquerPlay', () => {
   })
 })
 
-describe('estCanalPlay', () => {
-  it('ne dit oui qu’à la valeur exacte', () => {
+describe('canalDuLancement', () => {
+  it('distingue l’app iPhone de l’app Android', () => {
+    expect(canalDuLancement('?canal=ios', '')).toBe('ios')
+    expect(canalDuLancement('?canal=play', '')).toBe('play')
+    expect(canalDuLancement('', 'android-app://app.studuel/')).toBe('play')
+  })
+
+  it('ne donne aucun canal au site ouvert normalement', () => {
+    expect(canalDuLancement('', '')).toBeNull()
+    expect(canalDuLancement('?canal=iosx', '')).toBeNull()
+  })
+})
+
+describe('estCanalPlay et estCanalIos', () => {
+  it('l’app Android et l’app iPhone sont toutes deux une version d’un store', () => {
     expect(estCanalPlay('play')).toBe(true)
+    expect(estCanalPlay('ios')).toBe(true)
     expect(estCanalPlay(undefined)).toBe(false)
     expect(estCanalPlay('web')).toBe(false)
+  })
+
+  it('seule l’app iPhone est l’app iPhone', () => {
+    expect(estCanalIos('ios')).toBe(true)
+    expect(estCanalIos('play')).toBe(false)
+    expect(estCanalIos(undefined)).toBe(false)
   })
 })
 
@@ -70,12 +92,13 @@ describe('l’écran de lancement statique', () => {
   // public/lancement.html ne peut rien importer : il RECOPIE la règle.
   const html = readFileSync('public/lancement.html', 'utf8')
 
-  it('pose le cookie du canal sous le même nom', () => {
-    expect(html).toContain(`${COOKIE_CANAL}=play`)
+  it('pose le cookie du canal sous le même nom, avec les deux mêmes valeurs', () => {
+    expect(html).toContain(`'${COOKIE_CANAL}=' + (ios ? 'ios' : 'play')`)
   })
 
-  it('reconnaît les deux mêmes signaux', () => {
-    expect(html).toContain('canal=(?:play|ios)')
+  it('reconnaît les mêmes signaux', () => {
+    expect(html).toContain('canal=ios(?:&|$)')
+    expect(html).toContain('canal=play(?:&|$)')
     expect(html).toContain('android-app://')
   })
 })

@@ -1,7 +1,7 @@
 {
   "name": "studuel-ios",
   "private": true,
-  "description": "Coque iPhone de Studuel : ouvre studuel.app en canal « ios » (aucun achat en euros).",
+  "description": "Coque iPhone de Studuel : ouvre studuel.app en canal « ios » ; Studuel+ s’y achète par l’App Store (RevenueCat), rien en euros hors d’Apple.",
   "scripts": {
     "sync": "cap sync ios",
     "icones": "capacitor-assets generate --ios"
@@ -11,7 +11,8 @@
     "@capacitor/haptics": "^8.0.2",
     "@capacitor/ios": "^8.6.0",
     "@capacitor/local-notifications": "^8.3.1",
-    "@capacitor/share": "^8.0.3"
+    "@capacitor/share": "^8.0.3",
+    "@revenuecat/purchases-capacitor": "^15.0.0"
   },
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",

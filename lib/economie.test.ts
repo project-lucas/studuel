@@ -17,6 +17,8 @@ import {
   xpTraque,
   gemmesTraque,
   type Epreuve,
+  xpMinimumQuiz,
+  xpReponseQuiz,
 } from '@/lib/economie'
 
 vi.setConfig({ testTimeout: 30_000 })
@@ -31,12 +33,22 @@ function sqlDe(fn: string): string {
   return sql.slice(debut, corps)
 }
 
+describe('la réponse du quiz', () => {
+  it('rapporte 10 juste, 5 faux ; la manche de 5 en promet 25 au moins', () => {
+    expect(xpReponseQuiz(true)).toBe(10)
+    expect(xpReponseQuiz(false)).toBe(5)
+    expect(xpMinimumQuiz(5)).toBe(25)
+  })
+})
+
 describe('le barème d’XP', () => {
   it('suit l’effort : base + par bonne réponse, plafonné à la partie', () => {
-    expect(xpActivite('quiz', 8, 10)).toBe(26)
-    expect(xpActivite('quiz', 10, 10)).toBe(40)
-    expect(xpActivite('quiz', 40, 40)).toBe(50)
-    expect(xpActivite('quiz', 0, 10)).toBe(10)
+    // Le quiz (30/11/2026) : 10 par bonne réponse, 5 par erreur, +10 sans faute.
+    expect(xpActivite('quiz', 8, 10)).toBe(90)
+    expect(xpActivite('quiz', 10, 10)).toBe(110)
+    expect(xpActivite('quiz', 40, 40)).toBe(120)
+    expect(xpActivite('quiz', 0, 10)).toBe(50)
+    expect(xpActivite('quiz', 3, 5)).toBe(40)
     expect(xpActivite('revision', 12, 15)).toBe(24)
     expect(xpActivite('dictee', 16, 20)).toBe(42)
     expect(xpActivite('annale', 0, 0)).toBe(150)
@@ -59,6 +71,7 @@ describe('le barème d’XP', () => {
     expect(xpDansLePlafond('jeu', 15, 50)).toBe(10)
     expect(xpDansLePlafond('jeu', 15, 60)).toBe(0)
     expect(xpDansLePlafond('quiz', 26, 0)).toBe(26)
+    expect(xpDansLePlafond('quiz', 60, 280)).toBe(20)
   })
 
   it('paie les étoiles et la Traque en XP', () => {
@@ -91,14 +104,18 @@ describe('les gemmes, rares', () => {
 describe('miroir SQL (557)', () => {
   it('xp_activite_bareme a les mêmes règles que BAREME_XP', () => {
     const sql = sqlDe('xp_activite_bareme')
-    const lignes = [...sql.matchAll(/\('([a-z_]+)',\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\)/g)]
+    // Six colonnes depuis la 652 : base · par point · parfait · max · par question.
+    const lignes = [...sql.matchAll(/\('([a-z_]+)',\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+),\s*(\d+)\)/g)]
     const sqlBareme = Object.fromEntries(
-      lignes.map((m) => [m[1], { base: +m[2], parPoint: +m[3], parfait: +m[4], maxPartie: +m[5] }]),
+      lignes.map((m) => [
+        m[1],
+        { base: +m[2], parPoint: +m[3], parfait: +m[4], maxPartie: +m[5], parQuestion: +m[6] },
+      ]),
     )
     expect(Object.keys(sqlBareme).sort()).toEqual([...ACTIVITES_XP].sort())
     for (const a of ACTIVITES_XP) {
-      const { base, parPoint, parfait, maxPartie } = BAREME_XP[a]
-      expect(sqlBareme[a], a).toEqual({ base, parPoint, parfait, maxPartie })
+      const { base, parPoint, parfait, maxPartie, parQuestion = 0 } = BAREME_XP[a]
+      expect(sqlBareme[a], a).toEqual({ base, parPoint, parfait, maxPartie, parQuestion })
     }
   })
 

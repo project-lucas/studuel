@@ -1,58 +1,169 @@
-# Studuel : notes pour la vérification Apple (règle 2.1, refus du 19/11/2026)
+# Studuel : le renvoi à Apple (règle 2.1) avec Studuel+ en achat intégré
 
-À coller dans App Store Connect → Studuel → version 1.0 → « Informations sur la revue de l'app » → **Notes**.
-Identifiant et mot de passe du compte démo dans les champs prévus (`demo.playstore@studuel.app`, mot de
-passe dans `Documents/cles/studuel-compte-demo-MOTDEPASSE.txt`), jamais dans les notes.
-La vidéo se joint dans le même bloc (« Pièce jointe »).
+Version du 27/11/2026, relue écran par écran. Demande d'Apple (19/11) : une vidéo sur un VRAI iPhone, sous
+le dernier iOS, qui commence au lancement de l'app et montre l'inscription, la connexion, la suppression
+du compte, le contenu des joueurs avec Signaler / Bloquer, et l'accès au contenu payant ; plus des notes
+(but, mode d'emploi, services, régions, contenus tiers). Apple demande aussi de joindre les achats
+intégrés à la version (règle 3.1.1).
 
-**Avant de renvoyer** : le site déployé avec `lib/natif/`, les migrations 619 (signaler / bloquer),
-620 et 621 exécutées, un nouveau build Codemagic, et la liste de tests de `docs/app-store.md`
-déroulée sur TestFlight. Sinon « Signaler » et « Bloquer » répondent « bientôt disponible » devant Apple.
+## 1. Ce qui est déjà fait (vérifié le 27/11)
 
-**Vidéo à filmer sur iPhone (2 à 3 min)** : ouvrir l'app → créer un compte (e-mail) → accueil →
-Réviser (un chapitre, un quiz, vibrations) → Défi (un duel) → Marcel (une question, une photo
-d'exercice, l'accord IA) → Amis (la fiche d'un joueur → Signaler / Bloquer) → Moi → Mon compte →
-Rappels → « Supprimer mon compte » (écrire SUPPRIMER, confirmer). Puis se connecter avec le compte
-démo pour montrer le contenu ouvert de Studuel+, sans aucun achat.
+- **App Store Connect** : groupe « Studuel+ » avec `app.studuel.plus.annuel` (1 an) et
+  `app.studuel.plus.mensuel` (1 mois), prix dans 175 pays, semaine d'essai gratuite, noms affichés,
+  capture et note de vérification. État « Finaliser avant soumission » : normal, le premier abonnement
+  part AVEC une version de l'app. Contrat des apps payantes, banque et fiscalité : actifs.
+  Description de la fiche : paragraphe STUDUEL+ avec les liens CGU et confidentialité.
+- **RevenueCat** (projet « studuel ») : app « Studuel iOS » (`app.studuel`), clé d'achat intégré valide,
+  les deux produits, droit `studuel_plus`, offre `default` (`$rc_annual`, `$rc_monthly`), achats du bac à
+  sable ouverts à tout le monde (examinateurs, TestFlight).
+- **Base** : 651 en prod (table `abonnements`). Compte démo `demo.playstore@studuel.app` repassé GRATUIT
+  (il était en tier3 : l'examinateur n'aurait vu ni la carte ni le bouton d'achat), tous les onglets
+  ouverts, deux amis de test (« Lucas » et « QA Claude ») : `supabase/outils/compte-demo-apple.sql`.
+- **Code** (non commité) : achat intégré complet, voir `docs/app-store.md` § « Le canal ios ».
 
----
+## 2. À faire par Lucas AVANT de filmer (dans cet ordre)
+
+1. **Clé secrète du webhook** : la générer, la garder pour les étapes 2 et 3.
+
+   ```powershell
+   node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+   ```
+
+2. **RevenueCat** (app.revenuecat.com, projet « studuel ») :
+   - « API keys » : copier la clé publique de « Studuel iOS » (`appl_…`) ; créer une clé secrète
+     (« + New secret API key », version **V1**, `sk_…`).
+   - « Integrations » → « Webhooks » → nouveau : URL `https://studuel.app/api/revenuecat/webhook`,
+     « Authorization header value » = la clé de l'étape 1, environnement « Both ».
+   - Conseillé : « Apps » → « Studuel iOS » → copier l'« Apple Server Notification URL », puis dans App
+     Store Connect → Studuel → Informations sur l'app → « Notifications du serveur de l'App Store » : la
+     coller en production ET en bac à sable (version 2).
+3. **Vercel** (Production) : `REVENUECAT_IOS_PUBLIC_KEY` = `appl_…`, `REVENUECAT_SECRET_KEY` = `sk_…`,
+   `REVENUECAT_WEBHOOK_SECRET` = la clé de l'étape 1. Sans la clé publique, l'app iPhone ne montre rien
+   de Studuel+.
+4. **Feu vert pour le commit**, puis le déploiement du site (après les variables, sinon redéployer) :
+
+   ```powershell
+   npx vercel deploy --prod --yes
+   ```
+
+5. **Codemagic : build 3** (`natif/ios` a changé : extension RevenueCat). Attendre TestFlight, l'installer
+   sur l'iPhone. iPhone à jour (dernier iOS), « Ne pas déranger » activé, batterie chargée.
+6. **Répétition sans filmer**, avec le compte démo : Boutique → carte Studuel+ → « Découvrir Studuel+ » →
+   les deux formules s'affichent avec « 47,99 € » et « 9,99 € ». Ne rien acheter, ne pas toucher
+   « Restaurer mes achats ». Si « L'App Store ne répond pas pour l'instant » : la clé publique manque sur
+   Vercel ou le site n'est pas redéployé. Puis se déconnecter (Moi → Mon compte → Se déconnecter).
+7. **Fermer l'app** (balayer vers le haut) pour que la vidéo parte d'un lancement à froid.
+
+## 3. Le tournage (une seule vidéo, 5 à 7 minutes)
+
+Centre de contrôle → Enregistrement de l'écran (micro coupé). On part de l'écran d'accueil de l'iPhone.
+Prévoir une adresse neuve pour chaque prise, par exemple `apple.video.1@studuel-qa.fr` (la confirmation
+par e-mail est désactivée, l'adresse n'a pas besoin d'exister).
+
+### Partie A : un nouveau compte (inscription, achat, contenu payant, suppression)
+
+| # | Geste | Ce qui doit s'afficher |
+|---|---|---|
+| A1 | Toucher l'icône Studuel. | Écran de chargement, puis le paysage de l'académie et « Entrer ». |
+| A2 | « Entrer », répondre aux questions de Marcel, choisir une classe et un héros. | Le parcours d'accueil. |
+| A3 | Saisir prénom et nom, e-mail neuf, mot de passe → « Créer mon compte ». Accepter ou refuser les notifications. | L'app s'ouvre sur Réviser (passer les bulles des premiers pas). |
+| A4 | Réviser → une matière → un chapitre → lire le cours → faire le quiz (3 ou 4 questions). | Les vibrations, le score, l'XP gagnée. |
+| A5 | Moi → roue dentée en haut à droite (Mon compte) → « Ce que comprend Studuel+ ». | L'écran Studuel+ : ce qu'il comprend, puis « Choisis ta formule ». La Boutique d'un compte neuf s'ouvre au niveau 3 : ce lien de Mon compte est le chemin toujours ouvert. |
+| A6 | Faire défiler doucement jusqu'en bas. | Annuel coché (« Le plus avantageux »), mensuel, « Essai gratuit : 1 semaine », le texte des conditions (prix et période, renouvellement automatique, 24 h, Réglages), « Conditions d'utilisation · Confidentialité · Restaurer mes achats ». |
+| A7 | « Restaurer mes achats ». | « Aucun abonnement Studuel+ trouvé sur ton identifiant Apple. » |
+| A8 | « Commencer l'essai gratuit ». | La feuille d'achat d'Apple (TestFlight : aucun débit). Confirmer. |
+| A9 | Attendre. | « Bienvenue dans Studuel+ ! », l'écran devient « Ce que ton abonnement fait pour toi ». Si la bourse de la rente du jour s'ouvre, la toucher : c'est aussi Studuel+. |
+| A10 | Toucher « Marcel, ton guide » → « J'accepte » (accord IA) → poser une question, par exemple « Explique-moi le théorème de Pythagore ». | Marcel répond : le contenu payant est ouvert. Montrer « Signaler » sous sa réponse, sans l'envoyer. |
+| A11 | Moi → roue dentée (Mon compte). | « Abonnement : Studuel+ » et « Gérer mon abonnement sur l'App Store ». Le toucher : la page des abonnements de l'App Store s'ouvre. Revenir dans Studuel. |
+| A12 | En bas : « Supprimer mon compte ». | L'avertissement, dont « Un abonnement pris sur l'App Store ne s'arrête pas avec le compte… ». |
+| A13 | Écrire SUPPRIMER → « Supprimer définitivement ». | Retour à l'accueil, déconnecté. |
+
+### Partie B : le compte démo (connexion, joueurs, Signaler / Bloquer, où se vend Studuel+)
+
+| # | Geste | Ce qui doit s'afficher |
+|---|---|---|
+| B1 | « J'ai déjà un compte » → e-mail et mot de passe du compte démo → se connecter. | L'app s'ouvre (Léa, 3e). |
+| B2 | Défi → jouer un duel jusqu'au bout. | Le combat, le résultat. |
+| B3 | Amis → « Mes amis » : toucher « QA Claude ». | Sa fiche, avec « Signaler ce joueur » et « Bloquer ce joueur » en bas. |
+| B4 | « Signaler ce joueur » → choisir une raison. | Le message de confirmation. |
+| B5 | « Bloquer ce joueur » → « Bloquer ». | QA Claude sort des amis ; « Lucas » reste. |
+| B6 | Moi → roue dentée (Mon compte) → « Joueurs bloqués ». | QA Claude, avec « Débloquer » (ne pas le toucher). |
+| B7 | Boutique. | La carte Studuel+ en tête, « Découvrir Studuel+ » : c'est là que l'examinateur achètera. NE PAS la toucher (voir le piège 1). Arrêter l'enregistrement. |
+
+### Les pièges
+
+1. **Partie B : ni achat, ni « Restaurer mes achats », ni écran Studuel+.** L'abonnement de test de la
+   partie A appartient à l'identifiant Apple de l'iPhone : restaurer, ou laisser RevenueCat voir ce
+   compte, le ferait passer au compte démo, qui doit rester gratuit pour l'examinateur.
+2. **L'essai ne se prend qu'une fois par identifiant Apple.** À la deuxième prise, le bouton dit
+   « M'abonner à Studuel+ » au lieu de « Commencer l'essai gratuit » : c'est normal et la vidéo reste
+   valable. Répéter la partie A sans l'étape A8 avant de filmer pour de bon.
+3. **Une prise ratée** : recommencer avec une nouvelle adresse (`apple.video.2@…`), puis recoller
+   `supabase/outils/compte-demo-apple.sql` si QA Claude a déjà été bloqué (le script ne remet pas en ami
+   un joueur bloqué : le débloquer d'abord dans Mon compte).
+4. Le compte démo ne doit jamais repasser en tier3 : ne plus rejouer la requête enregistrée
+   « demoapple.sql » du SQL Editor de Supabase.
+
+## 4. Après le tournage
+
+1. Recoller `supabase/outils/compte-demo-apple.sql` dans le SQL Editor : la dernière ligne doit dire
+   `free`, `NULL`, au moins 1 ami. Si le palier n'est pas `free`, ne pas soumettre.
+2. Se déconnecter du compte démo dans l'app de l'iPhone.
+3. App Store Connect → Studuel → version 1.0 :
+   - « Build » : remplacer le build 2 par le **build 3** ;
+   - « Achats intégrés et abonnements » : ajouter `Studuel+ annuel` et `Studuel+ mensuel` ;
+   - « Informations sur la revue de l'app » : compte démo dans « Identifiant » et « Mot de passe »
+     (`Documents/cles/studuel-compte-demo-MOTDEPASSE.txt`), les **Notes** ci-dessous, la vidéo en
+     « Pièce jointe » (si elle est trop lourde, l'exporter en 1080p) ;
+   - « Soumettre à nouveau à l'équipe de vérification des apps ».
+
+## 5. Les notes à coller (champ « Notes », moins de 4 000 caractères)
 
 ```
 Hello, thank you for the review. Here is the information requested under Guideline 2.1.
 
-1. SCREEN RECORDING
-Attached: a recording made on a physical iPhone running the latest iOS, starting from app launch: account registration (email), revision quiz, duel, Marcel (AI study assistant, with photo of an exercise), friends/league with Report and Block, account deletion (Me > My account > Delete my account), and login with the demo account.
-- Account deletion: Me > My account > "Supprimer mon compte" (type SUPPRIMER and confirm). Everything is erased immediately.
-- User-generated content: nickname, avatar, league and duels between players; Marcel answers. Every player profile has "Signaler" (report) and "Bloquer" (block); Marcel answers can be reported. Reports are reviewed by us within 24 hours. Nicknames and first names go through a profanity filter.
-- Paid content: the iOS app sells nothing. There is no In-App Purchase, no price and no link to an external purchase. The demo account is a standard free account, exactly what a new user gets on iPhone; reserved content only says "Ce contenu n'est pas ouvert sur ton compte" and does not invite to buy anything.
+1. SCREEN RECORDING (attached: physical iPhone, latest iOS, starts at app launch)
+Part A, new account: registration (email), a revision quiz, purchase of the Studuel+ subscription with In-App Purchase (sandbox), "Restaurer mes achats", the unlocked content (Marcel, AI tutor), "Gérer mon abonnement sur l'App Store", then account deletion.
+Part B, demo account: login, a duel, Report and Block a friend, the blocked players list, and the Studuel+ card in the Boutique tab.
 
 2. PURPOSE AND AUDIENCE
-Studuel is a gamified revision app for French-speaking students, from middle school (age 11+) to university. Students revise the French national curriculum with short quizzes, lessons, past exam papers (annales) and revision sheets, earn points, play duels and leagues with friends, and ask Marcel, an AI assistant, to explain a lesson or check an exercise. The problem it solves: making daily revision regular and motivating instead of a chore.
+Studuel is a gamified revision app for French-speaking students, from middle school (age 11+) to university. Students revise the French national curriculum with short lessons, quizzes, past exam papers and revision sheets, earn XP, and play duels and leagues with friends. Marcel, an AI tutor, explains lessons and checks exercises. It makes daily revision regular and motivating.
 
 3. HOW TO USE IT
-Demo account: credentials are in the "Sign-in information" fields. Log in with email; the class is already set.
-- Réviser: choose a subject and chapter, read the lesson, take the quiz.
-- Défi: play a duel, or create a room and share its code with a friend.
-- Marcel: ask a question, or take a photo of an exercise (camera permission is requested, in French). Before the first AI use, the app asks for consent.
-- Amis: league ranking, invite a friend (share sheet), open a player's card to report or block.
-- Moi > Mon compte: reminders (daily local notification at 6:30 pm), blocked players, account deletion.
-Native features: haptics on answers, local daily reminder, iOS share sheet, camera and microphone (oral practice).
+Demo account: credentials in the Sign-in information fields. It is a free account with every tab open (new accounts unlock tabs as they level up).
+- Réviser: choose a subject and a chapter, read the lesson, take the quiz.
+- Défi: play a duel.
+- Amis: friends and league. Tap a friend, then "Signaler ce joueur" (report) or "Bloquer ce joueur" (block).
+- Moi > gear icon (Mon compte): reminders, blocked players ("Débloquer"), AI consent, account deletion ("Supprimer mon compte", type SUPPRIMER).
 
-4. EXTERNAL SERVICES
-- Supabase: authentication (email only) and database (servers in Frankfurt).
+4. PAID CONTENT: STUDUEL+ (auto-renewable subscription, In-App Purchase)
+Where: Boutique tab > Studuel+ card > "Découvrir Studuel+", or Moi > gear icon (Mon compte) > "Ce que comprend Studuel+".
+Products (group "Studuel+"): app.studuel.plus.annuel (1 year) and app.studuel.plus.mensuel (1 month), one-week free trial for new subscribers. Prices come from the App Store.
+Before purchase the screen shows the price and period, the trial, auto-renewal and how to cancel, links to the Terms of Use (with Apple's standard EULA) and the Privacy Policy, and "Restaurer mes achats".
+It unlocks Marcel (AI tutor), the exam mode, corrected past papers and a daily gem allowance. The demo account is free, so you can buy in the sandbox.
+Studuel is also a website (studuel.app) that sells the same subscription. Under 3.1.3(b), a subscription bought there also works in the app, and the app offers it with In-App Purchase. The app never shows web prices and never links to an outside purchase.
+Deleting the account does not cancel an App Store subscription: the app says so and links to the App Store subscriptions page.
+
+5. USER-GENERATED CONTENT
+Nicknames, avatars, league and duels between players. Every player card has Report and Block. A blocked player leaves the blocker's friends and league and can no longer invite or challenge them. We review reports within 24 hours. Nicknames go through a profanity filter. Marcel's answers can also be reported.
+
+6. EXTERNAL SERVICES
+- Apple In-App Purchase: payment of Studuel+.
+- RevenueCat: subscription status (receives only the account ID and Apple receipts).
+- Supabase: authentication (email) and database (Frankfurt).
 - Vercel: hosting of the web service the app loads.
 - Cloudflare: storage of revision sheets (PDF).
-- DeepSeek: Marcel's text answers and exercise corrections (no name or email sent).
+- DeepSeek: Marcel's text answers (no name or email sent).
 - OpenAI: reading photos sent to Marcel (no name or email sent).
-- Google Gemini: drawing the avatar from a chosen description.
-- Apple local notifications for reminders (no push server).
-No payment processor and no advertising in the iOS app.
+- Google Gemini: drawing the avatar.
+- Apple local notifications for the daily reminder.
+No advertising.
 
-5. REGIONAL DIFFERENCES
-The app works the same in every region. Content follows the French school curriculum and the interface is in French. Mainland China is excluded from distribution.
+7. REGIONAL DIFFERENCES
+The app works the same in every region (French curriculum, French interface). Mainland China is excluded from distribution.
 
-6. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
-Not a regulated service. Lessons and quizzes are written by us. Past exam papers are official French national exam subjects published by the Ministry of Education, reproduced with their source.
+8. REGULATED INDUSTRY / THIRD-PARTY MATERIAL
+Not a regulated service. Lessons and quizzes are written by us. Past exam papers are official French national exam subjects (Ministry of Education), reproduced with their source.
 
 Thank you,
 Lucas Potier

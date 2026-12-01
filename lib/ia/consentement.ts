@@ -28,7 +28,7 @@ export function cookieIaVautPour(valeur: string | undefined | null, userId: stri
 }
 
 /** Les IA qui reçoivent ce qu'écrit, photographie ou décrit un ÉLÈVE. */
-const NOMS_IA_ELEVE: readonly string[] = ['DeepSeek', 'OpenAI', 'Google (Gemini)']
+const NOMS_IA_ELEVE: readonly string[] = ['DeepSeek', 'OpenAI', 'Google (Gemini)', 'ElevenLabs']
 
 export function prestatairesIaEleve(liste: readonly Prestataire[] = PRESTATAIRES): readonly Prestataire[] {
   return NOMS_IA_ELEVE.flatMap((nom) => liste.filter((p) => p.nom === nom))

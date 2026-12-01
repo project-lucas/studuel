@@ -46,6 +46,7 @@ const ICONES: Record<Nom, LucideIcon> = {
   demandes: Inbox,
   leads: Gift,
   signalementsIa: Flag,
+  signalementsQuestions: Flag,
   signalementsJoueurs: UserX,
 }
 

@@ -4,6 +4,7 @@ import { CoachFilProvider } from '@/components/marcel/CoachFil'
 import EnTeteMarcel from '@/components/marcel/accueil/EnTeteMarcel'
 import CarteMarcel from '@/components/marcel/accueil/CarteMarcel'
 import AidesMarcel from '@/components/marcel/accueil/AidesMarcel'
+import BoutonAppelMarcel from '@/components/marcel/accueil/BoutonAppelMarcel'
 import BlocControle from '@/components/marcel/accueil/BlocControle'
 import PlusDeMarcel from '@/components/marcel/accueil/PlusDeMarcel'
 import ContenuToi from '@/components/marcel/accueil/ContenuToi'
@@ -198,6 +199,7 @@ export default async function MarcelPage({
                         pose={reveille ? 'cafe' : poseDuMoment(bureau.heure)}
                         seance={bureau.seance}
                       />
+                      <BoutonAppelMarcel />
                       {catalogueVide && (
                         <p className="text-muted-foreground px-2 text-center text-[13.5px] leading-relaxed font-semibold">
                           Je n’ai pas encore de chapitres pour ta classe. Choisis tes matières dans Réviser et je

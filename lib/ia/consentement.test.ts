@@ -6,7 +6,7 @@ import { migrationSql } from '@/lib/migrations-lecture'
 describe('prestatairesIaEleve', () => {
   it('vient de la liste légale, sans rien recopier', () => {
     const ia = prestatairesIaEleve()
-    expect(ia.map((p) => p.nom)).toEqual(['DeepSeek', 'OpenAI', 'Google (Gemini)'])
+    expect(ia.map((p) => p.nom)).toEqual(['DeepSeek', 'OpenAI', 'Google (Gemini)', 'ElevenLabs'])
     for (const p of ia) expect(PRESTATAIRES).toContain(p)
   })
 
@@ -25,7 +25,7 @@ describe('prestatairesIaEleve', () => {
 
 describe('resumePrestatairesIa', () => {
   it('nomme chaque prestataire avec son pays', () => {
-    expect(resumePrestatairesIa()).toBe('DeepSeek (Chine), OpenAI (États-Unis), Google (Gemini) (États-Unis)')
+    expect(resumePrestatairesIa()).toBe('DeepSeek (Chine), OpenAI (États-Unis), Google (Gemini) (États-Unis), ElevenLabs (États-Unis)')
   })
 })
 

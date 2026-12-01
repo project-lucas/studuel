@@ -10,6 +10,14 @@ const nextConfig: NextConfig = {
   // ligne, le serveur de dev refuse ses requêtes vers les ressources de dev
   // (la page s'affiche sans JavaScript). Sans effet en production.
   allowedDevOrigins: ['192.168.1.22'],
+  // L'APP n'a rien à faire dans Google (30/11/2026) : en tapant « studuel »,
+  // on tombait sur « Bienvenue — Studuel » (studuel.app) et « Connexion —
+  // Studuel » (studuel.vercel.app) avant le site vitrine studuel.fr. La
+  // vitrine est la seule porte d'entrée des moteurs ; l'app reste ouverte à
+  // tous, seul l'index l'ignore (stores, liens de parrainage : inchangés).
+  async headers() {
+    return [{ source: '/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }] }]
+  },
   // Le carnet a quitté Réviser le 15/09/2026 : ses cours vivent sous
   // `/carnet/cours`. Les anciens liens (favoris, notifications, historique
   // du navigateur) continuent de mener au bon écran.

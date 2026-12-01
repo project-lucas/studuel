@@ -47,6 +47,15 @@ function extension(nom: string): ExtensionNative | null {
 }
 
 /**
+ * Une extension de la coque iPhone, telle quelle (`null` hors coque ou sans
+ * elle). Pour un module qui doit lire l'ERREUR du natif (l'achat :
+ * `lib/natif/achats.ts`) ; les autres passent par `appeler`, qui l'avale.
+ */
+export function extensionNative(nom: string): ExtensionNative | null {
+  return extension(nom)
+}
+
+/**
  * Appelle une méthode d'extension. `null` = extension ou méthode absente, ou
  * appel refusé par le natif : l'appelant traite les deux comme « pas fait ».
  */

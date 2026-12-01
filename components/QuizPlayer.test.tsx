@@ -57,6 +57,19 @@ vi.mock('@/components/QuitGuardButton', () => ({ default: () => null }))
 vi.mock('@/components/BackButton', () => ({ default: () => null }))
 vi.mock('@/components/ui/SoundToggle', () => ({ default: () => null }))
 vi.mock('@/components/ComboBadge', () => ({ default: () => null }))
+// Le décompte « Prêt ? » (30/11/2026) se lève tout de suite en test : ses
+// trois secondes ont leurs propres tests, pas ceux du jeu.
+vi.mock('@/components/quiz/PretQuiz', async () => {
+  const { useEffect } = await import('react')
+  return {
+    default: function PretQuizMock({ onFini }: { onFini: () => void }) {
+      useEffect(() => onFini(), [onFini])
+      return null
+    },
+  }
+})
+vi.mock('@/components/quiz/SignalerQuestion', () => ({ default: () => null }))
+vi.mock('@/components/quiz/MarcelSurQuestion', () => ({ default: () => null }))
 vi.mock('@/components/ProgressRing', () => ({
   default: ({ children }: { children?: React.ReactNode }) => <div>{children}</div>,
 }))
@@ -450,30 +463,26 @@ describe('QuizPlayer — l’écran de question', () => {
       />,
     )
 
-  it('montre la progression en BARRE, plus en anneau', () => {
+  it('montre une BARRETTE par question et la pastille « 1/2 »', () => {
     rendreQuestion()
     const barre = screen.getByRole('progressbar', {
       name: /Question 1 sur 2/,
     })
-    // Une barre, pas un cercle : elle se lit sans être regardée et rend au
-    // contenu la hauteur que l'anneau prenait au milieu de l'écran.
-    expect(barre.className).toContain('rounded-full')
+    // 30/11/2026, d'après Wilgo : une barrette par question, en ligne.
     expect(barre.className).toContain('flex-1')
-    expect(barre.tagName).toBe('DIV')
+    expect(barre.children).toHaveLength(2)
+    expect(screen.getByText('1/2')).toBeInTheDocument()
   })
 
-  it('la remplit vers la droite à mesure des réponses', async () => {
+  it('colore la barrette de la question corrigée, verte si c’est juste', async () => {
     const user = userEvent.setup()
     rendreQuestion()
-    const largeur = () =>
-      (
-        screen.getByRole('progressbar').firstElementChild as HTMLElement
-      ).style.width
+    const barrettes = () => [...screen.getByRole('progressbar').children] as HTMLElement[]
 
-    expect(largeur()).toBe('0%')
+    expect(barrettes()[0].className).not.toContain('bg-success')
     await repondre(user, 'Paris')
-    // Une réponse donnée sur deux questions : la barre est à la moitié.
-    expect(largeur()).toBe('50%')
+    expect(barrettes()[0].className).toContain('bg-success')
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
   })
 
   it('garde « Valider » ÉTEINT tant que rien n’est coché', async () => {

@@ -1,4 +1,5 @@
 import CarteStudueLPlus from '@/components/boutique/CarteStudueLPlus'
+import CartePlusApple from '@/components/boutique/CartePlusApple'
 import Marche from '@/components/boutique/Marche'
 import RayonsCapsules from '@/components/boutique/RayonsCapsules'
 import RayonGemmes from '@/components/boutique/RayonGemmes'
@@ -15,7 +16,7 @@ import { isPremiumTier } from '@/lib/gems'
 import { cleSemaineVitrine } from '@/lib/boutique/vue'
 import { PACKS_GEMMES } from '@/lib/boutique/packs-gemmes'
 import { sansPrixEuros } from '@/lib/canal'
-import { estAppPlay } from '@/lib/canal-server'
+import { estAppIos, estAppPlay } from '@/lib/canal-server'
 
 
 /**
@@ -57,14 +58,18 @@ export default async function OngletBoutique() {
   const [supabase, user] = await Promise.all([createClient(), getCurrentUser()])
   const maintenant = new Date()
 
-  const [tier, gemmes, catalogue, achats, boosts, appPlay] = await Promise.all([
+  const [tier, gemmes, catalogue, achats, boosts, appPlay, appIos] = await Promise.all([
     getUserTier(),
     user ? fetchGems(supabase, user.id) : Promise.resolve(0),
     lireCatalogueCapsules(supabase),
     user ? lireMesAchats(supabase, user.id) : Promise.resolve([]),
     user ? lireBoosts(supabase, user.id) : Promise.resolve(AUCUN_BOOST),
     estAppPlay(),
+    estAppIos(),
   ])
+  // L'app iPhone vend Studuel+ par l'App Store (27/11/2026), si la clé
+  // publique RevenueCat est posée et si sa coque sait vendre (CartePlusApple).
+  const plusApple = appIos && Boolean(process.env.REVENUECAT_IOS_PUBLIC_KEY?.trim())
 
   return (
     <div className="flex flex-col gap-9 pb-10">
@@ -74,7 +79,11 @@ export default async function OngletBoutique() {
           Studuel+ — la carte ne s'affiche qu'au gratuit. */}
       {/* L'app Android du Play Store ne vend rien en euros (lib/canal) : ni
           Studuel+, ni recharges, ni gemmes, ni capsule payée par carte. */}
-      {isPremiumTier(tier) || appPlay ? null : <CarteStudueLPlus tier={tier} />}
+      {isPremiumTier(tier) ? null : appPlay ? (
+        plusApple && user ? <CartePlusApple /> : null
+      ) : (
+        <CarteStudueLPlus tier={tier} />
+      )}
 
       <Marche
         offres={OFFRES}

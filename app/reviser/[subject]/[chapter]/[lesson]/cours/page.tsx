@@ -55,7 +55,7 @@ export default async function CoursPage({
     <div className="feuille-impression mx-auto w-full max-w-2xl">
       {/* Pendant la lecture (des minutes, sans réseau), la suite se prépare :
           le quiz, la leçon suivante, le cahier (lib/precharge-repos). */}
-      <PrechargeAuRepos pages={pagesAuRepos(supports.filter((c) => c.kind !== 'cours' || !c.href.endsWith(`/${lesson.id}/cours`)))} />
+      <PrechargeAuRepos pages={pagesAuRepos(supports.filter((c) => c.kind !== 'cours' || !c.href.endsWith(`/${lesson.id}/cours`)))} tempsMort="lecture" />
       {/* `entete-cours` : sur papier, le bloc print remplace l'en-tête par un
           filet sous le titre. Le retour et l'impression se font face dans la
           rangée `sans-papier` d'EnTetePage : l'un ramène en arrière, l'autre

@@ -58,13 +58,13 @@ async function lire(slug: string): Promise<void> {
 }
 
 /** Lance (ou rejoint) la lecture du cahier. Sans effet si elle est déjà en route. */
-export function prechargerCahier(slug: string): void {
-  if (enCours.has(slug)) return
+export function prechargerCahier(slug: string): Promise<void> {
+  const deja = enCours.get(slug)
+  if (deja) return deja
   if (vues.get(slug)?.etat === 'erreur') publier(slug, ATTENTE)
-  enCours.set(
-    slug,
-    lire(slug).finally(() => enCours.delete(slug)),
-  )
+  const lecture = lire(slug).finally(() => enCours.delete(slug))
+  enCours.set(slug, lecture)
+  return lecture
 }
 
 /** Le cahier de la matière : ce qu'on a déjà, relu à chaque ouverture de la porte. */

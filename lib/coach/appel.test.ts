@@ -19,7 +19,9 @@ describe('les minutes d’appel', () => {
     const sql = derniereDefinition('marcel_appel_plafond')!.sql
     expect(sql).toContain(`WHEN p_abonne THEN ${APPEL_SECONDES_PLUS} ELSE ${APPEL_SECONDES_ESSAI} END`)
     expect(derniereDefinition('marcel_appel_decompter')!.sql).toContain(`LEAST(${APPEL_SECONDES_MAX_TOUR},`)
-  })
+    // Relire toutes les migrations prend plus de 5 s quand la suite complète
+    // charge la machine (6,6 s mesuré le 02/12/2026) : délai élargi.
+  }, 30_000)
 
   it('décomptent la parole de l’élève et la réponse de Marcel', () => {
     expect(secondesDuTour(4, 'a'.repeat(70))).toBe(9)

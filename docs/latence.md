@@ -341,3 +341,69 @@ HTTP.
   onglet servie depuis le CDN, les données en flux. C'est le vrai modèle
   « instantané » de Next 16, mais chaque page lit les cookies en tête : gros
   chantier, à mener page par page.
+
+## Les temps morts et le dossier allégé (02/12/2026)
+
+Lucas : « le temps d'ouverture d'une matière est encore beaucoup trop long, et
+l'onglet Exercices aussi… exploiter les moments où l'utilisateur est dans un
+ascenseur pour lancer un gros téléchargement ».
+
+Mesuré le soir même (production, sans compte — les écrans connectés restent à
+chronométrer) :
+
+| | Avant | Après |
+|---|---|---|
+| Programme d'une matière, médiane (entrée de cache relue à chaque ouverture) | 53 Ko, 70 ms | 10 Ko, 45 ms |
+| Programme du français de 1re | 942 Ko, 443 ms | 164 Ko, 89 ms |
+| Quiz dont on connaît le nombre de questions | 1 000 sur 3 519 | 3 519 |
+| Page Exercices d'un chapitre | 2 vagues + 3 lectures en file dans le manuel | 1 vague |
+| Page d'un exercice | 2 vagues | 1 vague |
+| Cahier de la porte « Exercices » | lu quand le doigt se pose | lu dès l'ouverture du dossier |
+| Une page préchargée reste prête | 2 min | 5 min (`staleTimes.dynamic`) |
+| Dossiers préchargés | les 6 premiers depuis Réviser | toute la classe (14 au plus), depuis n'importe quel écran calme |
+
+Ce qui a changé :
+
+1. **Le programme sans le texte des cours** (`getProgrammeFresh`, clé de cache
+   `catalog-programme-mots`) : les mots sont comptés à la lecture (`mots`), le
+   texte est jeté. La page de la matière ne s'en servait que pour « ~6 min ».
+2. **Le compte des questions n'était pas complet** : la RPC 354 rend une ligne
+   par quiz, et PostgREST la coupait à 1 000 — 2 519 quiz comptaient 0
+   question. Paginée (`toutLire`, `order('quiz_id')`).
+3. **Les pages Exercices en une vague** : tout ne dépend que de l'adresse.
+4. **Le moteur des temps morts** (`lib/temps-morts.ts`, pur et testé ;
+   `lib/temps-morts-client.ts` ; `components/ChargeurTempsMorts.tsx` dans le
+   layout ; route `GET /api/reviser/pack`, `lib/reviser/pack.ts`). Une file de
+   chargements : les dossiers de la classe (pages), le cahier du dossier ouvert
+   (donnée), les vignettes des matières de la classe (images, CDN) — les
+   scènes de thème s'y ajouteront avec leur chantier. Hors temps mort : UN chargement à la fois, à l'oisiveté du
+   navigateur, jamais depuis un plein écran. Pendant un écran d'attente,
+   plusieurs en parallèle :
+   - « Prêt ? 3·2·1 » (`PretQuiz`) : 3 ;
+   - la recherche d'adversaire (`MatchmakingOverlay`) : 2 (la course se
+     précharge à côté) ;
+   - le VS (`VsScreen`) : 2 (le combat charge ses poses) ;
+   - la lecture d'un cours, une fois sa suite préparée (`PrechargeAuRepos
+     tempsMort="lecture"`) : 2.
+   Jamais de PAGE depuis un plein écran (la fin de manche revalide et la
+   jetterait) ; rien en `saveData` ni en 2G, un seul en 3G.
+
+5. **La bannière au tap** (`BanniereAttendue` dans `app/reviser/[subject]/loading.tsx`,
+   `lib/reviser/dossier-touche.ts`) : la grille note la matière touchée, le
+   squelette peint aussitôt SA plaque (teinte, objet, nom) au lieu de la plaque
+   lavande ; aperçu `/dev/dossier-attendu`.
+6. **La fonction chaude** : `.github/workflows/chaud.yml`, un ping toutes les
+   5 min de 6 h à minuit (dépôt public : gratuit ; le plan Hobby de Vercel
+   n'autorise qu'un cron par jour). Fluid compute était déjà actif.
+
+Mesuré en dev (port 3001, compte de Lucas, serveur chaud) : un dossier se rend
+en 340 à 430 ms, le paquet en 225 ms, le cahier du français en 146 ms. ⚠️ Le
+serveur de dev ne précharge AUCUNE page (ni onglet ni dossier) : le moteur s'y
+vérifie sur les images (22 téléchargées en quelques secondes d'oisiveté), les
+pages préchargées seulement en production.
+
+À mesurer, compte connecté, avant/après : le tap sur un dossier, la porte
+Exercices, la page Exercices d'un chapitre.
+
+Reste : le « paquet hors ligne » complet (cours et programme gardés sur le téléphone entre
+deux lancements) — gros chantier, à n'ouvrir que si les mesures le demandent.

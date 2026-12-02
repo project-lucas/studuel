@@ -496,7 +496,8 @@ export default async function SubjectPage({
     examHint: examsByChapter[chapter.id] ?? null,
     // « ~6 min » : lecture des cours du chapitre + ses questions.
     minutes: estimateMinutes({
-      words: chapter.lessons.reduce((sum, l) => sum + countWords(l.content), 0),
+      // `mots` : compté à la lecture du programme, qui ne garde pas le texte.
+      words: chapter.lessons.reduce((sum, l) => sum + (l.mots ?? countWords(l.content)), 0),
       questions: chapter.lessons.reduce(
         (sum, l) =>
           sum +

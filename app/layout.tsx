@@ -15,6 +15,7 @@ import NavMoiBust from "@/components/NavMoiBust";
 // Préchargeur d'onglets : les quatre autres onglets sont demandés au routeur
 // en arrière-plan, un par un, pour qu'un tap les ouvre sans attendre.
 import PrechargeurOnglets from "@/components/PrechargeurOnglets";
+import ChargeurTempsMorts from "@/components/ChargeurTempsMorts";
 // Rebond sonore aux extrémités : « bwomp » grave quand on tire une liste au-delà
 // de son haut ou de son bas (aucun son pendant le défilement normal).
 import ScrollEdgeSound from "@/components/ScrollEdgeSound";
@@ -188,6 +189,9 @@ export default async function RootLayout({
           {/* Ne rend rien. Réservé aux élèves connectés : un visiteur n'a
               que des vitrines, inutile de les calculer d'avance. */}
           {user ? <PrechargeurOnglets /> : null}
+          {/* Le paquet de la classe (dossiers, images), chargé pendant les
+              temps morts : lib/temps-morts.ts. Ne rend rien. */}
+          {user ? <ChargeurTempsMorts /> : null}
           {/* La ligue de la semaine se clôture joueur par joueur : ce réveil
               fait entrer l'élève dans son groupe et lui verse ses gains, même
               s'il n'ouvre pas l'onglet Amis (migration 376). Ne rend rien. */}

@@ -21,7 +21,7 @@ import s from './BanniereMatiere.module.css'
 const NOM_COURT = 9
 const NOM_MOYEN = 15
 
-function tailleDuNom(nom: string): 'court' | 'moyen' | 'long' {
+export function tailleDuNom(nom: string): 'court' | 'moyen' | 'long' {
   if (nom.length <= NOM_COURT) return 'court'
   return nom.length <= NOM_MOYEN ? 'moyen' : 'long'
 }

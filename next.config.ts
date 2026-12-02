@@ -42,8 +42,12 @@ const nextConfig: NextConfig = {
     // bougé. Deux minutes couvrent un aller-retour normal entre onglets, et les
     // mutations qui comptent (XP, gemmes, trophées) appellent déjà
     // `revalidatePath`, donc elles cassent le cache quand il le faut.
+    // Porté à 5 min le 02/12/2026 (chantier latence) : les dossiers de
+    // matière préchargés pendant les temps morts (lib/temps-morts) restaient
+    // prêts deux minutes seulement ; un élève qui lit un cours trois minutes
+    // retrouvait un dossier à recharger. Les mutations revalident toujours.
     staleTimes: {
-      dynamic: 120,
+      dynamic: 300,
       static: 300,
     },
     // Le corps d'une Server Action est plafonné à 1 Mo par défaut. Or deux

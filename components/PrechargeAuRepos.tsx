@@ -10,6 +10,8 @@ import {
   peutPrechargerAuRepos,
   type Connexion,
 } from '@/lib/precharge-repos'
+import { ouvrirTempsMort } from '@/lib/temps-morts-client'
+import type { Moment } from '@/lib/temps-morts'
 
 /** Le séparateur de la clé de l'effet : ni une adresse ni des `sizes` n'en contiennent. */
 const SEPARATEUR = '\n'
@@ -36,12 +38,16 @@ function quandOisif(fn: () => void): () => void {
 export default function PrechargeAuRepos({
   pages,
   images = [],
+  tempsMort,
 }: {
   /** Les adresses internes à préparer, dans l'ordre (pagesAuRepos). */
   pages: readonly string[]
   /** Les images de l'écran suivant, avec les `sizes` de leur <Image> : on
    *  demande à l'optimiseur la variante que l'écran demandera vraiment. */
   images?: readonly ImageAuRepos[]
+  /** Une fois la suite préparée, l'écran devient un TEMPS MORT (02/12/2026) :
+   *  le moteur (lib/temps-morts) y avance plusieurs chargements à la fois. */
+  tempsMort?: Moment
 }) {
   const router = useRouter()
   const cle = [...pages, '|', ...images.map((i) => `${i.src}#${i.sizes}`)].join(SEPARATEUR)
@@ -78,6 +84,11 @@ export default function PrechargeAuRepos({
         return
       }
       annule = quandOisif(() => {
+        if (arrete) return
+        if (tempsMort) {
+          const fermer = ouvrirTempsMort(tempsMort)
+          annule = fermer
+        }
         for (const d of dessins) {
           const [src, sizes] = d.split('#')
           const { props } = getImageProps({ src, alt: '', fill: true, sizes })
@@ -97,7 +108,7 @@ export default function PrechargeAuRepos({
       window.clearTimeout(depart)
       annule()
     }
-  }, [cle, router])
+  }, [cle, router, tempsMort])
 
   return null
 }

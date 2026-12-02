@@ -190,10 +190,18 @@ export const getChapterTitlesCached = unstable_cache(
 export const getQuizQuestionCountsCached = unstable_cache(
   async (): Promise<[string, number][]> => {
     const db = anonClient()
-    const rpc = await db.rpc('catalog_quiz_question_counts')
-    const agreges = rpc.data as { quiz_id: string; n: number }[] | null
-    if (!rpc.error && Array.isArray(agreges)) {
-      return agreges.map((r) => [String(r.quiz_id), Number(r.n)])
+    // LA RPC AUSSI EST COUPÉE À 1 000 LIGNES (02/12/2026) : elle rend une
+    // ligne par quiz, et il y en a plus de 1 000. Lue d'un bloc, elle
+    // s'arrêtait pile à 1 000 — les quiz suivants comptaient 0 question
+    // (durées « ~0 min », quiz réputés vides). Paginée et triée, comme le reste.
+    const rpc = await toutLire<{ quiz_id: string; n: number }>((from, to) =>
+      db
+        .rpc('catalog_quiz_question_counts')
+        .order('quiz_id', { ascending: true })
+        .range(from, to),
+    )
+    if (!rpc.error) {
+      return rpc.data.map((r) => [String(r.quiz_id), Number(r.n)])
     }
     const { data } = await toutLire((from, to) =>
       db
@@ -210,7 +218,7 @@ export const getQuizQuestionCountsCached = unstable_cache(
     }
     return [...counts]
   },
-  ['catalog-quiz-question-counts'],
+  ['catalog-quiz-question-counts-pagine'],
   { revalidate: CATALOG_TTL_SECONDS, tags: ['catalog'] },
 )
 
@@ -270,7 +278,12 @@ export const getQuizCountBySubjectCached = unstable_cache(
 // Colonnes explicites sur les chapitres en revanche : `*` ramènerait le JSONB
 // COMPLET de chaque carte mentale — payant, et inutile ici (voir CHAPTER_COLUMNS).
 export type CatalogChapter = Chapter & {
-  lessons: (Lesson & { quizzes: { id: string }[] })[]
+  lessons: (Lesson & {
+    quizzes: { id: string }[]
+    /** Le nombre de mots du cours, compté à la lecture : le TEXTE n'est pas
+     *  gardé (voir `getProgrammeFresh`). Absent sur une lecture brute. */
+    mots?: number
+  })[]
 }
 
 /**
@@ -295,10 +308,30 @@ export async function getProgrammeFresh(
     .order('position', { ascending: true })
     .order('position', { ascending: true, referencedTable: 'lessons' })
     .returns<CatalogChapter[]>()
-  return data ?? []
+  // LE PROGRAMME SANS LE TEXTE DES COURS (02/12/2026, chantier latence). La
+  // page de la matière ne se sert du texte que pour compter ses mots (« ~6 min
+  // ») : on les compte ici et on jette le texte. Mesuré le soir même : le
+  // français de 1re passait de 942 Ko à ~165 Ko (443 → 89 ms), la médiane des
+  // matières de 53 à 10 Ko — et c'est cette entrée de cache que chaque
+  // ouverture d'un dossier relit.
+  return (data ?? []).map((chapitre) => ({
+    ...chapitre,
+    lessons: (chapitre.lessons ?? []).map((lecon) => ({
+      ...lecon,
+      mots: compterMots(lecon.content),
+      content: null,
+    })),
+  }))
 }
 
-export const getProgrammeCached = unstable_cache(getProgrammeFresh, ['catalog-programme'], {
+function compterMots(texte: string | null | undefined): number {
+  if (!texte) return 0
+  return texte.trim().split(/s+/).filter(Boolean).length
+}
+
+// Clé renouvelée le 02/12/2026 (`-mots`) : les entrées d'avant portaient le
+// texte complet et pas de `mots`.
+export const getProgrammeCached = unstable_cache(getProgrammeFresh, ['catalog-programme-mots'], {
   revalidate: CATALOG_TTL_SECONDS,
   tags: ['catalog'],
 })

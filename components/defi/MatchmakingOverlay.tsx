@@ -8,6 +8,7 @@ import { sfx } from '@/lib/sounds'
 import { lancerEntreeCombat } from '@/lib/entree-combat'
 import { hrefCourseNeuve } from '@/lib/jeux/programme'
 import { prechargerOnglet } from '@/components/PrechargeurOnglets'
+import { useTempsMort } from '@/lib/temps-morts-client'
 import FenetreVivante from '@/components/defi/FenetreVivante'
 import { FLANK_CLASS } from '@/components/defi/ArenaActionBar'
 import {
@@ -62,6 +63,9 @@ export default function MatchmakingOverlay({
   onCancel: () => void
 }) {
   const router = useRouter()
+  // La recherche est un temps mort (lib/temps-morts) : à côté de la course,
+  // qui se précharge en premier, le moteur avance deux chargements.
+  useTempsMort('recherche-adversaire')
   // Une course neuve à chaque ouverture (lib/jeux/programme.hrefCourseNeuve).
   const [cible] = useState(() => hrefCourseNeuve(href, Date.now() % 1_000_000))
   const reduce = useReducedMotion()

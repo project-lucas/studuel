@@ -1,6 +1,6 @@
 'use client'
 
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import { useRouter } from 'next/navigation'
 import StandingLine from '@/components/StandingLine'
 import PlaceDansLaMatiere from '@/components/reviser/PlaceDansLaMatiere'
@@ -11,6 +11,7 @@ import SubjectStickyBar from '@/components/reviser/SubjectStickyBar'
 import Sommaire from '@/components/reviser/Sommaire'
 import CahierMatiere from '@/components/reviser/CahierMatiere'
 import { prechargerCahier } from '@/components/reviser/useCahierMatiere'
+import { deposer } from '@/lib/temps-morts-client'
 import TrainingPanel from '@/components/reviser/TrainingPanel'
 import GardienMatiere from '@/components/reviser/GardienMatiere'
 import PrechargeAuRepos from '@/components/PrechargeAuRepos'
@@ -73,6 +74,17 @@ export default function SubjectTemplate({
 }) {
   const router = useRouter()
   const { slug } = data.subject
+  const aUnCahier = Boolean(data.cahier)
+
+  // LE CAHIER SE LIT DÈS L'OUVERTURE DU DOSSIER (02/12/2026, chantier
+  // latence) : il attendait le doigt sur la porte « Exercices », et la porte
+  // s'ouvrait sur une attente. Déposé dans la file des temps morts
+  // (lib/temps-morts) : il part dès que le navigateur souffle, avant les
+  // images et les autres dossiers.
+  useEffect(() => {
+    if (!aUnCahier) return
+    deposer([{ cle: `cahier:${slug}`, genre: 'donnee', priorite: 200, lancer: () => prechargerCahier(slug) }])
+  }, [slug, aUnCahier])
   // Les onglets dépendent de la CLASSE (« Annales » n'existe que les années à
   // examen) ET de la matière (ses rayons, son cahier, son encyclopédie).
   const modes = useMemo(

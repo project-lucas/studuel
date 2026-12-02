@@ -197,7 +197,11 @@ describe('Sommaire — les thèmes', () => {
   it('le titre d’un thème n’est jamais coupé, si long soit-il', () => {
     const long = 'Vivre en société, participer à la société — Dénoncer les travers de la société'
     rendre([fiche('a', 'Fiche', long), fiche('b', 'Autre', 'Second thème')])
-    expect(screen.getByText(long)).toBeInTheDocument()
+    // Le titre est écrit deux fois quand le thème a sa scène peinte (01/12/2026) :
+    // sur la scène, et en `sr-only` dans le bouton. Les deux, entiers.
+    const titres = screen.getAllByText(long)
+    expect(titres.length).toBeGreaterThan(0)
+    for (const t of titres) expect(t).toHaveTextContent(long)
   })
 
   it('le quiz du chapitre dit ce qu’il reste à tester tant qu’il est fermé', () => {

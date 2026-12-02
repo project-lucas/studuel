@@ -44,7 +44,7 @@ export const ESPACEMENT_MS = 400
 
 /**
  * Cadence de la ronde de fraîcheur. Le cache du routeur garde une page
- * dynamique 120 s (`staleTimes.dynamic`, next.config.ts) : une ronde toutes
+ * dynamique 300 s depuis le 02/12/2026 (`staleTimes.dynamic`, next.config.ts) : une ronde toutes
  * les 45 s rattrape une expiration en moins d'une minute, et ne coûte rien
  * tant que tout est frais.
  */

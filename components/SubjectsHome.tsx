@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { prechargerOnglet } from '@/components/PrechargeurOnglets'
 import PrechargeurDossiers from '@/components/reviser/PrechargeurDossiers'
+import { noterDossierTouche } from '@/lib/reviser/dossier-touche'
 import { dossiersAPrecharger } from '@/lib/precharge-onglets'
 import { Check, Pencil, CalendarClock, Crown, Star, Swords } from 'lucide-react'
 import { Button } from '@/components/ui/button'
@@ -436,7 +437,11 @@ function SubjectRow({
       // Le doigt qui se pose relance le dossier visé, en entier : s'il n'est
       // pas parmi les premiers préchargés (PrechargeurDossiers) ou si son
       // entrée a expiré, on gagne le temps du geste. Sans coût s'il est frais.
-      onPointerDown={() => prechargerOnglet(router, `/reviser/${subject.slug}`)}
+      onPointerDown={() => {
+        prechargerOnglet(router, `/reviser/${subject.slug}`)
+        // Le squelette du dossier peindra SA bannière (lib/reviser/dossier-touche).
+        noterDossierTouche({ slug: subject.slug, name: subject.name, color: subject.color })
+      }}
       onClick={() => sfx.tap()}
       className="group block"
     >

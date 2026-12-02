@@ -6,6 +6,7 @@ import AvatarRender from '@/components/avatar/AvatarRender'
 import TropheeIcone from '@/components/ui/TropheeIcone'
 import type { AvatarConfig } from '@/lib/avatar'
 import { cn } from '@/lib/utils'
+import { useTempsMort } from '@/lib/temps-morts-client'
 import styles from './Course.module.css'
 
 export type VsCamp = {
@@ -50,6 +51,9 @@ export default function VsScreen({
   counting: boolean
 }) {
   const reduce = useReducedMotion()
+  // La rencontre et le 3·2·1 sont un temps mort (lib/temps-morts) ; le combat
+  // charge déjà ses poses, d'où deux chargements au plus.
+  useTempsMort('vs')
   const slam = (from: number, tilt: number) =>
     reduce
       ? { initial: { opacity: 0 }, animate: { opacity: 1 } }

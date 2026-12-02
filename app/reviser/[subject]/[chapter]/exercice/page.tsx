@@ -36,8 +36,13 @@ export default async function ExercicePage({
   const user = await getCurrentUser()
   if (!user) redirect('/login')
 
+  // UNE SEULE VAGUE (02/12/2026, chantier latence). Le cahier et le manuel ne
+  // dépendent que de l'adresse (matière, chapitre) : ils partent en même temps
+  // que le chapitre et l'abonnement, au lieu d'attendre leur retour. Un
+  // chapitre introuvable aura lu pour rien — un cas d'adresse cassée, pas le
+  // chemin de tous les jours.
   type Row = Chapter & { subject: Subject | null }
-  const [{ data: row }, tier] = await Promise.all([
+  const [{ data: row }, tier, lignes, livre] = await Promise.all([
     supabase
       .from('chapters')
       .select(`${CHAPTER_COLUMNS}, subject:subjects!inner(*)`)
@@ -45,17 +50,15 @@ export default async function ExercicePage({
       .eq('subjects.slug', slug)
       .maybeSingle<Row>(),
     getUserTierFor(supabase, user.id),
+    chargerCahier(supabase, chapterId, user.id),
+    // Le manuel du thème : ses autres chapitres, pour passer de l'un à l'autre.
+    chargerLivre(supabase, slug, chapterId, user.id),
   ])
   if (!row?.subject) notFound()
 
   const { subject, ...chapter } = row
   const backHref = `/reviser/${subject.slug}/${chapter.id}`
   const premium = canAccessPremiumTests(tier)
-  const [lignes, livre] = await Promise.all([
-    chargerCahier(supabase, chapter.id, user.id),
-    // Le manuel du thème : ses autres chapitres, pour passer de l'un à l'autre.
-    chargerLivre(supabase, subject.slug, chapter.id, user.id),
-  ])
   const aUnCahier = lignes !== null && lignes.length > 0
 
   return (

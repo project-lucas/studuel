@@ -44,7 +44,9 @@ describe('contenu/fiches', () => {
     // node scripts/fiches-registre.mjs
     const fichier = readFileSync(path.join(RACINE, 'lib', 'fiches', 'registre.ts'), 'utf8')
     expect(fichier).toBe(texteDuRegistre(registre()))
-  })
+    // Recomposer le registre de ~3 000 fiches prend 6 à 14 s selon la charge de
+    // la machine : la limite de 5 s par défaut le faisait échouer sans défaut réel.
+  }, 30_000)
 
   it('un chapitre n’a qu’une fiche, et chaque matière est connue du rendu', () => {
     const chapitres = fiches.map((f) => f.index.chapitre)

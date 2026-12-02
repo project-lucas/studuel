@@ -6,6 +6,7 @@ import { Sparkle } from 'lucide-react'
 import XpIcon from '@/components/ui/XpIcon'
 import { gameSfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
+import { useTempsMort } from '@/lib/temps-morts-client'
 
 /** Une seconde par chiffre : 3 · 2 · 1, puis la première question. */
 const PAS_MS = 1000
@@ -38,6 +39,9 @@ export default function PretQuiz({
   const [n, setN] = useState(DEPART)
   const finiRef = useRef(false)
   const sonRef = useRef(gameSfx('cristal'))
+  // Trois secondes où l'élève regarde un chiffre : le quiz est déjà chargé,
+  // le réseau est libre — le moteur des temps morts en profite (lib/temps-morts).
+  useTempsMort('pret-quiz')
 
   const finir = () => {
     if (finiRef.current) return

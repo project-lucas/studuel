@@ -1,0 +1,46 @@
+# Garder la fonction Vercel chaude — chantier latence du 02/12/2026.
+#
+# POURQUOI
+# La première requête après une pause paie le démarrage à froid de la fonction
+# (~0,8 s mesuré en production, docs/latence.md) : l'élève qui ouvre l'app ou
+# un dossier de matière après quelques minutes sans trafic tombe dessus.
+# Fluid compute est déjà activé sur le projet ; ce ping comble le reste.
+#
+# POURQUOI ICI PLUTÔT QUE DANS vercel.json
+# Le plan Hobby de Vercel n'autorise qu'UN déclenchement de cron par jour (voir
+# rappels.yml). Le dépôt est public : GitHub Actions y est gratuit.
+#
+# CE QUE ÇA FAIT
+# Toutes les 5 minutes, de 6 h à minuit (heure de Paris, été comme hiver), deux
+# requêtes légères : la page de connexion (rendu serveur) et une route d'API
+# qui répond 401 sans session (le même code serveur, sans lecture en base).
+# Aucun secret, aucune donnée : rien d'autre que ce qu'un visiteur ferait.
+#
+# À SAVOIR : GitHub peut décaler un déclenchement planifié de quelques minutes
+# quand sa file est chargée, et désactive les workflows planifiés d'un dépôt
+# resté 60 jours sans activité (il prévient par mail).
+
+name: Fonction chaude
+
+on:
+  schedule:
+    # 4 h → 22 h UTC : 6 h → minuit à Paris en été, 5 h → 23 h en hiver.
+    - cron: '*/5 4-22 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Réveiller la fonction
+        env:
+          APP_URL: ${{ vars.APP_URL || 'https://studuel.app' }}
+        run: |
+          for chemin in /login /api/reviser/pack; do
+            curl -s -o /dev/null --max-time 20 \
+              -w "$chemin %{http_code} %{time_total}s\n" \
+              -A "studuel-chaud" "$APP_URL$chemin" || true
+          done

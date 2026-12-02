@@ -38,8 +38,11 @@ export default async function ExerciceNumeroPage({
   const user = await getCurrentUser()
   if (!user) redirect('/login')
 
+  // UNE SEULE VAGUE (02/12/2026, chantier latence) : tout ne dépend que de
+  // l'adresse, tout part ensemble. Rien n'est rendu avant les deux portes
+  // (chapitre introuvable, Studuel+) : lire en avance ne montre rien de plus.
   type Row = Chapter & { subject: Subject | null }
-  const [{ data: row }, tier] = await Promise.all([
+  const [{ data: row }, tier, exercice, lignes, { data: lecons }, livre] = await Promise.all([
     supabase
       .from('chapters')
       .select(`${CHAPTER_COLUMNS}, subject:subjects!inner(*)`)
@@ -47,6 +50,17 @@ export default async function ExerciceNumeroPage({
       .eq('subjects.slug', slug)
       .maybeSingle<Row>(),
     getUserTierFor(supabase, user.id),
+    chargerExercice(supabase, chapterId, position),
+    chargerCahier(supabase, chapterId, user.id),
+    supabase
+      .from('lessons')
+      .select('id')
+      .eq('chapter_id', chapterId)
+      .order('position', { ascending: true })
+      .limit(1)
+      .returns<{ id: string }[]>(),
+    // Le manuel du thème : la page se lit comme celle d'un livre numérique.
+    chargerLivre(supabase, slug, chapterId, user.id),
   ])
   if (!row?.subject) notFound()
   const { subject, ...chapter } = row
@@ -55,19 +69,6 @@ export default async function ExerciceNumeroPage({
 
   if (!canAccessPremiumTests(tier)) redirect(cahierHref)
 
-  const [exercice, lignes, { data: lecons }, livre] = await Promise.all([
-    chargerExercice(supabase, chapter.id, position),
-    chargerCahier(supabase, chapter.id, user.id),
-    supabase
-      .from('lessons')
-      .select('id')
-      .eq('chapter_id', chapter.id)
-      .order('position', { ascending: true })
-      .limit(1)
-      .returns<{ id: string }[]>(),
-    // Le manuel du thème : la page se lit comme celle d'un livre numérique.
-    chargerLivre(supabase, subject.slug, chapter.id, user.id),
-  ])
   if (!exercice || !lignes) notFound()
   const ligne = lignes.find((l) => l.id === exercice.id)
   if (ligne?.etat === 'verrouille') redirect(cahierHref)

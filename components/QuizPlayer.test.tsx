@@ -77,17 +77,16 @@ vi.mock('@/components/ProgressRing', () => ({
 import QuizPlayer from '@/components/QuizPlayer'
 
 /**
- * Répondre à une question : choisir une option, PUIS valider.
+ * Répondre à une question : UN tap sur l'option, qui la corrige aussitôt.
  *
- * Le tap corrigeait autrefois d'un seul geste. Depuis le bouton « Valider », la
- * sélection est un brouillon révocable — tous les tests passent donc par ici.
+ * Il y a eu un bouton « Valider » (la sélection était un brouillon) ; il a été
+ * retiré le 02/12/2026 — tous les tests passent par ici.
  */
 const repondre = async (
   user: ReturnType<typeof userEvent.setup>,
   option: string,
 ) => {
   await user.click(screen.getByRole('button', { name: option }))
-  await user.click(screen.getByRole('button', { name: 'Valider' }))
 }
 
 // Chaque question porte une explication : autoAdvanceDelay renvoie alors null,
@@ -137,16 +136,10 @@ describe('QuizPlayer — l’écran de fin ne ment pas', () => {
     expect(
       screen.getByLabelText('1 bonne réponse sur 2'),
     ).toBeInTheDocument()
-    // Le chiffre brut « 1 / 2 » a quitté l'écran : la PILULE de réussite
-    // porte le pourcentage, et la carte « Questions maîtrisées » compte les
-    // bonnes réponses de la manche (sans mémoire à lire : `maitrise` absente).
-    expect(screen.getByText('50 %')).toBeInTheDocument()
+    // Depuis le 02/12/2026 le bilan tient en UNE carte : le score de la
+    // manche en gros (« 1/2 »), plus de pourcentage ni de carte de maîtrise.
     expect(
-      screen.getByRole('progressbar', { name: 'Questions maîtrisées' }),
-    ).toHaveAttribute('aria-valuenow', '1')
-    // Le compte vit dans la carte (le volet de correction le répète en bas).
-    expect(
-      within(screen.getByRole('region', { name: 'Questions maîtrisées' })).getByText('1/2'),
+      within(screen.getByRole('region', { name: 'Ton résultat' })).getByText('1/2'),
     ).toBeInTheDocument()
   })
 
@@ -485,35 +478,25 @@ describe('QuizPlayer — l’écran de question', () => {
     expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
   })
 
-  it('garde « Valider » ÉTEINT tant que rien n’est coché', async () => {
+  it('CORRIGE AU TAP : plus de bouton « Valider » (02/12/2026)', async () => {
+    // Lucas : « on clique sur la réponse et la bonne ou mauvaise réponse
+    // s'affiche tout de suite […] ça m'ennuie de valider deux fois ».
     const user = userEvent.setup()
     rendreQuestion()
-    const valider = () => screen.getByRole('button', { name: 'Valider' })
-    expect(valider()).toBeDisabled()
-    await user.click(screen.getByRole('button', { name: 'Paris' }))
-    expect(valider()).toBeEnabled()
+    expect(screen.queryByRole('button', { name: 'Valider' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Lyon' }))
+    expect(screen.getByText(/La bonne réponse/)).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: 'Continuer' })).toBeInTheDocument()
   })
 
-  it('ne corrige RIEN tant qu’on n’a pas validé', async () => {
-    // Un doigt qui ripe coûtait la question, sans recours : le tap corrigeait
-    // d'un seul geste. La sélection est maintenant un brouillon.
+  it('VERROUILLE la réponse au premier tap', async () => {
+    // Le revers assumé du tap unique : on ne change plus d'avis. Un second
+    // tap ne doit ni recorriger ni compter une deuxième réponse.
     const user = userEvent.setup()
     rendreQuestion()
     await user.click(screen.getByRole('button', { name: 'Lyon' }))
-    expect(screen.queryByText(/La bonne réponse/)).not.toBeInTheDocument()
-  })
-
-  it('laisse CHANGER d’avis avant de valider', async () => {
-    const user = userEvent.setup()
-    rendreQuestion()
-    await user.click(screen.getByRole('button', { name: 'Lyon' }))
-    await user.click(screen.getByRole('button', { name: 'Paris' }))
-    await user.click(screen.getByRole('button', { name: 'Valider' }))
-    // C'est le SECOND choix qui compte : la feuille félicite.
-    expect(screen.queryByText(/La bonne réponse/)).not.toBeInTheDocument()
-    expect(
-      screen.getByRole('button', { name: 'Continuer' }),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('button', { name: /Paris/ })).toBeDisabled()
+    expect(screen.getByRole('progressbar')).toHaveAttribute('aria-valuenow', '1')
   })
 
   it('ne propose PLUS « Je ne sais pas »', async () => {
@@ -526,7 +509,7 @@ describe('QuizPlayer — l’écran de question', () => {
     ).not.toBeInTheDocument()
   })
 
-  it('montre l’ILLUSTRATION de la matière — l’écran n’était que teinté', () => {
+  it('MARCEL DIT LA QUESTION — sa tête parle à côté de la bulle (façon Duolingo, 02/12/2026)', () => {
     const { container } = render(
       <QuizPlayer
         quizId="quiz-test"
@@ -537,35 +520,22 @@ describe('QuizPlayer — l’écran de question', () => {
         record={false}
       />,
     )
-    const vignette = container.querySelector('img[src*="vignettes"]')
-    expect(vignette).not.toBeNull()
+    // La tête qui parle est montée et ses lèvres bougent dès la question.
+    expect(container.querySelector('[data-parle]')).not.toBeNull()
+    // L'illustration de la matière (le drapeau) a quitté l'écran.
+    expect(container.querySelector('[data-illustration]')).toBeNull()
   })
 
-  it('l’illustration de la matière FÊTE une bonne réponse et tressaille sur une erreur', async () => {
+  it('se joue AU CLAVIER : 1 à 4 répondent, Entrée continue', async () => {
     const user = userEvent.setup()
-    const { container } = render(
-      <QuizPlayer
-        quizId="quiz-test"
-        title="Test"
-        questions={QUESTIONS}
-        subjectColor="red"
-        subjectSlug="allemand"
-        record={false}
-      />,
-    )
-    const illustration = () => container.querySelector('[data-illustration]')
-    // Pleine, au-dessus de l'énoncé, et au repos tant qu'on n'a pas répondu.
-    expect(illustration()?.querySelector('img[src*="vignettes"]')).not.toBeNull()
-    expect(illustration()).toHaveAttribute('data-reaction', 'attente')
-
-    await repondre(user, 'Paris')
-    expect(illustration()).toHaveAttribute('data-reaction', 'joie')
-
-    await user.click(screen.getByRole('button', { name: 'Continuer' }))
-    expect(illustration()).toHaveAttribute('data-reaction', 'attente')
-
-    await repondre(user, '5')
-    expect(illustration()).toHaveAttribute('data-reaction', 'rate')
+    render(<QuizPlayer quizId="quiz-test" title="Test" questions={QUESTIONS} record={false} />)
+    // Entrée ne fait rien tant qu'on n'a pas répondu.
+    await user.keyboard('{Enter}')
+    expect(screen.queryByRole('button', { name: 'Continuer' })).not.toBeInTheDocument()
+    await user.keyboard('1')
+    expect(screen.getByRole('button', { name: 'Continuer' })).toBeInTheDocument()
+    await user.keyboard('{Enter}')
+    expect(screen.getByText('Combien font 2 + 2 ?')).toBeInTheDocument()
   })
 
   it('n’invente pas d’illustration pour un quiz sans matière', () => {
@@ -573,59 +543,13 @@ describe('QuizPlayer — l’écran de question', () => {
     expect(container.querySelector('img[src*="vignettes"]')).toBeNull()
   })
 
-  it('« Valider » est le bouton de la maison, violet, éteint comme allumé', async () => {
-    // Un bouton désactivé doit rester reconnaissable comme bouton : c'est sa
-    // saturation qui tombe, pas sa forme — et il ne change pas de robe en
-    // s'allumant (il a été vert : un verdict posé sur une action).
-    const user = userEvent.setup()
+  it('ne garde en bas que Marcel « ? », seul, avant la réponse', () => {
+    // Le bouton « Valider » occupait la rangée du bas avec Marcel à sa droite.
+    // Il est parti (02/12/2026) ; Marcel reste, pour l'indice AVANT de répondre.
     rendreQuestion()
-    const valider = () => screen.getByRole('button', { name: 'Valider' })
-    expect(valider()).toBeDisabled()
-    expect(valider().className).toContain('btn-chunky')
-    expect(valider().className).toContain('bg-primary')
-    await user.click(screen.getByRole('button', { name: 'Paris' }))
-    expect(valider()).toBeEnabled()
-    expect(valider().className).toContain('btn-chunky')
-    expect(valider().className).toContain('bg-primary')
-    expect(valider().className).not.toContain('bg-success')
-  })
-
-  it('« Valider » et « Continuer » ont la MÊME plaque et la même hauteur', async () => {
-    // Chez Duolingo ce bouton ne bouge jamais : seuls son libellé et sa couleur
-    // changent. Ici il avait sa propre géométrie dans la feuille de retour —
-    // rayon, contour et hauteur différents — et sautait de quelques pixels à
-    // l'instant où l'élève y pose déjà le pouce.
-    const user = userEvent.setup()
-    rendreQuestion()
-
-    await user.click(screen.getByRole('button', { name: 'Paris' }))
-    const valider = screen.getByRole('button', { name: 'Valider' })
-    const formeValider = ['btn-chunky', 'h-13', 'w-full', 'text-base'].filter((c) =>
-      valider.className.includes(c),
-    )
-    expect(formeValider).toHaveLength(4)
-
-    await user.click(valider)
-    const continuer = screen.getByRole('button', { name: 'Continuer' })
-    for (const classe of formeValider) {
-      expect(continuer.className, classe).toContain(classe)
-    }
-  })
-
-  it('ne met RIEN sous « Valider »', async () => {
-    // C'est le mécanisme qui met « Valider » et « Continuer » au même pixel :
-    // « Valider » doit être le DERNIER élément de sa colonne. « Je ne sais
-    // pas » était dessous, et ses 48 px plus la gouttière poussaient
-    // « Valider » 58 px plus haut que le « Continuer » qui allait le
-    // remplacer — le bouton sautait sous le pouce à l'instant précis où il
-    // change de rôle. Tout ce qu'on rajouterait là referait le défaut.
-    const user = userEvent.setup()
-    rendreQuestion()
-    await user.click(screen.getByRole('button', { name: 'Paris' }))
-
-    const valider = screen.getByRole('button', { name: 'Valider' })
-    const fratrie = [...(valider.parentElement?.children ?? [])]
-    expect(fratrie.at(-1)).toBe(valider)
+    const marcel = screen.getByRole('button', { name: 'Demander à Marcel sur cette question' })
+    expect([...(marcel.parentElement?.children ?? [])]).toHaveLength(1)
+    expect(marcel.parentElement?.className).toContain('justify-end')
   })
 
   it('fait poser la question par Marcel, dans une bulle', () => {
@@ -675,18 +599,6 @@ describe('QuizPlayer — l’écran de question', () => {
     ).toBeTruthy()
   })
 })
-
-/**
- * La case « Temps » de l'écran de fin. Elle portait une infobulle
- * (`title="Temps de révision…"`) tant qu'elle était une boîte à bandeau ; son
- * explication vit désormais derrière le « i » de la carte. On la retrouve donc
- * par son titre, et on lit la case entière.
- */
-const caseTemps = (): HTMLElement => {
-  const carte = screen.getByText('Temps').closest('li')
-  if (!carte) throw new Error('case « Temps » introuvable')
-  return carte
-}
 
 describe('QuizPlayer — les reprises de l’écran de fin', () => {
   /** Joue la session de 2 questions avec UNE erreur, et rend les 2 boutons. */
@@ -769,70 +681,9 @@ describe('QuizPlayer — les reprises de l’écran de fin', () => {
     expect(revoir.textContent).toContain('Revoir mes 1 erreur')
   })
 
-  it('FIGE le chrono au bilan — il ne doit pas grimper sous les yeux', async () => {
-    // Le hook `useWorkTimer` continue de compter (l'élève qui lit la correction
-    // travaille encore, et ces minutes vont au total du profil). Mais le chiffre
-    // AFFICHÉ annonce « le temps que tu viens de faire » : s'il continue de
-    // monter sur l'écran de score, il ne veut plus rien dire.
-    const user = userEvent.setup()
-    render(
-      <QuizPlayer
-        quizId="quiz-test"
-        title="Test"
-        questions={QUESTIONS}
-        record={true}
-      />,
-    )
-    await repondre(user, 'Paris')
-    await user.click(screen.getByRole('button', { name: 'Continuer' }))
-    await repondre(user, '4')
-    await user.click(screen.getByRole('button', { name: 'Voir mon score' }))
-
-    const chrono = caseTemps()
-    const avant = chrono.textContent
-    // Une bonne seconde de plus passe sur l'écran de score : le hook a eu le
-    // temps de faire au moins un tic, donc de trahir une valeur non figée.
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 1300))
-    })
-    expect(chrono.textContent).toBe(avant)
-  })
-
-  it('CUMULE le temps quand on rejoue ses erreurs', async () => {
-    // Refaire ses erreurs est du travail EN PLUS, pas du travail à la place :
-    // le second bilan doit annoncer au moins autant que le premier. Il repartait
-    // de zéro, et les minutes du quiz d'avant avaient l'air perdues — alors que
-    // le total du profil, lui, les avait bien comptées.
-    const user = userEvent.setup()
-    render(
-      <QuizPlayer
-        quizId="quiz-test"
-        title="Test"
-        questions={QUESTIONS}
-        record={true}
-      />,
-    )
-    // Une bonne, une mauvaise : il reste une erreur à rejouer.
-    await repondre(user, 'Paris')
-    await user.click(screen.getByRole('button', { name: 'Continuer' }))
-    await repondre(user, '5')
-    await user.click(screen.getByRole('button', { name: 'Voir mon score' }))
-
-    const secondesDe = (t: string | null) =>
-      Number(/\+(\d+)s/.exec(t ?? '')?.[1] ?? -1)
-    const premier = secondesDe(caseTemps().textContent)
-
-    // On repart sur l'erreur, après une seconde de lecture de la correction.
-    await act(async () => {
-      await new Promise((r) => setTimeout(r, 1300))
-    })
-    await user.click(screen.getByRole('button', { name: /Revoir mes/ }))
-    await repondre(user, '4')
-    await user.click(screen.getByRole('button', { name: 'Voir mon score' }))
-
-    const second = secondesDe(caseTemps().textContent)
-    expect(second).toBeGreaterThan(premier)
-  })
+  // Le temps de la manche a quitté le bilan le 02/12/2026 (Lucas : « chargée,
+  // on ne sait pas où regarder ») : ses deux tests (chrono figé, temps cumulé
+  // au rejeu) sont partis avec la pilule. Le total du profil compte toujours.
 
   it('sont assez hauts pour un pouce', async () => {
     // 52 px : la taille xl du bouton de la maison, celle de « Valider » et de
@@ -958,12 +809,10 @@ describe('QuizPlayer — l’écran de fin en XP', () => {
       />,
     )
     await jouerToutJuste(user)
+    // La manche, elle, affiche son propre score.
     expect(
-      within(screen.getByRole('region', { name: 'Questions maîtrisées' })).getByText('2/4'),
+      within(screen.getByRole('region', { name: 'Ton résultat' })).getByText('2/2'),
     ).toBeInTheDocument()
-    const jauge = screen.getByRole('progressbar', { name: 'Questions maîtrisées' })
-    expect(jauge).toHaveAttribute('aria-valuenow', '2')
-    expect(jauge).toHaveAttribute('aria-valuemax', '4')
     expect(
       // Moitié franchie : la phrase dit ce qui MANQUE (effet Zeigarnik, lib/boucle-ouverte).
       screen.getByText(/Plus que 2 questions à maîtriser pour valider ce quiz/),
@@ -982,9 +831,10 @@ describe('QuizPlayer — l’écran de fin en XP', () => {
       />,
     )
     await jouerToutJuste(user)
-    const carte = screen.getByRole('region', { name: 'Questions maîtrisées' })
-    expect(within(carte).getByText('2/2')).toBeInTheDocument()
-    expect(within(carte).getByText(/Quiz validé/)).toBeInTheDocument()
+    expect(
+      within(screen.getByRole('region', { name: 'Ton résultat' })).getByText('2/2'),
+    ).toBeInTheDocument()
+    expect(screen.getByText(/Quiz validé/)).toBeInTheDocument()
   })
 
   it('« Rejouer ce quiz » repart de la première question', async () => {

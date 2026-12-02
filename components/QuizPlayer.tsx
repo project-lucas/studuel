@@ -8,11 +8,11 @@ import { recordTestSession } from '@/app/test/actions'
 import { recordReviewAnswers } from '@/app/reviser/actions'
 import type { ReviewAnswer } from '@/lib/srs'
 import { sfx, buzz } from '@/lib/sounds'
-import { bestStreak, COMBO_FIRE } from '@/lib/juice'
+import { bestStreak } from '@/lib/juice'
 import { missedQuestions, canRetryMissed } from '@/lib/quiz-retry'
 import { verdictFor, verdictSrc } from '@/lib/verdict'
 import ComboBadge from '@/components/ComboBadge'
-import { formatDureeGain, formatDureeTotale } from '@/lib/quiz-bilan'
+import { formatDureeTotale } from '@/lib/quiz-bilan'
 import {
   budgetChrono,
   chronoApresReponse,
@@ -22,12 +22,14 @@ import {
   formatChrono,
   tempsEcoule,
 } from '@/lib/quiz-chrono'
+import { createPortal } from 'react-dom'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import PretQuiz from '@/components/quiz/PretQuiz'
-import BarreManche, { type EnvolXp } from '@/components/quiz/BarreManche'
+import BarreManche from '@/components/quiz/BarreManche'
 import SignalerQuestion from '@/components/quiz/SignalerQuestion'
 import MarcelSurQuestion from '@/components/quiz/MarcelSurQuestion'
-import { xpMinimumQuiz, xpReponseQuiz } from '@/lib/economie'
+import BoutonMarcelQuestion from '@/components/quiz/BoutonMarcelQuestion'
+import { xpMancheQuiz, xpMinimumQuiz, xpReponseQuiz } from '@/lib/economie'
 import { compteAcquises, type QuizSuivant } from '@/lib/quiz-suivant'
 import {
   chronoDeReprise,
@@ -64,29 +66,29 @@ import { useWorkTimer } from '@/components/useWorkTimer'
 import BackButton from '@/components/BackButton'
 import QuitGuardButton from '@/components/QuitGuardButton'
 import AnswerBoard from '@/components/jeux/AnswerBoard'
-import { subjectVignette } from '@/lib/subject-style'
 import { layoutForQuestion } from '@/lib/quiz-layout'
 import BossApparition from '@/components/defi/BossApparition'
 import QuizFeedbackMascotte from '@/components/QuizFeedbackMascotte'
 import { feedbackTitle, reactionSrc } from '@/lib/quiz-feedback'
 import type { TraqueApparition } from '@/lib/traque'
 import {
-  ChevronDown,
+  Check,
   CircleCheck,
   CircleX,
   Clock,
-  Flame,
-  Hourglass,
+  ListChecks,
   Play,
+  RefreshCw,
   RotateCcw,
-  Target,
   TimerOff,
   ArrowLeft,
   X,
 } from 'lucide-react'
 import XpIcon from '@/components/ui/XpIcon'
+import SheetShell from '@/components/defi/SheetShell'
 import { Button } from '@/components/ui/button'
-import IllustrationQuiz from '@/components/quiz/IllustrationQuiz'
+import TeteParlante from '@/components/marcel/TeteParlante'
+import TexteRiche from '@/components/encyclopedie/TexteRiche'
 import { cn } from '@/lib/utils'
 import type { QuizQuestion } from '@/lib/types'
 
@@ -115,9 +117,12 @@ const ROBE_QUIZ = 'robe-purple'
  */
 const SANS_REPONSE = -1
 
-/** Une pilule de bilan : pastille d'icône à gauche, le chiffre en Baloo. */
-const PILULE_BILAN =
-  'flex min-w-0 items-center gap-2.5 rounded-full bg-card py-2 pr-5 pl-2.5 text-foreground ring-1 ring-black/5'
+/** Le bilan de fin : une case (chiffre en Baloo, légende dessous) et un geste discret. */
+const CASE_BILAN = 'flex min-w-0 flex-1 flex-col items-center gap-1 px-2 text-foreground'
+const CHIFFRE_BILAN = 'font-heading text-3xl leading-none font-extrabold tabular-nums'
+const LEGENDE_BILAN = 'text-xs font-bold text-foreground/60'
+const GESTE_BILAN =
+  'font-heading flex min-h-12 min-w-0 flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl bg-card px-3 text-sm font-extrabold text-foreground ring-1 ring-black/5 transition active:translate-y-px'
 
 // Session de quiz (template « structure des cours ») : à chaque réponse, l'élève
 // voit tout de suite si c'est juste ou faux, la bonne réponse et l'explication,
@@ -140,6 +145,8 @@ export default function QuizPlayer({
   quizSuivant = null,
   chrono = true,
   brouillonServeur = null,
+  niveau = null,
+  reserveReprise = null,
 }: {
   quizId: string
   title: string
@@ -156,6 +163,14 @@ export default function QuizPlayer({
    * manquait qu'une seconde façon d'être déclenché.
    */
   deck?: QuizQuestion[] | null
+  /** « Débutant » / « Intermédiaire » : le quiz est coupé en deux manches (lib/quiz-niveaux). */
+  niveau?: string | null
+  /**
+   * TOUTES les questions du quiz, quand `questions` n'en est qu'un niveau :
+   * une manche gardée (brouillon) se reconstruit dans ce vivier, même si elle
+   * vient de l'autre niveau ou d'avant le découpage. Nul : `questions`.
+   */
+  reserveReprise?: QuizQuestion[] | null
   subject?: string | null
   /**
    * Couleur de la matière (`subjects.color`). Elle donnait sa ROBE à la
@@ -204,7 +219,6 @@ export default function QuizPlayer({
   brouillonServeur?: BrouillonQuiz | null
 }) {
   // L'illustration du dossier de la matière — absente pour un quiz détaché.
-  const vignette = subjectSlug ? subjectVignette(subjectSlug) : undefined
 
   // Le paquet EN COURS. Il vaut le quiz complet, sauf après « Revoir mes
   // erreurs », où il ne contient plus que les questions ratées.
@@ -215,9 +229,10 @@ export default function QuizPlayer({
   // Choix de l'élève, question par question — la correction se lit dedans.
   const [choices, setChoices] = useState<number[]>([])
   const [selected, setSelected] = useState<number | null>(null)
-  // LA CORRECTION EST-ELLE DÉVOILÉE ? Auparavant, choisir ET corriger étaient
-  // le même geste : `answered` valait `selected !== null`. Depuis le bouton
-  // « Valider », ce sont deux temps — on choisit (révocable), puis on valide.
+  // LA CORRECTION EST-ELLE DÉVOILÉE ? Le tap sur une réponse la dévoile
+  // (02/12/2026 : plus de bouton « Valider »). L'état reste distinct de
+  // `selected` : une question soldée sans choix (`valider(null)`) est
+  // corrigée sans réponse désignée.
   const [valide, setValide] = useState(false)
   // Bonnes réponses d'affilée (remise à zéro à la première erreur).
   const [streak, setStreak] = useState(0)
@@ -227,7 +242,7 @@ export default function QuizPlayer({
   const [missStreak, setMissStreak] = useState(0)
   // Meilleure série de la session : sans elle, un « Inarrêtable ×8 » atteint en
   // cours de route ne laisse aucune trace sur l'écran de fin.
-  const [best, setBest] = useState(0)
+  const [, setBest] = useState(0)
   const [finished, setFinished] = useState(false)
   const [saved, setSaved] = useState<boolean | null>(null)
   // La fête de série, quand cette session est la PREMIÈRE du jour. Elle se pose
@@ -258,7 +273,7 @@ export default function QuizPlayer({
   // Le temps passé à LIRE la correction entre deux manches y est inclus, et
   // c'est voulu : relire ses erreurs est de la révision, et ces secondes sont
   // de toute façon déjà versées au total.
-  const [secondesAffichees, setSecondesAffichees] = useState<number | null>(
+  const [, setSecondesAffichees] = useState<number | null>(
     null,
   )
   // La Traque : ce quiz vient-il de faire sortir un gardien de sa tanière ? Le
@@ -286,14 +301,20 @@ export default function QuizPlayer({
   // « PRÊT ? » (30/11/2026) : le décompte 3 · 2 · 1 avant la première
   // question. Le chrono attend qu'il soit levé.
   const [pret, setPret] = useState(false)
-  // L'XP de la dernière réponse, qui jaillit de la pastille « 1/5 ».
-  const [envol, setEnvol] = useState<EnvolXp | null>(null)
+  // MARCEL DIT LA QUESTION : ses lèvres bougent le temps de la phrase (à peu
+  // près le débit d'une lecture à voix haute), puis il se tait et attend.
+  // La clé de la dernière question qu'il a FINI de dire : il parle tant que
+  // la question affichée n'est pas celle-là (aucun setState hors du minuteur).
+  const [ditJusquA, setDitJusquA] = useState<string | null>(null)
+  // L'XP des éclairs encore EN VOL vers la pastille du haut : elle ne compte
+  // que ce qui s'y est posé.
+  const [xpEnVol, setXpEnVol] = useState(0)
   // Marcel sur la question, par-dessus la manche (la flèche y ramène).
   const [marcelOuvert, setMarcelOuvert] = useState(false)
   // La case « Gagné » du bilan sert de point de DÉPART aux jetons : c'est d'elle
   // qu'ils jaillissent pour rejoindre le bandeau du haut.
   const caseGainRef = useRef<HTMLLIElement>(null)
-  const { celebrer } = useRecompenses()
+  const { celebrer, volerVers } = useRecompenses()
   // Le bouton « Quiz suivant » respire en boucle — sauf en mouvement réduit.
   const reduce = useReducedMotion()
   // Le vol ne se joue qu'une fois. Ces écrans reçoivent une seconde réponse
@@ -302,8 +323,23 @@ export default function QuizPlayer({
   const envoleRef = useRef(false)
 
   const question = questions[index]
+  // Marcel dit chaque nouvelle question, une fois « Prêt ? » passé : ~280 ms
+  // par mot, entre 1,2 et 4 s. Rien à dire tant que l'écran de départ couvre
+  // la question, ni sur la feuille de correction.
+  const texteQuestion = question?.question ?? ''
+  const cleParole = `${index}:${question?.id ?? ''}`
+  const marcelParle = pret && texteQuestion.length > 0 && ditJusquA !== cleParole
+  useEffect(() => {
+    if (!pret || !texteQuestion) return
+    const mots = texteQuestion.split(/s+/).filter(Boolean).length
+    const duree = Math.min(4000, Math.max(1200, mots * 280))
+    const t = setTimeout(() => setDitJusquA(cleParole), duree)
+    return () => clearTimeout(t)
+  }, [pret, cleParole, texteQuestion])
   // Rejeu partiel : le paquet en cours ne couvre plus tout le quiz.
   const isPartial = questions.length < allQuestions.length
+  // La manche rapporte-t-elle de l'XP ? Sinon ni envol ni total en haut.
+  const mancheCompte = record && !isPartial
 
   // ---------------------------------------------------------------------------
   // LA MANCHE INACHEVÉE (effet Zeigarnik, 28/10/2026 — lib/quiz-brouillon).
@@ -337,7 +373,7 @@ export default function QuizPlayer({
   const brouillonARepris =
     candidatReprise && estFrais(candidatReprise, ouverture) ? candidatReprise : null
   const paquetRepris = brouillonARepris
-    ? reconstruirePaquet(brouillonARepris, allQuestions)
+    ? reconstruirePaquet(brouillonARepris, reserveReprise ?? allQuestions)
     : null
   const propositionOuverte = paquetRepris !== null
   // Ce qui reste à recopier en base quand l'élève quittera l'écran : la manche
@@ -407,7 +443,7 @@ export default function QuizPlayer({
   // Suspendu aussi tant que la manche inachevée est proposée : le choix
   // « reprendre ou recommencer » ne coûte pas de secondes.
   useEffect(() => {
-    if (!chrono || !pret || finished || valide || horsDelai || propositionOuverte) return
+    if (!chrono || !pret || finished || valide || horsDelai || propositionOuverte || marcelOuvert) return
     const id = setInterval(() => {
       if (typeof document !== 'undefined' && document.visibilityState !== 'visible')
         return
@@ -425,7 +461,7 @@ export default function QuizPlayer({
       }
     }, 1000)
     return () => clearInterval(id)
-  }, [chrono, pret, finished, valide, horsDelai, propositionOuverte, record, quizId])
+  }, [chrono, pret, finished, valide, horsDelai, propositionOuverte, marcelOuvert, record, quizId])
 
   // Verrou synchrone anti double-tap sur une option : `selected` (state) ne se
   // met à jour qu'au prochain rendu ; sans ce ref, deux taps rapprochés
@@ -486,16 +522,14 @@ export default function QuizPlayer({
     recordReviewAnswers(reviewsRef.current).catch(() => {})
   }
 
-  // Répondre : on révèle tout de suite le résultat (juste/faux, bonne réponse,
-  // explication) et on attend un tap « Continuer » pour avancer.
-  const choose = (optionIndex: number) => {
-    // Une SÉLECTION, plus une réponse : elle se change tant qu'on n'a pas
-    // validé. Plus de verrou anti-double-tap ici — c'est `valider` qui le porte
-    // désormais, puisque c'est lui qui écrit.
-    if (valide) return
-    sfx.tap()
-    setSelected(optionIndex)
-  }
+  // RÉPONDRE EN UN TAP (02/12/2026, Lucas : « on clique sur la réponse et la
+  // bonne ou mauvaise réponse s'affiche tout de suite, pas besoin de valider
+  // derrière […] ça m'ennuie de valider deux fois »). Le bouton « Valider »
+  // avait dédoublé le geste pour qu'un doigt qui ripe ne coûte pas la
+  // question ; au chrono, ce second tap pesait plus que le risque — et le
+  // « pourquoi » arrive de toute façon sur la feuille de correction. Le tap
+  // sur une réponse appelle donc `valider` directement, qui porte le verrou
+  // anti-double-tap.
 
   /**
    * Corrige. `choix` vaut `null` pour « Je ne sais pas » : la question est
@@ -516,8 +550,33 @@ export default function QuizPlayer({
     setBest((b) => bestStreak(b, nextStreak))
     if (good) sfx.correctCombo(nextStreak)
     else sfx.wrong()
-    if (record && !isPartial) {
-      setEnvol({ id: Date.now(), montant: xpReponseQuiz(good), juste: good })
+    // LE GAIN PART À LA RÉPONSE (02/12/2026, Lucas : « la récompense doit
+    // partir dès Valider […] si erreur animation aussi : une erreur = XP =
+    // expérience, on doit diminuer le "je me suis trompé, aïe" »). Juste ou
+    // faux, les éclairs quittent la réponse pour la pastille du haut — la vague
+    // courte d'une quête encaissée (`volerVers`), plus petite sur une erreur
+    // (+5) : se tromper rapporte aussi de l'expérience, et ça se voit.
+    if (mancheCompte) {
+      const montant = xpReponseQuiz(good)
+      const pastille = document.querySelector('[data-pastille-manche]')?.getBoundingClientRect()
+      if (pastille && pastille.width > 0) {
+        // Ils partent de la réponse TAPÉE (à défaut, du bas de l'écran).
+        const tapee =
+          choix !== null
+            ? document
+                .querySelectorAll('[data-reponses-quiz] button')
+                [choix]?.getBoundingClientRect()
+            : undefined
+        setXpEnVol((v) => v + montant)
+        volerVers(
+          montant,
+          tapee && tapee.width > 0
+            ? { x: tapee.left + tapee.width / 2, y: tapee.top + tapee.height / 2 }
+            : { x: window.innerWidth * 0.42, y: window.innerHeight - 96 },
+          { x: pastille.left + pastille.width / 2, y: pastille.top + pastille.height / 2 },
+          (part) => setXpEnVol((v) => Math.max(0, v - part)),
+        )
+      }
     }
     buzz(good, nextStreak)
     // Une bonne réponse rend du temps ; une erreur n'en retire pas (elle a
@@ -661,12 +720,38 @@ export default function QuizPlayer({
     setSecondesRestantes(nouveauBudget)
     setBudget(nouveauBudget)
     setHorsDelai(false)
-    setEnvol(null)
+    setXpEnVol(0)
     setMarcelOuvert(false)
     setPret(false)
   }
 
   const restart = () => replay(allQuestions)
+
+  // LES TOUCHES (02/12/2026) : 1 à 4 RÉPONDENT (un tap, comme au doigt),
+  // Entrée continue. Ref : l'écouteur lit toujours l'état du
+  // dernier rendu sans se réabonner à chaque frappe.
+  const clavierRef = useRef({ valider, advance, valide, nb: question?.options.length ?? 0 })
+  useEffect(() => {
+    clavierRef.current = { valider, advance, valide, nb: question?.options.length ?? 0 }
+  })
+  useEffect(() => {
+    if (!pret || finished) return
+    const surTouche = (e: KeyboardEvent) => {
+      if (e.ctrlKey || e.metaKey || e.altKey) return
+      const cible = e.target as HTMLElement | null
+      if (cible && (cible.tagName === 'INPUT' || cible.tagName === 'TEXTAREA' || cible.isContentEditable)) return
+      const c = clavierRef.current
+      const n = Number(e.key)
+      if (!c.valide && Number.isInteger(n) && n >= 1 && n <= c.nb) {
+        c.valider(n - 1)
+      } else if (e.key === 'Enter' && c.valide) {
+        c.advance()
+        e.preventDefault()
+      }
+    }
+    window.addEventListener('keydown', surTouche)
+    return () => window.removeEventListener('keydown', surTouche)
+  }, [pret, finished])
 
   // ---------------------------------------------------------------------------
   // Temps écoulé : la manche est ABANDONNÉE. Rien n'a été écrit — ni session,
@@ -736,8 +821,6 @@ export default function QuizPlayer({
     const acquises = maitrise
       ? compteAcquises(maitrise.acquisesIds, reussiesIds, maitrise.total)
       : score
-    const pctMaitrise =
-      totalMaitrise > 0 ? Math.round((acquises / totalMaitrise) * 100) : 0
     const quizValide = totalMaitrise > 0 && acquises >= totalMaitrise
 
     // LA FÊTE DE SÉRIE PASSE DEVANT LE BILAN. Elle est montée par-dessus tout
@@ -804,189 +887,132 @@ export default function QuizPlayer({
             <X className="size-5" aria-hidden="true" />
           </BackButton>
 
-          {/* LA MASCOTTE, EN GRAND ET SEULE. Elle tenait 112 px à droite du
-              score, en concurrence avec un chiffre de 48 px — donc elle
-              perdait. Ici elle n'a rien contre quoi lutter : c'est le premier
-              objet de l'écran, et le seul de cette taille. */}
+          {/* L'ÉCRAN DE FIN, REFAIT LE 02/12/2026 (Lucas : « chargée, on ne sait
+              pas où cliquer […] il faut faire simple, beau, clair »). Il
+              empilait une carte de maîtrise, trois pilules, une note, deux gros
+              boutons violets, deux liens gris et un volet de correction en bas
+              de page. Il tient désormais en quatre temps, SANS défilement :
+                1. Marcel et le verdict, avec UNE phrase : ce qu'il reste à
+                   maîtriser pour valider le quiz ;
+                2. UNE carte : les barrettes de la manche (les mêmes qu'en
+                   haut du quiz), le score, l'XP versée ;
+                3. UN bouton évident — revoir ses erreurs s'il y en a, sinon
+                   la suite — et au plus un second, en contour ;
+                4. deux gestes discrets mais LISIBLES : la correction (qui
+                   s'ouvre en feuille, par-dessus) et rejouer. */}
           <Image
             src={verdictSrc(ratio)}
             alt=""
             aria-hidden="true"
             width={500}
             height={360}
-            sizes="(min-width: 640px) 288px, 62vw"
+            sizes="(min-width: 640px) 224px, 48vw"
             priority
-            className="pop-in h-auto w-56 max-w-[62%] sm:w-72"
+            className="pop-in h-auto w-44 max-w-[48%] sm:w-56"
           />
 
           <h1 className="font-heading mt-1 text-center text-3xl font-extrabold text-balance">
             {v.titre}
           </h1>
-          <p className="mt-1 text-center text-sm font-semibold text-balance text-muted-foreground">
-            {v.message}
-          </p>
-
-          {/* LA CARTE « QUESTIONS MAÎTRISÉES » — le geste de Wilgo (16/09,
-              demande de Lucas). Les trois cases de bilan (gagné · temps ·
-              justesse) disaient comment la MANCHE s'était passée ; cette carte
-              dit où en est le CHAPITRE : combien de ses questions sont
-              acquises, et ce qu'il faut pour le valider. C'est la lecture qui
-              donne envie de rejouer — un 7/10 ne promet rien, un 10/28 dit ce
-              qu'il reste.
-
-              Le compte = ce que la base savait déjà + les réussites de cette
-              manche (les états s'écrivent après l'écran). Sans mémoire à lire
-              (visiteur), on compte les bonnes réponses de la manche. */}
-          <section
-            aria-label="Questions maîtrisées"
-            className="mt-5 w-full rounded-3xl bg-card p-4 ring-1 ring-black/5"
-          >
-            <div className="flex items-center justify-between gap-3">
-              <h2 className="titre-section text-foreground">
-                Questions maîtrisées
-              </h2>
-              <span className="font-heading shrink-0 rounded-full bg-primary/10 px-3 py-1 text-sm font-extrabold text-primary tabular-nums">
-                {acquises}/{totalMaitrise}
-              </span>
-            </div>
-            <div
-              role="progressbar"
-              aria-label="Questions maîtrisées"
-              aria-valuemin={0}
-              aria-valuemax={totalMaitrise}
-              aria-valuenow={acquises}
-              className="mt-3 h-3 overflow-hidden rounded-full bg-primary/12"
-            >
-              <div
-                className="h-full rounded-full bg-primary transition-all duration-700 ease-out"
-                style={{ width: `${pctMaitrise}%` }}
-              />
-            </div>
-            <p className="mt-3 text-sm font-semibold text-pretty text-muted-foreground">
-              {/* La boucle ouverte (28/10/2026) : passé la moitié, la carte
-                  dit ce qui MANQUE — « plus que 3 » tire plus fort qu'un
-                  « 7/10 » qui ne promet rien. Le compte, lui, reste exact. */}
-              {quizValide
+          <p className="mt-1 max-w-xs text-center text-sm font-semibold text-balance text-foreground/70">
+            {isPartial
+              ? record
+                ? 'Séance d’entraînement : tes erreurs sont reprogrammées.'
+                : 'Séance d’entraînement sur tes erreurs.'
+              : quizValide
                 ? 'Quiz validé ! Toutes les questions sont maîtrisées.'
                 : (() => {
+                    // La boucle ouverte (28/10/2026) : passé la moitié, on dit
+                    // ce qui MANQUE — « plus que 3 » tire plus fort qu'un score.
                     const reste = plusQue(acquises, totalMaitrise, UNITES.question)
-                    return reste
-                      ? `${reste} à maîtriser pour valider ce quiz !`
-                      : 'Réponds correctement à toutes les questions de ce quiz pour le valider !'
+                    return reste ? `${reste} à maîtriser pour valider ce quiz.` : v.message
                   })()}
-            </p>
-          </section>
+          </p>
 
-          {/* LES PILULES : la justesse de la manche, et ce qu'elle a rapporté
-              en XP — tel que la base l'a ÉCRIT, jamais le barème espéré. Un
-              rejeu ne verse rien (l'XP d'un chapitre déjà acquis ne se repaye
-              pas) : la pilule le dit en grisé plutôt que de disparaître, sinon
-              l'élève croit à une panne. Les autres unités (écus, cristaux)
-              prennent une pilule de plus quand il y en a.
-
-              La pilule XP est le point de DÉPART du vol des jetons vers le
-              bandeau (`caseGainRef`). */}
-          <ul
-            className="mt-4 flex w-full flex-wrap items-stretch justify-center gap-2.5"
-            aria-label={`${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''} sur ${questions.length}`}
+          {/* LA CARTE DU BILAN. Les barrettes sont celles de la barre du quiz :
+              on retrouve sa manche d'un coup d'œil. Dessous, le score et ce
+              que la base a VERSÉ — jamais le barème espéré. La case XP est le
+              point de DÉPART du vol des jetons vers le bandeau (`caseGainRef`). */}
+          <section
+            aria-label="Ton résultat"
+            className="mt-5 w-full rounded-3xl bg-card p-4 ring-1 ring-black/5"
           >
-            <li
-              aria-label={`Réussite : ${Math.round(ratio * 100)} %`}
-              className={PILULE_BILAN}
-            >
-              <span
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-success/15 text-success"
-                aria-hidden="true"
-              >
-                <Target className="size-4.5" strokeWidth={2.6} />
-              </span>
-              <span className="font-heading text-2xl leading-none font-extrabold tabular-nums">
-                {`${Math.round(ratio * 100)} %`}
-              </span>
-            </li>
-
-            {record && !isPartial ? (
-              <li
-                ref={caseGainRef}
-                aria-label={
-                  saved === null && xpGagnee === 0
-                    ? 'XP en cours de calcul'
-                    : xpGagnee > 0
-                      ? `${xpGagnee} XP gagnés`
-                      : 'Aucun XP : chapitre déjà acquis'
-                }
-                className={cn(
-                  PILULE_BILAN,
-                  saved !== null && xpGagnee === 0 && 'opacity-70',
-                )}
-              >
-                <span
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-highlight/25 text-[color-mix(in_oklch,var(--highlight),black_25%)]"
-                  aria-hidden="true"
-                >
-                  <XpIcon className="size-6" />
-                </span>
-                <span className="flex flex-col items-start leading-none">
-                  <span className="font-heading text-2xl leading-none font-extrabold tabular-nums">
-                    {saved === null && xpGagnee === 0
-                      ? '…'
-                      : xpGagnee > 0
-                        ? `+${xpGagnee}`
-                        : '0'}
-                    <span className="ml-1 text-base">XP</span>
-                  </span>
-                  {saved !== null && xpGagnee === 0 ? (
-                    <span className="mt-1 text-[10px] font-bold text-muted-foreground">
-                      déjà acquis
+            {questions.length <= 12 ? (
+              <div className="flex gap-1.5" aria-hidden="true">
+                {questions.map((q, i) => {
+                  const juste = choices[i] === q.correct_index
+                  return (
+                    <span
+                      key={q.id}
+                      className={cn(
+                        'grid h-5 min-w-0 flex-1 place-items-center rounded-full text-white shadow-[inset_0_-3px_0_rgba(0,0,0,0.18)]',
+                        juste ? 'bg-success' : 'bg-destructive',
+                      )}
+                    >
+                      {juste ? (
+                        <Check className="size-3.5" strokeWidth={4} />
+                      ) : (
+                        <X className="size-3.5" strokeWidth={4} />
+                      )}
                     </span>
-                  ) : null}
-                </span>
-              </li>
+                  )
+                })}
+              </div>
             ) : null}
 
-            {autresGains.map((g) => (
-              <li
-                key={g.unite}
-                aria-label={libelleGain(g)}
-                className={PILULE_BILAN}
-              >
-                <IconeUnite unite={g.unite} className="size-7 shrink-0" />
-                <span className="font-heading text-2xl leading-none font-extrabold tabular-nums">
-                  +{g.montant}
+            <ul
+              className={cn(
+                'flex items-stretch justify-center divide-x divide-black/8',
+                questions.length <= 12 && 'mt-4',
+              )}
+              aria-label={`${score} bonne${score > 1 ? 's' : ''} réponse${score > 1 ? 's' : ''} sur ${questions.length}`}
+            >
+              <li className={CASE_BILAN}>
+                <span className={CHIFFRE_BILAN}>
+                  {score}/{questions.length}
+                </span>
+                <span className={LEGENDE_BILAN}>
+                  bonne{score > 1 ? 's' : ''} réponse{score > 1 ? 's' : ''}
                 </span>
               </li>
-            ))}
 
-            {/* La série ÉVINCE le temps quand elle vaut le feu (COMBO_FIRE) :
-                c'est la nouvelle du jour. Sinon, le temps de la manche, figé
-                au bilan, cumulé sur les rejeux (cf. `secondesAffichees`). */}
-            {best >= COMBO_FIRE ? (
-              <li aria-label={`Série de ${best} bonnes réponses`} className={PILULE_BILAN}>
-                <span
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-primary"
-                  aria-hidden="true"
+              {/* L'XP : ce que la manche a rapporté. Un rejeu ne verse rien
+                  (le chapitre est déjà acquis) : la case le dit, en retrait.
+                  Enregistrement raté : la case s'efface, l'encart dessous
+                  explique. */}
+              {mancheCompte && saved !== false ? (
+                <li
+                  ref={caseGainRef}
+                  aria-label={
+                    saved === null && xpGagnee === 0
+                      ? 'XP en cours de calcul'
+                      : xpGagnee > 0
+                        ? `${xpGagnee} XP gagnés`
+                        : 'Aucun XP : chapitre déjà acquis'
+                  }
+                  className={cn(CASE_BILAN, saved !== null && xpGagnee === 0 && 'opacity-70')}
                 >
-                  <Flame className="size-4.5" strokeWidth={2.6} />
-                </span>
-                <span className="font-heading text-2xl leading-none font-extrabold tabular-nums">
-                  ×{best}
-                </span>
-              </li>
-            ) : record ? (
-              <li className={PILULE_BILAN}>
-                <span
-                  className="grid size-9 shrink-0 place-items-center rounded-full bg-primary/12 text-primary"
-                  aria-hidden="true"
-                >
-                  <Clock className="size-4.5" strokeWidth={2.6} />
-                </span>
-                <span className="font-heading text-xl leading-none font-extrabold tabular-nums">
-                  <span className="sr-only">Temps </span>
-                  {formatDureeGain(secondesAffichees ?? 0)}
-                </span>
-              </li>
-            ) : null}
-          </ul>
+                  <span className={cn(CHIFFRE_BILAN, 'inline-flex items-center gap-1')}>
+                    <XpIcon className="size-6" />
+                    {saved === null && xpGagnee === 0 ? '…' : xpGagnee > 0 ? `+${xpGagnee}` : '0'}
+                    <span className="text-base">XP</span>
+                  </span>
+                  <span className={LEGENDE_BILAN}>
+                    {saved !== null && xpGagnee === 0 ? 'déjà acquis' : 'gagnés'}
+                  </span>
+                </li>
+              ) : null}
+
+              {autresGains.map((g) => (
+                <li key={g.unite} aria-label={libelleGain(g)} className={CASE_BILAN}>
+                  <span className={cn(CHIFFRE_BILAN, 'inline-flex items-center gap-1')}>
+                    <IconeUnite unite={g.unite} className="size-6 shrink-0" />+{g.montant}
+                  </span>
+                  <span className={LEGENDE_BILAN}>en plus</span>
+                </li>
+              ))}
+            </ul>
+          </section>
 
           {/* La récompense, dite en une phrase : « +30 » à côté d'un dessin ne
               s'entend pas. */}
@@ -996,44 +1022,31 @@ export default function QuizPlayer({
             </p>
           ) : null}
 
-          {isPartial ? (
-            <p className="mt-3 text-center text-xs text-pretty text-muted-foreground">
-              {record
-                ? "Séance d'entraînement : elle ne recompte pas dans ton score du quiz, mais tes erreurs sont bien reprogrammées."
-                : "Séance d'entraînement sur tes erreurs."}
-            </p>
-          ) : null}
-
-          {/* L'ENREGISTREMENT NE SE DIT PLUS QUE QUAND IL A ÉCHOUÉ. Le
-              « ✓ Session enregistrée » n'apprenait rien : c'est le cas normal,
-              et les jetons qui filent vers le bandeau le prouvent mieux qu'une
-              ligne de texte. L'échec, lui, appelle un geste — il reste. */}
+          {/* L'ENREGISTREMENT NE SE DIT QUE QUAND IL A ÉCHOUÉ — et alors il se
+              LIT : c'était une ligne grise de 12 px, presque invisible. Un
+              encart doré, toute la ligne se tape. */}
           {saved === false ? (
-            <p className="mt-3 text-center text-xs text-muted-foreground">
-              <Link href="/login" className="underline underline-offset-4">
-                Connecte-toi
-              </Link>{' '}
-              pour sauvegarder ta progression.
-            </p>
+            <Link
+              href="/login"
+              onClick={() => sfx.tap()}
+              className="mt-3 flex w-full items-center gap-3 rounded-2xl bg-highlight/25 px-4 py-3 text-foreground ring-1 ring-black/5 transition active:translate-y-px"
+            >
+              <span className="min-w-0 flex-1 text-sm font-bold text-pretty">
+                Connecte-toi pour garder tes XP et ta progression.
+              </span>
+              <span className="font-heading shrink-0 rounded-full bg-card px-3 py-1.5 text-sm font-extrabold text-primary">
+                Se connecter
+              </span>
+            </Link>
           ) : null}
 
-          {/* LES BOUTONS — pleine largeur, empilés, comme le CONTINUER de
-              Duolingo, et tous de la maison (`Button`, taille xl).
-
-              « Revoir mes erreurs » passe DEVANT, en violet plein : c'est le
-              geste qu'on veut voir cliqué, les questions ratées étant le seul
-              contenu utile qui reste après un quiz. Il a porté le vert du
-              succès — un ÉTAT posé sur une action ; depuis le 23/09/2026 ce
-              qui se clique est violet, et le vert ne dit plus que « juste ».
-
-              Puis LA TENTATION : « Quiz suivant » avec, dans sa pastille, l'XP
-              qu'il promet — la mécanique de Wilgo et de Duolingo, où l'écran
-              de fin n'est jamais une fin. Il respire (framer-motion, 1,8 s)
-              pour être le seul objet qui bouge ; immobile en mouvement réduit.
-              Sans quiz suivant (fin du programme, quiz détaché), « Continuer »
-              ramène d'où l'on vient — en contour sous « Revoir », en violet
-              s'il est seul. */}
-          <div className="mt-6 flex w-full flex-col gap-2.5">
+          {/* LES BOUTONS : UN évident, au plus un second en contour.
+              · des erreurs → « Revoir mes N erreurs » d'abord (le seul contenu
+                utile qui reste après un quiz), la suite en contour dessous ;
+              · sans erreur → la suite en violet : « Quiz suivant » et l'XP
+                qu'il promet (il respire, seul objet qui bouge), sinon
+                « Continuer ». */}
+          <div className="mt-5 flex w-full flex-col gap-2.5">
             {peutRevoir ? (
               <Button size="xl" onClick={() => replay(missed)} className="w-full">
                 <RotateCcw aria-hidden="true" />
@@ -1044,10 +1057,15 @@ export default function QuizPlayer({
             {quizSuivant ? (
               <motion.div
                 className="w-full"
-                animate={reduce ? undefined : { scale: [1, 1.03, 1] }}
+                animate={reduce || peutRevoir ? undefined : { scale: [1, 1.03, 1] }}
                 transition={{ duration: 1.8, repeat: Infinity, ease: 'easeInOut' }}
               >
-                <Button asChild size="xl" className="w-full">
+                <Button
+                  asChild
+                  size="xl"
+                  variant={peutRevoir ? 'outline' : 'default'}
+                  className="w-full"
+                >
                   <Link
                     href={quizSuivant.href}
                     aria-label={`Quiz suivant : ${quizSuivant.titre}${quizSuivant.xp > 0 ? `, +${quizSuivant.xp} XP` : ''}`}
@@ -1057,7 +1075,10 @@ export default function QuizPlayer({
                     {quizSuivant.xp > 0 ? (
                       <span
                         aria-hidden="true"
-                        className="ml-1 rounded-full bg-white/20 px-2.5 py-1 text-sm font-extrabold tabular-nums"
+                        className={cn(
+                          'ml-1 rounded-full px-2.5 py-1 text-sm font-extrabold tabular-nums',
+                          peutRevoir ? 'bg-primary/10 text-primary' : 'bg-white/20',
+                        )}
                       >
                         +{quizSuivant.xp} XP
                       </span>
@@ -1077,105 +1098,89 @@ export default function QuizPlayer({
             )}
           </div>
 
-          {quizSuivant ? (
-            <Link
-              href={backHref}
-              onClick={() => sfx.tap()}
-              className="font-heading mt-3 flex min-h-11 items-center justify-center px-4 text-base font-extrabold text-foreground transition active:translate-y-px"
-            >
-              Pas maintenant
-            </Link>
-          ) : null}
-
-          <button
-            type="button"
-            onClick={() => {
-              sfx.tap()
-              restart()
-            }}
-            className="mt-1 min-h-9 cursor-pointer text-xs font-bold text-muted-foreground underline underline-offset-4 transition hover:text-foreground"
-          >
-            Rejouer ce quiz
-          </button>
-
-          {/* LE VOLET, REPLIÉ PAR DÉFAUT. La correction s'ouvrait toute seule,
-              dépliée, sous le score : autant de cartes que de questions, qu'il
-              fallait traverser pour atteindre quoi que ce soit d'autre. Elle
-              est précieuse, mais elle se CONSULTE — elle ne s'impose pas.
-
-              Tenu en état React plutôt qu'en <details> natif : le bouton porte
-              le compte et fait pivoter son chevron, et un repli déclenché par
-              le navigateur échapperait à React. */}
-          <div className="mt-6 w-full">
+          {/* LES DEUX GESTES DISCRETS, côte à côte, à l'encre pleine : la
+              correction (elle s'ouvre en feuille — plus de volet à aller
+              chercher en bas de page) et le rejeu du quiz entier. */}
+          <div className="mt-3 flex w-full gap-2.5">
             <button
               type="button"
               onClick={() => {
                 sfx.tap()
-                setCorrectionOuverte((o) => !o)
+                setCorrectionOuverte(true)
               }}
               aria-expanded={correctionOuverte}
-              aria-controls="quiz-correction"
-              className="font-heading flex min-h-11 w-full items-center justify-between gap-2 rounded-2xl bg-card px-4 py-3 text-sm font-extrabold text-foreground shadow-sm ring-1 ring-black/5 transition active:translate-y-px"
+              aria-haspopup="dialog"
+              className={GESTE_BILAN}
             >
-              <span>Voir la correction</span>
-              <span className="flex items-center gap-2">
-                <span className="font-mono text-sm text-muted-foreground tabular-nums">
-                  {score}/{questions.length}
-                </span>
-                <ChevronDown
-                  className={cn(
-                    'size-4 shrink-0 transition-transform duration-200',
-                    correctionOuverte && 'rotate-180',
-                  )}
-                  aria-hidden="true"
-                />
-              </span>
+              <ListChecks className="size-4.5 shrink-0 text-primary" strokeWidth={2.6} aria-hidden="true" />
+              Voir la correction
             </button>
+            <button
+              type="button"
+              onClick={() => {
+                sfx.tap()
+                restart()
+              }}
+              aria-label="Rejouer ce quiz"
+              className={GESTE_BILAN}
+            >
+              <RefreshCw className="size-4.5 shrink-0 text-primary" strokeWidth={2.6} aria-hidden="true" />
+              Rejouer
+            </button>
+          </div>
 
-            {correctionOuverte ? (
-              <div id="quiz-correction" className="mt-4">
-                {/* Une pastille par question. PLEINE = juste, ÉVIDÉE = ratée :
-                    la couleur ne doit pas être le seul porteur de
-                    l'information — un garçon sur douze ne distingue pas le vert
-                    du rouge, et cette app s'adresse d'abord à des collégiens.
-                    Descendue du bandeau de score jusqu'ici : c'est la CARTE de
-                    la liste qui suit, sa place est en tête de cette liste. */}
-                <div
-                  className="flex flex-wrap justify-center gap-1"
-                  aria-hidden="true"
-                >
-                  {questions.map((q, i) => (
-                    <span
-                      key={q.id}
-                      className={cn(
-                        'h-2 w-4 rounded-full',
-                        choices[i] === q.correct_index
-                          ? 'bg-success'
-                          : 'border-2 border-destructive bg-destructive/20',
-                      )}
-                    />
-                  ))}
-                </div>
+          {quizSuivant && !peutRevoir ? (
+            <Link
+              href={backHref}
+              onClick={() => sfx.tap()}
+              className="font-heading mt-2 flex min-h-11 items-center justify-center px-4 text-sm font-extrabold text-foreground/70 transition active:translate-y-px"
+            >
+              Pas maintenant
+            </Link>
+          ) : null}
+        </div>
 
-                <ol className="mt-4 flex flex-col gap-4">
+        {/* LA CORRECTION, EN FEUILLE (pop-up crème, elle défile DEDANS). Elle
+            vivait dans un volet replié tout en bas : il fallait le trouver,
+            l'ouvrir, puis faire défiler la page. Elle est précieuse, mais elle
+            se CONSULTE — un tap l'ouvre par-dessus le bilan, un tap la referme. */}
+        {correctionOuverte
+          ? createPortal(
+              <SheetShell
+                label="Correction du quiz"
+                reduce={reduce}
+                format="popup"
+                onClose={() => setCorrectionOuverte(false)}
+                header={
+                  <h2 className="font-heading min-w-0 flex-1 text-lg font-extrabold">
+                    La correction
+                    <span className="ml-2 rounded-full bg-primary/10 px-2.5 py-0.5 text-sm text-primary tabular-nums">
+                      {score}/{questions.length}
+                    </span>
+                  </h2>
+                }
+              >
+                <ol id="quiz-correction" className="flex flex-col gap-3 p-4">
                   {questions.map((q, i) => {
                     const chosen = choices[i]
                     const good = chosen === q.correct_index
                     return (
-                      <li
-                        key={q.id}
-                        className="rounded-3xl bg-card p-5 shadow-sm ring-1 ring-black/5"
-                      >
+                      <li key={q.id} className="rounded-3xl bg-card p-4 ring-1 ring-black/5">
                         <p className="flex gap-3 font-semibold">
-                          <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-muted font-mono text-sm font-bold">
+                          <span
+                            className={cn(
+                              'flex size-7 shrink-0 items-center justify-center rounded-full text-sm font-extrabold text-white',
+                              good ? 'bg-success' : 'bg-destructive',
+                            )}
+                          >
                             {i + 1}
                           </span>
                           <span className="min-w-0">{q.question}</span>
                         </p>
 
-                        <div className="mt-4 flex flex-col gap-2">
+                        <div className="mt-3 flex flex-col gap-2">
                           {/* La bonne réponse, toujours montrée */}
-                          <p className="flex items-center gap-2.5 rounded-2xl bg-success/10 px-4 py-3 text-sm font-medium text-success">
+                          <p className="flex items-center gap-2.5 rounded-2xl bg-success/10 px-4 py-2.5 text-sm font-medium text-success">
                             <CircleCheck
                               className="size-5 shrink-0 fill-success text-white"
                               aria-hidden="true"
@@ -1186,10 +1191,8 @@ export default function QuizPlayer({
                             </span>
                           </p>
                           {/* Le choix de l'élève, seulement s'il était faux */}
-                          {!good &&
-                          chosen !== undefined &&
-                          q.options[chosen] !== undefined ? (
-                            <p className="flex items-center gap-2.5 rounded-2xl bg-destructive/10 px-4 py-3 text-sm font-medium text-destructive">
+                          {!good && chosen !== undefined && q.options[chosen] !== undefined ? (
+                            <p className="flex items-center gap-2.5 rounded-2xl bg-destructive/10 px-4 py-2.5 text-sm font-medium text-destructive">
                               <CircleX
                                 className="size-5 shrink-0 fill-destructive text-white"
                                 aria-hidden="true"
@@ -1203,27 +1206,19 @@ export default function QuizPlayer({
                         </div>
 
                         {q.explanation ? (
-                          <div className="mt-4 border-t border-dashed pt-4">
-                            <h3 className="font-heading text-sm font-extrabold">Explication</h3>
-                            <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
-                              {q.explanation}
-                            </p>
-                          </div>
+                          <p className="mt-3 text-sm leading-relaxed text-foreground/70">
+                            <span className="sr-only">Explication : </span>
+                            {q.explanation}
+                          </p>
                         ) : null}
                       </li>
                     )
                   })}
                 </ol>
-
-                <Button variant="outline" size="lg" asChild className="mt-6 w-full">
-                  <Link href={backHref}>
-                    <ArrowLeft /> Retour aux révisions
-                  </Link>
-                </Button>
-              </div>
-            ) : null}
-          </div>
-        </div>
+              </SheetShell>,
+              document.body,
+            )
+          : null}
       </div>
     )
   }
@@ -1282,7 +1277,7 @@ export default function QuizPlayer({
             barre qui se remplit vers la droite dit la même chose en une ligne,
             se lit sans être regardée, et rend au contenu la hauteur qu'elle
             occupait. */}
-        <div className="flex shrink-0 items-center gap-2.5">
+        <div data-rangee-manche className="flex shrink-0 items-center gap-2.5">
           <QuitGuardButton
             fallback={backHref}
             label="Quitter le quiz"
@@ -1303,8 +1298,10 @@ export default function QuizPlayer({
 
           {/* LA BARRE DE LA MANCHE (30/11/2026, d'après Wilgo) : une barrette
               par question, verte cochée ou corail barrée dès qu'elle est
-              corrigée, puis la pastille violette « 1/5 » d'où jaillit l'XP de
-              la réponse (« +10 » juste, « +5 » faux — `xpReponseQuiz`). */}
+              corrigée, puis la pastille violette. Depuis le 02/12/2026 elle
+              porte le TOTAL D'XP de la manche, et le gain de la réponse
+              (« +10 » juste, « +5 » faux — `xpReponseQuiz`) y vole en éclairs
+              dès « Valider », juste ou faux, comme une quête encaissée. Manche qui ne compte pas : « 1/5 », rien ne vole. */}
           <BarreManche
             total={questions.length}
             resultats={
@@ -1313,7 +1310,17 @@ export default function QuizPlayer({
                 : choices.map((c, i) => c === questions[i]?.correct_index)
             }
             courante={index}
-            envol={envol}
+            xpTotal={
+              mancheCompte
+                ? Math.max(
+                    0,
+                    xpMancheQuiz([
+                      ...choices.map((c, i) => c === questions[i]?.correct_index),
+                      ...(valide ? [selected === question.correct_index] : []),
+                    ]) - xpEnVol,
+                  )
+                : null
+            }
           />
         </div>
 
@@ -1322,9 +1329,13 @@ export default function QuizPlayer({
             des secondes à son bout (il quittait sa pilule de la rangée du haut
             le 30/11/2026, pour laisser la place à la pastille « 1/5 »). Sans
             chrono, le temps de révision total s'y lit. */}
+        {/* 02/12/2026 : le compte en chiffres quitte l'écran (il reste lu par
+            les lecteurs d'écran) — la rangée du haut portait trois indicateurs
+            pour une seule info. La barre seule dit le temps, et vire au corail
+            sous 10 s. */}
         {chrono ? (
-          <div className="mt-2 flex items-center gap-2">
-            <div aria-hidden="true" className="h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-black/10">
+          <div className="mt-2.5 flex items-center">
+            <div aria-hidden="true" className="h-1 min-w-0 flex-1 overflow-hidden rounded-full bg-black/10">
               <div
                 className={cn(
                   'h-full rounded-full transition-[width] duration-1000 ease-linear',
@@ -1338,12 +1349,8 @@ export default function QuizPlayer({
               aria-live="off"
               aria-label={`${secondesRestantes} secondes restantes`}
               title="Temps restant pour la manche"
-              className={cn(
-                'font-heading inline-flex shrink-0 items-center gap-1 text-sm font-extrabold tabular-nums',
-                chronoEnAlerte(secondesRestantes) ? 'text-destructive' : 'text-foreground/70',
-              )}
+              className="sr-only"
             >
-              <Hourglass aria-hidden="true" className="size-3.5" strokeWidth={2.6} />
               {formatChrono(secondesRestantes)}
             </span>
           </div>
@@ -1401,73 +1408,66 @@ export default function QuizPlayer({
             vide va sous les réponses, et « Valider » reste seul en bas. (Un
             creux flexible AU-DESSUS du bloc a été essayé le même jour : sur un
             vrai/faux, il laissait un tiers d'écran vide sous la barre.) */}
-        <div className="h-4 shrink-0" aria-hidden="true" />
-
-        {vignette ? (
-          <div className="mb-2 shrink-0">
-            <IllustrationQuiz
-              key={index}
-              src={vignette}
-              reaction={answered ? (isCorrect ? 'joie' : 'rate') : 'attente'}
-            />
-          </div>
-        ) : null}
+        {/* L'ÉCRAN FAÇON DUOLINGO (02/12/2026, Lucas : « je ne veux plus de
+            question posée à la verticale, je veux le côté Duolingo […] prendre
+            la tête de Marcel, animer ses lèvres pour simuler qu'il pose la
+            question »). Calqué sur la grammaire de Duolingo :
+            1. la CONSIGNE en titre, en gras, alignée à gauche ;
+            2. le PERSONNAGE à gauche qui DIT la question — Marcel, lèvres
+               animées (`TeteParlante`, bouches peintes dans Flow) le temps de
+               la phrase, puis il cligne et attend — et sa BULLE à droite, la
+               pointe tournée vers lui ;
+            3. les RÉPONSES dessous, en cartes numérotées (1 · 2 · 3 · 4, et
+               les touches du clavier) ;
+            4. le vide en bas, au-dessus de « Valider ».
+            Le bloc part du haut, comme chez Duolingo : l'illustration de la
+            matière (le drapeau) quitte l'écran, Marcel prend sa place. */}
+        <div className="h-5 shrink-0" aria-hidden="true" />
 
         <div className="shrink-0">
-          {/* LA CONSIGNE DIT LA FORME. Elle annonçait « Choisis la bonne
-              réponse » sur tout ce qui n'était pas un vrai/faux : sur une
-              phrase à compléter, c'est faux — on ne choisit pas une réponse, on
-              complète un texte. Trois formes, trois consignes. */}
-          <p className="surtitre mb-2.5 text-foreground/45">
+          {/* LA CONSIGNE DIT LA FORME (trois formes, trois consignes). */}
+          <h2 className="font-heading text-xl leading-tight font-extrabold text-foreground">
             {trou
               ? 'Complète la phrase'
               : question.kind === 'true_false'
                 ? 'Vrai ou faux ?'
                 : 'Choisis la bonne réponse'}
-          </p>
+          </h2>
 
-          {/* MARCEL POSE LA QUESTION.
-              L'écran était muet pendant qu'on cherchait, puis la mascotte
-              surgissait en pleine page une fois la réponse donnée : bavarde au
-              moment où l'on veut passer à la suite, absente au moment où l'on
-              hésite. Le voir attendre à côté de l'énoncé, c'est la même voix du
-              début à la fin — et c'est le rôle du hibou chez Duolingo.
-
-              Sa TÊTE, celle de la nav : un visage déjà connu, neutre et
-              attentif. Surtout pas une réaction du jeu de dix — elles sont
-              toutes des verdicts (pouce levé, grimace), et en montrer une avant
-              la réponse reviendrait à approuver ou plaindre d'avance.
-
-              La BULLE est ce qui distingue l'énoncé des plaques de réponse : sa
-              pointe dit « ceci est dit », là où trois rectangles blancs
-              identiques ne disaient rien du tout. */}
-          <div className="flex items-start gap-2.5">
-            <Image
-              src="/images/nav/marcel.webp"
-              alt=""
-              aria-hidden="true"
-              width={256}
-              height={256}
-              sizes="80px"
-              priority
-              className="size-14 shrink-0 rounded-full"
-            />
-            {/* L'ÉNONCÉ EN GRAND. Il était en `text-lg` (18 px) — la taille
-                d'un paragraphe — pour la seule chose que l'élève doit lire sur
-                cet écran. À 24 px il devient le sujet de l'écran, ce qu'il est.
-                `text-balance` répartit les lignes pour qu'aucune ne reste
-                seule, et `text-pretty` évite les mots orphelins. */}
-            <div className="relative min-w-0 flex-1 rounded-3xl border-2 border-black/10 bg-card px-4 py-4">
-              {/* TROIS FORMES DE QUESTION, UNE SEULE BULLE.
-                  Duolingo n'en pose jamais huit fois la même : il alterne. Le
-                  quiz servait DEUX formes — QCM et vrai/faux — sur les 3 300
-                  questions du catalogue, soit huit écrans identiques d'affilée
-                  où seul le texte change.
-
-                  La question À TROU est la troisième, et elle ne coûte AUCUNE
-                  migration : c'est un QCM dont l'énoncé porte « ___ ». On lit
-                  la phrase, pas la consigne, et l'option touchée vient se poser
-                  dans le creux. Le contenu n'a qu'à écrire le souligné. */}
+          <div className="mt-4 flex items-end gap-2">
+            {/* La place de Marcel : sa tête qui parle pendant la question,
+                puis SA RÉACTION peinte (joie, dépit, triomphe…) une fois la
+                réponse corrigée — comme le personnage de Duolingo, qui réagit
+                là où il a parlé. Elle surgissait au-dessus de la feuille de
+                correction et cachait la bonne réponse sur un téléphone. */}
+            <div className="relative h-[108px] w-[92px] shrink-0">
+              {answered ? (
+                <motion.img
+                  key={`${question.id}-${reactionSrc(isCorrect, run)}`}
+                  src={reactionSrc(isCorrect, run)}
+                  alt=""
+                  aria-hidden="true"
+                  draggable={false}
+                  width={150}
+                  height={108}
+                  initial={reduce ? false : { scale: 0.85, y: 8 }}
+                  animate={reduce ? undefined : { scale: 1, y: 0 }}
+                  transition={{ type: 'spring', stiffness: 420, damping: 22 }}
+                  className="absolute bottom-0 left-1/2 h-[108px] w-auto max-w-none -translate-x-1/2"
+                />
+              ) : (
+                <TeteParlante
+                  key={question.id}
+                  taille={88}
+                  parle={marcelParle}
+                  vivant
+                  // Sans médaillon blanc : Marcel en autocollant, tête entière.
+                  detoure
+                  className="absolute bottom-1 left-0"
+                />
+              )}
+            </div>
+            <div className="relative z-10 min-w-0 flex-1 rounded-2xl border-2 border-black/10 bg-card px-4 py-3.5 shadow-[0_3px_0_0_rgba(0,0,0,0.06)]">
               {trou ? (
                 <EnonceATrou
                   enonce={question.question}
@@ -1475,99 +1475,68 @@ export default function QuizPlayer({
                   choisi={selected}
                   correctIndex={question.correct_index}
                   revele={answered}
-                  className="font-heading text-2xl leading-tight font-extrabold text-balance text-foreground"
+                  className={cn(
+                    'font-heading leading-snug font-extrabold text-pretty text-foreground',
+                    question.question.length > 70 ? 'text-lg' : 'text-xl',
+                  )}
                 />
               ) : (
-                <p className="font-heading text-2xl leading-tight font-extrabold text-balance text-foreground">
-                  {question.question}
+                <p
+                  className={cn(
+                    'font-heading leading-snug font-extrabold text-pretty text-foreground',
+                    question.question.length > 90 ? 'text-base' : question.question.length > 50 ? 'text-lg' : 'text-xl',
+                  )}
+                >
+                  {/* L'italique du catalogue (« *however* ») rendu, pas ses
+                      astérisques. */}
+                  <TexteRiche texte={question.question} />
                 </p>
               )}
-              {/* La pointe, côté mascotte. Deux bords seulement, tournés à 45° :
-                  le carré emprunte au cadre de la bulle son trait et son fond,
-                  donc il suit toute retouche sans qu'on y pense. */}
+              {/* La pointe, tournée vers Marcel, en bas à gauche de la bulle. */}
               <span
                 aria-hidden="true"
-                className="absolute top-8 -left-[9px] size-4 rotate-45 border-b-2 border-l-2 border-black/10 bg-card"
+                className="absolute bottom-7 -left-[9px] size-4 rotate-45 border-b-2 border-l-2 border-black/10 bg-card"
               />
             </div>
           </div>
         </div>
 
-        {/* Entre ce qu'on lit et ce qu'on tape : un écart FIXE, plus un creux
-            qui grandissait avec l'écran. */}
-        <div className="h-5 shrink-0" aria-hidden="true" />
+        <div className="h-6 shrink-0" aria-hidden="true" />
 
-        {/* LES RÉPONSES, ANCRÉES EN BAS — au plus près du pouce.
-            Elles suivaient la question dans le flux : sur un écran haut, elles
-            se retrouvaient au milieu, hors de portée de la main qui tient le
-            téléphone, avec un vide inutile en dessous. `shrink-0` en fin de
-            colonne flex les colle au bas, quelle que soit la taille de l'écran.
-
-            Le plateau lui-même est celui des jeux de salon, à l'identique : le
-            quiz avait le sien, avec des pastilles qui viraient à l'APLAT vert ou
-            rouge saturé là où la table de jeu teinte et cerne. Deux grammaires
-            du même verdict dans la même app — c'est désormais un seul composant. */}
-        <div className="shrink-0" role="group" aria-label="Réponses">
+        {/* LES RÉPONSES. Le plateau est celui des jeux de salon (un seul
+            verdict dans toute l'app) ; le quiz les NUMÉROTE, comme Duolingo. */}
+        <div data-reponses-quiz className="shrink-0" role="group" aria-label="Réponses">
           <AnswerBoard
             options={question.options}
             correctIndex={question.correct_index}
             selected={selected}
             revealed={answered}
-            // Le quiz a un bouton « Valider » : la sélection y est un
-            // brouillon, et un brouillon qu'on ne peut pas corriger n'en est
-            // pas un. Les jeux de salon gardent le verrou au premier tap.
-            verrouillerAuChoix={false}
-            // La disposition suit la FORME de la question, plus « liste » pour
-            // tout le monde : un vrai/faux s'ouvre en deux grandes plaques,
-            // quatre dates se rangent en damier, une définition garde ses
-            // lignes pleine largeur. Cf. `lib/quiz-layout`.
+            // La disposition suit la FORME de la question (cf. lib/quiz-layout).
             layout={layoutForQuestion(question)}
-            onAnswer={choose}
+            numerote
+            // Un tap = une réponse, corrigée sur-le-champ.
+            onAnswer={valider}
           />
         </div>
 
-        {/* La respiration du BAS — la SEULE qui s'étire (voir l'agencement plus haut). Autrefois elle valait moins que celle du haut (0,35
-            contre 1) : les réponses doivent tomber PRÈS DU POUCE, juste
-            au-dessus des boutons, pas flotter au milieu de l'écran. Le vide se
-            rassemble donc au-dessus d'elles, entre l'énoncé et le plateau, là
-            où il sert de respiration à la lecture. */}
+        {/* Le vide se rassemble sous les réponses. */}
         <div className="min-h-3 flex-1" aria-hidden="true" />
 
-        {/* VALIDER, SEUL.
-            Le tap sur une réponse corrigeait immédiatement : un doigt qui
-            ripe coûtait la question, sans recours. Le geste se dédouble — on
-            choisit, puis on valide — et le bouton reste ÉTEINT tant que rien
-            n'est coché, ce qui dit sans un mot ce qu'il attend.
+        {/* PLUS DE « VALIDER » (02/12/2026) : le tap sur une réponse corrige.
+            Reste Marcel « ? », seul en bas à droite, au même pixel que sous
+            « Continuer » — l'indice se demande AVANT de répondre.
 
-            ⚠️ « JE NE SAIS PAS » A ÉTÉ RETIRÉ (01/09, à la demande). Il vivait
-            juste au-dessus et comptait la question ratée sans faire deviner.
-            Ce qu'on perd en le retirant : l'élève qui ne sait pas n'a plus
-            d'autre issue que de tenter au hasard, et un coup de chance apprend
-            à la répétition espacée que la carte est SUE — elle la reprogramme
-            alors trop loin. Si ce défaut se voit un jour dans les données de
-            révision, c'est ici qu'il faut revenir. */}
+            ⚠️ « JE NE SAIS PAS » A ÉTÉ RETIRÉ (01/09, à la demande). Ce qu'on
+            perd : l'élève qui ne sait pas doit tenter au hasard, et un coup de
+            chance apprend à la répétition espacée que la carte est SUE. */}
         {!answered ? (
-          // `mb-4` : le même confort d'1 rem que le bloc de la feuille de
-          // retour. Avec la barre système portée par le conteneur (ci-dessus),
-          // « Valider » et « Continuer » ont le MÊME bord bas — c'est le seul
-          // point fixe de la session, celui où le pouce revient sans regarder.
-          // Tout ce qu'on ajouterait SOUS ce bouton le déplacerait.
-          <div className="mt-3 mb-4 flex shrink-0 flex-col gap-2.5">
-            {/* LE BOUTON DE LA MAISON, en violet, en casse de phrase. Il a été
-                une plaque à lui (« VALIDER », verte une fois allumée, teintée à
-                la matière éteinte) : le vert est un verdict, pas une action,
-                et un bouton qui change de famille d'un écran à l'autre se
-                réapprend à chaque fois. Éteint, il garde sa forme et perd sa
-                saturation — c'est le comportement standard de `Button`. */}
-            <Button
-              type="button"
-              size="xl"
-              disabled={selected === null}
-              onClick={() => valider(selected)}
-              className="w-full"
-            >
-              Valider
-            </Button>
+          <div className="mt-3 mb-4 flex shrink-0 items-center justify-end">
+            <BoutonMarcelQuestion
+              onClick={() => {
+                sfx.open()
+                setMarcelOuvert(true)
+              }}
+            />
           </div>
         ) : null}
 
@@ -1578,7 +1547,6 @@ export default function QuizPlayer({
         <QuizFeedbackMascotte
           open={answered}
           good={isCorrect}
-          imageSrc={reactionSrc(isCorrect, run)}
           title={feedbackTitle(isCorrect, run, question.id)}
           correctAnswer={question.options[question.correct_index]}
           explanation={question.explanation}
@@ -1592,7 +1560,8 @@ export default function QuizPlayer({
         />
         <MarcelSurQuestion
           key={question.id}
-          ouvert={answered && marcelOuvert}
+          ouvert={marcelOuvert}
+          revele={answered}
           onFermer={() => setMarcelOuvert(false)}
           juste={isCorrect}
           matiereSlug={subjectSlug}
@@ -1610,6 +1579,7 @@ export default function QuizPlayer({
             <PretQuiz
               total={questions.length}
               xpMin={record && !isPartial ? xpMinimumQuiz(questions.length) : 0}
+              niveau={niveau}
               onFini={() => setPret(true)}
             />
           ) : null}

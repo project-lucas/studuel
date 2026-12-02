@@ -283,6 +283,38 @@ export function volVague(i: number, n: number): VolVague {
 }
 
 /** Quand la vague entière est rentrée (ms). */
+/**
+ * LA VAGUE COURTE du quiz (02/12/2026, Lucas : « l'animation doit aller plus
+ * vite, j'ai l'impression qu'on attend la fin ») : la même gerbe d'éclairs
+ * qu'une quête encaissée, mais sans temps de flottement — elle jaillit et
+ * rentre aussitôt, la dernière posée en moins de 0,7 s. Moins d'éclairs, pour
+ * que chacun se voie.
+ */
+export function jetonsVagueCourte(montant: number): number {
+  const m = Number(montant)
+  if (!Number.isFinite(m) || m <= 0) return 0
+  return Math.min(8, Math.max(3, Math.round(m / 1.6)))
+}
+
+export function volVagueCourte(i: number, n: number): VolVague {
+  const total = Math.max(1, Math.floor(n))
+  const index = Math.min(Math.max(0, Math.floor(i)), total - 1)
+  const jailli = 130
+  const decroche = jailli + index * 32
+  const trajet = 340
+  const duree = decroche + trajet
+  const rayon = 30 + (index % 3) * 16
+  return {
+    retard: 0,
+    duree,
+    ecartX: 0,
+    arc: 26 + (index % 3) * 10,
+    sautX: Math.round(Math.cos(index * ANGLE_OR) * rayon),
+    sautY: Math.round(Math.sin(index * ANGLE_OR) * rayon * 0.8 - 20),
+    reperes: [jailli / duree, decroche / duree, (decroche + trajet * 0.5) / duree],
+  }
+}
+
 export function dureeVague(n: number): number {
   if (n <= 0) return 0
   let fin = 0

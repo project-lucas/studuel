@@ -48,4 +48,12 @@ describe('demander à Marcel sur la question', () => {
     expect(suggestionsMarcel(false)[0]).toMatch(/fausse/)
     expect(suggestionsMarcel(true)[0]).toMatch(/juste/)
   })
+  it('avant la réponse, ne souffle ni la solution ni le corrigé', () => {
+    const d = demandeSurQuestion({ ...q, choisie: null, explication: 'Le secret' }, 'Un indice ?', false)
+    expect(d).not.toContain('La bonne réponse')
+    expect(d).not.toContain('Le secret')
+    expect(d).toContain('sans me donner la réponse')
+    expect(d.endsWith('Ma demande : Un indice ?')).toBe(true)
+    expect(suggestionsMarcel(null)[0]).toMatch(/indice/)
+  })
 })

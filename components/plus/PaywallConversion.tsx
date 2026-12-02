@@ -376,7 +376,7 @@ export function PaywallStuduelPlus({
   // paiement n'est pas possible (pas connecté, Stripe pas configuré), l'écran
   // retombe sur la demande que l'admin confirme.
   const [renonce, setRenonce] = useState(false)
-  const [paiementWeb, setPaiementWeb] = useState(true)
+  const paiementWeb = true
 
   const mineur = estProfilMineur(answers ?? {})
 
@@ -439,18 +439,24 @@ export function PaywallStuduelPlus({
         setEnvoiEnCours(false)
         return true
       }
-      if (r.statut === 'erreur') {
-        toast('Le paiement ne s’ouvre pas. Réessaie dans un instant.', 'error')
+      if (r.statut === 'connexion') {
+        // Session expirée : on reconnecte, puis l'élève revient sur /plus.
+        toast('Connecte-toi pour payer, puis reviens sur Studuel+.', 'error')
+        window.location.assign('/login')
+        return true
+      }
+      if (r.statut === 'renonciation') {
+        toast('Coche la case pour continuer vers le paiement.', 'error')
         setEnvoiEnCours(false)
         return true
       }
     } catch {
-      // repli ci-dessous
+      // erreur réseau : message ci-dessous
     }
-    // Pas connecté, ou paiement pas encore branché : l'ancienne demande.
-    setPaiementWeb(false)
+    // 01/12/2026 : plus de repli sur la demande « préviens-moi ». Un client
+    // qui veut payer doit pouvoir réessayer le paiement, pas laisser un contact.
+    toast('Le paiement ne s’ouvre pas. Réessaie dans un instant.', 'error')
     setEnvoiEnCours(false)
-    setAfficherFormParent(true)
     return true
   }
 
@@ -634,7 +640,9 @@ export function PaywallStuduelPlus({
 
       {/* Sélecteur d'offres en cartes 3D Studuel (.onb-card / .onb-card-on) */}
       <div className="mt-1.5 flex flex-col gap-1.5">
-        {OFFRES_PAYWALL.map((offre) => {
+        {/* Seules les offres qui ont un prix Stripe : Famille n'en a pas
+            encore, elle ne mènerait qu'à une demande (01/12/2026). */}
+        {OFFRES_PAYWALL.filter((o) => offreDuPaywall(o.id) !== null).map((offre) => {
           const active = offreChoisie === offre.id
           return (
             <button

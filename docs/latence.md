@@ -375,8 +375,8 @@ Ce qui a changé :
    `lib/temps-morts-client.ts` ; `components/ChargeurTempsMorts.tsx` dans le
    layout ; route `GET /api/reviser/pack`, `lib/reviser/pack.ts`). Une file de
    chargements : les dossiers de la classe (pages), le cahier du dossier ouvert
-   (donnée), les vignettes des matières de la classe (images, CDN) — les
-   scènes de thème s'y ajouteront avec leur chantier. Hors temps mort : UN chargement à la fois, à l'oisiveté du
+   (donnée), les vignettes et scènes de thème de la classe (images, CDN, un an
+   de cache). Hors temps mort : UN chargement à la fois, à l'oisiveté du
    navigateur, jamais depuis un plein écran. Pendant un écran d'attente,
    plusieurs en parallèle :
    - « Prêt ? 3·2·1 » (`PretQuiz`) : 3 ;

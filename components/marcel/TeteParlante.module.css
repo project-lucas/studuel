@@ -27,6 +27,29 @@
   contain: paint;
 }
 
+/* EN AUTOCOLLANT (quiz, 02/12/2026) : ni médaillon ni liseré CSS, rien n'est
+   rogné — la bande (4 × 308 × 370) porte son contour blanc et son ombre. Le
+   calque des yeux, lui, reste le carré d'origine (288) : on le recale dans
+   l'image agrandie (marge de 10, 56 px de cheveux ajoutés au-dessus). */
+.tete[data-detoure] {
+  background: none;
+  box-shadow: none;
+  border-radius: 0;
+}
+
+.tete[data-detoure] .hublot {
+  inset: 0;
+  border-radius: 0;
+}
+
+.tete[data-detoure] .yeux {
+  inset: auto;
+  top: 17.838%;
+  left: 3.247%;
+  width: 93.506%;
+  height: 77.838%;
+}
+
 /* La bande : quatre carrés côte à côte, un seul visible. */
 .bande {
   position: absolute;

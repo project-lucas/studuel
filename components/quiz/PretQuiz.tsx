@@ -28,11 +28,14 @@ const DEPART = 3
 export default function PretQuiz({
   total,
   xpMin,
+  niveau = null,
   onFini,
 }: {
   total: number
   /** L'XP qu'une manche de `total` questions rapporte au moins ; 0 = pas d'étiquette. */
   xpMin: number
+  /** « Débutant » ou « Intermédiaire » quand le quiz est coupé en deux (02/12/2026). */
+  niveau?: string | null
   onFini: () => void
 }) {
   const reduce = useReducedMotion()
@@ -89,6 +92,9 @@ export default function PretQuiz({
       <Sparkle aria-hidden="true" className="absolute top-[28%] right-[11%] size-6 fill-highlight text-highlight opacity-80" />
       <Sparkle aria-hidden="true" className="absolute bottom-[32%] left-[14%] size-5 fill-current opacity-50" />
 
+      {niveau ? (
+        <p className="surtitre mb-2 opacity-80">Niveau {niveau}</p>
+      ) : null}
       <h2 className="font-heading text-5xl font-extrabold tracking-tight">Prêt ?</h2>
 
       <div className="relative mt-8">

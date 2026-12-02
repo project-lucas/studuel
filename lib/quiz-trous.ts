@@ -91,3 +91,47 @@ export function largeurDuCreux(options: readonly string[]): number {
 export const MIN_CREUX = 4
 /** Au-delà, il passerait à la ligne et casserait la phrase en deux. */
 export const MAX_CREUX = 16
+
+/**
+ * L'ÉNONCÉ À TROU MIS EN FORME (02/12/2026, capture de Lucas).
+ *
+ * Le catalogue écrit souvent « Quel mot complète la phrase ? *Who ___ you see
+ * at the party?* » : une consigne, puis la phrase en italique Markdown. Lus
+ * tels quels, les astérisques s'affichaient et la consigne doublait le
+ * surtitre « Complète la phrase ». On sépare donc :
+ *
+ * - `phrase` : la phrase qui porte le trou, sans ses astérisques ;
+ * - `consigne` : ce qui la précède, ou `null` — et `null` aussi quand elle ne
+ *   fait que redire « complète la phrase » (le surtitre le dit déjà).
+ *
+ * Sans italique autour du trou, une consigne sur sa propre ligne (retour à la
+ * ligne avant la phrase) est reconnue de la même façon. Sinon tout l'énoncé
+ * est la phrase.
+ */
+export function mettreEnFormeTrou(enonce: string): { consigne: string | null; phrase: string } {
+  const texte = typeof enonce === 'string' ? enonce : ''
+  let consigne: string | null = null
+  let phrase = texte
+
+  const italique = /\*([^*\n]*___[^*\n]*)\*/.exec(texte)
+  if (italique) {
+    consigne = texte.slice(0, italique.index)
+    phrase = italique[1] + texte.slice(italique.index + italique[0].length)
+  } else {
+    const trou = texte.indexOf(MARQUE_TROU)
+    const saut = trou > 0 ? texte.lastIndexOf('\n', trou) : -1
+    if (saut > 0) {
+      consigne = texte.slice(0, saut)
+      phrase = texte.slice(saut + 1)
+    }
+  }
+
+  const sansEtoiles = (s: string) => s.replace(/\*([^*\n]+)\*/g, '$1').trim()
+  phrase = sansEtoiles(phrase)
+  consigne = consigne ? sansEtoiles(consigne) : null
+  if (consigne && (consigne.length === 0 || CONSIGNE_REDITE.test(consigne))) consigne = null
+  return { consigne, phrase }
+}
+
+/** Une consigne qui ne dit que « complète » : le surtitre la porte déjà. */
+const CONSIGNE_REDITE = /^(quel(le)?s? (mot|forme|terme|verbe)s? )?compl[eè]te[sz]?( la phrase| le trou| les trous)?\s*[?:.!]?$/i

@@ -19,7 +19,10 @@ intégrés à la version (règle 3.1.1).
 - **Base** : 651 en prod (table `abonnements`). Compte démo `demo.playstore@studuel.app` repassé GRATUIT
   (il était en tier3 : l'examinateur n'aurait vu ni la carte ni le bouton d'achat), tous les onglets
   ouverts, deux amis de test (« Lucas » et « QA Claude ») : `supabase/outils/compte-demo-apple.sql`.
-- **Code** (non commité) : achat intégré complet, voir `docs/app-store.md` § « Le canal ios ».
+- **Code** : achat intégré complet, commité et en ligne le 01/12 (18bf2909), voir `docs/app-store.md` § « Le canal ios ».
+- **Vérifié le 01/12 : les étapes 1 à 3 ci-dessous ne sont PAS faites.** `POST /api/revenuecat/webhook` répond 500
+  « webhook non configuré » et `vercel env ls production` ne liste que les variables Stripe. Le build 3 reste à lancer.
+  Page de tournage des 3 apps : https://claude.ai/artifact/NyjUtEDYnSWCe2hdimsMBT
 
 ## 2. À faire par Lucas AVANT de filmer (dans cet ordre)
 
@@ -40,11 +43,9 @@ intégrés à la version (règle 3.1.1).
 3. **Vercel** (Production) : `REVENUECAT_IOS_PUBLIC_KEY` = `appl_…`, `REVENUECAT_SECRET_KEY` = `sk_…`,
    `REVENUECAT_WEBHOOK_SECRET` = la clé de l'étape 1. Sans la clé publique, l'app iPhone ne montre rien
    de Studuel+.
-4. **Feu vert pour le commit**, puis le déploiement du site (après les variables, sinon redéployer) :
-
-   ```powershell
-   npx vercel deploy --prod --yes
-   ```
+4. **Redéployer** pour que les variables soient lues : Vercel → Deployments → le dernier déploiement Production →
+   ⋯ → « Redeploy ». Pas de `vercel deploy` depuis le PC si le dossier contient du travail non commité (il partirait
+   en production). Contrôle : `POST /api/revenuecat/webhook` sans en-tête doit répondre 401, plus 500.
 
 5. **Codemagic : build 3** (`natif/ios` a changé : extension RevenueCat). Attendre TestFlight, l'installer
    sur l'iPhone. iPhone à jour (dernier iOS), « Ne pas déranger » activé, batterie chargée.
@@ -155,6 +156,7 @@ Nicknames, avatars, league and duels between players. Every player card has Repo
 - Cloudflare: storage of revision sheets (PDF).
 - DeepSeek: Marcel's text answers (no name or email sent).
 - OpenAI: reading photos sent to Marcel (no name or email sent).
+- ElevenLabs: voice calls with Marcel (microphone used only during a call).
 - Google Gemini: drawing the avatar.
 - Apple local notifications for the daily reminder.
 No advertising.

@@ -20,6 +20,8 @@ import {
   dureeVolee,
   jetonsPour,
   jetonsVague,
+  jetonsVagueCourte,
+  volVagueCourte,
   type VolVague,
   volVague,
   dureeVague,
@@ -64,6 +66,15 @@ type Contexte = {
    * écrans de fin gardent le panneau. Sans gain positif : ne fait rien.
    */
   ouvrirRuban: (gains: readonly Gain[], options?: OptionsRuban) => void
+  /**
+   * LA MÊME VAGUE D'ÉCLAIRS, EN COURT (`volVagueCourte`), VERS UNE CIBLE DE L'ÉCRAN (02/12/2026) : l'XP
+   * d'une réponse de quiz rejoint la pastille de la manche comme une quête
+   * encaissée rejoint le bandeau. Rien n'est versé ni émis vers le bandeau :
+   * `surPart` reçoit la part de chaque éclair à son atterrissage, à
+   * l'appelant de faire monter son compteur. Sans mouvement (ou hors
+   * fournisseur), `surPart` reçoit tout d'un coup.
+   */
+  volerVers: (montant: number, depart: Origine, arrivee: Origine, surPart: (part: number) => void) => void
 }
 
 export type OriginesParUnite = Partial<Record<UniteGain, Origine | null>>
@@ -101,7 +112,11 @@ export function useRecompenses(): Contexte {
   return ctx ?? INERTE
 }
 
-const INERTE: Contexte = { celebrer: () => {}, ouvrirRuban: () => {} }
+const INERTE: Contexte = {
+  celebrer: () => {},
+  ouvrirRuban: () => {},
+  volerVers: (montant, _depart, _arrivee, surPart) => surPart(montant),
+}
 
 /**
  * Toutes les unités partent du MÊME point — celui d'un bouton, d'une carte.
@@ -144,6 +159,8 @@ type Jeton = {
   reperes?: readonly [number, number, number]
   /** Son rang dans la vague : la note qu'il tinte en atterrissant. */
   rang?: number
+  /** Vol vers une cible de l'écran (`volerVers`) : reçoit la part, au lieu du bandeau. */
+  surPart?: (part: number) => void
 }
 
 let prochainId = 0
@@ -287,6 +304,39 @@ export default function RecompensesProvider({
     [router],
   )
 
+  const volerVers = useCallback<Contexte['volerVers']>((montant, depart, arrivee, surPart) => {
+    const sansMouvement =
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    // La vague COURTE : dans un quiz on enchaîne, on n'attend pas la gerbe.
+    const n = jetonsVagueCourte(montant)
+    if (sansMouvement || n === 0) {
+      surPart(montant)
+      return
+    }
+    const parts = repartir(montant, n)
+    const nouveaux: Jeton[] = []
+    for (let i = 0; i < n; i += 1) {
+      const v = volVagueCourte(i, n)
+      nouveaux.push({
+        id: (prochainId += 1),
+        unite: 'xp',
+        part: parts[i],
+        depart,
+        arrivee,
+        retard: v.retard,
+        duree: v.duree,
+        arc: v.arc,
+        saut: { x: v.sautX, y: v.sautY },
+        reperes: v.reperes,
+        rang: i,
+        surPart,
+      })
+    }
+    setJetons((prec) => [...prec, ...nouveaux])
+    sfx.coin()
+  }, [])
+
   // LE RUBAN. Un seul à la fois : un second appel remplace le premier (la clé
   // remonte le composant, qui rejoue son entrée). Les gains sont agrégés ici,
   // une fois, pour que les cartes et la vague disent la même chose.
@@ -320,7 +370,10 @@ export default function RecompensesProvider({
     setRuban(null)
   }, [])
 
-  const valeur = useMemo<Contexte>(() => ({ celebrer, ouvrirRuban }), [celebrer, ouvrirRuban])
+  const valeur = useMemo<Contexte>(
+    () => ({ celebrer, ouvrirRuban, volerVers }),
+    [celebrer, ouvrirRuban, volerVers],
+  )
 
   // Développement seulement : rejouer une volée ou un ruban depuis la console
   // (`__celebrer([{ unite: 'xp', montant: 40 }])`, `__ouvrirRuban(…)`) sans
@@ -427,7 +480,8 @@ function JetonEnVol({
       if (annule) return
       // Le compteur monte À L'ATTERRISSAGE, jeton par jeton — c'est là qu'est
       // tout l'effet : le solde ne saute pas, il s'égrène.
-      emettreGain({ unite: jeton.unite, montant: jeton.part })
+      if (jeton.surPart) jeton.surPart(jeton.part)
+      else emettreGain({ unite: jeton.unite, montant: jeton.part })
       // Dans une vague, chaque éclair tinte une note plus haute que le précédent.
       if (jeton.rang !== undefined) sfx.perle(jeton.rang)
       // L'éclat à l'arrivée : un anneau qui s'ouvre sur la pastille.

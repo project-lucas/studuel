@@ -1,5 +1,5 @@
 import { cn } from '@/lib/utils'
-import { decouperTrou, largeurDuCreux } from '@/lib/quiz-trous'
+import { decouperTrou, largeurDuCreux, mettreEnFormeTrou } from '@/lib/quiz-trous'
 
 /**
  * L'ÉNONCÉ À TROU — la phrase, avec un creux dedans qui se remplit.
@@ -35,28 +35,38 @@ export default function EnonceATrou({
   revele: boolean
   className?: string
 }) {
-  const parts = decouperTrou(enonce)
+  // La consigne écartée (« Quel mot complète la phrase ? » redit le
+  // surtitre) et les astérisques Markdown retirés : cf. `mettreEnFormeTrou`.
+  const { consigne, phrase } = mettreEnFormeTrou(enonce)
+  const parts = decouperTrou(phrase)
   if (!parts) return null
 
   const mot = choisi !== null ? options[choisi] : null
   const juste = choisi === correctIndex
 
   return (
+    <>
+    {consigne ? (
+      <p className="mb-2 text-base font-bold text-balance text-foreground/60">{consigne}</p>
+    ) : null}
     <p className={className}>
       {parts.avant}
       <span
         className={cn(
-          'mx-0.5 inline-flex min-h-[1.6em] items-center justify-center rounded-lg px-2 align-baseline transition-colors',
+          'mx-1 inline-flex min-h-[1.4em] items-center justify-center px-2 align-baseline transition-colors',
           mot === null
-            ? // LE CREUX VIDE. Un trait pointillé, pas un aplat : il dit « il
-              // manque quelque chose ici » sans ressembler à un bouton — le
-              // creux ne se touche pas, ce sont les options qu'on touche.
-              'border-b-2 border-dashed border-primary/50 bg-primary/5'
-            : revele
+            ? // LE CREUX VIDE. Un trait plein et épais sous la ligne, sans
+              // fond : il dit « il manque un mot ici » sans ressembler à un
+              // bouton. (02/12/2026 : la pastille lavande pointillée se lisait
+              // comme une tache, pas comme un blanc à remplir.)
+              'rounded-none border-b-[3px] border-foreground/30'
+            : 'rounded-xl',
+          mot !== null &&
+            (revele
               ? juste
                 ? 'bg-success/15 text-success'
                 : 'bg-destructive/15 text-destructive'
-              : 'bg-primary/15 text-primary',
+              : 'bg-primary/15 text-primary'),
         )}
         // La largeur suit la PLUS LONGUE option et non la bonne réponse : un
         // creux taillé sur elle la désignerait avant qu'on ait lu les
@@ -75,5 +85,6 @@ export default function EnonceATrou({
       </span>
       {parts.apres}
     </p>
+    </>
   )
 }

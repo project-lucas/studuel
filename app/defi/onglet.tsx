@@ -526,7 +526,7 @@ export default async function OngletDefi() {
   // Niveau + XP vivent UNIQUEMENT dans la pastille du HUD (ProfileChip, qui
   // lit l'XP du portefeuille) ; le socle du personnage ne porte que le prénom.
   return (
-    <div className="-mx-4 -mt-16 -mb-24 flex h-dvh flex-col overflow-hidden px-3 pt-14 pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:mx-0 md:-my-10 md:pt-4 md:pb-4">
+    <div className="-mx-4 -mt-[calc(4rem+env(safe-area-inset-top))] -mb-[calc(6rem+env(safe-area-inset-bottom))] flex h-dvh flex-col overflow-hidden px-3 pt-[calc(3.5rem+env(safe-area-inset-top))] pb-[calc(5.75rem+env(safe-area-inset-bottom))] md:mx-0 md:-my-10 md:pt-4 md:pb-4">
       {/* L'arène ne défile pas : le document est figé le temps de cet écran. */}
       <FigerArene />
       {user ? <AnnonceDemandesAmis nombre={friendRequests} /> : null}

@@ -118,6 +118,15 @@ export function xpReponseQuiz(juste: boolean): number {
   return (r.parQuestion ?? 0) + (juste ? r.parPoint : 0)
 }
 
+/**
+ * Le total affiché dans la pastille du haut pendant la manche : la somme des
+ * réponses déjà passées (« Continuer »). Une promesse d'écran, pas un
+ * versement — rien n'est écrit tant que la manche n'est pas terminée.
+ */
+export function xpMancheQuiz(resultats: readonly boolean[]): number {
+  return resultats.reduce((somme, juste) => somme + xpReponseQuiz(juste), 0)
+}
+
 /** Le « 25+ XP » de l'écran « Prêt ? » : ce qu'une manche de `n` questions rapporte au moins. */
 export function xpMinimumQuiz(n: number): number {
   return xpActivite('quiz', 0, n)

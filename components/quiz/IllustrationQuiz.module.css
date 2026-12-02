@@ -8,8 +8,10 @@
 .scene {
   position: relative;
   display: flex;
-  width: 116px;
-  height: 116px;
+  /* 116 px jusqu'au 02/12/2026 : le drapeau mangeait le haut de l'écran et
+     repoussait l'énoncé (Lucas : « améliorer le rendu milieu et haut »). */
+  width: 76px;
+  height: 76px;
   margin: 0 auto;
   align-items: center;
   justify-content: center;

@@ -1,6 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
-import { getSubjectsCached } from '@/lib/catalog'
+import { getGradeChaptersCached, getSubjectsCached } from '@/lib/catalog'
 import { composerPack } from '@/lib/reviser/pack'
 
 // LE PAQUET DE LA CLASSE (02/12/2026) : les dossiers et les images que le
@@ -25,11 +25,12 @@ export async function GET(): Promise<Response> {
   const grade = profil?.grade_level
   if (!grade) return Response.json({ dossiers: [], images: [] })
 
+  const chapitres = await getGradeChaptersCached(grade)
   const suivies = Array.isArray(profil.selected_subjects)
     ? (profil.selected_subjects as unknown[]).filter((s): s is string => typeof s === 'string')
     : null
 
-  return Response.json(composerPack({ matieres, grade, suivies }), {
+  return Response.json(composerPack({ matieres, chapitres, grade, suivies }), {
     headers: { 'Cache-Control': 'private, max-age=600' },
   })
 }

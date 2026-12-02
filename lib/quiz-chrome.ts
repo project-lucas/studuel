@@ -97,6 +97,9 @@ const PREFIXES_PLEIN_ECRAN = [
   '/dev/portail',
   // L'APERÇU D'UNE PARTIE DE SALON (05/11/2026) : plein écran comme la partie.
   '/dev/jeu',
+  // L'APERÇU DU QUIZ (`/dev/boucle?jouer=1`, 02/12/2026) : plein écran comme
+  // `/test/<id>` — sinon le bandeau, les onglets et les quêtes passent dessus.
+  '/dev/boucle',
 ] as const
 
 /**

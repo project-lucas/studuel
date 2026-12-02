@@ -18,6 +18,7 @@ import {
   gemmesTraque,
   type Epreuve,
   xpMinimumQuiz,
+  xpMancheQuiz,
   xpReponseQuiz,
 } from '@/lib/economie'
 
@@ -38,6 +39,11 @@ describe('la réponse du quiz', () => {
     expect(xpReponseQuiz(true)).toBe(10)
     expect(xpReponseQuiz(false)).toBe(5)
     expect(xpMinimumQuiz(5)).toBe(25)
+  })
+
+  it('la pastille de la manche additionne les réponses passées', () => {
+    expect(xpMancheQuiz([])).toBe(0)
+    expect(xpMancheQuiz([true, false, true])).toBe(25)
   })
 })
 

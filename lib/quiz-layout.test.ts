@@ -27,6 +27,14 @@ describe('layoutForQuestion', () => {
     expect(layoutForQuestion(q(['1789', '1815', '1848', long]))).toBe('liste')
   })
 
+  it('garde la liste pour quatre courtes phrases (capture du 02/12)', () => {
+    expect(
+      layoutForQuestion(
+        q(['Where does she lives?', 'Where she lives?', 'Where lives she?', 'Where does she live?']),
+      ),
+    ).toBe('liste')
+  })
+
   it('garde la liste sur trois options — la grille laisserait un trou', () => {
     expect(layoutForQuestion(q(['Un', 'Deux', 'Trois']))).toBe('liste')
   })

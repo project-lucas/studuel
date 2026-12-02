@@ -1,0 +1,25 @@
+/* Marcel à l'accueil du fil sur la question : il se balance un peu (transform
+   seul, valeurs littérales — règle des animations en continu). */
+.marcel {
+  transform-origin: 50% 100%;
+  animation: marcel-accueil 4.8s ease-in-out infinite;
+}
+
+@keyframes marcel-accueil {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  30% {
+    transform: rotate(-2deg) translateY(-3px);
+  }
+  65% {
+    transform: rotate(1.5deg) translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcel {
+    animation: none;
+  }
+}

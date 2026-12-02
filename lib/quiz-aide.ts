@@ -27,8 +27,12 @@ export function messageSignalementQuestion(code: string): string {
   return MESSAGES[code] ?? MESSAGES.panne
 }
 
-/** Les demandes toutes prêtes sous la question, selon le verdict. */
-export function suggestionsMarcel(juste: boolean): string[] {
+/**
+ * Les demandes toutes prêtes, selon le moment : AVANT la réponse (`juste`
+ * null, 01/12/2026) un indice sans la solution ; après, selon le verdict.
+ */
+export function suggestionsMarcel(juste: boolean | null): string[] {
+  if (juste === null) return ['Donne-moi un indice', 'Explique-moi la question', 'Rappelle-moi le cours']
   return juste
     ? ['Explique-moi pourquoi c’est juste', 'Donne-moi un moyen de le retenir', 'Pose-moi une question du même genre']
     : ['Pourquoi ma réponse est fausse ?', 'Explique-moi la bonne réponse', 'Donne-moi un moyen de le retenir']
@@ -51,12 +55,25 @@ const LETTRES = ['A', 'B', 'C', 'D', 'E', 'F']
  * pas l'écran sous les yeux : sans lui, « pourquoi c'est faux ? » ne veut rien
  * dire. Borné (l'énoncé et les choix tronqués) pour ne pas gonfler le coût.
  */
-export function demandeSurQuestion(q: QuestionPourMarcel, demande: string): string {
+export function demandeSurQuestion(q: QuestionPourMarcel, demande: string, revele = true): string {
   const court = (t: string, n: number) => (t.length > n ? `${t.slice(0, n - 1)}…` : t)
-  const lignes = [
+  const enTete = [
     `Je fais un quiz${q.matiere ? ` de ${q.matiere}` : ''}. Voici la question :`,
     `« ${court(q.enonce.trim(), 600)} »`,
     ...q.options.slice(0, LETTRES.length).map((o, i) => `${LETTRES[i]}. ${court(o.trim(), 200)}`),
+  ]
+  // AVANT la réponse (01/12/2026) : Marcel ne connaît PAS la solution, il ne
+  // peut donc pas la souffler ; on lui demande un coup de pouce.
+  if (!revele) {
+    return [
+      ...enTete,
+      'Je n’ai pas encore répondu. Aide-moi à réfléchir sans me donner la réponse ni éliminer de choix.',
+      '',
+      `Ma demande : ${court(demande.trim(), 500)}`,
+    ].join('\n')
+  }
+  const lignes = [
+    ...enTete,
     `La bonne réponse : ${LETTRES[q.bonne] ?? '?'}.`,
     q.choisie === null
       ? 'Je n’ai pas su répondre.'

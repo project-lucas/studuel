@@ -34,6 +34,7 @@ export default function AnswerBoard({
   layout,
   onAnswer,
   verrouillerAuChoix = true,
+  numerote = false,
 }: {
   options: string[]
   correctIndex: number
@@ -52,6 +53,11 @@ export default function AnswerBoard({
    * un brouillon qu'on ne peut pas corriger n'est pas un brouillon.
    */
   verrouillerAuChoix?: boolean
+  /**
+   * Numéroter les réponses en liste (1 · 2 · 3 · 4), dans un petit carré
+   * cerné à gauche — la carte de réponse de Duolingo (02/12/2026, quiz).
+   */
+  numerote?: boolean
 }) {
   const grid = layout === 'grille'
   const duo = layout === 'duo'
@@ -85,12 +91,14 @@ export default function AnswerBoard({
               grid &&
                 cn(
                   'min-h-16 justify-center px-3 py-3 text-center leading-snug',
-                  texteLongEnGrille ? 'text-xs sm:text-sm' : 'text-sm sm:text-base',
+                  // 02/12/2026 : un mot seul dans une grande plaque se perdait
+                  // en 14 px ; la grille ne garde plus que des réponses courtes.
+                  texteLongEnGrille ? 'text-sm sm:text-base' : 'font-heading text-lg font-extrabold',
                 ),
               duo &&
                 'min-h-24 justify-center px-4 py-5 text-center text-lg sm:min-h-28 sm:text-xl',
               layout === 'liste' &&
-                'min-h-14 justify-between px-4 py-3 text-left text-sm',
+                'min-h-14 justify-between px-4 py-3 text-left text-base',
               // REPOS : la plaque a une ÉPAISSEUR.
               !revealed &&
                 selected === null && [
@@ -108,7 +116,24 @@ export default function AnswerBoard({
               'disabled:cursor-default',
             )}
           >
-            <span className="min-w-0 text-balance">{option}</span>
+            {numerote && layout === 'liste' ? (
+              <span
+                aria-hidden="true"
+                className={cn(
+                  'font-heading flex size-7 shrink-0 items-center justify-center rounded-lg border-2 text-sm font-extrabold',
+                  showGood
+                    ? 'border-success text-success'
+                    : showBad
+                      ? 'border-destructive text-destructive'
+                      : !revealed && isSelected
+                        ? 'border-[color:var(--jeu-accent)] text-[color:var(--jeu-accent)]'
+                        : 'border-black/10 text-foreground/45',
+                )}
+              >
+                {i + 1}
+              </span>
+            ) : null}
+            <span className={cn('min-w-0', numerote && layout === 'liste' ? 'flex-1 text-pretty' : 'text-balance')}>{option}</span>
             {showGood ? (
               <Check className="size-5 shrink-0" strokeWidth={3} aria-hidden="true" />
             ) : null}

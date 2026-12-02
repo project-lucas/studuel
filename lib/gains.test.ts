@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest'
 
 import {
+  jetonsVagueCourte,
+  volVagueCourte,
   ECART_MAX,
   JETONS_MAX,
   JETONS_MIN,
@@ -322,5 +324,17 @@ describe('la pluie de gemmes du coffre de palier', () => {
     }
     // Une pluie de dix tient sous deux secondes : le ruban suit sans attendre.
     expect(fin).toBeLessThan(2000)
+  })
+})
+
+describe('la vague courte du quiz', () => {
+  it('pose son dernier éclair en moins de 0,7 s, sans flottement', () => {
+    const n = jetonsVagueCourte(10)
+    expect(n).toBe(6)
+    expect(jetonsVagueCourte(0)).toBe(0)
+    const fin = Math.max(...Array.from({ length: n }, (_, i) => volVagueCourte(i, n).duree))
+    expect(fin).toBeLessThan(700)
+    const [jailli, decroche] = volVagueCourte(0, n).reperes
+    expect(decroche).toBe(jailli)
   })
 })

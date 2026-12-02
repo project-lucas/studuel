@@ -121,7 +121,7 @@ export default function ModeStage({
       className={cn(
         pleinEcran
           ? 'flex min-h-dvh flex-col'
-          : '-mx-4 -mt-[5.5rem] -mb-24 flex min-h-dvh flex-col pt-[5.25rem] md:-mx-8 md:-my-10 md:pt-0',
+          : '-mx-4 -mt-[calc(5.5rem+env(safe-area-inset-top))] -mb-[calc(6rem+env(safe-area-inset-bottom))] flex min-h-dvh flex-col pt-[calc(5.25rem+env(safe-area-inset-top))] md:-mx-8 md:-my-10 md:pt-0',
         dark
           ? 'mode-stage-dark text-white'
           : themed

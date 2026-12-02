@@ -1,0 +1,54 @@
+/*
+ * LE MARCEL « ? » DU QUIZ (01/12/2026, d'après Wilgo) — à droite du bouton.
+ * Des micro-mouvements : il se balance doucement, la bulle « ? » flotte à
+ * contretemps. Transform seulement, valeurs littérales (règle des animations
+ * en continu) ; la tête, elle, cligne et respire déjà (TeteParlante vivant).
+ */
+
+.marcel {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  transform-origin: 50% 90%;
+  animation: marcel-balance 4.4s ease-in-out infinite;
+}
+
+.bulle {
+  position: absolute;
+  top: -0.35rem;
+  left: -0.35rem;
+  animation: marcel-bulle 2.6s ease-in-out infinite;
+}
+
+@keyframes marcel-balance {
+  0%,
+  100% {
+    transform: rotate(0deg) translateY(0);
+  }
+  20% {
+    transform: rotate(-5deg) translateY(-1px);
+  }
+  45% {
+    transform: rotate(3deg) translateY(0);
+  }
+  70% {
+    transform: rotate(-2deg) translateY(-2px);
+  }
+}
+
+@keyframes marcel-bulle {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-8deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(4deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marcel,
+  .bulle {
+    animation: none;
+  }
+}

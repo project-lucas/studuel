@@ -35,7 +35,7 @@ export default function IllustrationQuiz({
           alt=""
           width={320}
           height={320}
-          sizes="116px"
+          sizes="76px"
           priority
           className={styles.dessin}
         />

@@ -7,6 +7,7 @@ import {
   enonceParle,
   estTexteATrou,
   largeurDuCreux,
+  mettreEnFormeTrou,
 } from './quiz-trous'
 
 describe('reconnaître un texte à trous', () => {
@@ -96,5 +97,35 @@ describe('la largeur du creux', () => {
   it('encaisse une liste vide ou abîmée', () => {
     expect(largeurDuCreux([])).toBe(MIN_CREUX)
     expect(largeurDuCreux(undefined as unknown as string[])).toBe(MIN_CREUX)
+  })
+})
+
+describe('mettreEnFormeTrou', () => {
+  it('sépare la consigne de la phrase en italique, sans les astérisques', () => {
+    expect(mettreEnFormeTrou('Quel mot complète la phrase ? *Who ___ you see at the party?*')).toEqual({
+      consigne: null,
+      phrase: 'Who ___ you see at the party?',
+    })
+  })
+
+  it('garde une consigne qui apporte quelque chose', () => {
+    expect(mettreEnFormeTrou('Mets le verbe au prétérit : *She ___ to London.*')).toEqual({
+      consigne: 'Mets le verbe au prétérit :',
+      phrase: 'She ___ to London.',
+    })
+  })
+
+  it('reconnaît une consigne posée sur sa propre ligne', () => {
+    expect(mettreEnFormeTrou('Choisis l’article.\nJ’ai vu ___ chat.')).toEqual({
+      consigne: 'Choisis l’article.',
+      phrase: 'J’ai vu ___ chat.',
+    })
+  })
+
+  it('laisse un énoncé simple tel quel', () => {
+    expect(mettreEnFormeTrou('La capitale de la France est ___.')).toEqual({
+      consigne: null,
+      phrase: 'La capitale de la France est ___.',
+    })
   })
 })

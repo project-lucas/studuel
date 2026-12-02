@@ -39,6 +39,14 @@ import {
   type QuizCible,
   type QuizSuivant,
 } from '@/lib/quiz-suivant'
+import {
+  LIBELLE_NIVEAU,
+  estDecoupe,
+  hrefNiveau,
+  lireNiveau,
+  questionsDuNiveau,
+  type NiveauQuiz,
+} from '@/lib/quiz-niveaux'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { Quiz, QuizQuestion } from '@/lib/types'
 
@@ -46,10 +54,14 @@ export const dynamic = 'force-dynamic'
 
 export default async function QuizPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ id: string }>
+  searchParams: Promise<{ niveau?: string | string[] }>
 }) {
-  const { id } = await params
+  const [{ id }, sp] = await Promise.all([params, searchParams])
+  // Débutant (1re moitié) ou Intermédiaire (2de moitié) : lib/quiz-niveaux.
+  const niveau = lireNiveau(sp.niveau)
   const supabase = await createClient()
 
   // Leçon → chapitre → matière embarqués dans la même requête (zéro cascade) :
@@ -133,10 +145,17 @@ export default async function QuizPage({
   // Options mélangées à la source (bonne réponse déplacée avec son index) pour
   // que « toujours cliquer la 1re » ne marche pas ; les vrai/faux gardent leur
   // ordre. Le player continue de lire `correct_index`, resté juste.
-  const shuffledQuestions = (questions ?? []).map((q) => {
+  const toutesQuestions = (questions ?? []).map((q) => {
     const p = permuteQuizOptions(q.kind, q.options, q.correct_index, q.id)
     return { ...q, options: p.options, correct_index: p.correctIndex }
   })
+
+  // LES DEUX NIVEAUX (02/12/2026, Lucas : « 12 questions c'est beaucoup »).
+  // Un quiz assez long se joue en deux manches, coupées dans l'ordre de
+  // `position` : tout ce qui suit (séance, maîtrise, suite) ne voit que la
+  // manche du niveau demandé.
+  const decoupe = estDecoupe(toutesQuestions.length)
+  const shuffledQuestions = questionsDuNiveau(toutesQuestions, niveau)
 
   // L'ÉTAT DE L'ÉLÈVE sur les questions du quiz, lu UNE fois : il sert à la
   // séance d'entraînement (ci-dessous) ET à la carte « Questions maîtrisées »
@@ -163,7 +182,11 @@ export default async function QuizPage({
   // LA MANCHE INACHEVÉE gardée en base (604, 28/10/2026) part dans le même
   // souffle : nulle sans compte ou tant que la migration dort.
   const [deck, quizSuivant, brouillonServeur] = await Promise.all([
-    composerSeance({
+    // Une manche de niveau (5-6 questions) est déjà courte : pas de séance
+    // d'entraînement de 5 tirée dedans, elle se rejoue entière.
+    decoupe
+      ? Promise.resolve(null)
+      : composerSeance({
       supabase,
       user,
       etats,
@@ -178,6 +201,11 @@ export default async function QuizPage({
       user,
       quizId: quiz.id,
       chapitre: quiz.lesson?.chapter ?? null,
+      // Après le Débutant, la suite est l'Intermédiaire du MÊME quiz.
+      intermediaire:
+        decoupe && niveau === 'debutant'
+          ? { titre: `${quiz.title} · ${LIBELLE_NIVEAU.intermediaire}` }
+          : null,
     }),
     user ? lireBrouillonDuQuiz(supabase, user.id, quiz.id) : Promise.resolve(null),
   ])
@@ -232,6 +260,8 @@ export default async function QuizPage({
           maitrise={maitrise}
           quizSuivant={quizSuivant}
           brouillonServeur={brouillonServeur}
+          niveau={decoupe ? LIBELLE_NIVEAU[niveau] : null}
+          reserveReprise={decoupe ? toutesQuestions : null}
         />
       </>
     )
@@ -419,18 +449,22 @@ async function trouverQuizSuivant({
   user,
   quizId,
   chapitre,
+  intermediaire,
 }: {
   supabase: SupabaseClient
   user: CurrentUser | null
   quizId: string
   chapitre: ChapitreDuQuiz | null
+  /** Non nul : la suite est le niveau Intermédiaire de ce même quiz. */
+  intermediaire: { titre: string } | null
 }): Promise<QuizSuivant | null> {
   if (!chapitre) return null
   try {
-    let cible: QuizCible | null = quizDeLaLeconSuivante(
-      await leconsAvecQuiz(supabase, chapitre.id),
-      quizId,
-    )
+    let niveauCible: NiveauQuiz = 'debutant'
+    let cible: QuizCible | null = intermediaire
+      ? { quizId, titre: intermediaire.titre }
+      : quizDeLaLeconSuivante(await leconsAvecQuiz(supabase, chapitre.id), quizId)
+    if (intermediaire) niveauCible = 'intermediaire'
     let chapitreCible = chapitre.id
 
     if (!cible) {
@@ -462,7 +496,7 @@ async function trouverQuizSuivant({
       valeur = mastery.get(chapitreCible)?.value ?? 0
     }
 
-    return { href: `/test/${cible.quizId}`, titre: cible.titre, xp: xpPromise(valeur) }
+    return { href: hrefNiveau(cible.quizId, niveauCible), titre: cible.titre, xp: xpPromise(valeur) }
   } catch (e) {
     console.error(
       '[test] quiz suivant introuvable:',

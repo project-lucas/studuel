@@ -259,7 +259,7 @@ export default function TopHud({
         // `[html.hud-volee_&]:z-[80]` : le temps d'une volée de récompenses,
         // le bandeau passe DEVANT le voile d'une feuille (z-70) — la barre de
         // niveau qu'on remplit doit se voir, pas s'assombrir.
-        'pointer-events-none fixed inset-x-0 top-0 z-50 flex h-[4.75rem] items-end gap-2 pb-2.5 px-3 pl-4 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none md:hidden [html.hud-replie_&]:-translate-y-full [html.hud-replie_&]:opacity-0 [html.hud-volee_&]:z-[80] [html.rente-bandeau-devant_&]:z-[86]',
+        'pointer-events-none fixed inset-x-0 top-0 z-50 flex h-[calc(4.75rem+env(safe-area-inset-top))] items-end gap-2 pb-2.5 px-3 pl-4 transition-[transform,opacity] duration-200 ease-out motion-reduce:transition-none md:hidden [html.hud-replie_&]:-translate-y-full [html.hud-replie_&]:opacity-0 [html.hud-volee_&]:z-[80] [html.rente-bandeau-devant_&]:z-[86]',
         dissimule &&
           'invisible -translate-y-[130%] opacity-0 duration-300 [html.hud-volee_&]:visible [html.hud-volee_&]:translate-y-0 [html.hud-volee_&]:opacity-100 [&_*]:pointer-events-none!',
       )}

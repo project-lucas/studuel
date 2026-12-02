@@ -3,7 +3,8 @@
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
-import TeteParlante from "@/components/marcel/TeteParlante";
+import TexteRiche from "@/components/encyclopedie/TexteRiche";
+import BoutonMarcelQuestion from "@/components/quiz/BoutonMarcelQuestion";
 
 /**
  * Feuille de retour après une question : un panneau clair (menthe si c'est
@@ -43,7 +44,8 @@ export default function QuizFeedbackMascotte({
   open: boolean;
   good: boolean;
   /** Illustration à afficher — choisie par `reactionSrc` selon la série. */
-  imageSrc: string;
+  /** Absente : pas de mascotte au-dessus de la feuille (le quiz la montre en haut). */
+  imageSrc?: string | null;
   title: string;
   /** Bonne réponse à rappeler — seulement quand l'élève s'est trompé. */
   correctAnswer?: string | null;
@@ -56,7 +58,7 @@ export default function QuizFeedbackMascotte({
    */
   signaler?: ReactNode;
   /**
-   * La tête de Marcel au « ? », à droite de « Continuer » (30/11/2026, d'après
+   * La tête de Marcel au « ? », à droite de « Continuer » (au même pixel que sous « Valider », 01/12/2026) (30/11/2026, d'après
    * Wilgo) : elle ouvre Marcel SUR CETTE QUESTION sans quitter la manche.
    */
   onMarcel?: () => void;
@@ -93,6 +95,9 @@ export default function QuizFeedbackMascotte({
               donc 64 px de moins et 32 px de décalage dès qu'on dépassait la
               largeur de lecture — la mascotte et le bouton sautaient
               latéralement à l'instant où la feuille montait. */}
+          {/* Sans image (quiz façon Duolingo, 02/12/2026), Marcel réagit en
+              haut, à la place de sa tête : rien au-dessus de la feuille. */}
+          {imageSrc ? (
           <div className="px-4 md:px-8">
             <div className="mx-auto flex w-full max-w-xl items-end justify-between">
               <motion.img
@@ -124,29 +129,9 @@ export default function QuizFeedbackMascotte({
                     "drop-shadow(0 6px 10px color-mix(in oklch, var(--foreground), transparent 70%))",
                 }}
               />
-              {onMarcel ? (
-                <button
-                  type="button"
-                  onClick={onMarcel}
-                  aria-label="Demander à Marcel sur cette question"
-                  className="relative mr-1 shrink-0 rounded-full p-0.5 transition-transform active:scale-95"
-                  // À cheval sur le bord haut de la feuille, AU-DESSUS d'elle
-                  // (zIndex 2 contre 1) : la moitié basse de la tête mord sur
-                  // le panneau, comme la mascotte à gauche.
-                  style={{ zIndex: 2, marginBottom: "-1.75rem" }}
-                >
-                  <TeteParlante vivant taille={60} />
-                  {/* La bulle « ? » sur son épaule gauche. */}
-                  <span
-                    aria-hidden="true"
-                    className="font-heading absolute -top-1.5 -left-2 grid size-7 place-items-center rounded-full bg-card text-sm font-extrabold text-foreground shadow-md ring-1 ring-black/10"
-                  >
-                    ?
-                  </span>
-                </button>
-              ) : null}
             </div>
           </div>
+          ) : null}
 
           <div
             style={{
@@ -213,7 +198,7 @@ export default function QuizFeedbackMascotte({
                         opacity: 0.85,
                       }}
                     >
-                      {explanation}
+                      <TexteRiche texte={explanation} />
                     </p>
                   ) : null}
                 </div>
@@ -236,9 +221,12 @@ export default function QuizFeedbackMascotte({
                   boutons occupent le MÊME rectangle à l'écran — c'est le seul
                   point fixe d'une session, celui où le pouce revient sans
                   regarder. */}
-                <Button type="button" size="xl" onClick={onContinue} className="mt-4 w-full">
-                  {ctaLabel}
-                </Button>
+                <div className="mt-4 flex items-center gap-3">
+                  <Button type="button" size="xl" onClick={onContinue} className="min-w-0 flex-1">
+                    {ctaLabel}
+                  </Button>
+                  {onMarcel ? <BoutonMarcelQuestion onClick={onMarcel} variante="bulle" /> : null}
+                </div>
               </div>
             </div>
           </div>

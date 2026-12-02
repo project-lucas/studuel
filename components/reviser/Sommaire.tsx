@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
 import { cleDossier } from '@/lib/reviser/favoris'
 import { iconeDuTheme, type IconeTheme as NomIcone } from '@/lib/reviser/icone-theme'
+import { illustrationDuTheme } from '@/lib/reviser/illustration-theme'
 import {
   CLE_SANS_THEME,
   afficheEnMondes,
@@ -305,6 +306,9 @@ export default function Sommaire({
             const ouvert = estOuvert(monde.cle)
             const favori = estFavori(monde, choix)
             const panneau = `theme-${i}`
+            // La SCÈNE du thème (01/12/2026, d'après Wilgo) : Marcel peint dans
+            // un lieu qui parle du thème, le titre posé dessus.
+            const scene = illustrationDuTheme(subjectSlug, monde.cle === CLE_SANS_THEME ? null : monde.titre)
             return (
               <li key={monde.cle}>
                 <section
@@ -314,6 +318,19 @@ export default function Sommaire({
                   data-focus-actif={focus === monde.cle ? '' : undefined}
                   data-presse={monde.controle && monde.etat !== 'termine' ? '' : undefined}
                 >
+                  {scene ? (
+                    // Décorative pour les lecteurs d'écran (le bouton du dessous
+                    // porte le même geste et le titre) ; au doigt, elle ouvre.
+                    <div
+                      className={s.scene}
+                      aria-hidden="true"
+                      onClick={(e) => basculerMonde(monde, e.currentTarget)}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element -- scène en bannière, déjà au format servi */}
+                      <img src={scene} alt="" width={1000} height={558} loading="lazy" decoding="async" draggable={false} />
+                      <span className={s.sceneTitre}>{monde.titre}</span>
+                    </div>
+                  ) : null}
                   <div className={s.tete}>
                     <button
                       type="button"
@@ -324,7 +341,7 @@ export default function Sommaire({
                     >
                       <AnneauMonde jauge={monde.jauge} etat={monde.etat} nom={icone(monde)} />
                       <span className={s.teteQuoi}>
-                        <span className={s.teteTitre}>{monde.titre}</span>
+                        <span className={scene ? 'sr-only' : s.teteTitre}>{monde.titre}</span>
                         <span className={s.teteMeta} data-etat={monde.etat}>
                           {resumeDuMonde(monde)}
                         </span>

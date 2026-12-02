@@ -27,7 +27,10 @@ import type { GameLayout } from '@/lib/jeux/formats'
  * exactement ce qui la justifiait — un balayage d'un seul coup d'œil. En
  * dessous, la case reste lisible d'un regard.
  */
-export const GRILLE_MAX_CARACTERES = 22
+// 22 jusqu'au 02/12/2026 : « Where does she lives? » (21) tombait en
+// grille et se lisait mal en demi-largeur (capture de Lucas). Le damier est
+// gardé aux réponses d'un mot ou d'un nombre (dates, résultats).
+export const GRILLE_MAX_CARACTERES = 12
 
 /** Ce que la disposition a besoin de savoir d'une question. */
 export type QuestionForme = {

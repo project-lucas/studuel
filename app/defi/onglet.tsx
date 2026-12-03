@@ -7,6 +7,7 @@ import CombatButton from '@/components/defi/CombatButton'
 import SubjectPlate from '@/components/defi/SubjectPlate'
 import ArenaActionBar from '@/components/defi/ArenaActionBar'
 import ClassementSheet from '@/components/defi/ClassementSheet'
+import PastilleQuetes from '@/components/quetes/PastilleQuetes'
 import CompteTropheesArene from '@/components/defi/CompteTropheesArene'
 import { cleEtatCompte, topPourcent } from '@/lib/defi/classement-arene'
 import { lireMaPlace } from '@/lib/ligue-server'
@@ -574,6 +575,9 @@ export default async function OngletDefi() {
                 palmares={palmaresLignes}
               />
             }
+            // LES QUÊTES DU JOUR sous Classement (03/12/2026) : elles ne flottent
+            // plus, seul Marcel flotte.
+            quetesSlot={user ? <PastilleQuetes key="quetes" grand /> : null}
           >
             <ArenaHero />
           </ArenaHud>

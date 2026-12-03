@@ -15,7 +15,7 @@ const MARGE = 10
  * superpose, peut-être que Quêtes doit être rehaussé ») : ce crochet publie,
  * tant que le champ est à l'écran, la distance entre le HAUT du champ et le bas
  * de la fenêtre (`--champ-marcel` sur <html>, avec la classe `champ-marcel`).
- * Le bouton s'y pose (components/quetes/BoutonQuetesFlottant) et suit le champ
+ * Le courrier flottant s'y pose (components/courrier/BoutonCourrierFlottant) et suit le champ
  * quand il grandit (on écrit, une pièce jointe, l'état endormi).
  *
  * Une référence-callback : le champ ouvert et le champ verrouillé du gratuit

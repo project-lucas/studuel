@@ -227,7 +227,7 @@ export default function TopHud({
   // version sans série ni quêtes — TopHud.module.css) : l'avatar dans l'anneau
   // de son rang de ligue, « Niveau 8 » et sa barre (« 152 / 800 XP » dedans),
   // le multiplicateur dans sa case, les gemmes et leur « + ». La série vit dans
-  // Réviser, les quêtes dans components/quetes/BoutonQuetesFlottant. Le
+  // Réviser, les quêtes sous Classement dans l'arène (03/12/2026). Le
   // bandeau ne capte pas les taps : seule la gélule est cliquable.
   const dansNiveau =
     xpVif && xpVif.prochain !== null && xpVif.prochain > xpVif.plancher

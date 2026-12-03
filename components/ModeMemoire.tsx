@@ -30,7 +30,7 @@ const CLASSE_MEMOIRE_FAB = 'memoire-fab'
  * planche Higgsfield dans assets-sources/icones/). Actif : bague violette et
  * la pastille du nombre de notions cachées ; une étiquette à sa gauche dit
  * « touche un mot pour le révéler ». Il pose `html.memoire-fab` pour que le
- * bouton des quêtes (components/quetes/BoutonQuetesFlottant) monte d'un cran,
+ * bouton flottant de Marcel (components/reviser/MarcelFab) monte d'un cran,
  * comme devant le bouton de Marcel. Le chrono de lecture, lui, est en bas à
  * gauche.
  */

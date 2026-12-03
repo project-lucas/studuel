@@ -158,6 +158,86 @@ export function entreeMenuSemaine(vue: VueSemaine | null): { badge?: string; sub
   return { sub: `${Math.min(vue.faits, vue.requis)}/${vue.requis}` }
 }
 
+/**
+ * LA CÉRÉMONIE DU COFFRE DE LA SEMAINE (03/12/2026, Lucas : « l'ouverture est
+ * basique, du déjà-vu ; il faut que ce soit satisfaisant »). Le coffre tremble
+ * le temps que le serveur réponde (au moins `tremble`), éclate, une CLÉ en sort,
+ * plane, puis vole se loger dans la serrure suivante du méga coffre. La huitième
+ * clé ouvre le méga coffre. Temps en millisecondes, depuis l'éclat.
+ */
+export const CEREMONIE_SEMAINE = {
+  /** Durée minimale du tremblement (il couvre l'attente du serveur). */
+  tremble: 900,
+  /** La clé sort du coffre après l'éclat… */
+  cle: 220,
+  /** …et son vol complet (sortie, plané, trajet) dure : */
+  vol: 2100,
+  /** Après la pose, le temps de voir la serrure s'allumer. */
+  pose: 750,
+  /** La huitième clé : le méga coffre s'ouvre, puis on laisse le voir. */
+  mega: 1500,
+} as const
+
+export type Point = { x: number; y: number }
+
+/** Une image du vol : position, taille (1 = celle de la serrure), tour et opacité. */
+export type PasEnvol = Point & { offset: number; echelle: number; angle: number; opacite: number }
+
+/** Part du vol passée à sortir du coffre et à planer au-dessus. */
+const SORTIE = 0.32
+
+/**
+ * Le vol de la clé : elle jaillit du coffre en grandissant, plane au-dessus en
+ * se balançant, puis plonge en courbe (Bézier, point de contrôle au-dessus de
+ * l'arrivée) jusqu'à sa serrure, où elle finit à sa taille après un tour.
+ */
+export function trajetCle(depart: Point, arrivee: Point, { hauteur = 46, grand = 2.4, pas = 24 } = {}): PasEnvol[] {
+  const haut = { x: depart.x, y: depart.y - hauteur }
+  const sortie: PasEnvol[] = [
+    { offset: 0, ...depart, echelle: 0.2, angle: 0, opacite: 0 },
+    { offset: 0.1, ...haut, echelle: grand * 1.08, angle: -14, opacite: 1 },
+    { offset: 0.2, x: haut.x, y: haut.y - 4, echelle: grand, angle: 12, opacite: 1 },
+    { offset: SORTIE, ...haut, echelle: grand, angle: 0, opacite: 1 },
+  ]
+  const controle = { x: arrivee.x, y: haut.y + (arrivee.y - haut.y) * 0.15 }
+  const vol = Array.from({ length: pas }, (_, k) => {
+    const p = (k + 1) / pas
+    const t = p < 0.5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2
+    const u = 1 - t
+    return {
+      offset: SORTIE + p * (1 - SORTIE),
+      x: u * u * haut.x + 2 * u * t * controle.x + t * t * arrivee.x,
+      y: u * u * haut.y + 2 * u * t * controle.y + t * t * arrivee.y,
+      echelle: grand + (1 - grand) * t,
+      angle: 360 * t,
+      opacite: 1,
+    }
+  })
+  return [...sortie, ...vol]
+}
+
+/** Un éclat qui jaillit du coffre : direction, distance, tour, taille, retard. */
+export type Eclat = { dx: number; dy: number; tour: number; taille: number; retard: number }
+
+/**
+ * Les éclats de l'ouverture, répartis à l'angle d'or (sans hasard : l'écran
+ * est le même à chaque fois, et testable). Ils partent plutôt vers le haut.
+ */
+export function eclats(n: number, rayon: number): Eclat[] {
+  const or = Math.PI * (3 - Math.sqrt(5))
+  return Array.from({ length: n }, (_, i) => {
+    const a = -Math.PI / 2 + (i * or) % (2 * Math.PI) - Math.PI
+    const loin = rayon * (0.65 + ((i * 7) % 5) * 0.09)
+    return {
+      dx: Math.round(Math.cos(a) * loin),
+      dy: Math.round(Math.sin(a) * loin * 0.85 - rayon * 0.25),
+      tour: ((i * 97) % 180) + 90,
+      taille: 0.6 + ((i * 3) % 4) * 0.15,
+      retard: (i % 4) * 30,
+    }
+  })
+}
+
 /** La réponse de `quete_semaine_reclamer()`, revalidée. */
 export type ReponseCoffreSemaine =
   | { ok: true; gemmes: number; constellation: number; etoiles: number }

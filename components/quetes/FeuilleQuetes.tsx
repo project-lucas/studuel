@@ -30,6 +30,7 @@ import { cn } from '@/lib/utils'
 import { iconeQuete } from './icone'
 import { BoutonEncaisser, type HumeurPiece } from './BoutonsQuete'
 import CoffreDuJourDessin from './CoffreDuJourDessin'
+import CoffreSemaineDessin from './CoffreSemaineDessin'
 import CoffreSemaine from './CoffreSemaine'
 import { entreeMenuSemaine, normaliserEtatSemaine, vueSemaine, type EtatSemaine } from '@/lib/quetes-semaine'
 import s from './FeuilleQuetes.module.css'
@@ -302,15 +303,7 @@ function LigneSemaine({ etat, onOuvrir }: { etat: EtatSemaine | null; onOuvrir: 
       onClick={onOuvrir}
       className="carte flex min-h-14 w-full items-center gap-3 px-3 py-2 text-left transition active:translate-y-px"
     >
-      <Image
-        src="/images/quetes/coffre-ferme.webp"
-        alt=""
-        aria-hidden="true"
-        width={96}
-        height={96}
-        unoptimized
-        className="size-10 shrink-0 object-contain"
-      />
+      <CoffreSemaineDessin ouvert={etat?.ouvert} className="size-10 shrink-0" />
       <span className="font-heading min-w-0 flex-1 text-[15px] leading-tight font-extrabold">Quêtes de la semaine</span>
       {entree.badge ? (
         <span className="bg-destructive grid size-6 shrink-0 place-items-center rounded-full text-xs font-extrabold text-white">

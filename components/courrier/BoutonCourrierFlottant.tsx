@@ -4,9 +4,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef } from 'react'
-import { useQuetesDuJour } from '@/components/quetes/store'
 import enveloppe from '@/public/images/courrier/enveloppe.webp'
-import { journeeBouclee } from '@/lib/quests'
 import { sfx } from '@/lib/sounds'
 import { isHudHidden } from '@/lib/top-hud-routes'
 import { cn } from '@/lib/utils'
@@ -27,10 +25,8 @@ const DELAI_LANCEMENT_MS = 2500
  * pas récupéré, une diffusion jamais vue, un défi d'ami à relever — c'est le
  * compte de `courrier_non_lus` (602), tenu à jour par la boîte elle-même.
  *
- * Il se pose AU-DESSUS du bouton des quêtes quand celui-ci est à l'écran
- * (mêmes règles : l'arène, la tête de Marcel, le champ du bureau — voir
- * components/quetes/BoutonQuetesFlottant), et prend sa place quand la journée
- * est bouclée. Jamais sur `/courrier` lui-même, ni là où le bandeau se cache,
+ * Il se pose AU-DESSUS de la tête de Marcel (components/reviser/MarcelFab),
+ * seul autre bouton flottant depuis le 03/12/2026. Jamais sur `/courrier` lui-même, ni là où le bandeau se cache,
  * ni sur l'arène depuis le 19/11/2026 : l'enveloppe y vit dans le burger.
  *
  * Le compte se relit au lancement (après 2,5 s) et au retour dans l'app, au
@@ -42,7 +38,6 @@ const DELAI_LANCEMENT_MS = 2500
 export default function BoutonCourrierFlottant({ demo = false }: { demo?: boolean }) {
   const pathname = usePathname()
   const nonLus = useNonLusCourrier()
-  const quetes = useQuetesDuJour()
   const derniere = useRef(0)
 
   useEffect(() => {
@@ -67,10 +62,9 @@ export default function BoutonCourrierFlottant({ demo = false }: { demo?: boolea
     return null
   }
 
-  const quetesVisibles = quetes !== null && quetes.quetes.length > 0 && !journeeBouclee(quetes)
-  const position = quetesVisibles
-    ? 'bottom-[11.75rem] md:bottom-[7.75rem] [html.marcel-fab_&]:bottom-[16.5rem] [html.memoire-fab_&]:bottom-[16.5rem] md:[html.memoire-fab_&]:bottom-[12.5rem] [html.champ-marcel_&]:bottom-[calc(var(--champ-marcel)+5.75rem)]'
-    : 'bottom-24 md:bottom-8 [html.marcel-fab_&]:bottom-[10.75rem] [html.memoire-fab_&]:bottom-[10.75rem] md:[html.memoire-fab_&]:bottom-[6.75rem] [html.champ-marcel_&]:bottom-[var(--champ-marcel)]'
+  // Au-dessus de Marcel quand il flotte (et du mode mémoire en plus sur un cours).
+  const position =
+    'bottom-24 md:bottom-8 [html.marcel-fab_&]:bottom-[10.75rem] md:[html.marcel-fab_&]:bottom-[6.75rem] [html.memoire-fab_&]:bottom-[10.75rem] [html.marcel-fab.memoire-fab_&]:bottom-[16.5rem] md:[html.marcel-fab.memoire-fab_&]:bottom-[12.5rem] [html.champ-marcel_&]:bottom-[var(--champ-marcel)]'
 
   return (
     <div data-tour="courrier" className={cn(styles.fab, 'fixed right-4 z-40', position)}>

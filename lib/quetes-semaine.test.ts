@@ -6,6 +6,8 @@ import {
   entreeMenuSemaine,
   normaliserEtatSemaine,
   normaliserReponseCoffre,
+  eclats,
+  trajetCle,
   vueConstellation,
   vueSemaine,
   type EtatSemaine,
@@ -112,5 +114,34 @@ describe('la lecture de la base', () => {
     expect(normaliserReponseCoffre({ ok: false, raison: 'jours', jours: 3 })).toEqual({ ok: false, raison: 'jours' })
     expect(normaliserReponseCoffre({ ok: false, raison: 'autre' })).toEqual({ ok: false, raison: 'indisponible' })
     expect(normaliserReponseCoffre(null)).toEqual({ ok: false, raison: 'indisponible' })
+  })
+})
+
+describe('le vol de la clé', () => {
+  const depart = { x: 50, y: 100 }
+  const arrivee = { x: 190, y: 330 }
+  const trajet = trajetCle(depart, arrivee)
+
+  it('sort du coffre invisible et finit dans sa serrure, à sa taille, après un tour', () => {
+    expect(trajet[0]).toMatchObject({ offset: 0, ...depart, opacite: 0 })
+    const fin = trajet[trajet.length - 1]
+    expect(fin).toMatchObject({ offset: 1, opacite: 1, angle: 360 })
+    expect(fin.x).toBeCloseTo(arrivee.x)
+    expect(fin.y).toBeCloseTo(arrivee.y)
+    expect(fin.echelle).toBeCloseTo(1)
+  })
+
+  it('plane au-dessus du coffre avant de plonger', () => {
+    expect(Math.min(...trajet.map((p) => p.y))).toBeLessThan(depart.y - 30)
+    trajet.slice(1).forEach((p, k) => expect(p.offset).toBeGreaterThan(trajet[k].offset))
+  })
+})
+
+describe('les éclats de l’ouverture', () => {
+  it('sont les mêmes à chaque fois et partent dans toutes les directions', () => {
+    const e = eclats(12, 60)
+    expect(e).toEqual(eclats(12, 60))
+    expect(e.some((x) => x.dx < 0) && e.some((x) => x.dx > 0)).toBe(true)
+    expect(e.filter((x) => x.dy < 0).length).toBeGreaterThan(6)
   })
 })

@@ -36,7 +36,7 @@ import SplashScreen from "@/components/SplashScreen";
 import LigueVeille from "@/components/LigueVeille";
 import AnnoncesVeille from "@/components/annonces/AnnoncesVeille";
 import QuetesGlobales from "@/components/quetes/QuetesGlobales";
-import BoutonQuetesFlottant from "@/components/quetes/BoutonQuetesFlottant";
+import MarcelFab from "@/components/reviser/MarcelFab";
 import BoutonCourrierFlottant from "@/components/courrier/BoutonCourrierFlottant";
 import RenteDuJour from "@/components/rente/RenteDuJour";
 import VeilleChronique from "@/components/chronique/VeilleChronique";
@@ -198,9 +198,10 @@ export default async function RootLayout({
           {user ? <LigueVeille /> : null}
           {/* Les annonces et sondages qui attendent, les messages du coach (587-588). */}
           {user ? <AnnoncesVeille /> : null}
-          {/* Les quêtes du jour en bouton flottant, en bas à droite (15/10/2026). */}
-          {user ? <BoutonQuetesFlottant /> : null}
-          {/* Le courrier en bouton flottant, au-dessus des quêtes, seulement s'il y a du non-lu (25/10/2026, migration 602). */}
+          {/* Marcel, SEUL bouton flottant, en bas à droite de chaque onglet (03/12/2026) ;
+              les quêtes vivent dans la colonne de l'arène, sous Classement. */}
+          {user ? <MarcelFab /> : null}
+          {/* Le courrier en bouton flottant, au-dessus de Marcel, seulement s'il y a du non-lu (25/10/2026, migration 602). */}
           {user ? <BoutonCourrierFlottant /> : null}
           {/* Bandeau du haut streamé : ne bloque pas le rendu de la page. Le
               repli est une barre vide de même hauteur (aucun saut de mise en

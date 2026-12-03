@@ -4,6 +4,8 @@ import {
   isHudAccountHidden,
   isHudDataSkipped,
   isHudHidden,
+  marcelFlotte,
+  matiereDeLAdresse,
   isHudLevelHidden,
   isHudOverDarkScene,
 } from './top-hud-routes'
@@ -130,5 +132,20 @@ describe('estDuel', () => {
     expect(estDuel('/defi')).toBe(false)
     expect(estDuel('/test/abc')).toBe(false)
     expect(estDuel('/reviser')).toBe(false)
+  })
+})
+
+describe('Marcel flottant', () => {
+  it('flotte sur les onglets', () => {
+    for (const p of ['/reviser', '/defi', '/amis', '/reviser/maths', '/courrier']) expect(marcelFlotte(p)).toBe(true)
+  })
+  it('se tait là où il cacherait l’essentiel', () => {
+    for (const p of ['/marcel', '/moi', '/tresor', '/carnet', '/defi/jouer', '/defi/duel-rapide']) expect(marcelFlotte(p)).toBe(false)
+  })
+  it('emporte la matière d’une page de matière', () => {
+    expect(matiereDeLAdresse('/reviser/maths')).toBe('maths')
+    expect(matiereDeLAdresse('/reviser/maths/ch1/l2/cours')).toBe('maths')
+    expect(matiereDeLAdresse('/reviser')).toBeUndefined()
+    expect(matiereDeLAdresse('/defi')).toBeUndefined()
   })
 })

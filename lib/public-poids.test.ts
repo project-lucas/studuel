@@ -188,7 +188,9 @@ describe('poids de public/', () => {
   // des six cursus de la vague 2 du supérieur (1 Mo) et les 27 images de la
   // profondeur (0,46 Mo), puis le sceau animé de la cérémonie d'élévation (0,4 Mo,
   // scripts/flamme-animee.mjs --source assets-sources/profondeur/anime/sceau.mp4).
-  const TOTAL_MAX_MO = 75
+  // 76 Mo le 03/12/2026 : public/ touchait les 75 Mo ; LE MÉGA COFFRE DES CLÉS
+  // (public/images/semaine : la clé, le méga coffre fermé et ouvert, 75 Ko).
+  const TOTAL_MAX_MO = 76
 
   it(`garde public/ sous ${TOTAL_MAX_MO} Mo au total`, () => {
     const totalMo = fichiers.reduce((s, f) => s + f.ko, 0) / 1024

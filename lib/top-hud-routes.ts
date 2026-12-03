@@ -138,3 +138,24 @@ export function isHudAccountHidden(pathname: string, connected: boolean): boolea
 export function isHudOverDarkScene(pathname: string): boolean {
   return pathname === '/defi' || pathname.startsWith('/defi/')
 }
+
+/**
+ * MARCEL FLOTTE PARTOUT (03/12/2026, Lucas : « seul Marcel sera flottant, sur
+ * chaque onglet sauf aux endroits où cela cache quelque chose d'important »).
+ * Il se tait là où le bandeau se cache (quiz, duel, Moi, son propre bureau,
+ * page du joueur, onboarding), et là où le coin bas-droit est déjà pris par
+ * un bouton qui compte : le « + » de la bibliothèque (`/carnet`), l'arrêt
+ * d'une session de jeu (`/defi/jouer`), une partie de duel ; et la Boutique
+ * (`/tresor`), où sa tête couvrait les prix de la colonne de droite.
+ */
+export function marcelFlotte(pathname: string): boolean {
+  const chemin = (typeof pathname === 'string' ? pathname : '').split('?')[0]
+  if (isHudHidden(chemin) || estDuel(chemin)) return false
+  return chemin !== '/carnet' && !chemin.startsWith('/tresor') && !chemin.startsWith('/defi/jouer')
+}
+
+/** Sur une page de matière (`/reviser/<matière>/…`), la matière à passer à Marcel. */
+export function matiereDeLAdresse(pathname: string): string | undefined {
+  const morceaux = (typeof pathname === 'string' ? pathname : '').split('?')[0].split('/')
+  return morceaux[1] === 'reviser' && morceaux[2] ? decodeURIComponent(morceaux[2]) : undefined
+}

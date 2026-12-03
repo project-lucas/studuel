@@ -26,7 +26,6 @@ import CarnetButton from '@/components/carnet/CarnetButton'
 import ClasseChip from '@/components/reviser/ClasseChip'
 import { isGradeLevel } from '@/lib/grades'
 import SerieBar from '@/components/reviser/SerieBar'
-import MarcelFab from '@/components/reviser/MarcelFab'
 import SubjectMasteryCelebration from '@/components/SubjectMasteryCelebration'
 import { fetchGauges, gardiensSortis } from '@/lib/traque-server'
 import { createClient } from '@/lib/supabase/server'
@@ -683,12 +682,7 @@ export default async function OngletReviser() {
           le 15/09/2026 (`app/carnet`) — le bouton « Ma bibliothèque » (ex-« Mon carnet ») y
           mène. */}
       <div className="flex flex-col gap-4">
-        {/* La tête de Marcel, flottante en bas à droite : depuis qu'il n'a
-                plus d'onglet, c'est LA porte du coach. Visible pour TOUS depuis
-                le 16/10/2026 (Lucas : « le bouton de Marcel doit être visible
-                pour le freemium ») : le gratuit y trouve sa journée et son
-                radar offerts, et les outils couronnés. */}
-        <MarcelFab />
+        {/* La tête de Marcel flotte désormais depuis la mise en page (MarcelFab, 03/12/2026). */}
         {/* TROIS blocs, dans cet ordre : où j'en suis (la série), ce que je
                 reprends (deux sessions), où je vais (mes dossiers). */}
         <SubjectsHome

@@ -132,16 +132,13 @@ describe('SubjectTemplate — la bannière', () => {
     expect(screen.queryByRole('link', { name: /Commencer|Reprendre/ })).not.toBeInTheDocument()
   })
 
-  // Marcel a quitté l’en-tête (02/11/2026, Lucas : « en bas de la page, en
-  // icône flottante, et les quêtes plus haut ») : un bouton flottant, la
-  // matière toujours sous le bras.
-  it('Marcel flotte en bas de page, avec la matière sous le bras', () => {
+  // Marcel a quitté l’en-tête (02/11/2026), puis le dossier lui-même
+  // (03/12/2026) : sa tête flottante est montée UNE fois dans la mise en page
+  // et prend la matière dans l’adresse (`matiereDeLAdresse`, testé dans
+  // lib/top-hud-routes.test.ts).
+  it('Marcel n’est plus monté par le dossier', () => {
     render(<SubjectTemplate data={dossier(simple)} />)
-    expect(within(screen.getByRole('banner')).queryByRole('link', { name: 'Demander à Marcel, ton coach' })).toBeNull()
-    const marcel = screen.getByRole('link', {
-      name: 'Demander à Marcel, ton coach',
-    })
-    expect(marcel).toHaveAttribute('href', '/marcel?matiere=francais')
+    expect(screen.queryByRole('link', { name: 'Demander à Marcel, ton coach' })).toBeNull()
   })
 })
 

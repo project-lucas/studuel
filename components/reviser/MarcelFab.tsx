@@ -2,9 +2,12 @@
 
 import Image from 'next/image'
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
 import { useEffect } from 'react'
 import PortailFixe from '@/components/PortailFixe'
 import { sfx } from '@/lib/sounds'
+import { marcelFlotte, matiereDeLAdresse } from '@/lib/top-hud-routes'
+import { cn } from '@/lib/utils'
 import marcelTete from '@/public/images/nav/marcel.webp'
 
 /** Classe posée sur <html> tant que la tête de Marcel est à l'écran. */
@@ -51,15 +54,26 @@ const CLASSE_MARCEL_FAB = 'marcel-fab'
  * VISIBLE POUR TOUS depuis le 16/10/2026 (il était réservé à Studuel+ le
  * 15/10) : le gratuit trouve dans le bureau de Marcel sa journée et son radar
  * offerts, et les outils couronnés (lib/coach/catalogue-outils). Tant qu'il est à
- * l'écran, il pose `html.marcel-fab` : le bouton flottant des quêtes
- * (components/quetes/BoutonQuetesFlottant) se range alors au-dessus de lui.
- * L'onglet caché (<Activity>) suspend l'effet, donc retire la classe.
+ * l'écran, il pose `html.marcel-fab` : le courrier flottant se range alors
+ * au-dessus de lui.
+ *
+ * PARTOUT DEPUIS LE 03/12/2026 (Lucas : « l'icône quêtes ne sera plus
+ * flottante, seul Marcel le sera, sur chaque onglet sauf aux endroits où cela
+ * cache quelque chose d'important ») : monté UNE fois dans la mise en page,
+ * il décide lui-même où se montrer (`marcelFlotte`) et prend la matière dans
+ * l'adresse (`matiereDeLAdresse`). Sur l'arène, il monte au-dessus de la
+ * rangée de combat ; sur un cours, au-dessus du mode mémoire.
  */
-export default function MarcelFab({ matiere }: { matiere?: string }) {
+export default function MarcelFab() {
+  const pathname = usePathname() ?? ''
+  const visible = marcelFlotte(pathname)
   useEffect(() => {
+    if (!visible) return
     document.documentElement.classList.add(CLASSE_MARCEL_FAB)
     return () => document.documentElement.classList.remove(CLASSE_MARCEL_FAB)
-  }, [])
+  }, [visible])
+  if (!visible) return null
+  const matiere = matiereDeLAdresse(pathname)
   const href = matiere
     ? `/marcel?matiere=${encodeURIComponent(matiere)}`
     : '/marcel'
@@ -73,7 +87,12 @@ export default function MarcelFab({ matiere }: { matiere?: string }) {
         aria-label="Demander à Marcel, ton coach"
         title="Marcel, ton coach"
         data-tour="marcel-fab"
-        className="coach-fab bg-card fixed right-4 bottom-24 z-40 flex size-16 items-center justify-center overflow-hidden rounded-full md:bottom-8"
+        className={cn(
+          'coach-fab bg-card fixed right-4 z-40 flex size-16 items-center justify-center overflow-hidden rounded-full',
+          pathname === '/defi'
+            ? 'bottom-[12.25rem] md:bottom-8'
+            : 'bottom-24 md:bottom-8 [html.memoire-fab_&]:bottom-[10.75rem] md:[html.memoire-fab_&]:bottom-[6.75rem]',
+        )}
       >
         {/* Enveloppe : elle porte le frétillement du survol. S'il vivait sur
           l'image, son `transform` écraserait l'agrandissement de la tête, qui

@@ -128,6 +128,8 @@ interface ArenaHudProps {
    * Route des trophées (ClassementSheet).
    */
   classementSlot?: ReactNode
+  /** Les quêtes du jour, sous Classement (03/12/2026). */
+  quetesSlot?: ReactNode
   /** Le centre de la scène (la scène du héros, calée en bas). */
   children?: ReactNode
 }
@@ -171,6 +173,7 @@ export default function ArenaHud({
   premiumSlot,
   tropheesSlot,
   classementSlot,
+  quetesSlot,
   children,
 }: ArenaHudProps) {
   const [menuOpen, setMenuOpen] = useState(false)
@@ -388,6 +391,11 @@ export default function ArenaHud({
 
         {/* Classement, au cran suivant : moi, mes matières, le barème. */}
         {classementSlot ?? null}
+
+        {/* LES QUÊTES DU JOUR, sous Classement (03/12/2026, Lucas : elles ne
+            flottent plus, seul Marcel flotte) : le rond au parchemin, son
+            anneau en tronçons et le nombre à encaisser. */}
+        {quetesSlot ?? null}
       </div>
 
       {/* Feuille de détail d'une entrée (tuile ou plaque) — portail pour

@@ -16,7 +16,6 @@ import TrainingPanel from '@/components/reviser/TrainingPanel'
 import GardienMatiere from '@/components/reviser/GardienMatiere'
 import PrechargeAuRepos from '@/components/PrechargeAuRepos'
 import { TAILLES_SCENE_GARDIEN } from '@/components/defi/BossSheet'
-import MarcelFab from '@/components/reviser/MarcelFab'
 import ExamBanner from '@/components/reviser/ExamBanner'
 import AnnalesPanel from '@/components/reviser/AnnalesPanel'
 import {
@@ -215,11 +214,7 @@ export default function SubjectTemplate({
         jauge={jauge}
       />
 
-      {/* MARCEL EN BOUTON FLOTTANT (02/11/2026, Lucas : « en bas de la page, en
-          icône flottante, et les quêtes plus haut ») : sa tête quitte la
-          bannière, où elle faisait petit, et rejoint le coin de l'accueil de
-          Réviser. Elle pose `html.marcel-fab` : les quêtes montent au-dessus. */}
-      <MarcelFab matiere={slug} />
+      {/* Marcel flotte depuis la mise en page, avec la matière de l'adresse (MarcelFab, 03/12/2026). */}
 
       {/* Le contenu de la porte ouverte, posé sur le mur quadrillé. Le `key`
           rejoue la petite animation d'entrée à chaque changement — la seule

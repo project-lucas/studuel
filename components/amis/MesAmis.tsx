@@ -1,15 +1,15 @@
 'use client'
 
-import { useState, useTransition } from 'react'
+import { useEffect, useRef, useState, useTransition, type ReactNode } from 'react'
 import Image from 'next/image'
-import { Check, Crown, Pencil, Plus, Swords, UserPlus, UserRound, X } from 'lucide-react'
+import { ArrowDown, ArrowUp, Check, Crown, Pencil, Plus, Swords, UserPlus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { CristalIcon } from '@/components/ui/MonnaieIcon'
 import { FenetreAjouterAmi } from '@/components/FriendAddButton'
 import PortraitJoueur from '@/components/amis/PortraitJoueur'
 import CompteXp from '@/components/amis/ligue/CompteXp'
 import CoffreLigne from '@/components/amis/ligue/CoffreLigne'
-import { BoutonDefierCoin, PanneauDefi } from '@/components/amis/DefiAmis'
+import { PanneauDefi } from '@/components/amis/DefiAmis'
 import FicheJoueur from '@/components/amis/FicheJoueur'
 import { inviterAmiAuDefi } from '@/app/amis/defi-actions'
 import { toast } from '@/lib/toast'
@@ -22,40 +22,58 @@ import {
   echelon,
   libelleMultiplicateur,
   multiplicateurXp,
-  placesAmis,
   type CoffrePret,
   type CoffreSemaine,
   type JoueurAmi,
 } from '@/lib/ligue'
+import { ecrireInstantane, lireInstantane, motDuRival, mouvementsDepuis } from '@/lib/amis/classement-amis'
 import type { AvatarAffiche } from '@/lib/avatar-affiche'
 import { REFERRAL_GEM_REWARD, type ReferralSummary } from '@/lib/gems'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 
 // -----------------------------------------------------------------------------
-// MES AMIS — LES DIX PLACES (maquette « A », validée par Lucas le 01/10/2026 :
-// « le but est le coffre qui augmente en fonction du nombre d'amis, mais aussi
-// que plus il ajoute ses amis, plus son multiplicateur global d'expérience
-// augmente »). Le bloc se lit de haut en bas comme la mécanique elle-même :
+// MES AMIS — LE CLASSEMENT D'ABORD (refonte du 03/12/2026 — Lucas : « il faut
+// absolument limiter le scrolling ; le côté compétition entre les amis, on
+// doit le voir tout de suite, qui est passé devant, qui a révisé le plus »).
+// Le bloc tient sur un écran, de haut en bas :
 //
-//   1. le nom du groupe (renommé par le n°1 de la semaine) ;
-//   2. LE MULTIPLICATEUR D'XP, en grand : « ×1,3 » — toute l'XP gagnée ;
-//   3. LES DIX PLACES : un ami = une place = +0,1. Une place vide est un bouton
-//      d'invitation — sans ami, le bloc ENTIER est l'invitation ;
-//   4. « AJOUTER UN AMI » (+30 gemmes pour vous deux), le gros bouton ;
-//   5. LE COFFRE D'ÉQUIPE, en ligne : sa barre en deux parts, moi et mes amis ;
-//   6. mes amis, classés à l'XP de la semaine, blason de ligue et épée.
+//   1. le nom du groupe, LE MULTIPLICATEUR D'XP en pastille (« ×1,3 » : il se
+//      lit déjà dans le bandeau, il ne prend plus un tiers du bloc), et la
+//      cloche des défis et demandes reçus (`actions`) ;
+//   2. LE COFFRE D'ÉQUIPE, en ligne : sa barre en deux parts, moi et mes amis ;
+//   3. LE CLASSEMENT de la semaine : rang, flèche de qui est monté ou descendu
+//      depuis ma dernière visite, point vert « en ligne », XP, épée ; sous ma
+//      ligne, le mot du rival (« 32 XP pour doubler Léa ») ;
+//   4. UNE ligne « Inviter un ami » (+0,1 · +30 gemmes) tant qu'il reste une
+//      place sur dix — sans ami, c'est le gros bouton.
 //
-// Avant, le coffre était une plaque bleue qui prenait tout le bloc, le
-// multiplicateur n'y figurait pas (il ne se lisait que dans le bandeau), et
-// « Ajouter un ami » était un rond dans l'angle : rien ne disait POURQUOI
-// inviter. Le bloc parle la langue de Réviser : une `.carte` blanche, des
-// boutons `Button` violets, l'or pour ce qui se gagne.
+// Les dix places en ronds (maquette « A » du 01/10/2026), la carte du rival
+// et les stories ont quitté l'onglet : ils redisaient les mêmes amis.
 //
 // ⚠️ Le multiplicateur porte sur l'XP (migration 380). Les gemmes n'en
 // profitent qu'indirectement, par les niveaux gagnés plus vite : le bloc dit
 // donc « XP », jamais « gemmes ».
 // -----------------------------------------------------------------------------
+
+/** Les rangs vus à la dernière visite, pour les flèches du classement. */
+const CLE_RANGS = 'studuel-amis-rangs'
+
+function lireStockage(cle: string): string | null {
+  try {
+    return localStorage.getItem(cle)
+  } catch {
+    return null
+  }
+}
+
+function ecrireStockage(cle: string, valeur: string): void {
+  try {
+    localStorage.setItem(cle, valeur)
+  } catch {
+    // stockage indisponible : pas de flèches, sans gravité
+  }
+}
 
 const NOM_PAR_DEFAUT = 'Mes amis'
 
@@ -161,93 +179,6 @@ function NomDuGroupe({ squadName, canRename }: { squadName: string | null; canRe
   )
 }
 
-/**
- * LES DIX PLACES. Une place occupée montre l'ami et ce qu'il rapporte (+0,1) ;
- * une place vide est un bouton d'invitation — la première est mise en avant :
- * c'est la prochaine marche.
- */
-function Places({
-  amis,
-  nbAmis,
-  onInviter,
-  onToucher,
-  enDefi,
-}: {
-  amis: (JoueurAmi & { rang: number })[]
-  /** Le nombre d'amis compté par le serveur (celui du multiplicateur). */
-  nbAmis: number
-  onInviter: () => void
-  /** Toucher un ami : sa fiche, ou le défier en mode défi. */
-  onToucher: (ami: JoueurAmi) => void
-  enDefi: boolean
-}) {
-  const { occupees, anonymes, libres } = placesAmis(amis, nbAmis)
-  const bonus = (
-    <span className="font-heading absolute -bottom-2 left-1/2 -translate-x-1/2 rounded-full bg-highlight px-1.5 text-[10.5px] leading-[18px] font-extrabold whitespace-nowrap text-foreground ring-2 ring-card">
-      {LIBELLE_BONUS_AMI}
-    </span>
-  )
-  return (
-    <ul
-      aria-label={`Tes ${AMIS_MAX} places d’amis`}
-      className="grid grid-cols-5 justify-items-center gap-x-1.5 gap-y-4"
-    >
-      {occupees.map((ami) => (
-        <li key={ami.id} className="relative" data-teinte="bleu">
-          <button
-            type="button"
-            onClick={() => {
-              sfx.tap()
-              onToucher(ami)
-            }}
-            aria-label={enDefi ? `Défier ${ami.nom}` : `Voir la fiche de ${ami.nom}`}
-            className={cn('block rounded-full transition-transform active:scale-90', enDefi && 'animate-pulse')}
-          >
-            <PortraitJoueur
-              id={ami.id}
-              portrait={ami.portrait}
-              className={cn('size-[54px] ring-[3px]', enDefi ? 'ring-[var(--outil)]' : 'ring-primary')}
-            />
-          </button>
-          {bonus}
-        </li>
-      ))}
-      {/* Un ami compté par le serveur dont la liste ne porte pas le portrait :
-          sa place est prise quand même. */}
-      {Array.from({ length: anonymes }, (_, i) => (
-        <li key={`anonyme-${i}`} className="relative">
-          <span className="grid size-[54px] place-items-center rounded-full bg-secondary text-primary ring-[3px] ring-primary">
-            <UserRound className="size-6" strokeWidth={2.4} aria-hidden="true" />
-          </span>
-          <span className="sr-only">Un ami, </span>
-          {bonus}
-        </li>
-      ))}
-      {Array.from({ length: libres }, (_, i) => (
-        <li key={`libre-${i}`}>
-          <button
-            type="button"
-            onClick={() => {
-              sfx.tap()
-              onInviter()
-            }}
-            aria-haspopup="dialog"
-            aria-label={`Place libre : ajouter un ami (${LIBELLE_BONUS_AMI})`}
-            className={cn(
-              'grid size-[54px] cursor-pointer place-items-center rounded-full border-[2.5px] border-dashed transition-transform active:scale-90',
-              i === 0
-                ? 'border-primary bg-secondary text-primary'
-                : 'border-primary/30 text-primary/45',
-            )}
-          >
-            <Plus className="size-5" strokeWidth={3} aria-hidden="true" />
-          </button>
-        </li>
-      ))}
-    </ul>
-  )
-}
-
 export default function MesAmis({
   joueurs,
   coffre,
@@ -263,6 +194,7 @@ export default function MesAmis({
   monAvatar = null,
   premium = false,
   dayKey,
+  actions = null,
 }: {
   /** Moi et mes amis, avec l'XP de la semaine et l'échelon de ligue. */
   joueurs: JoueurAmi[]
@@ -283,18 +215,17 @@ export default function MesAmis({
   premium?: boolean
   /** Le jour (clé UTC) : le mode du jour des billets ; par défaut, celui de `maintenantIso`. */
   dayKey?: string
+  /** L'angle haut-droit du bloc : la cloche des défis et demandes reçus. */
+  actions?: ReactNode
 }) {
   const [ajout, setAjout] = useState(false)
   useFermeAuMasquage(setAjout, false)
-  // LE DÉFI (05/10/2026) : l'épée de l'angle passe le bloc en mode défi ;
-  // toucher un ami l'invite (il est notifié), puis le panneau des modes
-  // s'ouvre. Hors mode défi, toucher un ami ouvre sa FICHE.
-  const [enDefi, setEnDefi] = useState(false)
+  // LE DÉFI (05/10/2026) : l'épée d'une ligne invite l'ami (il est notifié),
+  // puis le panneau des modes s'ouvre. Toucher la ligne ouvre sa FICHE.
   const [cible, setCible] = useState<{ id: string; nom: string; portrait: string } | null>(null)
   const [invitant, setInvitant] = useState<string | null>(null)
   const [fiche, setFiche] = useState<string | null>(null)
   const [, startDefi] = useTransition()
-  useFermeAuMasquage(setEnDefi, false)
   useFermeAuMasquage(setFiche, null)
 
   const defier = (ami: { id: string; nom: string; portrait: string }) => {
@@ -305,7 +236,6 @@ export default function MesAmis({
     startDefi(async () => {
       const r = await inviterAmiAuDefi(ami.id)
       setInvitant(null)
-      setEnDefi(false)
       if (r.ok) {
         setCible(ami)
       } else if (r.raison === 'absent') {
@@ -315,102 +245,56 @@ export default function MesAmis({
       }
     })
   }
-  const toucher = (ami: JoueurAmi) => (enDefi ? defier(ami) : setFiche(ami.id))
 
   const lignes = classerAmis(joueurs)
   const amis = lignes.filter((l) => !l.moi)
   const enLigne = new Set(onlineFriendIds)
+  const rival = motDuRival(lignes)
+
+  // QUI EST PASSÉ DEVANT : les rangs vus à la dernière visite, relus une fois
+  // par semaine de ligue ; ceux d'aujourd'hui les remplacent pour la prochaine.
+  const semaine = finIso ?? ''
+  const instantane = ecrireInstantane(semaine, lignes)
+  const [avant, setAvant] = useState<Record<string, number> | null>(null)
+  const reluPour = useRef<string | null>(null)
+  useEffect(() => {
+    if (!semaine) return
+    if (reluPour.current !== semaine) {
+      reluPour.current = semaine
+      setAvant(lireInstantane(lireStockage(CLE_RANGS), semaine))
+    }
+    ecrireStockage(CLE_RANGS, instantane)
+  }, [semaine, instantane])
+  const mouvements = mouvementsDepuis(avant, lignes)
 
   // Le nombre d'amis qui COMPTE est celui du serveur (le coffre) ; la liste
   // affichée peut en porter davantage ou, hors ligue, tenir lieu de compte.
   const nbAmis = Math.max(coffre.nbAmis, amis.length)
-  // Le multiplicateur et les mots suivent ce COMPTE ; seule la liste classée
-  // dépend des amis dont on a la ligne (`amis.length`).
   const aDesAmis = nbAmis > 0
-  const { enPlus } = placesAmis(amis, nbAmis)
   const complet = nbAmis >= AMIS_MAX
   const multiplicateur = libelleMultiplicateur(multiplicateurXp(nbAmis, false))
   const sommet = libelleMultiplicateur(multiplicateurXp(AMIS_MAX, false))
 
   return (
-    <section aria-label="Mes amis" data-tour="amis-places" className="carte flex flex-col gap-4 p-3.5 text-foreground">
-      <div className="flex items-center justify-between gap-2">
-        <NomDuGroupe squadName={squadName} canRename={canRenameSquad} />
-        {amis.length > 0 ? <BoutonDefierCoin actif={enDefi} onClick={() => setEnDefi((v) => !v)} /> : null}
-      </div>
-      {enDefi ? (
-        <p
-          role="status"
-          data-teinte="bleu"
-          className="font-heading -mt-2 rounded-2xl bg-[color-mix(in_oklch,var(--outil),white_85%)] px-3 py-2 text-center text-sm font-extrabold text-[var(--outil)]"
-        >
-          Touche l’ami que tu veux défier
-        </p>
-      ) : null}
-
-      {/* LE MULTIPLICATEUR, en grand : c'est lui que les amis font monter. */}
-      <div className="flex items-center gap-3.5">
+    <section aria-label="Mes amis" data-tour="amis-places" className="carte flex flex-col gap-3 p-3.5 text-foreground">
+      <div className="flex items-center gap-2">
+        <div className="min-w-0 flex-1">
+          <NomDuGroupe squadName={squadName} canRename={canRenameSquad} />
+        </div>
         <p
           className={cn(
-            'font-heading text-[54px] leading-[0.9] font-extrabold tracking-tight tabular-nums',
-            aDesAmis ? 'text-primary' : 'text-primary/35',
+            'font-heading shrink-0 rounded-full px-2.5 text-sm leading-7 font-extrabold tabular-nums',
+            aDesAmis ? 'bg-secondary text-primary' : 'bg-muted text-muted-foreground',
           )}
         >
           <span className="sr-only">Ton multiplicateur d’XP : </span>
           {multiplicateur}
+          <span aria-hidden="true" className="ml-1 text-[11px]">
+            XP
+          </span>
         </p>
-        <div className="min-w-0">
-          <p aria-hidden="true" className="font-heading text-base leading-tight font-extrabold">
-            Ton multiplicateur d’XP
-          </p>
-          <p className="mt-0.5 text-xs leading-snug font-semibold text-muted-foreground">
-            {complet
-              ? 'Le maximum : toute l’XP que tu gagnes compte double.'
-              : aDesAmis
-                ? `Toute l’XP que tu gagnes est multipliée. Chaque ami ajoute ${LIBELLE_BONUS_AMI}.`
-                : `Chaque ami ajoute ${LIBELLE_BONUS_AMI} à toute l’XP que tu gagnes, jusqu’à ${sommet}.`}
-          </p>
-        </div>
+        {actions}
       </div>
-
-      <Places amis={amis} nbAmis={nbAmis} onInviter={() => setAjout(true)} onToucher={toucher} enDefi={enDefi} />
-
-      <p className="-mb-1 text-center text-xs font-semibold text-muted-foreground">
-        {complet ? (
-          <>
-            <strong className="font-extrabold text-foreground">
-              {AMIS_MAX} amis sur {AMIS_MAX}
-            </strong>
-            {enPlus > 0
-              ? ` · ${enPlus} de plus, qui remplissent aussi le coffre`
-              : ' · tu es au sommet'}
-          </>
-        ) : (
-          <>
-            <strong className="font-extrabold text-foreground">
-              {nbAmis} ami{nbAmis > 1 ? 's' : ''} sur {AMIS_MAX}
-            </strong>
-            {` · à ${AMIS_MAX} amis, tu passes à `}
-            <strong className="font-extrabold text-foreground">{sommet}</strong>
-          </>
-        )}
-      </p>
-
-      <Button
-        type="button"
-        size="xl"
-        onClick={() => setAjout(true)}
-        aria-haspopup="dialog"
-        className="w-full"
-      >
-        <UserPlus strokeWidth={2.8} aria-hidden="true" />
-        {aDesAmis ? 'Ajouter un ami' : 'Ajouter mon premier ami'}
-        <span className="font-heading ml-1 inline-flex items-center gap-0.5 rounded-full bg-highlight py-0.5 pr-1 pl-2 text-xs leading-none font-extrabold text-foreground">
-          +{REFERRAL_GEM_REWARD}
-          <CristalIcon className="-my-1 size-4" />
-          <span className="sr-only"> gemmes chacun</span>
-        </span>
-      </Button>
 
       <CoffreLigne
         coffre={coffre}
@@ -425,21 +309,27 @@ export default function MesAmis({
           {lignes.map((l) => {
             const division = echelon(l.echelon)
             const connecte = !l.moi && enLigne.has(l.id)
+            const mouvement = mouvements[l.id]
             return (
               <li
                 key={l.id}
                 data-moi={l.moi || undefined}
-                data-teinte="bleu"
-                onClick={l.moi ? undefined : () => toucher(l)}
+                onClick={l.moi ? undefined : () => setFiche(l.id)}
                 className={cn(
                   'flex items-center gap-2 rounded-2xl px-2 py-1.5',
                   l.moi && 'bg-primary/10 ring-2 ring-primary/50',
                   !l.moi && 'cursor-pointer active:bg-muted/60',
-                  !l.moi && enDefi && 'ring-2 ring-[var(--outil)]',
                 )}
               >
-                <span className="font-heading w-4 shrink-0 text-center text-sm font-extrabold text-muted-foreground tabular-nums">
-                  {l.rang}
+                <span className="flex w-4 shrink-0 flex-col items-center">
+                  <span className="font-heading text-sm leading-tight font-extrabold text-muted-foreground tabular-nums">
+                    {l.rang}
+                  </span>
+                  {mouvement === 'monte' ? (
+                    <ArrowUp role="img" aria-label="Monte au classement" className="size-3 text-success" strokeWidth={3.2} />
+                  ) : mouvement === 'descend' ? (
+                    <ArrowDown role="img" aria-label="Descend au classement" className="size-3 text-destructive" strokeWidth={3.2} />
+                  ) : null}
                 </span>
                 <span className="relative shrink-0">
                   <PortraitJoueur
@@ -465,17 +355,21 @@ export default function MesAmis({
                       <Crown className="inline size-3.5 shrink-0 text-highlight" aria-hidden="true" />
                     ) : null}
                   </span>
-                  <span className="mt-0.5 flex min-w-0 items-center gap-1 text-xs font-semibold text-primary">
-                    <Image
-                      src={division.rang.image}
-                      alt=""
-                      aria-hidden="true"
-                      width={48}
-                      height={48}
-                      className="size-[20px] shrink-0 select-none object-contain"
-                    />
-                    <span className="truncate">{division.nom}</span>
-                  </span>
+                  {l.moi && rival ? (
+                    <span className="mt-0.5 block text-xs leading-tight font-extrabold text-primary text-balance">{rival}</span>
+                  ) : (
+                    <span className="mt-0.5 flex min-w-0 items-center gap-1 text-xs font-semibold text-primary">
+                      <Image
+                        src={division.rang.image}
+                        alt=""
+                        aria-hidden="true"
+                        width={48}
+                        height={48}
+                        className="size-[20px] shrink-0 select-none object-contain"
+                      />
+                      <span className="truncate">{division.nom}</span>
+                    </span>
+                  )}
                 </span>
                 <CompteXp xp={l.xp} accent={l.moi} />
                 {l.moi ? null : <BoutonDefi nom={l.nom} enCours={invitant === l.id} onDefier={() => defier(l)} />}
@@ -484,6 +378,59 @@ export default function MesAmis({
           })}
         </ol>
       ) : null}
+
+      {amis.length === 0 ? (
+        <>
+          <p className="text-center text-xs leading-snug font-semibold text-muted-foreground text-balance">
+            Chaque ami ajoute {LIBELLE_BONUS_AMI} à toute l’XP que tu gagnes, jusqu’à {sommet}, et remplit le coffre avec toi.
+          </p>
+          <Button type="button" size="xl" onClick={() => setAjout(true)} aria-haspopup="dialog" className="w-full">
+            <UserPlus strokeWidth={2.8} aria-hidden="true" />
+            Ajouter mon premier ami
+            <span className="font-heading ml-1 inline-flex items-center gap-0.5 rounded-full bg-highlight py-0.5 pr-1 pl-2 text-xs leading-none font-extrabold text-foreground">
+              +{REFERRAL_GEM_REWARD}
+              <CristalIcon className="-my-1 size-4" />
+              <span className="sr-only"> gemmes chacun</span>
+            </span>
+          </Button>
+        </>
+      ) : complet ? (
+        <p className="text-center text-xs font-semibold text-muted-foreground">
+          <strong className="font-extrabold text-foreground">
+            {AMIS_MAX} amis sur {AMIS_MAX}
+          </strong>
+          {' · ton multiplicateur est au sommet'}
+        </p>
+      ) : (
+        <button
+          type="button"
+          onClick={() => {
+            sfx.tap()
+            setAjout(true)
+          }}
+          aria-haspopup="dialog"
+          className="flex cursor-pointer items-center gap-2 rounded-2xl border-2 border-dashed border-primary/40 px-2 py-1.5 text-left transition-transform active:scale-[0.98]"
+        >
+          <span aria-hidden="true" className="w-4 shrink-0" />
+          <span className="grid size-10 shrink-0 place-items-center rounded-full bg-secondary text-primary">
+            <Plus className="size-5" strokeWidth={3} aria-hidden="true" />
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-1.5">
+              <span className="font-heading text-sm leading-tight font-extrabold text-primary">Inviter un ami</span>
+              <span className="font-heading inline-flex shrink-0 items-center gap-0.5 rounded-full bg-highlight py-0.5 pr-1 pl-2 text-xs leading-none font-extrabold text-foreground">
+                +{REFERRAL_GEM_REWARD}
+                <CristalIcon className="-my-1 size-4" />
+                <span className="sr-only"> gemmes chacun</span>
+              </span>
+            </span>
+            <span className="mt-0.5 block text-xs leading-tight font-semibold text-muted-foreground">
+              {nbAmis} sur {AMIS_MAX} · {LIBELLE_BONUS_AMI} d’XP par ami
+            </span>
+          </span>
+        </button>
+      )}
+
       <PanneauDefi cible={cible} dayKey={dayKey ?? maintenantIso.slice(0, 10)} premium={premium} onClose={() => setCible(null)} />
       <FicheJoueur id={fiche} onClose={() => setFiche(null)} onDefier={(id, nom) => defier({ id, nom, portrait: amis.find((a) => a.id === id)?.portrait ?? '' })} />
 

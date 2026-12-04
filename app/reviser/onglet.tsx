@@ -20,6 +20,7 @@ import SubjectsHome from '@/components/SubjectsHome'
 import ResumeSessions, { type ResumeItem } from '@/components/ResumeSessions'
 import BoucleOuverte from '@/components/reviser/BoucleOuverte'
 import CarteErreurs from '@/components/reviser/CarteErreurs'
+import NoxFlottant from '@/components/reviser/NoxFlottant'
 import { lireCompteErreurs } from '@/lib/srs'
 import { lireDernierBrouillon } from '@/lib/quiz-brouillon-server'
 import CarnetButton from '@/components/carnet/CarnetButton'
@@ -700,7 +701,14 @@ export default async function OngletReviser() {
           /* Le TABLEAU DE RÉVISION (3e, 1re, Tle) en rond, juste à gauche du
              crayon (25/11/2026, Lucas : « garde l'icône et mets-la à côté de
              l'icône stylo ») — il était une ligne pleine largeur. */
-          outilsSlot={<LienTableauRevision classe={grade} />}
+          outilsSlot={
+            /* NOX FLOTTE à gauche des réglages (03/12/2026 au soir, Lucas) : sa
+               porte est là, plus dans la carte « Mes erreurs ». */
+            <div className="flex items-center gap-2">
+              <NoxFlottant erreurs={compteErreurs.aVenger} />
+              <LienTableauRevision classe={grade} />
+            </div>
+          }
           commandesSlot={
             /* La loupe GLOBALE (12/10/2026) : une fiche, dans toutes les
                matières de la classe — avant, la loupe ne vivait que dans

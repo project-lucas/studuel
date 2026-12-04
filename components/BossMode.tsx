@@ -92,6 +92,7 @@ export default function BossMode({
   rewardSlot,
   canRetry = false,
   scene = null,
+  afficheLibre = false,
   heros,
   regles,
   introSlot,
@@ -129,6 +130,14 @@ export default function BossMode({
    * Absente ailleurs (Traque, onglet d'une matière), qui ont leur propre décor.
    */
   scene?: string | null
+  /**
+   * L'affiche SANS CARTE (03/12/2026, Nox — Lucas : « on voit la délimitation »,
+   * « on peut scroller alors que je ne veux pas ») : le portrait détouré posé à
+   * même le décor, sans cadre ni fondu, et l'affiche tenue dans l'écran
+   * (useIntroAjustee). Pour un gardien sans pose en pied dont le décor est
+   * déjà peint derrière.
+   */
+  afficheLibre?: boolean
   /**
    * LE COMBAT DES HÉROS (02/11/2026) : l'élève et son héros. Présent, et le
    * gardien ayant ses poses, le combat se joue dans la lice (CombatGardien) —
@@ -220,7 +229,7 @@ export default function BossMode({
   // L'affiche du gardien tient dans l'écran et ne défile plus (25/11/2026,
   // Lucas : « je peux déplacer le bloc ») — components/defi/useIntroAjustee.
   const introRef = useRef<HTMLDivElement>(null)
-  useIntroAjustee(introRef, phase === 'intro' && enPied)
+  useIntroAjustee(introRef, phase === 'intro' && (enPied || afficheLibre))
   const panel = onDark
     ? 'rounded-3xl border border-white/10 bg-card p-4 shadow-[0_20px_45px_rgba(18,8,45,0.55)]'
     : ''
@@ -460,6 +469,23 @@ export default function BossMode({
             sousTitre={surTableau ? libelleRang : `${character.epithet} · ${libelleRang}`}
             replique={character.intro}
           />
+        ) : afficheLibre && character.image ? (
+          // Le portrait à même le décor : il prend la place libre quand
+          // l'affiche est ajustée à l'écran, 16 rem sinon.
+          <div className="flex w-full max-w-sm flex-col items-center gap-1 [[data-intro-ajuste]>&]:min-h-0 [[data-intro-ajuste]>&]:flex-1">
+            <div className="relative h-64 w-full [[data-intro-ajuste]_&]:h-auto [[data-intro-ajuste]_&]:min-h-28 [[data-intro-ajuste]_&]:flex-1">
+              {/* eslint-disable-next-line @next/next/no-img-element -- portrait détouré, servi tel quel */}
+              <img src={character.image} alt="" draggable={false} className="absolute inset-0 size-full object-contain select-none" />
+            </div>
+            <div className="flex items-center gap-2">
+              <h1 className="font-heading text-3xl leading-none font-extrabold drop-shadow">{character.name}</h1>
+              {rankStars}
+            </div>
+            <p className="text-xs font-extrabold tracking-wide text-highlight uppercase">
+              {character.epithet} · {libelleRang}
+            </p>
+            <p className="font-heading mt-2 text-lg leading-snug italic text-balance">« {character.intro} »</p>
+          </div>
         ) : (
           <>
             <div className="relative w-full max-w-sm">

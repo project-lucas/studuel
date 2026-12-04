@@ -4,12 +4,10 @@ import { useCallback, useEffect, useRef, useState, useTransition } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import ConcoursEtablissement from '@/components/amis/ConcoursEtablissement'
-import ChoixClassement from '@/components/amis/ChoixClassement'
-import { Check, UserPlus, X } from 'lucide-react'
+import ChoixClassement, { type VueAmis } from '@/components/amis/ChoixClassement'
+import Feuille from '@/components/boutique/Feuille'
+import { Bell, Check, UserPlus, X } from 'lucide-react'
 import { Button } from '@/components/ui/button'
-import SquadSection from '@/components/SquadSection'
-import FriendStories from '@/components/amis/FriendStories'
-import RivalCard from '@/components/amis/RivalCard'
 import MesAmis from '@/components/amis/MesAmis'
 import PortraitJoueur from '@/components/amis/PortraitJoueur'
 import LigueSemaine from '@/components/amis/ligue/LigueSemaine'
@@ -17,10 +15,8 @@ import PopupInviterAmis from '@/components/amis/ligue/PopupInviterAmis'
 import BilanSemaine from '@/components/amis/ligue/BilanSemaine'
 import { useFermeAuMasquage } from '@/components/useFermeAuMasquage'
 import {
-  amiDevant,
   bilanLigueEnAttente,
   calculerCoffre,
-  classerAmis,
   coffrePretEnAttente,
   doitProposerInvitation,
   ecouterBilanLigue,
@@ -38,19 +34,20 @@ import DefisRecus from '@/components/amis/DefisRecus'
 import type { DefiRecu } from '@/lib/amis/defi-ami'
 
 // -----------------------------------------------------------------------------
-// L'ONGLET AMIS — la LIGUE DE LA SEMAINE au centre, façon Duolingo (Lucas,
-// 24/09/2026). De haut en bas :
+// L'ONGLET AMIS — TROIS VUES, UNE À LA FOIS (refonte du 03/12/2026 — Lucas :
+// « il faut absolument limiter le scrolling, que ça soit clair, intuitif » ;
+// avant, huit blocs s'empilaient et les amis passaient sous la ligue) :
 //
-//   1. les demandes d'ami reçues (quelqu'un attend quelque chose de toi) ;
-//   2. LA LIGUE : le rail des rangs, « Ligue Bronze 4 », la règle, le compte
-//      à rebours, et les 30 joueurs classés à l'XP de la semaine ;
-//   3. MES AMIS, un seul bloc : le COFFRE D'ÉQUIPE (toute l'XP de la semaine,
-//      la mienne et celle de mes amis ; cinq niveaux ; il s'ouvre lundi), mes
-//      amis classés à l'XP de la semaine, l'espace « Ajouter un ami » ;
-//   4. le rival juste devant, puis les amis en ce moment (stories) ;
-//   5. le groupe privé. (Le coffre du clan de l'école a quitté l'onglet le
-//      24/09/2026 : le « coffre d'équipe » est désormais celui des amis. Il
-//      reste sur le Défi.)
+//   · AMIS (par défaut) : MES AMIS, un seul bloc — le COFFRE D'ÉQUIPE en
+//     ligne, le classement de la semaine (qui est passé devant, le mot du
+//     rival sous ma ligne), « Inviter un ami » ; les défis et demandes reçus
+//     attendent derrière la CLOCHE de l'angle (pastille du nombre) ;
+//   · LIGUE : le rail des rangs, « Ligue Bronze 4 », la règle, le compte à
+//     rebours, et les 30 joueurs classés à l'XP de la semaine (24/09/2026) ;
+//   · ÉTABLISSEMENT : le concours des établissements (30/11/2026).
+//
+// La carte du rival, les stories et « Mon groupe » ont quitté l'onglet : ils
+// redisaient les mêmes amis. Le visiteur, lui, ne voit que la ligue d'exemple.
 //
 // Deux écrans s'ouvrent d'eux-mêmes : la FIN DE SEMAINE (BilanSemaine) quand
 // la semaine passée vient d'être close — elle passe toujours d'abord —, puis,
@@ -180,7 +177,6 @@ export default function AmisHome({
   squadName,
   canRenameSquad,
   referral,
-  squadIds,
   maintenantIso,
   defisRecus = [],
   premium = false,
@@ -208,8 +204,6 @@ export default function AmisHome({
   canRenameSquad: boolean
   // Parrainage (migration 183) : où en sont mes invitations.
   referral: ReferralSummary
-  // Composition du groupe privé (migration 183), sous-ensemble des relations.
-  squadIds: string[]
   // Clan hebdo (migration 204) — null tant que la migration n'est pas passée.
   maintenantIso: string
   /** Les défis qu'on m'a lancés (558), en tête de l'onglet. */
@@ -218,11 +212,13 @@ export default function AmisHome({
   premium?: boolean
 }) {
   const router = useRouter()
-  const [duelNotice, setDuelNotice] = useState(false)
   const [invitation, setInvitation] = useState(false)
-  // LIGUE | ÉTABLISSEMENT (30/11/2026, d'après Wilgo) : le concours des
+  // AMIS | LIGUE | ÉTABLISSEMENT : la vue « Amis » d'abord ; le concours des
   // établissements est lu à la demande, au premier passage sur sa vue.
-  const [vueClassement, setVueClassement] = useState<'ligue' | 'etablissement'>('ligue')
+  const [vueClassement, setVueClassement] = useState<VueAmis>('amis')
+  // LA CLOCHE : les défis et demandes reçus, dans une feuille.
+  const [recus, setRecus] = useState(false)
+  useFermeAuMasquage(setRecus, false)
   useFermeAuMasquage(setInvitation, false)
   const fermerInvitation = useCallback(() => setInvitation(false), [])
 
@@ -283,10 +279,10 @@ export default function AmisHome({
     return () => window.clearTimeout(id)
   }, [inviterAuto, connecte, ligueApercu, ligue, myFriendCode, bilan])
 
-  const onlineIds = new Set(onlineFriendIds)
-  const lignesAmis = classerAmis(joueurs)
-  const moi = lignesAmis.find((l) => l.moi)
-  const rival = amiDevant(lignesAmis)
+  const defisOuverts = defisRecus.filter((d) => d.mode !== null)
+  const nbRecus = defisOuverts.length + pendingRequests.length
+  // Le visiteur n'a que la ligue d'exemple : pas de vues à choisir.
+  const vue: VueAmis = connecte && !ligueApercu ? vueClassement : 'ligue'
   // Le coffre du serveur (379) ; à défaut, la même règle recalculée ici
   // depuis la ligue (376) — montré, pas encore ouvrable.
   const coffre: CoffreSemaine = ligue?.coffre ?? {
@@ -296,22 +292,20 @@ export default function AmisHome({
   }
 
   return (
-    <div className="flex flex-col gap-6">
-      <DefisRecus defis={defisRecus.filter((d) => d.mode !== null)} />
-
-      <DemandesRecues demandes={pendingRequests} />
-
+    <div className="flex flex-col gap-4">
       {connecte && !ligueApercu ? (
         <ChoixClassement vue={vueClassement} onChange={setVueClassement} />
       ) : null}
 
-      {vueClassement === 'etablissement' && connecte ? (
+      {vue === 'etablissement' ? (
         <section aria-label="Concours des établissements">
           <ConcoursEtablissement maintenantIso={maintenantIso} />
         </section>
-      ) : (
+      ) : null}
+
+      {vue === 'ligue' ? (
         <LigueSemaine etat={ligue} apercu={ligueApercu} maintenantIso={maintenantIso} monAvatar={monAvatar} />
-      )}
+      ) : null}
 
       {/* Le visiteur voit une ligue d'exemple : on lui dit comment avoir la sienne. */}
       {!connecte ? (
@@ -325,9 +319,9 @@ export default function AmisHome({
         </div>
       ) : null}
 
-      {/* MES AMIS, UN SEUL BLOC : le coffre d'équipe, mes amis classés, et
-          l'espace « Ajouter un ami » (+30 gemmes). */}
-      {connecte ? (
+      {/* MES AMIS, UN SEUL BLOC : le coffre d'équipe, mes amis classés,
+          « Inviter un ami » ; la cloche des défis et demandes dans l'angle. */}
+      {vue === 'amis' ? (
         <MesAmis
           joueurs={joueurs}
           coffre={coffre}
@@ -342,33 +336,37 @@ export default function AmisHome({
           referral={referral}
           monAvatar={monAvatar}
           premium={premium}
+          actions={
+            nbRecus > 0 ? (
+              <button
+                type="button"
+                onClick={() => {
+                  sfx.tap()
+                  setRecus(true)
+                }}
+                aria-haspopup="dialog"
+                aria-label={`${nbRecus} défi${nbRecus > 1 ? 's' : ''} ou demande${nbRecus > 1 ? 's' : ''} en attente`}
+                className="relative flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full bg-secondary text-primary transition-transform active:scale-90"
+              >
+                <Bell className="size-5" strokeWidth={2.6} aria-hidden="true" />
+                <span
+                  aria-hidden="true"
+                  className="font-heading absolute -top-1 -right-1 min-w-5 rounded-full bg-destructive px-1 text-center text-[11px] leading-5 font-extrabold text-white ring-2 ring-card tabular-nums"
+                >
+                  {nbRecus}
+                </span>
+              </button>
+            ) : null
+          }
         />
       ) : null}
 
-      {rival && moi ? (
-        <RivalCard
-          rival={{ id: rival.id, nom: rival.nom, portrait: rival.portrait }}
-          ecartXp={rival.xp - moi.xp}
-          onDuelBlocked={() => setDuelNotice(true)}
-        />
-      ) : null}
-
-      {duelNotice ? (
-        <p role="status" className="-mt-3 rounded-2xl bg-muted/60 p-2.5 text-xs font-medium text-foreground/80">
-          Ton défi du jour est déjà lancé — une seule mission par jour, reviens demain ⚔️
-        </p>
-      ) : null}
-
-      {friends.length > 0 ? (
-        <FriendStories
-          friends={friends}
-          onlineIds={onlineIds}
-          myFriendCode={myFriendCode}
-          onDuelBlocked={() => setDuelNotice(true)}
-        />
-      ) : null}
-
-      {connecte ? <SquadSection friends={friends} squadIds={squadIds} squadName={squadName} /> : null}
+      <Feuille open={recus && nbRecus > 0} onClose={() => setRecus(false)} label="Défis et demandes reçus">
+        <div className="flex flex-col gap-5 px-1 pt-10 pb-4">
+          <DefisRecus defis={defisOuverts} />
+          <DemandesRecues demandes={pendingRequests} />
+        </div>
+      </Feuille>
 
       <PopupInviterAmis
         // Jamais par-dessus la fin de semaine : elle passe d'abord.

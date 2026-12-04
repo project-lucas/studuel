@@ -26,6 +26,8 @@ export const dynamic = 'force-dynamic'
 //   /dev/profondeur                      l'Atelier, rayon Héros
 //   /dev/profondeur?onglet=reliques      … Reliques, Sac, Jardin
 //   /dev/profondeur?vue=tour             la Tour, quatre étages faits
+//   /dev/profondeur?vue=tour&v2=1        la Tour de la matière du mois (656), le 10 du mois ;
+//                                        &choix=1 : le choix de la matière ; &jour=03 : autre jour
 //   /dev/profondeur?vue=defi             le défi du jour (douze questions factices)
 //   /dev/profondeur?vue=elevation        la cérémonie d’élévation
 //   /dev/profondeur?vue=tableau          le tableau de révision d'un élève de 3e
@@ -118,10 +120,11 @@ function tableauDemo(examen: 'brevet' | 'bac-francais') {
 export default async function ApercuProfondeur({
   searchParams,
 }: {
-  searchParams: Promise<{ vue?: string; onglet?: string; examen?: string }>
+  searchParams: Promise<{ vue?: string; onglet?: string; examen?: string; v2?: string; choix?: string; jour?: string }>
 }) {
   if (process.env.NODE_ENV === 'production') notFound()
-  const { vue, onglet, examen } = await searchParams
+  const params = await searchParams
+  const { vue, onglet, examen } = params
   const t = maintenant()
   const atelier = atelierDemo(t)
 
@@ -153,6 +156,42 @@ export default async function ApercuProfondeur({
           heros={{ cle: 'elfe-rodeur', moi: { nom: 'Toi', photo: avatarAffiche(normalizeAvatarConfig(null), 160), rang: null, rangLabel: null } }}
         />
       </div>
+    )
+  }
+  if (vue === 'tour' && params.v2 === '1') {
+    const mois = toDayKey(new Date(t)).slice(0, 7)
+    const jourDuMois = /^\d{2}$/.test(params.jour ?? '') ? params.jour : '10'
+    const tour = normaliserTour({
+      version: 2,
+      mois,
+      jour: `${mois}-${jourDuMois}`,
+      matiere: params.choix === '1' ? null : 'mathematiques',
+      changements: 0,
+      coffres: [],
+      etages: [1, 2, 3, 4].map((etage) => ({ etage, etoiles: 3 })).concat([{ etage: 5, etoiles: 2 }]),
+    })
+    if (!tour) notFound()
+    const matieres = [
+      { slug: 'mathematiques', nom: 'Mathématiques', nbChapitres: 14 },
+      { slug: 'francais', nom: 'Français', nbChapitres: 12 },
+      { slug: 'anglais', nom: 'Anglais', nbChapitres: 9 },
+      { slug: 'histoire-geo', nom: 'Histoire-Géographie', nbChapitres: 11 },
+      { slug: 'physique-chimie', nom: 'Physique-Chimie', nbChapitres: 8 },
+      { slug: 'svt', nom: 'SVT', nbChapitres: 7 },
+    ]
+    const chapitres = [
+      'Nombres relatifs', 'Fractions', 'Puissances', 'Calcul littéral', 'Équations', 'Proportionnalité',
+      'Statistiques', 'Probabilités', 'Théorème de Pythagore', 'Thalès', 'Fonctions', 'Tout le programme du mois',
+    ]
+    return (
+      <EcranTour
+        tour={tour}
+        force={forceDansLAtelier(atelier, atelier.actif)}
+        jour={toDayKey(new Date(t))}
+        matieres={matieres}
+        matiereNom="Mathématiques"
+        chapitres={chapitres}
+      />
     )
   }
   if (vue === 'tour') {

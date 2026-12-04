@@ -369,3 +369,21 @@ Demande de Lucas (captures de l'étage 1 de la Tour et de l'accueil Réviser) : 
 - **Le défi du jour** : plus de phrases de règle sur la peinture, des chiffres sur une pastille sombre (« +3 💎 dans 3 jours ») ; la règle de la Tour aussi sur pastille sombre.
 - **L'Atelier** : « incarné » → « ton héros » ; le critique en virgule française et à la mire (l'éclair, c'est l'XP).
 - **Réviser** (voir `docs/journal/reviser.md`) : le compte à rebours de l'examen en pastille tout en haut, le tableau de révision en rond à gauche du crayon.
+
+## La Tour de la matière du mois (03/12/2026, migration 656 À EXÉCUTER, non commité)
+
+Lucas, sur une capture de combat : « on ne sait pas sur quoi on va être interrogé… il faut que ce soit logique, clair… j'aime le côté palier ». Décisions : un choix de matière par mois ; les paliers se débloquent chaque semaine (« le but : pousser à la reconnexion ») ; « la Tour, il faut faire du perfect » → le perfect ouvre le coffre du palier ; plus d'onglets du bas sur l'affiche ni au combat.
+
+- **Base (656)** : `tour_matieres` (une matière par élève et par mois, `changements` 0..1) et `tour_coffres` (palier 1..3), RLS en lecture seule ; `tour_etages.paye` (on ne paie que les étoiles au-delà de ce qui est déjà payé : changer de matière remet les étoiles à zéro sans repayer) ; `tour_etat()` rend `version 2`, `jour`, `matiere`, `changements`, `coffres` ; `tour_matiere_choisir`, `tour_valider` (exige une matière, porte du palier `jour >= 1 + 7 × (palier − 1)`, plus de bonus 3★), `tour_coffre_ouvrir` (quatre étages à 3★ ; relique 4/4/5 étoiles, 5 gemmes). Rejouée sous PGlite (19 scénarios, double exécution, RLS).
+- **Logique** (`lib/profondeur/tour.ts`, testée contre les chaînes de la 656) : `normaliserTour` v2 (et v1 tant que la 656 n'est pas passée), `repartirChapitres` (onze tranches contiguës, l'étage 12 prend tout), `palierOuvertLe`, `joursAvantPalier`, `coffreDuPalier`, `matieresProposees` (au moins 3 chapitres).
+- **Écrans** : `EcranTour` (choix de la matière si aucune, affiche avec « Changer », paliers repliables, coffre, « Ouvre dans N jours »), `ChoixMatiereTour`, `ChangerMatiereTour`, `CoffrePalier` ; `/tour/[etage]` bâtit le vivier des chapitres de l'étage (`tour-server.ts`, 16 quiz, 60 questions) et `TourCombat` dit la matière, le chapitre et « Réviser d'abord ».
+- Aperçu : `/dev/profondeur?vue=tour&v2=1` (`&choix=1`, `&jour=DD`).
+
+## La Tour sort du burger, son écran monte en gamme (03/12/2026, non commité)
+
+Lucas, sur deux captures (le rail gauche de l'arène, la liste des étages) : « sors l'icône du donjon, on doit la retravailler pour la rendre plus sympa, plus challenge, comme des portes ouvertes, à mettre au-dessus de l'icône boss et en dessous du bloc trophées » ; et l'écran de la Tour : « un peu bas de gamme ».
+
+- **L'icône** : `public/images/profondeur/tour-portes.webp` (porche de pierre, deux battants violets grands ouverts sur une lumière d'or, deux torches, fanion), faite dans Flow (Nano Banana Pro, 1:1, 0 crédit, référence de style = planche des icônes `-v3` de l'arène), source `assets-sources/profondeur/objets/tour-portes.png`, inscrite dans `scripts/profondeur-images.mjs`. `tour-icone.webp` (la tourelle fermée) n'est plus servie.
+- **L'arène** (`app/defi/onglet.tsx`) : la Tour quitte le burger (six entrées) et devient la PREMIÈRE tuile du rail gauche, sous les trophées et au-dessus du Boss ; sa légende dit les jours avant la remise à zéro (`joursAvantRemise(todayKey)`, aucune lecture de plus). Rien pour un visiteur.
+- **L'écran** (`EcranTour`, classes `.tour*` de `profondeur.module.css`) : affiche plus haute cernée de violet, compte à rebours sur pastille sombre, étoiles du mois en JAUGE d'or, puissance en pastille ; les étages se grimpent le long d'un fil, médaillon violet (or coché à trois étoiles), prof dans une NICHE ronde d'où il dépasse par le haut (`clip-path`), « Étage N » au-dessus du nom ; l'étage à jouer en grande carte (niche d'or, étoiles en arc, pilule « Combattre » ou « Viser les 3 étoiles ») ; un étage fermé = plaque pointillée, prof en silhouette (filtre fixe) — plus de carte délavée à 55 %. Vaut pour la liste d'avant la 656 comme pour les paliers. Aucune animation en continu.
+- Aperçu : `/dev/profondeur?vue=tour` et `&v2=1` ; planche `assets-sources/maquettes/tour-refonte-2026-12-03.png`. Verdict de Lucas attendu.

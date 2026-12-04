@@ -44,6 +44,11 @@ const PREFIXES_PLEIN_ECRAN = [
   // (comme le prologue de `/bienvenue`), puis sa lettre. La LISTE des
   // chapitres (`/chronique`, sans id) garde son chrome.
   '/chronique/',
+  // UN ÉTAGE DE LA TOUR ET NOX, TON OMBRE (03/12/2026 — Lucas : « on voit les
+  // onglets du bas, il faudrait les cacher ») : l'affiche du combat et le
+  // combat lui-même. La LISTE des étages (`/tour`) garde son chrome.
+  '/tour/',
+  '/reviser/nox',
   // LA SESSION « MES ERREURS » (05/11/2026) : une session comme le quiz, avec
   // sa croix et sa feuille de verdict — le bandeau recouvrait son retour et la
   // barre d'onglets volait la place des réponses. Page exacte (sans barre).

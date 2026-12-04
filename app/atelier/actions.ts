@@ -105,6 +105,18 @@ export async function validerEtage(etage: number, etoiles: number): Promise<Resu
   return appeler('tour_valider', { p_etage: entier(etage, 1, 12), p_etoiles: entier(etoiles, 1, 3) })
 }
 
+/** La matière de la Tour pour le mois (656) ; le second choix remet la Tour à l'étage 1. */
+export async function choisirMatiereTour(slug: string): Promise<ResultatAction> {
+  const propre = typeof slug === 'string' && /^[a-z0-9-]{1,64}$/.test(slug) ? slug : ''
+  if (!propre) return { ok: false, raison: 'matiere' }
+  return appeler('tour_matiere_choisir', { p_matiere: propre })
+}
+
+/** Le coffre d'un palier parfait (656) : une relique et 5 gemmes. */
+export async function ouvrirCoffreTour(palier: number): Promise<ResultatAction> {
+  return appeler('tour_coffre_ouvrir', { p_palier: entier(palier, 1, 3) })
+}
+
 // ------------------------------------------------------------ défi du jour
 
 export async function validerDefiJour(etoiles: number, erreurs: number): Promise<ResultatAction> {

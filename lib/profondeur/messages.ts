@@ -58,7 +58,14 @@ const PAR_GESTE: Partial<Record<Geste, Record<string, string>>> = {
     parcelle: 'Cette parcelle n’est pas encore ouverte.',
   },
   cueillir: { pousse: 'La fleur n’est pas encore mûre.', vide: 'Rien à cueillir ici.' },
-  tour: { ferme: 'Bats d’abord l’étage du dessous.', etage: 'Cet étage n’existe pas.' },
+  tour: {
+    ferme: 'Bats d’abord l’étage du dessous.',
+    etage: 'Cet étage n’existe pas.',
+    palier: 'Ce palier ouvre plus tard dans le mois.',
+    matiere: 'Choisis d’abord la matière de ta Tour.',
+    change: 'Tu as déjà changé de matière ce mois-ci.',
+    parfait: 'Il faut les quatre étages du palier à trois étoiles.',
+  },
   quete: { pas_finie: 'Ce défi n’est pas terminé.', deja: 'Récompense déjà prise.' },
   saison: {
     points: 'Ce palier n’est pas encore atteint.',

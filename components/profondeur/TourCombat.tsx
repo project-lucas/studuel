@@ -22,7 +22,8 @@ type Bilan = { etoiles: number; nouvelles: number; butin: ButinVerse[]; gemmes: 
 
 /**
  * UN ÉTAGE DE LA TOUR : le combat de gardien (BossMode, à la force du héros),
- * sur des questions de tout le programme. L'issue part au serveur
+ * sur les chapitres de l'étage dans la matière du mois (656) — l'affiche dit
+ * lesquels, avec « Réviser d'abord » —, ou, sans la 656, sur tout le programme. L'issue part au serveur
  * (`tour_valider`) : il compte les étoiles NOUVELLES et verse leur butin.
  * 3 étoiles sans erreur, 2 avec une seule, 1 sinon.
  */
@@ -31,6 +32,7 @@ export default function TourCombat({
   etoilesAvant,
   boss,
   pool,
+  sujet = null,
   force,
   heros,
   mutateur,
@@ -39,6 +41,8 @@ export default function TourCombat({
   etoilesAvant: number
   boss: Boss
   pool: ModeQuestion[]
+  /** Ce que l'étage interroge (656) : la matière du mois et le chapitre. */
+  sujet?: { matiere: string; slug: string; chapitre: string; chapitreId: string | null } | null
   force: ForceHeros
   heros: { moi: JoueurCombat; cle: HerosKey }
   /** La règle de la semaine (lib/profondeur/mutateur.ts). */
@@ -58,7 +62,7 @@ export default function TourCombat({
       ) : null}
       {bilan.nouvelles === 0 ? (
         <p className="text-xs font-bold text-muted-foreground">
-          {bilan.etoiles >= 3 ? 'Étage parfait.' : 'Fais moins d’erreurs pour une étoile de plus.'}
+          {bilan.etoiles >= 3 ? 'Étage parfait.' : 'Sans faute, tu prends la troisième étoile.'}
         </p>
       ) : null}
       {etage < ETAGES ? (
@@ -84,6 +88,21 @@ export default function TourCombat({
         canRetry
         introSlot={
           <div className="flex flex-col items-center gap-1 text-sm font-bold text-white">
+            {sujet ? (
+              // CE SUR QUOI ON VA ÊTRE INTERROGÉ (Lucas, 03/12/2026) : la matière
+              // et le chapitre, avant « C'est parti », et de quoi les revoir.
+              <div className="flex flex-col items-center gap-1 rounded-2xl bg-black/45 px-3 py-2 text-center">
+                <p className="text-[11px] font-extrabold tracking-wide text-highlight uppercase">{sujet.matiere}</p>
+                <p className="font-heading text-base leading-tight font-extrabold text-balance">{sujet.chapitre}</p>
+                <Link
+                  href={sujet.chapitreId ? `/reviser/${sujet.slug}/${sujet.chapitreId}` : `/reviser/${sujet.slug}`}
+                  onClick={() => sfx.tap()}
+                  className="text-xs font-extrabold text-white underline underline-offset-2"
+                >
+                  Réviser d’abord
+                </Link>
+              </div>
+            ) : null}
             {etoilesAvant > 0 ? (
               <p className="flex items-center gap-2">
                 Déjà <Etoiles n={etoilesAvant} sur={3} />

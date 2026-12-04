@@ -1,3 +1,4 @@
+import { joursAvantRemise } from '@/lib/profondeur/tour'
 import { redirect } from 'next/navigation'
 import { accorde } from '@/lib/bosses'
 import { PREMIUM_TIERS } from '@/lib/gems'
@@ -424,13 +425,8 @@ export default async function OngletDefi() {
             image: '/images/profondeur/journal.webp',
             href: '/defi-du-jour',
           },
-          {
-            // LA TOUR DU MOIS (25/11/2026) : douze étages, un gardien chacun.
-            id: 'tour',
-            label: 'La Tour',
-            image: '/images/profondeur/tour-icone.webp',
-            href: '/tour',
-          },
+          // LA TOUR est sortie du burger le 03/12/2026 : ses portes ouvertes
+          // tiennent le rail gauche, sous les trophées (voir `leftTiles`).
         ]
       : []),
     {
@@ -480,7 +476,24 @@ export default async function OngletDefi() {
     : traqueLead && traqueLead.percent > 0
       ? `${traqueLead.percent} %`
       : undefined
+  const joursTour = joursAvantRemise(todayKey)
   const leftTiles: RailTile[] = [
+    // LA TOUR, PORTES OUVERTES (03/12/2026, Lucas : « sors l'icône du donjon…
+    // plus sympa, plus challenge, comme des portes ouvertes, au-dessus de
+    // l'icône boss et en dessous du bloc trophées ») : elle quitte le burger,
+    // où personne ne la voyait. La légende dit le temps qu'il reste avant que
+    // la Tour reparte de zéro — le rendez-vous du mois, sans une lecture de plus.
+    ...(user
+      ? [
+          {
+            id: 'tour',
+            label: `La Tour — douze étages à gravir, elle repart de zéro dans ${joursTour} jour${joursTour > 1 ? 's' : ''}`,
+            image: '/images/profondeur/tour-portes.webp',
+            timer: `${joursTour} j`,
+            href: '/tour',
+          } satisfies RailTile,
+        ]
+      : []),
     // La tuile disparaît tant que la migration 212 n'est pas exécutée
     // (traqueBoard vide) : mieux vaut pas de tuile qu'une carte de jauges qui
     // ne monteraient jamais.

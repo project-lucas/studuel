@@ -64,7 +64,7 @@ export default function BoutonCourrierFlottant({ demo = false }: { demo?: boolea
 
   // Au-dessus de Marcel quand il flotte (et du mode mémoire en plus sur un cours).
   const position =
-    'bottom-24 md:bottom-8 [html.marcel-fab_&]:bottom-[10.75rem] md:[html.marcel-fab_&]:bottom-[6.75rem] [html.memoire-fab_&]:bottom-[10.75rem] [html.marcel-fab.memoire-fab_&]:bottom-[16.5rem] md:[html.marcel-fab.memoire-fab_&]:bottom-[12.5rem] [html.champ-marcel_&]:bottom-[var(--champ-marcel)]'
+    'bottom-24 md:bottom-8 [html.marcel-fab_&]:bottom-[10.75rem] md:[html.marcel-fab_&]:bottom-[6.75rem] [html.memoire-fab_&]:bottom-[10.75rem] [html.marcel-fab.memoire-fab_&]:bottom-[16.5rem] md:[html.marcel-fab.memoire-fab_&]:bottom-[12.5rem] [html.champ-marcel_&]:bottom-[var(--champ-marcel)] [html.champ-marcel.appel-marcel_&]:bottom-[calc(var(--champ-marcel)+5rem)]'
 
   return (
     <div data-tour="courrier" className={cn(styles.fab, 'fixed right-4 z-40', position)}>

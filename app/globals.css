@@ -487,6 +487,27 @@
   }
 }
 
+/* NOX QUI FLOTTE (03/12/2026) : l'encre monte, penche et retombe — transform
+   seul, valeurs littérales. */
+@keyframes nox-flotte {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-5px) rotate(2deg);
+  }
+}
+.nox-flotte {
+  animation: nox-flotte 3.2s ease-in-out infinite;
+  will-change: transform;
+}
+@media (prefers-reduced-motion: reduce) {
+  .nox-flotte {
+    animation: none;
+  }
+}
+
 /* ──────────────────────────────────────── TROIS APPELS DU REGARD, DISCRETS
 
    Trois endroits où l'écran doit dire « c'est ici » sans clignoter. Aucun des

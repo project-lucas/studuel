@@ -25,7 +25,7 @@ const OBJETS = [
   'poussiere', 'insigne-1', 'insigne-2', 'insigne-3',
   'fleur-lys', 'fleur-campanule', 'fleur-edelweiss', 'fleur-givre',
   'relique-plume', 'relique-grimoire', 'relique-sablier', 'relique-medaillon',
-  'arrosoir', 'graines', 'tour-icone', 'journal', 'sceau',
+  'arrosoir', 'graines', 'tour-icone', 'tour-portes', 'journal', 'sceau',
 ]
 const JARDIN = ['jardin-libre', 'jardin-pousse', 'jardin-mure']
 

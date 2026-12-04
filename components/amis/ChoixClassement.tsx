@@ -1,22 +1,26 @@
 'use client'
 
-import { School as SchoolIcon, Trophy } from 'lucide-react'
+import { School as SchoolIcon, Trophy, Users } from 'lucide-react'
 import { sfx } from '@/lib/sounds'
 import { cn } from '@/lib/utils'
 
-type Vue = 'ligue' | 'etablissement'
+export type VueAmis = 'amis' | 'ligue' | 'etablissement'
 
 /**
- * « LIGUE | ÉTABLISSEMENT » en tête de l'onglet Amis (30/11/2026, d'après
- * Wilgo) : deux pilules dans un rail, la vue choisie en plaque blanche.
+ * « AMIS | LIGUE | ÉTABLISSEMENT » en tête de l'onglet Amis : trois pilules
+ * dans un rail, la vue choisie en plaque blanche. Deux vues depuis le
+ * 30/11/2026 (d'après Wilgo) ; la vue « Amis », ouverte par défaut, depuis la
+ * refonte du 03/12/2026 (Lucas : la compétition entre amis d'abord, sans
+ * défiler).
  */
-export default function ChoixClassement({ vue, onChange }: { vue: Vue; onChange: (v: Vue) => void }) {
-  const options: { id: Vue; libelle: string; Icone: typeof Trophy }[] = [
+export default function ChoixClassement({ vue, onChange }: { vue: VueAmis; onChange: (v: VueAmis) => void }) {
+  const options: { id: VueAmis; libelle: string; Icone: typeof Trophy }[] = [
+    { id: 'amis', libelle: 'Amis', Icone: Users },
     { id: 'ligue', libelle: 'Ligue', Icone: Trophy },
     { id: 'etablissement', libelle: 'Établissement', Icone: SchoolIcon },
   ]
   return (
-    <div role="tablist" aria-label="Classement" className="grid grid-cols-2 gap-1 rounded-2xl bg-muted p-1">
+    <div role="tablist" aria-label="Classement" className="grid grid-cols-[1fr_1fr_1.5fr] gap-1 rounded-2xl bg-muted p-1">
       {options.map(({ id, libelle, Icone }) => (
         <button
           key={id}
@@ -29,11 +33,11 @@ export default function ChoixClassement({ vue, onChange }: { vue: Vue; onChange:
             onChange(id)
           }}
           className={cn(
-            'font-heading inline-flex min-h-11 items-center justify-center gap-2 rounded-xl text-base font-extrabold transition-colors',
+            'font-heading inline-flex min-h-11 min-w-0 items-center justify-center gap-1.5 rounded-xl text-[15px] font-extrabold transition-colors',
             vue === id ? 'bg-card text-foreground shadow-sm' : 'text-muted-foreground',
           )}
         >
-          <Icone aria-hidden="true" className={cn('size-5', vue === id ? 'text-primary' : '')} />
+          <Icone aria-hidden="true" className={cn('size-[18px] shrink-0', vue === id ? 'text-primary' : '')} />
           {libelle}
         </button>
       ))}

@@ -52,7 +52,15 @@ export function useIntroAjustee(ref: RefObject<HTMLElement | null>, actif: boole
 
     ajuster()
     window.addEventListener('resize', ajuster)
+    // Au premier affichage, les polices ne sont pas toujours là : le texte
+    // tient sur plus de lignes, l'affiche « ne loge pas » et restait défilante
+    // (03/12/2026, Nox). On remesure une fois les polices arrivées.
+    let vivant = true
+    void document.fonts?.ready.then(() => {
+      if (vivant) ajuster()
+    })
     return () => {
+      vivant = false
       window.removeEventListener('resize', ajuster)
       html.classList.remove('arene-figee')
       el.style.height = ''

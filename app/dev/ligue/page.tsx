@@ -124,7 +124,6 @@ export default async function ApercuLiguePage({
         squadName={null}
         canRenameSquad={false}
         referral={referralSummary(0, 0)}
-        squadIds={[]}
         maintenantIso={maintenant.toISOString()}
       />
     </div>

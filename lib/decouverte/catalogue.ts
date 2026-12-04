@@ -129,7 +129,7 @@ export const DECOUVERTES: readonly Decouverte[] = [
     dessin: '/images/nav/amis.webp',
     etapes: [
       { cible: 'tab-amis', titre: 'La ligue de la semaine', texte: 'Ton XP de la semaine te classe parmi trente joueurs. Les premiers montent de division.' },
-      { cible: 'amis-places', titre: 'Tes amis', texte: 'Chaque ami ajoute +10 % à ton XP. Dix places, dix invitations.' },
+      { cible: 'amis-places', titre: 'Tes amis', texte: 'Chaque ami ajoute +10 % à ton XP et remplit le coffre avec toi. Qui révise le plus cette semaine ?' },
     ],
   },
   {

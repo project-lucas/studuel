@@ -15,7 +15,6 @@ vi.mock('@/components/amis/useDuelLaunch', () => ({
 vi.mock('@/components/amis/ligue/OuvrirCoffre', () => ({ default: () => null }))
 // Le défi d'un ami et la fiche d'un joueur ont leurs propres chemins.
 vi.mock('@/components/amis/DefiAmis', () => ({
-  BoutonDefierCoin: () => <button type="button">Défier</button>,
   PanneauDefi: () => null,
 }))
 vi.mock('@/components/amis/FicheJoueur', () => ({ default: () => null }))
@@ -62,42 +61,45 @@ const rendre = (joueurs: JoueurAmi[], c: CoffreSemaine) =>
     />,
   )
 
-const places = () => screen.getByRole('list', { name: 'Tes 10 places d’amis' })
-
 afterEach(cleanup)
 
-describe('MesAmis — les dix places', () => {
-  it('trois amis : ×1,3, trois places prises, sept à prendre', () => {
+describe('MesAmis — le classement d’abord', () => {
+  it('trois amis : ×1,3 en pastille, le classement, une ligne d’invitation', () => {
     rendre(TROIS, coffre())
     expect(screen.getByText('×1,3')).toBeTruthy()
-    expect(places().querySelectorAll('li')).toHaveLength(10)
-    expect(screen.getAllByRole('button', { name: /Place libre/ })).toHaveLength(7)
-    expect(screen.getByText('3 amis sur 10')).toBeTruthy()
+    const classement = screen.getByRole('list', { name: /classés à l’XP/ })
+    expect(classement.querySelectorAll('li')).toHaveLength(4)
+    expect(screen.getByRole('button', { name: /Inviter un ami/ })).toBeTruthy()
+    expect(screen.getByText(/3 sur 10/)).toBeTruthy()
   })
 
-  it('sans ami : ×1,0, dix places vides, et le bouton dit « mon premier ami »', () => {
+  it('sous ma ligne, ce qui manque pour doubler l’ami juste devant', () => {
+    rendre(TROIS, coffre())
+    expect(screen.getByText('20 XP pour doubler Léa')).toBeTruthy()
+  })
+
+  it('sans ami : ×1,0, pas de classement, et le bouton dit « mon premier ami »', () => {
     rendre([MOI], coffre({ nbAmis: 0, partAmis: 0, points: 120 }))
     expect(screen.getByText('×1,0')).toBeTruthy()
-    expect(screen.getAllByRole('button', { name: /Place libre/ })).toHaveLength(10)
     expect(screen.getByRole('button', { name: /Ajouter mon premier ami/ })).toBeTruthy()
     // Pas de classement d'un seul joueur.
     expect(screen.queryByRole('list', { name: /classés à l’XP/ })).toBeNull()
   })
 
-  it('une place vide ouvre la même fenêtre que le gros bouton', () => {
+  it('la ligne d’invitation ouvre la fenêtre « Ajouter un ami »', () => {
     rendre(TROIS, coffre())
     expect(screen.queryByRole('dialog')).toBeNull()
-    fireEvent.click(screen.getAllByRole('button', { name: /Place libre/ })[0])
+    fireEvent.click(screen.getByRole('button', { name: /Inviter un ami/ }))
     expect(screen.getByRole('dialog', { name: 'Ajouter un ami' })).toBeTruthy()
     expect(screen.getByText('Carte de parrainage')).toBeTruthy()
   })
 
-  it('dix amis ou plus : le sommet, plus aucune place libre', () => {
+  it('dix amis ou plus : le sommet, plus d’invitation', () => {
     const douze = [MOI, ...Array.from({ length: 12 }, (_, i) => joueur(`ami-${i}`, `Ami ${i}`, 10 * i))]
     rendre(douze, coffre({ nbAmis: 12 }))
     expect(screen.getByText('×2,0')).toBeTruthy()
-    expect(screen.queryByRole('button', { name: /Place libre/ })).toBeNull()
-    expect(screen.getByText(/2 de plus, qui remplissent aussi le coffre/)).toBeTruthy()
+    expect(screen.queryByRole('button', { name: /Inviter un ami/ })).toBeNull()
+    expect(screen.getByText(/ton multiplicateur est au sommet/)).toBeTruthy()
   })
 
   it('le coffre dit ma part et celle de mes amis', () => {

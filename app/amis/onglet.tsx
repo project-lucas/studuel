@@ -13,7 +13,7 @@ import {
 import { getDemandesRecues } from '@/lib/coach/oral-server'
 import { isPremiumTier, referralSummary } from '@/lib/gems'
 import type { Tier } from '@/lib/subscription'
-import { fetchReferralCounts, fetchSquadIds } from '@/lib/gems-access'
+import { fetchReferralCounts } from '@/lib/gems-access'
 import { lireLigueSansBloques } from '@/lib/ligue-server'
 import { ligueApercu } from '@/lib/ligue-apercu'
 import { classerAmis, type EtatLigue, type JoueurAmi } from '@/lib/ligue'
@@ -63,7 +63,6 @@ export default async function OngletAmis() {
           squadName={null}
           canRenameSquad={false}
           referral={referralSummary(0, 0)}
-          squadIds={[]}
           maintenantIso={maintenant.toISOString()}
         />
       </div>
@@ -78,7 +77,6 @@ export default async function OngletAmis() {
     { data: friendStreakRows },
     { data: liveRows },
     referralCounts,
-    squadSet,
     { data: portraitRows },
     ecoutes,
     { data: defisRows },
@@ -103,7 +101,6 @@ export default async function OngletAmis() {
     supabase.rpc('friends_live'),
     // Filleuls (183) : repli propre si la migration n'est pas passée.
     fetchReferralCounts(supabase, user.id),
-    fetchSquadIds(supabase, user.id),
     // Blasons des amis (363). Absente : blason fixe déduit de l'id.
     supabase.rpc('friends_portraits'),
     // Barreau 4 de l'échelle de l'oral (222) : les amis qui demandent qu'on
@@ -179,7 +176,6 @@ export default async function OngletAmis() {
         squadName={squadName}
         canRenameSquad={canRenameSquad}
         referral={referralSummary(referralCounts.pending, referralCounts.activated)}
-        squadIds={[...squadSet]}
         maintenantIso={maintenant.toISOString()}
         defisRecus={lireDefisRecus(defisRows)}
         premium={isPremiumTier((profile?.subscription_tier ?? 'free') as Tier)}

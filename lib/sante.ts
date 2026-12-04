@@ -5228,6 +5228,14 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: '/marcel/appel dit « L’appel n’est pas encore ouvert » et le bouton Appeler reste grisé.',
     sonde: { type: 'table', table: 'marcel_appel_usage' },
   },
+  {
+    id: '656',
+    fichier: '656_tour_matiere_du_mois.sql',
+    feature:
+      'LA TOUR DE LA MATIÈRE DU MOIS (03/12/2026) : la matière choisie pour le mois (`tour_matieres`, `tour_matiere_choisir`, un changement), trois paliers de quatre étages ouverts les 1er, 8 et 15, le coffre d’un palier au perfect (`tour_coffres`, `tour_coffre_ouvrir`), `tour_valider` et `tour_etat` réécrites.',
+    siAbsente: 'La Tour reste celle de la 628 : tout le programme, aucun palier par semaine, aucun coffre.',
+    sonde: { type: 'table', table: 'tour_matieres' },
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

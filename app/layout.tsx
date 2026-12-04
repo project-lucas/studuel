@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Suspense } from "react";
 import { Nunito, Baloo_2 } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 // Navigation responsive : barre d'onglets en bas (mobile) + sidebar (desktop)
 import Navigation from "@/components/Navigation";
@@ -172,8 +173,12 @@ export default async function RootLayout({
             {/* Arrivée de l'écran de lancement statique (public/lancement.html,
                 le point d'entrée de l'app installée) : la barre reprend où
                 elle en était au lieu de repartir de zéro. Joue avant
-                l'hydratation, n'écrit que dans <head> (lib/splash). */}
-            <script dangerouslySetInnerHTML={{ __html: scriptSuiteLancement() }} />
+                l'hydratation, n'écrit que dans <head> (lib/splash). Par
+                next/script : une balise <script> brute déclenche l'alerte
+                « Encountered a script tag » de React 19 au rendu client. */}
+            <Script id="suite-lancement" strategy="beforeInteractive">
+              {scriptSuiteLancement()}
+            </Script>
           </>
         ) : null}
         {/* Mobile first : contenu entre la barre du haut (compte) et la barre

@@ -246,32 +246,138 @@
 
 /* ------------------------------------------------------------------- tour */
 
-.etages {
-  display: flex;
-  /* De haut en bas, l'étage 1 en tête (25/11/2026) : l'étage à jouer se voit
-     sans défiler. */
-  flex-direction: column;
-  gap: 0.6rem;
+/* -------------------------------------------------- la Tour (03/12/2026) */
+/* Lucas, sur une capture de la liste : « un peu bas de gamme ». L'affiche
+   montre la tour en grand ; les étages se GRIMPENT (un fil relie les
+   médaillons), le prof dans sa niche, l'étage à jouer en grande carte avec son
+   appel, un étage fermé en plaque pointillée à silhouette — plus de carte
+   délavée. Aucune animation en continu. */
+
+.tourAffiche {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--carte-rayon);
+  border: 2px solid color-mix(in oklch, var(--primary) 55%, black);
+  box-shadow:
+    0 5px 0 color-mix(in oklch, var(--primary) 55%, black),
+    var(--carte-ombre);
+  background: var(--carte-sombre-fond);
+  color: var(--ink-on-dark);
 }
-.etage {
+.tourAffiche > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 78% 30%;
+}
+.tourAfficheVoile {
+  position: relative;
+  display: flex;
+  min-height: 15.5rem;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 0.85rem 1rem 1rem;
+  background:
+    linear-gradient(to top, color-mix(in oklch, var(--carte-sombre-fond) 96%, transparent) 0%, color-mix(in oklch, var(--carte-sombre-fond) 70%, transparent) 32%, transparent 62%);
+}
+.tourAfficheVoile > div {
+  width: 100%;
+}
+.tourPastille {
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--carte-sombre-fond) 82%, transparent);
+  color: var(--highlight);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.tourJauge {
+  position: relative;
+  display: block;
+  height: 0.8rem;
+  min-width: 0;
+  flex: 1;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklch, black 45%, transparent);
+  box-shadow: inset 0 0 0 1.5px color-mix(in oklch, white 28%, transparent);
+}
+.tourJauge > span {
+  display: block;
+  height: 100%;
+  min-width: 0.8rem;
+  border-radius: 999px;
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--highlight) 70%, white), var(--highlight));
+}
+.tourPuissance {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in oklch, white 16%, transparent);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tourEtages {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+/* Le fil de l'ascension, derrière les médaillons. */
+.tourEtages::before {
+  content: '';
+  position: absolute;
+  top: 1.5rem;
+  bottom: 1.5rem;
+  left: calc(0.7rem + 2px + 1.125rem - 2px);
+  width: 4px;
+  border-radius: 999px;
+  background: color-mix(in oklch, var(--primary) 22%, var(--card));
+}
+.tourEtages > li {
+  position: relative;
+}
+.tourEtage {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  padding: 0.6rem 0.75rem;
-  border-radius: 1.25rem;
+  gap: 0.7rem;
+  padding: 0.55rem 0.8rem 0.55rem 0.7rem;
+  border-radius: 1.35rem;
   border: 2px solid var(--carte-liseret);
   background: var(--card);
   box-shadow: var(--carte-socle);
   text-align: left;
 }
-.etageFerme {
-  opacity: 0.55;
-  box-shadow: none;
-}
-.etageCourant {
+.tourEtageCourant {
+  padding-block: 0.8rem;
   border-color: var(--primary);
+  background: linear-gradient(to bottom, color-mix(in oklch, var(--primary) 9%, var(--card)), var(--card) 70%);
+  box-shadow:
+    0 5px 0 color-mix(in oklch, var(--primary) 70%, black),
+    0 12px 22px -10px color-mix(in oklch, var(--primary) 60%, transparent);
 }
-.numero {
+.tourEtageFerme {
+  border-style: dashed;
+  border-color: color-mix(in oklch, var(--foreground) 22%, transparent);
+  background: color-mix(in oklch, var(--card) 50%, var(--background));
+  box-shadow: none;
+  color: color-mix(in oklch, var(--foreground) 62%, transparent);
+}
+.tourEtageFerme :global(.text-primary) {
+  color: inherit;
+}
+
+.tourNumero {
+  position: relative;
   display: flex;
   width: 2.25rem;
   height: 2.25rem;
@@ -279,8 +385,104 @@
   align-items: center;
   justify-content: center;
   border-radius: 999px;
-  background: color-mix(in oklch, var(--primary) 14%, var(--card));
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--primary) 65%, black);
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
   font-weight: 800;
+  line-height: 1;
+}
+.tourNumeroOr {
+  background: var(--highlight);
+  color: var(--foreground);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--highlight) 65%, black);
+}
+.tourNumeroFerme {
+  background: var(--muted);
+  color: color-mix(in oklch, var(--foreground) 55%, transparent);
+  box-shadow: none;
+}
+
+/* La niche du prof : un rond teinté d'où il dépasse par le haut. */
+.tourNiche {
+  position: relative;
+  display: block;
+  width: 3.5rem;
+  height: 3.5rem;
+  flex-shrink: 0;
+  border-radius: 999px;
+  background: radial-gradient(circle at 50% 35%, color-mix(in oklch, var(--primary) 10%, var(--card)), color-mix(in oklch, var(--primary) 26%, var(--card)));
+  box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--primary) 22%, transparent);
+  /* Le prof dépasse par le HAUT seulement : le bas et les côtés suivent le rond. */
+  clip-path: inset(-40% 0 0 0 round 0 0 999px 999px);
+}
+.tourNiche > img {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 116%;
+  max-width: none;
+  height: 116%;
+  object-fit: contain;
+  object-position: bottom;
+  transform: translateX(-50%);
+}
+.tourNicheCourant {
+  width: 4.75rem;
+  height: 4.75rem;
+  background: radial-gradient(circle at 50% 35%, color-mix(in oklch, var(--highlight) 30%, var(--card)), color-mix(in oklch, var(--highlight) 62%, var(--card)));
+  box-shadow: inset 0 0 0 2px color-mix(in oklch, var(--highlight) 70%, black 6%);
+}
+.tourEtageFerme .tourNiche {
+  background: var(--muted);
+  box-shadow: none;
+}
+/* Fermé : on devine le prof, on ne le voit pas. Filtre FIXE (rien ne l'anime). */
+.tourOmbre {
+  filter: brightness(0);
+  opacity: 0.32;
+}
+
+.tourCombattre {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  margin-top: 0.45rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  box-shadow: 0 3px 0 color-mix(in oklch, var(--primary) 65%, black);
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.tourEtoiles {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 1px;
+}
+.tourEtoiles > svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+/* À l'étage à jouer, les trois étoiles en arc, celle du milieu plus haute. */
+.tourEtoilesCourant {
+  align-self: flex-start;
+}
+.tourEtoilesCourant > svg {
+  width: 1.45rem;
+  height: 1.45rem;
+}
+.tourEtoilesCourant > svg:nth-child(2) {
+  transform: translateY(-3px);
+}
+.tourEtoileVide {
+  fill: color-mix(in oklch, var(--foreground) 9%, transparent);
+  color: color-mix(in oklch, var(--foreground) 26%, transparent);
 }
 
 /* ------------------------------------------------------------------ piste */

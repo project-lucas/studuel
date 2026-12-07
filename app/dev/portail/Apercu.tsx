@@ -31,6 +31,7 @@ export default function ApercuPortail({ rang }: { rang?: number }) {
         ) : (
           <Portail
             key={tour}
+            onParent={() => undefined}
             onFin={setReponses}
             depart={tour === 0 && rang !== undefined ? { rang } : undefined}
           />

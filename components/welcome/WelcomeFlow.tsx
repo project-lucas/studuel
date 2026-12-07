@@ -65,7 +65,7 @@ import {
   PlanStep,
 } from './EngageSteps'
 import SignUpStep from './SignUpStep'
-import CodeCoach from './CodeCoach'
+import BadgeCoach from './BadgeCoach'
 import { verifierCodeCoach } from '@/app/bienvenue/coach-actions'
 import { libelleGroupe } from '@/lib/coach/code'
 import type { PortesOAuth } from '@/lib/auth-portes'
@@ -362,19 +362,17 @@ export default function WelcomeFlow({
             setChezMarcel(true)
             go('signup')
           }}
-          portes={
-            <PortesSecondaires
-              onParent={() => {
-                setAnswers((a) => ({ ...a, profileType: 'parent' }))
-                go('parentIntro')
-              }}
-              coachGroupe={answers.coachGroupe}
-              onCode={(code, libelle) =>
-                // Un code de coach, c'est un élève.
-                setAnswers((a) => ({ ...a, coachCode: code, coachGroupe: libelle, profileType: 'eleve' }))
-              }
-              onRetrait={() => setAnswers((a) => ({ ...a, coachCode: null, coachGroupe: null }))}
-            />
+          onParent={() => {
+            setAnswers((a) => ({ ...a, profileType: 'parent' }))
+            go('parentIntro')
+          }}
+          badge={
+            answers.coachGroupe ? (
+              <BadgeCoach
+                groupe={answers.coachGroupe}
+                onRetrait={() => setAnswers((a) => ({ ...a, coachCode: null, coachGroupe: null }))}
+              />
+            ) : null
           }
         />
       ) : step === 'tuto' ? (
@@ -630,34 +628,3 @@ function avecReponsesDeMarcel(
   return suivant
 }
 
-// Les petites portes du paysage, sous « J'ai déjà un compte » (13/10/2026) :
-// le parent a son chemin à lui ; le joueur d'un centre de formation saisit le
-// code de son coach, puis entre comme tout le monde.
-function PortesSecondaires({
-  onParent,
-  coachGroupe,
-  onCode,
-  onRetrait,
-}: {
-  onParent: () => void
-  coachGroupe: string | null
-  onCode: (code: string, libelle: string) => void
-  onRetrait: () => void
-}) {
-  return (
-    // flex-wrap : ouvert (champ du code) ou rempli (« Tu rejoins … »), le bloc
-    // du code passe SOUS la rangée, en pleine largeur — sur la rangée, il
-    // débordait à droite et « Rejoindre » sortait de l'écran (17/10).
-    <div className="flex flex-wrap items-center justify-center gap-x-4 text-[13px] font-extrabold text-white/90 has-[form]:[&>.sep]:hidden has-[.badge-code]:[&>.sep]:hidden">
-      <button type="button" onClick={onParent} className="min-h-11 underline underline-offset-4">
-        Je suis parent
-      </button>
-      <span aria-hidden="true" className="sep">
-        ·
-      </span>
-      <div className="[&>button]:text-white/90! [&>button]:underline-offset-4 has-[form]:order-first has-[form]:mb-1 has-[form]:w-full has-[.badge-code]:order-first has-[.badge-code]:mb-1 has-[.badge-code]:w-full">
-        <CodeCoach groupe={coachGroupe} onCode={onCode} onRetrait={onRetrait} />
-      </div>
-    </div>
-  )
-}

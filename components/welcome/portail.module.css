@@ -12,6 +12,14 @@
   /* Le prune du cerne : l'encre marine tirée vers le violet. */
   --prune: color-mix(in oklch, var(--foreground), var(--primary) 30%);
   --or-clair: color-mix(in oklch, white, var(--highlight) 38%);
+  /* Les trois boutons du paysage (07/12/2026) : leurs mesures, d'où se
+     déduit la place laissée sous « Entrer ». */
+  --btn-largeur: min(84cqw, 340px);
+  --btn-ecart: 16px;
+  --btn-marge-bas: calc(max(3cqh, 18px) + env(safe-area-inset-bottom));
+  --btn-h1: 68px;
+  --btn-h2: 52px;
+  --btn-h3: 44px;
 }
 
 /* ------------------------------------------------------------ le paysage */
@@ -105,7 +113,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: max(7cqh, calc(env(safe-area-inset-top) + 24px)) 16px calc(128px + env(safe-area-inset-bottom));
+  padding: max(7cqh, calc(env(safe-area-inset-top) + 24px)) 16px
+    calc(var(--btn-marge-bas) + var(--btn-h3) + var(--btn-h2) + 2 * var(--btn-ecart) + 2px);
   background: none;
   border: 0;
   cursor: pointer;
@@ -147,21 +156,71 @@
   text-transform: uppercase;
 }
 
-/* LE bouton : la pilule d'or, à l'encre prune. */
-.invite {
-  width: min(78cqw, 320px);
-  padding: 15px 0;
+/* LES TROIS BOUTONS (07/12/2026) : une pyramide. L'or bombé en grand, la
+   pilule blanche, puis le verre fumé du parent — trois poids, une famille. */
+.invite,
+.dejaCompte,
+.parent {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   border-radius: 999px;
-  background: var(--highlight);
-  box-shadow:
-    0 6px 0 color-mix(in oklch, var(--highlight), black 22%),
-    0 0 0 3px var(--prune);
-  color: var(--prune);
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 1.5rem;
   line-height: 1;
+  cursor: pointer;
+}
+.invite {
+  --socle: color-mix(in oklch, var(--highlight), black 26%);
+  position: relative;
+  overflow: hidden;
+  width: var(--btn-largeur);
+  height: var(--btn-h1);
+  background: linear-gradient(
+    180deg,
+    color-mix(in oklch, var(--highlight), white 42%) 0%,
+    var(--highlight) 46%,
+    color-mix(in oklch, var(--highlight), var(--destructive) 14%) 100%
+  );
+  box-shadow:
+    inset 0 2px 0 color-mix(in oklch, white, transparent 35%),
+    inset 0 -3px 0 color-mix(in oklch, var(--socle), transparent 55%),
+    0 6px 0 var(--socle),
+    0 0 0 3px var(--prune),
+    0 6px 0 3px var(--prune),
+    0 16px 26px color-mix(in oklch, var(--prune), transparent 55%);
+  color: var(--prune);
+  font-size: 1.75rem;
+  letter-spacing: 0.02em;
+  text-shadow: 0 1.5px 0 color-mix(in oklch, white, transparent 45%);
   animation: portail-invite 2.2s ease-in-out infinite;
+}
+/* Le reflet qui passe sur l'or, de temps en temps. */
+.invite::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, color-mix(in oklch, white, transparent 40%), transparent);
+  transform: translateX(-140%) skewX(-20deg);
+  animation: portail-reflet 3.6s ease-in-out infinite;
+}
+@keyframes portail-reflet {
+  0%,
+  58% {
+    transform: translateX(-140%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(340%) skewX(-20deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .invite::after {
+    animation: none;
+  }
 }
 @keyframes portail-invite {
   0%,
@@ -175,35 +234,73 @@
   }
 }
 
-/* Sous « Entrer » : le compte existant, puis le parent et le code de coach. */
+/* Sous « Entrer » : le compte existant, puis le parent. */
 .bas {
   position: absolute;
   left: 16px;
   right: 16px;
-  bottom: calc(2.5cqh + env(safe-area-inset-bottom));
+  bottom: var(--btn-marge-bas);
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: var(--btn-ecart);
+  /* Entre les boutons, le tap va au paysage. */
+  pointer-events: none;
   transition: opacity 260ms linear;
 }
-.dejaCompte {
-  min-height: 46px;
-  width: min(62cqw, 250px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  background: white;
-  box-shadow: 0 4px 0 color-mix(in oklch, var(--primary), white 60%);
-  color: var(--primary);
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 1.05rem;
+.racine:not([data-phase='entree']) .bas > * {
+  pointer-events: auto;
 }
-.portes {
-  width: 100%;
-  max-width: 420px;
+.dejaCompte {
+  --socle: color-mix(in oklch, var(--primary), white 55%);
+  width: min(68cqw, 276px);
+  height: var(--btn-h2);
+  background: linear-gradient(180deg, white 55%, color-mix(in oklch, var(--primary), white 90%));
+  box-shadow:
+    0 4px 0 var(--socle),
+    0 0 0 2.5px var(--prune),
+    0 4px 0 2.5px var(--prune),
+    0 12px 20px color-mix(in oklch, var(--prune), transparent 60%);
+  color: var(--primary);
+  font-size: 1.12rem;
+}
+.parent {
+  height: var(--btn-h3);
+  padding: 0 22px;
+  border: 2px solid color-mix(in oklch, white, transparent 30%);
+  background: color-mix(in oklch, var(--prune), transparent 48%);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: white;
+  font-size: 0.98rem;
+}
+.dejaCompte svg,
+.parent svg {
+  width: 1.15em;
+  height: 1.15em;
+  flex: none;
+}
+.dejaCompte:active {
+  transform: translateY(3px);
+}
+.parent:active {
+  transform: scale(0.96);
+}
+.dejaCompte:focus-visible,
+.parent:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}
+
+/* L'élève venu par le lien d'un coach : son badge passe au-dessus, les
+   boutons lui font la place. */
+.badge {
+  width: var(--btn-largeur);
+}
+.racine:has(.badge) .toucher {
+  padding-bottom: calc(
+    var(--btn-marge-bas) + var(--btn-h3) + var(--btn-h2) + 3 * var(--btn-ecart) + 56px
+  );
 }
 
 /* Le haut-parleur : couper la musique de l'accueil (le choix est gardé). Il

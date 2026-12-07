@@ -24,6 +24,7 @@ import {
   GraduationCap,
   HeartPulse,
   Hourglass,
+  LogIn,
   Music2,
   PenLine,
   Play,
@@ -131,11 +132,13 @@ type Props = {
   depart?: DepartPortail
   /** Où mène « J'ai déjà un compte ». */
   lienCompte?: string
-  /** Les petites portes sous les boutons du paysage (parent, code de coach). */
-  portes?: ReactNode
+  /** « Je suis parent », le troisième bouton du paysage. */
+  onParent: () => void
+  /** Le badge « Tu rejoins … » de l'élève venu par le lien d'un coach. */
+  badge?: ReactNode
 }
 
-export default function Portail({ onFin, depart, lienCompte = '/login', portes }: Props) {
+export default function Portail({ onFin, depart, lienCompte = '/login', onParent, badge }: Props) {
   const [phase, setPhase] = useState<Phase>(depart ? 'marcel' : 'paysage')
   const minuteries = useRef<number[]>([])
   // LA MUSIQUE DE L'ACCUEIL : demandée dès le paysage, elle ne part qu'au
@@ -218,10 +221,15 @@ export default function Portail({ onFin, depart, lienCompte = '/login', portes }
           </button>
 
           <div className={s.bas}>
+            {badge ? <div className={s.badge}>{badge}</div> : null}
             <Link href={lienCompte} className={s.dejaCompte}>
+              <LogIn strokeWidth={2.6} aria-hidden="true" />
               J’ai déjà un compte
             </Link>
-            {portes ? <div className={s.portes}>{portes}</div> : null}
+            <button type="button" className={s.parent} onClick={onParent}>
+              <Users strokeWidth={2.6} aria-hidden="true" />
+              Je suis parent
+            </button>
           </div>
         </>
       )}

@@ -105,6 +105,9 @@ const PREFIXES_PLEIN_ECRAN = [
   // L'APERÇU DU QUIZ (`/dev/boucle?jouer=1`, 02/12/2026) : plein écran comme
   // `/test/<id>` — sinon le bandeau, les onglets et les quêtes passent dessus.
   '/dev/boucle',
+  // L'APERÇU DU QUIZ DU PRIMAIRE (`/dev/primaire/quiz`, 08/12/2026) : idem. La
+  // leçon (`/dev/primaire`) garde son chrome.
+  '/dev/primaire/',
 ] as const
 
 /**

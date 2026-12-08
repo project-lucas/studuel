@@ -1,0 +1,114 @@
+{
+  "titre": "Les solides",
+  "accroche": "Des formes qu’on peut prendre dans la main !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-solides.webp",
+    "prompt": "a wooden cube, a ball and a cone toy on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le cube : 6 faces carrées, 8 sommets, 12 arêtes."
+            },
+            {
+              "texte": "Le pavé : 6 faces rectangles, comme une boîte."
+            },
+            {
+              "texte": "La boule roule, le cône a une pointe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les mots à connaître",
+              "contenu": [
+                {
+                  "liste": [
+                    "Une **face** : un côté plat.",
+                    "Une **arête** : le trait entre deux faces.",
+                    "Un **sommet** : une pointe."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le cube et le pavé",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "",
+                      "Cube",
+                      "Pavé"
+                    ],
+                    [
+                      "faces",
+                      "6 carrés",
+                      "6 rectangles"
+                    ],
+                    [
+                      "sommets",
+                      "8",
+                      "8"
+                    ],
+                    [
+                      "arêtes",
+                      "12",
+                      "12"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Un dé est un **cube**. Une boîte de céréales est un **pavé**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le carré est plat. Le cube, on peut le prendre !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un ballon ressemble à…<span class=\"choix longs\"><span><b>a</b> une pyramide</span><span><b>b</b> une boule</span><span><b>c</b> un cube</span><span><b>d</b> un cône</span></span>",
+            "Un cube a combien de sommets ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 12</span><span><b>c</b> 8</span><span><b>d</b> 6</span></span>",
+            "Quel solide roule dans tous les sens ?<span class=\"choix longs\"><span><b>a</b> la pyramide</span><span><b>b</b> le cube</span><span><b>c</b> le pavé</span><span><b>d</b> la boule</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

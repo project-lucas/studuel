@@ -1,0 +1,104 @@
+{
+  "titre": "Le groupe sujet",
+  "accroche": "Qui fait l’action ? Le groupe sujet te répond.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/le-groupe-sujet.webp",
+    "prompt": "a child’s hopscotch drawn in chalk on a playground floor"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je trouve le sujet avec « c’est… qui » ou « qui est-ce qui »."
+            },
+            {
+              "texte": "Le sujet peut être un nom, un groupe nominal ou un pronom."
+            },
+            {
+              "texte": "Le sujet n’est pas toujours le premier mot de la phrase."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trouver le groupe sujet",
+              "contenu": [
+                {
+                  "p": "Le **groupe sujet** dit qui fait l’action. Pour le trouver, j’encadre avec « **c’est… qui** » ou je pose la question « **qui est-ce qui** » devant le verbe."
+                },
+                {
+                  "calculs": [
+                    "Les filles de la classe jouent → Ce sont les filles de la classe qui jouent."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Les filles de la classe|sujet] [jouent|verbe] [dans la cour|lieu]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ce que le sujet peut être",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "un nom propre : **Noé** saute ;",
+                    "un pronom : **Ils** sautent ;",
+                    "un groupe nominal : **Le petit chat de Lou** saute ;",
+                    "deux noms reliés par « et » : **Noé et Lou** sautent."
+                  ]
+                },
+                {
+                  "p": "Je peux remplacer le groupe sujet par un pronom : il, elle, ils, elles."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le sujet n’est pas toujours le premier mot. Dans « Hier soir, Malo a ri », le sujet est « Malo », pas « Hier soir »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Lina ouvre la fenêtre. », quel est le groupe sujet ?<span class=\"choix longs\"><span><b>a</b> Lina</span><span><b>b</b> la fenêtre</span><span><b>c</b> ouvre</span><span><b>d</b> ouvre la fenêtre</span></span>",
+            "Quel est le sujet dans « Hier soir, Malo a ri. » ?<span class=\"choix longs\"><span><b>a</b> Hier soir</span><span><b>b</b> Malo</span><span><b>c</b> a ri</span><span><b>d</b> Hier</span></span>",
+            "Quelle phrase a pour sujet un pronom ?<span class=\"choix longs\"><span><b>a</b> Le fermier ouvre la porte.</span><span><b>b</b> Awa nourrit les poules.</span><span><b>c</b> Les poules picorent le grain.</span><span><b>d</b> Elles picorent le grain.</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

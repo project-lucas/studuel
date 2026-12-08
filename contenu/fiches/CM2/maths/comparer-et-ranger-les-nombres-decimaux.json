@@ -1,0 +1,191 @@
+{
+  "titre": "Comparer et ranger les nombres décimaux",
+  "accroche": "Le plus long n’est pas toujours le plus grand !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/comparer-et-ranger-les-nombres-decimaux.webp",
+    "prompt": "a pair of red running shoes jumping over a small sand pit with a golden measuring tape"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "D’abord, je compare la partie entière, avant la virgule."
+            },
+            {
+              "texte": "Ensuite, les dixièmes, puis les centièmes, puis les millièmes."
+            },
+            {
+              "texte": "Je peux ajouter des zéros à la fin : 3,5 = 3,50."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "D’abord, avant la virgule",
+              "contenu": [
+                {
+                  "p": "Le nombre avant la virgule s’appelle la **partie entière**. C’est elle qui décide en premier."
+                },
+                {
+                  "calculs": [
+                    "8,2 > 7,956"
+                  ]
+                },
+                {
+                  "p": "8 est plus grand que 7. Pas besoin de regarder la suite !"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ensuite, un chiffre à la fois",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Inès et Tom ont la même partie entière : 3. On compare les **dixièmes**, puis les **centièmes**, puis les **millièmes**. On s’arrête au premier chiffre différent."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Saut",
+                      "unités",
+                      ",",
+                      "dixièmes",
+                      "centièmes"
+                    ],
+                    [
+                      "Inès",
+                      "3",
+                      ",",
+                      "**5**",
+                      "0"
+                    ],
+                    [
+                      "Tom",
+                      "3",
+                      ",",
+                      "**1**",
+                      "2"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 3 4 0,1 : 3,12=Tom 3,5=Inès"
+                  ]
+                },
+                {
+                  "p": "5 dixièmes, c’est plus que 1 dixième : **Inès a gagné !**"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’astuce du zéro",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Ajoute des **zéros à la fin**, après la virgule : le nombre ne change pas."
+                },
+                {
+                  "calculs": [
+                    "3,5 = 3,50"
+                  ]
+                },
+                {
+                  "p": "50 centièmes contre 12 centièmes : c’est plus facile !"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Trouver un nombre entre deux autres",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Entre 2,4 et 2,5, il y a encore plein de nombres. Écris 2,40 et 2,50 : tu les vois !"
+                },
+                {
+                  "figures": [
+                    "droite 2,4 2,5 0,01 : 2,43 2,48"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 5,
+              "titre": "Arrondir à l’entier",
+              "contenu": [
+                {
+                  "p": "L’**arrondi**, c’est le nombre entier le plus proche. Regarde le chiffre des **dixièmes**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Chiffre des dixièmes",
+                      "Arrondi",
+                      "Exemple"
+                    ],
+                    [
+                      "**0, 1, 2, 3 ou 4**",
+                      "l’entier juste avant",
+                      "6,38 devient **6**"
+                    ],
+                    [
+                      "**5, 6, 7, 8 ou 9**",
+                      "l’entier juste après",
+                      "6,72 devient **7**"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3,12 a plus de chiffres que 3,5. Pourtant, il est plus petit. Le plus long n’est pas toujours le plus grand !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le plus grand nombre ?<span class=\"choix\"><span><b>a</b> 3,4</span><span><b>b</b> 3,09</span><span><b>c</b> 3,12</span><span><b>d</b> 3,5</span></span>",
+            "Quelle liste va du plus petit au plus grand ?<span class=\"choix longs\"><span><b>a</b> 0,09 ; 0,125 ; 0,4</span><span><b>b</b> 0,09 ; 0,4 ; 0,125</span><span><b>c</b> 0,4 ; 0,09 ; 0,125</span><span><b>d</b> 0,4 ; 0,125 ; 0,09</span></span>",
+            "6,4■2 > 6,47. Quel chiffre se cache sous le carré ?<span class=\"choix\"><span><b>a</b> 6</span><span><b>b</b> 8</span><span><b>c</b> 0</span><span><b>d</b> 3</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

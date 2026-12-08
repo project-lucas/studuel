@@ -387,3 +387,16 @@ Lucas, sur deux captures (le rail gauche de l'arène, la liste des étages) : «
 - **L'arène** (`app/defi/onglet.tsx`) : la Tour quitte le burger (six entrées) et devient la PREMIÈRE tuile du rail gauche, sous les trophées et au-dessus du Boss ; sa légende dit les jours avant la remise à zéro (`joursAvantRemise(todayKey)`, aucune lecture de plus). Rien pour un visiteur.
 - **L'écran** (`EcranTour`, classes `.tour*` de `profondeur.module.css`) : affiche plus haute cernée de violet, compte à rebours sur pastille sombre, étoiles du mois en JAUGE d'or, puissance en pastille ; les étages se grimpent le long d'un fil, médaillon violet (or coché à trois étoiles), prof dans une NICHE ronde d'où il dépasse par le haut (`clip-path`), « Étage N » au-dessus du nom ; l'étage à jouer en grande carte (niche d'or, étoiles en arc, pilule « Combattre » ou « Viser les 3 étoiles ») ; un étage fermé = plaque pointillée, prof en silhouette (filtre fixe) — plus de carte délavée à 55 %. Vaut pour la liste d'avant la 656 comme pour les paliers. Aucune animation en continu.
 - Aperçu : `/dev/profondeur?vue=tour` et `&v2=1` ; planche `assets-sources/maquettes/tour-refonte-2026-12-03.png`. Verdict de Lucas attendu.
+
+## Les questions du duel refaites (08/12/2026, déployé le 09/12)
+
+Lucas : « lorsque l'on fait de l'art plastique, on a des questions de français […] on revient vite sur les mêmes questions ».
+
+- **La cause** : `familleMatierePvp` rendait « Français » pour toute matière inconnue de sa banque (arts plastiques, sport, musique, EMC…), et cette banque de 160 questions passait toujours AVANT la base. Elle rend maintenant `null`.
+- **Les règles** sont en tête de `lib/duel/pool.ts` : une matière jamais une autre ; sa classe, puis les deux d'en dessous, puis celle d'au-dessus (jamais du primaire au collège) ; le jamais-vu d'abord ; une question qui tient toute seule (ni dessin, ni « ce texte », ni « selon le cours »).
+- **Le jamais-vu** : `review_items` (500 dernières) et un cookie `duel-vues` (240 empreintes de cinq lettres, `lib/duel/vues.ts`) écrit par `useCourse` à chaque question posée.
+- **Les lectures** : `lib/duel/pool-server.ts`, un stock par matière et par niveau en cache serveur une heure (600 questions au plus).
+- **La banque écrite** (`lib/duel/banque/*.json`, 60 % d'un duel au plus) : les matières où la base est maigre. Au primaire, 555 questions relues une à une : arts plastiques, musique et EMC du CP au CM2, anglais du CP au CE2.
+- **La roulette de toutes les matières** : `lib/defi/duel-matieres.ts` ajoute aux salons les matières du programme que l'élève suit et qui ont du contenu (sciences et EMC au primaire, philosophie et SES au lycée, matières de licence). Sans la 677 (`game_catalog`), ces duels se jouent mais ne paient pas de trophées (l'écran dit « pause »).
+- **Le primaire** : robot ralenti (`lib/duel/allure.ts`, l'allure voyage dans la graine pour que le serveur rejoue la même course) ; jeux de salon par classe (`SALONS_DU_PRIMAIRE`).
+- **Mesure du 08/12** (questions jouables par classe) : de 70 à 600 par matière du collège au lycée, plus les classes voisines quand il y en a moins de 90 ; au primaire de 120 à 270 en français et en maths, 70 à 130 en sciences.

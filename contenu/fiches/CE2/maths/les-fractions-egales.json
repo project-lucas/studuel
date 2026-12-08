@@ -1,0 +1,135 @@
+{
+  "titre": "Les fractions égales",
+  "accroche": "Une moitié, c’est aussi deux quarts !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-fractions-egales.webp",
+    "prompt": "a chocolate bar split in two halves next to the same bar split in four quarters, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Deux fractions sont égales quand elles montrent la même part du tout."
+            },
+            {
+              "texte": "{1/2} = {2/4} = {4/8} : on coupe en plus de parts, on en prend plus."
+            },
+            {
+              "texte": "Même numérateur ne veut pas dire fractions égales : {1/4} n’est pas {1/8}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une même part",
+              "contenu": [
+                {
+                  "p": "Deux fractions sont **égales** quand elles montrent la même part du tout."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/2 ; 2/4 ; 4/8"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/2} = {2/4} = {4/8}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Couper en plus de parts",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Si on coupe chaque part en deux, on a deux fois plus de parts. On en prend aussi deux fois plus."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Fraction",
+                      "Égale à"
+                    ],
+                    [
+                      "{1/2}",
+                      "{2/4}"
+                    ],
+                    [
+                      "{1/3}",
+                      "{2/6}"
+                    ],
+                    [
+                      "{2/3}",
+                      "{4/6}"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Sur la droite",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les fractions égales sont au même endroit."
+                },
+                {
+                  "figures": [
+                    "droite 0 1 1/6 : 2/6=A"
+                  ]
+                },
+                {
+                  "p": "Ici, {2/6} est au même endroit que {1/3}."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "{1/2} et {1/4} ne sont pas égales : les parts n’ont pas la même taille !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle fraction est égale à {1/2} ?<span class=\"choix\"><span><b>a</b> {2/3}</span><span><b>b</b> {1/4}</span><span><b>c</b> {2/4}</span><span><b>d</b> {1/3}</span></span>",
+            "Zoé mange {2/4} d’une tarte, Tom {1/2} de la même tarte. Qui en a mangé le plus ?<span class=\"choix longs\"><span><b>a</b> Tom</span><span><b>b</b> On ne sait pas</span><span><b>c</b> Ils ont mangé pareil</span><span><b>d</b> Zoé</span></span>",
+            "Quelle fraction est égale à {3/4} ?<span class=\"choix\"><span><b>a</b> {4/6}</span><span><b>b</b> {6/4}</span><span><b>c</b> {3/8}</span><span><b>d</b> {6/8}</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

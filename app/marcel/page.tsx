@@ -1,4 +1,6 @@
 import Link from 'next/link'
+import { redirect } from 'next/navigation'
+import { iaFermeeA } from '@/lib/ia/consentement'
 import PageHeader from '@/components/PageHeader'
 import { CoachFilProvider } from '@/components/marcel/CoachFil'
 import EnTeteMarcel from '@/components/marcel/accueil/EnTeteMarcel'
@@ -86,6 +88,14 @@ export default async function MarcelPage({
   }
 
   const supabase = await createClient()
+  // Du CP au CM2, Marcel ne discute pas (lib/ia/consentement, 08/12/2026).
+  const { data: classe } = await supabase
+    .from('profiles')
+    .select('grade_level')
+    .eq('id', user.id)
+    .maybeSingle<{ grade_level: string | null }>()
+  if (iaFermeeA(classe?.grade_level)) redirect('/reviser')
+
   // LE MODE EXAMEN (3e, 1re, Tle) a gardé son adresse, `/marcel?onglet=examen`
   // (Réviser, l'outil « Mode examen », les remarques de Marcel y mènent) : il
   // ne se lit QUE là, en même temps que le reste ; `null` hors classe à examen,

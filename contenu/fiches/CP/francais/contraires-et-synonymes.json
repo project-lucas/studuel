@@ -1,0 +1,147 @@
+{
+  "titre": "Contraires et synonymes",
+  "accroche": "Grand, petit ! Content, joyeux !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/contraires-et-synonymes.webp",
+    "prompt": "a big cartoon elephant next to a tiny cartoon mouse"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Deux contraires disent l’inverse : grand et petit."
+            },
+            {
+              "texte": "Deux synonymes disent presque pareil : content et joyeux."
+            },
+            {
+              "texte": "On peut fabriquer un contraire : faire, défaire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les contraires",
+              "contenu": [
+                {
+                  "p": "Ils disent **l’inverse**. Comme le soleil et la lune, le jour et la nuit !"
+                },
+                {
+                  "figures": [
+                    "image soleil ; lune"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Un mot",
+                      "Son contraire"
+                    ],
+                    [
+                      "grand",
+                      "petit"
+                    ],
+                    [
+                      "lourd",
+                      "léger"
+                    ],
+                    [
+                      "ouvrir",
+                      "fermer"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les synonymes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Ils disent **presque la même chose**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Un mot",
+                      "Son synonyme"
+                    ],
+                    [
+                      "content",
+                      "joyeux"
+                    ],
+                    [
+                      "un vélo",
+                      "une bicyclette"
+                    ],
+                    [
+                      "finir",
+                      "terminer"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Fabriquer un contraire",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On ajoute un petit bout devant."
+                },
+                {
+                  "figures": [
+                    "mot [dé]faire ; [in]visible ; [im]possible"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Chaud et froid, ce sont des contraires. Chaud et brûlant se ressemblent !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le contraire de grand ?<span class=\"choix\"><span><b>a</b> fort</span><span><b>b</b> gros</span><span><b>c</b> haut</span><span><b>d</b> petit</span></span>",
+            "Quel mot veut dire presque pareil que bicyclette ?<span class=\"choix longs\"><span><b>a</b> vélo</span><span><b>b</b> roue</span><span><b>c</b> trottinette</span><span><b>d</b> voiture</span></span>",
+            "Quel mot est le plus fort ?<span class=\"choix longs\"><span><b>a</b> grand</span><span><b>b</b> moyen</span><span><b>c</b> petit</span><span><b>d</b> gigantesque</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

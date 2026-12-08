@@ -1,0 +1,160 @@
+{
+  "titre": "Trouver un nombre manquant",
+  "accroche": "Une balance en équilibre cache toujours un nombre.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/trouver-un-nombre-manquant.webp",
+    "prompt": "an old fashioned balance scale perfectly level with a small gift box"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je cherche le nombre qui rend l’égalité vraie."
+            },
+            {
+              "texte": "Pour une addition, je soustrais : ■ + 7 = 15, donc ■ = 15 − 7."
+            },
+            {
+              "texte": "Pour une multiplication, je divise : 4 × ■ = 28, donc ■ = 28 ÷ 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’équilibre",
+              "contenu": [
+                {
+                  "p": "Les deux côtés doivent peser pareil."
+                },
+                {
+                  "figures": [
+                    "balance ? ; 7 kg : 15 kg"
+                  ]
+                },
+                {
+                  "p": "On cherche le nombre manquant ■ :"
+                },
+                {
+                  "calculs": [
+                    "■ + 7 = 15"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’opération inverse",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour trouver ■, on fait l’opération contraire."
+                },
+                {
+                  "calculs": [
+                    "■ = 15 − 7 = 8"
+                  ]
+                },
+                {
+                  "p": "Le colis pèse **8 kg**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les quatre cas",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Je cherche",
+                      "Je fais"
+                    ],
+                    [
+                      "■ + 7 = 15",
+                      "15 − 7"
+                    ],
+                    [
+                      "■ − 6 = 9",
+                      "9 + 6"
+                    ],
+                    [
+                      "4 × ■ = 28",
+                      "28 ÷ 4"
+                    ],
+                    [
+                      "■ ÷ 5 = 6",
+                      "6 × 5"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Deux étapes",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Pour 3 × ■ + 4 = 25, on défait dans l’ordre inverse : on retire 4, puis on divise par 3."
+                },
+                {
+                  "calculs": [
+                    "25 − 4 = 21, puis 21 ÷ 3 = 7"
+                  ]
+                },
+                {
+                  "figures": [
+                    "balance ? ; ? ; ? : 21 kg"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour ■ − 6 = 9, on ne fait pas 9 − 6. Il faut faire 9 + 6 = 15."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "■ + 8 = 20. Quel est le nombre ■ ?<span class=\"choix\"><span><b>a</b> 28</span><span><b>b</b> 11</span><span><b>c</b> 13</span><span><b>d</b> 12</span></span>",
+            "Inès a des billes. Elle en gagne 14 et en a alors 40. Combien en avait-elle au début ?<span class=\"choix\"><span><b>a</b> 14</span><span><b>b</b> 26</span><span><b>c</b> 36</span><span><b>d</b> 54</span></span>",
+            "3 × ■ + 4 = 25. Quel est le nombre ■ ?<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 7</span><span><b>c</b> 8</span><span><b>d</b> 29</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

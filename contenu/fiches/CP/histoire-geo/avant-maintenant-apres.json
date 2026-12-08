@@ -1,0 +1,107 @@
+{
+  "titre": "Avant, maintenant, après",
+  "accroche": "Le temps avance et ne revient pas.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/histoire-geo/avant-maintenant-apres.webp",
+    "prompt": "a baby bottle, a school bag and a pair of grown-up shoes in a row"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Avant, c’est le passé. Après, c’est le futur."
+            },
+            {
+              "texte": "On range les choses dans l’ordre du temps."
+            },
+            {
+              "texte": "Le temps ne revient jamais en arrière."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les mots du temps",
+              "contenu": [
+                {
+                  "p": "**Avant**, c’est le passé. **Maintenant**, c’est le présent. **Après**, c’est le futur."
+                },
+                {
+                  "figures": [
+                    "frise avant = je suis un bébé ; maintenant = je suis au CP ; après = je serai adulte"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "En même temps",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Tom mange. **Pendant ce temps**, le chat dort. Les deux se passent **en même temps**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Mesurer le temps",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "L’horloge, la montre et le sablier mesurent le temps."
+                },
+                {
+                  "figures": [
+                    "horloge 8:00"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On peut grandir, mais on ne redevient pas bébé."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Avant le CP, en quelle classe étais-tu ?<span class=\"choix longs\"><span><b>a</b> en maternelle</span><span><b>b</b> au collège</span><span><b>c</b> au lycée</span><span><b>d</b> au CE1</span></span>",
+            "Quel mot parle du futur ?<span class=\"choix longs\"><span><b>a</b> avant</span><span><b>b</b> demain</span><span><b>c</b> autrefois</span><span><b>d</b> hier</span></span>",
+            "Awa a 6 ans. Il y a un an, elle avait…<span class=\"choix\"><span><b>a</b> 5 ans</span><span><b>b</b> 7 ans</span><span><b>c</b> 6 ans</span><span><b>d</b> 10 ans</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

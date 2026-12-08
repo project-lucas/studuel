@@ -1,0 +1,115 @@
+{
+  "titre": "Les nombres jusqu’à 10 000",
+  "accroche": "Des milliers de livres : comment lire ce nombre ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-nombres-jusqu-a-10-000.webp",
+    "prompt": "a tall stack of colorful library books, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Chaque chiffre a une place : unités, dizaines, centaines, milliers."
+            },
+            {
+              "texte": "10 unités font 1 dizaine, 10 dizaines 1 centaine, 10 centaines 1 millier."
+            },
+            {
+              "texte": "Dans 3 482, le 4 vaut 400 : sa valeur dépend de sa place."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les rangs",
+              "contenu": [
+                {
+                  "p": "Un chiffre ne vaut pas toujours la même chose. Sa valeur dépend de sa **place**."
+                },
+                {
+                  "figures": [
+                    "numeration 3 482"
+                  ]
+                },
+                {
+                  "p": "On lit : trois mille quatre cent quatre-vingt-deux."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Faire des paquets",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "10 unités font 1 **dizaine**. 10 dizaines font 1 **centaine**. 10 centaines font 1 **millier**."
+                },
+                {
+                  "figures": [
+                    "blocs 1342"
+                  ]
+                },
+                {
+                  "p": "Ici, il y a 1 millier, 3 centaines, 4 dizaines et 2 unités."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Décomposer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "calculs": [
+                    "3 482 = 3 000 + 400 + 80 + 2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3 000 n’est pas 300 ! Compte bien les zéros."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le chiffre des centaines dans 3 482 ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 4</span><span><b>c</b> 2</span><span><b>d</b> 3</span></span>",
+            "Quel nombre est égal à 4 × 1 000 + 3 × 100 + 5 ?<span class=\"choix\"><span><b>a</b> 4 035</span><span><b>b</b> 4 305</span><span><b>c</b> 435</span><span><b>d</b> 4 350</span></span>",
+            "Lina a 3 centaines, 12 dizaines et 4 unités. Quel nombre est-ce ?<span class=\"choix\"><span><b>a</b> 424</span><span><b>b</b> 334</span><span><b>c</b> 1 234</span><span><b>d</b> 3 124</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

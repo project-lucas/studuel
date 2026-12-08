@@ -1,0 +1,133 @@
+{
+  "titre": "Dire ce qu’on est en train de faire",
+  "accroche": "I’m reading. You’re learning. It’s working!",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/anglais/dire-ce-qu-on-est-en-train-de-faire.webp",
+    "prompt": "a video camera with a red recording dot"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“be” + verbe + “ing” : l’action se passe maintenant."
+            },
+            {
+              "texte": "“I’m eating.” : Je suis en train de manger."
+            },
+            {
+              "texte": "“Now” : maintenant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Maintenant, en ce moment",
+              "contenu": [
+                {
+                  "p": "Pour une action **en train de se passer**, on prend “be” et on ajoute **“ing”** au verbe."
+                },
+                {
+                  "calculs": [
+                    "be + verbe + ing"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“I am eating.”",
+                      "Je suis en train de manger."
+                    ],
+                    [
+                      "“You are reading.”",
+                      "Tu es en train de lire."
+                    ],
+                    [
+                      "“He is playing.”",
+                      "Il est en train de jouer."
+                    ],
+                    [
+                      "“They are running.”",
+                      "Ils sont en train de courir."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La question et le non",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“What are you doing?” Que fais-tu ?",
+                    "“Are you sleeping?” “No, I’m not.”",
+                    "“She isn’t dancing.” Elle n’est pas en train de danser."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’habitude ou l’instant ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“I play football on Monday.” C’est une **habitude**.",
+                    "“I’m playing football now.” C’est **maintenant**."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "N’oublie pas “be” : on ne dit pas “I eating”, mais “I**’m** eating”."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “I’m reading” ?<span class=\"choix longs\"><span><b>a</b> Je sais lire</span><span><b>b</b> Je vais lire demain</span><span><b>c</b> J’aime lire</span><span><b>d</b> Je suis en train de lire</span></span>",
+            "“What are you doing?” Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> I like TV.</span><span><b>b</b> I’ve got a TV.</span><span><b>c</b> I can watch TV.</span><span><b>d</b> I’m watching TV.</span></span>",
+            "“Are you sleeping?” Tu es réveillé. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> No, I haven’t.</span><span><b>b</b> No, I’m not.</span><span><b>c</b> No, I don’t.</span><span><b>d</b> No, I can’t.</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

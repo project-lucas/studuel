@@ -1,0 +1,122 @@
+{
+  "titre": "Dans le groupe nominal",
+  "accroche": "Le nom commande : tout le groupe s’accorde avec lui.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/dans-le-groupe-nominal.webp",
+    "prompt": "a row of colourful smooth pebbles on a wooden shelf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Déterminant et adjectif s’accordent avec le nom."
+            },
+            {
+              "texte": "Pluriel : -s, mais -x après -eau et -eu, et -al devient -aux."
+            },
+            {
+              "texte": "Les noms en -s, -x, -z ne changent pas au pluriel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La règle d’or",
+              "contenu": [
+                {
+                  "p": "Dans un groupe nominal, le déterminant et l’adjectif s’accordent avec le **nom**, en genre et en nombre."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Groupe nominal",
+                      "Genre et nombre"
+                    ],
+                    [
+                      "un petit caillou",
+                      "masculin singulier"
+                    ],
+                    [
+                      "une petite coquille",
+                      "féminin singulier"
+                    ],
+                    [
+                      "des cailloux ronds",
+                      "masculin pluriel"
+                    ],
+                    [
+                      "des coquilles rondes",
+                      "féminin pluriel"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le pluriel des noms",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "En général, on ajoute **-s**. Mais :"
+                },
+                {
+                  "liste": [
+                    "les noms en **-eau** et **-eu** prennent un **-x** : un gâteau, des gâteaux ;",
+                    "les noms en **-al** font **-aux** : un cheval, des chevaux ;",
+                    "les noms en -s, -x, -z ne changent pas : un nez, des nez."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Les|déterminant] [petits|épithète] [chevaux|nom] [blancs|épithète] [galopent|verbe]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le -s du pluriel ne s’entend presque jamais. Cherche « les » ou « des » devant le nom pour savoir."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel groupe nominal est bien écrit ?<span class=\"choix longs\"><span><b>a</b> des chats noir</span><span><b>b</b> un chats noirs</span><span><b>c</b> des chats noirs</span><span><b>d</b> des chat noirs</span></span>",
+            "Quel groupe nominal est bien accordé ?<span class=\"choix longs\"><span><b>a</b> les petites filles heureux</span><span><b>b</b> les petites fille heureuses</span><span><b>c</b> les petites filles heureuses</span><span><b>d</b> les petit filles heureuses</span></span>",
+            "Quel groupe nominal est au féminin pluriel ?<span class=\"choix longs\"><span><b>a</b> des tables rondes</span><span><b>b</b> une table ronde</span><span><b>c</b> un tableau rond</span><span><b>d</b> des tableaux ronds</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

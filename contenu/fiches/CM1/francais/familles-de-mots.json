@@ -1,0 +1,133 @@
+{
+  "titre": "Familles de mots",
+  "accroche": "Un mot en cache d’autres : jardin, jardinier…",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/familles-de-mots.webp",
+    "prompt": "a small wooden watering can next to a tiny clay flowerpot with a green sprout, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les mots d’une famille ont le même radical : jardin, jardiner."
+            },
+            {
+              "texte": "Le préfixe se place devant : re-lire, dé-couvrir."
+            },
+            {
+              "texte": "Le suffixe se place derrière : jardin-ier, pêch-eur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une famille de mots",
+              "contenu": [
+                {
+                  "p": "Des mots d’une même **famille** ont le même **radical** et un sens qui se rapproche."
+                },
+                {
+                  "figures": [
+                    "famille jardin : jardinier ; jardiner ; jardinage"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le préfixe se met devant",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il s’ajoute avant le radical et change le sens."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Préfixe",
+                      "Sens",
+                      "Exemple"
+                    ],
+                    [
+                      "re-",
+                      "de nouveau",
+                      "relire"
+                    ],
+                    [
+                      "dé-",
+                      "le contraire",
+                      "découvrir"
+                    ],
+                    [
+                      "in-",
+                      "le contraire",
+                      "inconnu"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le suffixe se met derrière",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il s’ajoute après le radical et crée un nouveau mot."
+                },
+                {
+                  "calculs": [
+                    "jardin + ier = jardinier (la personne)",
+                    "pêch + eur = pêcheur",
+                    "jardin + age = jardinage (l’action)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Deux mots qui commencent pareil ne sont pas toujours de la même famille : chat et chapeau."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est de la famille de « fleur » ?<span class=\"choix longs\"><span><b>a</b> flaque</span><span><b>b</b> fleuriste</span><span><b>c</b> floue</span><span><b>d</b> flèche</span></span>",
+            "Quel mot n’est PAS de la famille de « chant » ?<span class=\"choix longs\"><span><b>a</b> chanson</span><span><b>b</b> chanter</span><span><b>c</b> chandail</span><span><b>d</b> chanteur</span></span>",
+            "Le contraire de « couvrir » est …….<span class=\"choix longs\"><span><b>a</b> recouvrir</span><span><b>b</b> rouvrir</span><span><b>c</b> incouvrir</span><span><b>d</b> découvrir</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

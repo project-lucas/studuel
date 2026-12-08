@@ -1,0 +1,123 @@
+{
+  "titre": "Les mélanges",
+  "accroche": "Eau et sucre, eau et huile : que se passe-t-il ?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/les-melanges.webp",
+    "prompt": "a glass of water with a spoon and a few sugar cubes beside it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un mélange est homogène si on ne voit pas ses ingrédients."
+            },
+            {
+              "texte": "Le sucre et le sel se dissolvent dans l’eau, l’huile non."
+            },
+            {
+              "texte": "On sépare un mélange par filtration, tamisage ou évaporation."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Voir ou ne pas voir",
+              "contenu": [
+                {
+                  "p": "Dans l’eau sucrée, on ne voit plus le sucre : le mélange est **homogène**. Dans l’eau avec du sable, on voit les deux : le mélange est **hétérogène**. Le sucre et le sel se **dissolvent** dans l’eau. Le sable et l’huile ne se dissolvent pas. Il y a une limite : avec trop de sucre, le surplus reste au fond du verre."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Que devient la masse ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Sami dissout 20 g de sucre dans 100 g d’eau. Le sucre n’a pas disparu : il est toujours là, en tout petits morceaux. La masse du mélange est donc 120 g."
+                },
+                {
+                  "figures": [
+                    "balance 120 g : 100 g ; 20 g"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Séparer un mélange",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Mélange",
+                      "Ce qu’on fait"
+                    ],
+                    [
+                      "café moulu et eau",
+                      "on filtre"
+                    ],
+                    [
+                      "cailloux et sable",
+                      "on tamise"
+                    ],
+                    [
+                      "huile et eau",
+                      "on laisse reposer"
+                    ],
+                    [
+                      "eau et sel",
+                      "on fait évaporer l’eau"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un filtre ne retient pas ce qui est dissous. L’eau salée passée dans un filtre reste salée."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lina remue du sirop dans de l’eau. On ne voit plus le sirop. Le mélange est…<span class=\"choix longs\"><span><b>a</b> homogène</span><span><b>b</b> dissous</span><span><b>c</b> filtré</span><span><b>d</b> hétérogène</span></span>",
+            "Sami dissout 20 g de sucre dans 100 g d’eau. Quelle est la masse du mélange ?<span class=\"choix\"><span><b>a</b> 120 g</span><span><b>b</b> 80 g</span><span><b>c</b> 110 g</span><span><b>d</b> 100 g</span></span>",
+            "Tom laisse de l’eau salée dans une assiette, au soleil, pendant plusieurs jours. Que reste-t-il ?<span class=\"choix longs\"><span><b>a</b> Du sel</span><span><b>b</b> De l’eau pure</span><span><b>c</b> Rien du tout</span><span><b>d</b> De l’eau salée</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

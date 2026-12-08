@@ -1,0 +1,123 @@
+{
+  "titre": "Se repérer et coder un déplacement",
+  "accroche": "Programme le robot avec des flèches !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/se-reperer-et-coder-un-deplacement.webp",
+    "prompt": "a cute little robot with an arrow on its chest standing on a grid"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une case a un nom : une lettre et un chiffre, comme B3."
+            },
+            {
+              "texte": "D : droite. G : gauche. H : haut. B : bas."
+            },
+            {
+              "texte": "Je suis le chemin case par case, depuis le départ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le nom des cases",
+              "contenu": [
+                {
+                  "p": "Je lis d’abord la **lettre**, en bas. Puis le **chiffre**, sur le côté."
+                },
+                {
+                  "figures": [
+                    "scene 4x3 repère : chaton b2 ; pomme d3"
+                  ]
+                },
+                {
+                  "p": "Le chat est en **B2**. La pomme est en **D3**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Coder le chemin",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Lettre",
+                      "Le robot va"
+                    ],
+                    [
+                      "D",
+                      "à droite"
+                    ],
+                    [
+                      "G",
+                      "à gauche"
+                    ],
+                    [
+                      "H",
+                      "en haut"
+                    ],
+                    [
+                      "B",
+                      "en bas"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "chemin 4x3 : a1 D D H"
+                  ]
+                },
+                {
+                  "p": "Ici, le robot fait : **droite, droite, haut**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On compte les cases où on arrive. La case de départ ne compte pas !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Le robot est en A1. Il fait D D. Il arrive en…<span class=\"choix\"><span><b>a</b> C1</span><span><b>b</b> B1</span><span><b>c</b> A3</span><span><b>d</b> D1</span></span>",
+            "Le robot est en B3. Il fait B B. Il arrive en…<span class=\"choix\"><span><b>a</b> B1</span><span><b>b</b> B5</span><span><b>c</b> D3</span><span><b>d</b> A3</span></span>",
+            "Pour revenir après D D, le robot fait…<span class=\"choix\"><span><b>a</b> H H</span><span><b>b</b> G G</span><span><b>c</b> B B</span><span><b>d</b> D D</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

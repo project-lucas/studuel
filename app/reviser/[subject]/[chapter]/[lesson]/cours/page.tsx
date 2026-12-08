@@ -3,11 +3,13 @@ import LessonPrintButton from '@/components/LessonPrintButton'
 import LessonRichContent from '@/components/LessonRichContent'
 import ModeMemoire from '@/components/ModeMemoire'
 import PrechargeAuRepos from '@/components/PrechargeAuRepos'
+import EcouterCours from '@/components/cours/EcouterCours'
 import SuiviLecture from '@/components/cours/SuiviLecture'
 import EnTetePage from '@/components/reviser/EnTetePage'
 import SupportChips from '@/components/reviser/SupportChips'
 import { compterMots } from '@/lib/lecture'
 import { pagesAuRepos } from '@/lib/precharge-repos'
+import { estPrimaire, lectureVoix } from '@/lib/primaire'
 import { typographie } from '@/lib/typographie'
 import { loadLessonContext } from '../data'
 import { loadChapterSupports } from '../../supports'
@@ -38,6 +40,8 @@ export default async function CoursPage({
       .maybeSingle<{ id: string }>(),
     loadChapterSupports(supabase, user.id, subject.slug, chapter, lesson.id),
   ])
+
+  const primaire = estPrimaire(chapter.level)
 
   // Une feuille imprimée quitte l'app : sans la matière sous le titre, l'élève
   // retrouve un titre nu au fond de son classeur, sans savoir d'où il vient. À
@@ -75,6 +79,8 @@ export default async function CoursPage({
       />
 
       <div className="mt-6">
+        {/* Un CP ne lit pas encore : Marcel lit la leçon. */}
+        {lectureVoix(chapter.level, subject.slug) ? <EcouterCours contenu={lesson.content} /> : null}
         {/* Le mode mémoire (26/10/2026) : un bouton cache les mots-clés du
             cours, un tap sur chacun le révèle. Le cours reste rendu par le
             serveur, l'enveloppe ne fait que poser le cache. */}
@@ -92,7 +98,13 @@ export default async function CoursPage({
           dejaLu={Boolean(completion)}
         >
           <ModeMemoire>
-            <LessonRichContent content={lesson.content ?? 'Contenu à venir.'} />
+            {/* Le primaire : écrit plus gros (lib/primaire). */}
+            <div data-primaire={primaire ? '' : undefined}>
+              <LessonRichContent
+                content={lesson.content ?? 'Contenu à venir.'}
+                className={primaire ? 'text-lg' : undefined}
+              />
+            </div>
           </ModeMemoire>
         </SuiviLecture>
 

@@ -1,0 +1,122 @@
+{
+  "titre": "Tableaux et diagrammes",
+  "accroche": "Le goûter préféré de la classe : qui gagne ?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/tableaux-et-diagrammes.webp",
+    "prompt": "three stacked towers of colorful toy cubes of different heights"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un tableau range les nombres."
+            },
+            {
+              "texte": "Plus la barre est haute, plus il y en a."
+            },
+            {
+              "texte": "Je suis le trait jusqu’au nombre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le tableau",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Goûter",
+                      "Enfants"
+                    ],
+                    [
+                      "pomme",
+                      "4"
+                    ],
+                    [
+                      "gâteau",
+                      "7"
+                    ],
+                    [
+                      "yaourt",
+                      "5"
+                    ]
+                  ]
+                },
+                {
+                  "p": "7 enfants préfèrent le **gâteau**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le diagramme",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Voici les mêmes nombres, avec des **barres**."
+                },
+                {
+                  "figures": [
+                    "diagramme Pomme=4 ; Gâteau=7 ; Yaourt=5"
+                  ]
+                },
+                {
+                  "p": "La barre du gâteau est la plus haute. Le gâteau gagne !"
+                },
+                {
+                  "figures": [
+                    "diagramme Soleil=8 ; Pluie=3"
+                  ]
+                },
+                {
+                  "p": "Ici, il y a plus de jours de soleil que de pluie."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Suis bien le trait, du haut de la barre jusqu’au nombre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Pomme : 4, Kiwi : 2, Poire : 6. Combien d’enfants aiment la pomme ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 2</span><span><b>c</b> 3</span><span><b>d</b> 6</span></span>",
+            "Chat : 4, Chien : 3, Lapin : 2. Il y a combien d’animaux en tout ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 7</span><span><b>c</b> 9</span><span><b>d</b> 3</span></span>",
+            "Le chien a 6 votes. Le chat en a 2 de moins. Le chat a…<span class=\"choix\"><span><b>a</b> 8 votes</span><span><b>b</b> 4 votes</span><span><b>c</b> 6 votes</span><span><b>d</b> 2 votes</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

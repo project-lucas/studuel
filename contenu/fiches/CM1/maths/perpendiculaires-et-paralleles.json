@@ -1,0 +1,115 @@
+{
+  "titre": "Perpendiculaires et parallèles",
+  "accroche": "Rails qui ne se touchent jamais, rues qui se croisent.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/perpendiculaires-et-paralleles.webp",
+    "prompt": "two parallel train tracks seen from above with a small road crossing them, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Des droites perpendiculaires se coupent à angle droit."
+            },
+            {
+              "texte": "Des droites parallèles ne se coupent jamais."
+            },
+            {
+              "texte": "Des droites sécantes se croisent en un point."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les droites perpendiculaires",
+              "contenu": [
+                {
+                  "p": "Deux droites sont **perpendiculaires** quand elles se coupent en formant un angle droit. On le vérifie avec l’équerre."
+                },
+                {
+                  "figures": [
+                    "droites perpendiculaires"
+                  ]
+                },
+                {
+                  "p": "Le petit carré marque l’angle droit."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les droites parallèles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Deux droites sont **parallèles** quand elles gardent toujours le même écartement : elles ne se coupent jamais."
+                },
+                {
+                  "figures": [
+                    "droites parallèles"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les droites sécantes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Deux droites qui se coupent sont **sécantes**. Si l’angle est droit, elles sont aussi perpendiculaires."
+                },
+                {
+                  "figures": [
+                    "droites sécantes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Deux droites qui ne se touchent pas sur le dessin ne sont pas forcément parallèles : prolonge-les, elles peuvent se couper plus loin."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel instrument permet de vérifier que deux droites sont perpendiculaires ?<span class=\"choix longs\"><span><b>a</b> Le calque</span><span><b>b</b> L’équerre</span><span><b>c</b> Le compas</span><span><b>d</b> La règle</span></span>",
+            "Un carré a quatre angles droits. Deux côtés qui se touchent sont…<span class=\"choix longs\"><span><b>a</b> confondus</span><span><b>b</b> de longueur différente</span><span><b>c</b> parallèles</span><span><b>d</b> perpendiculaires</span></span>",
+            "La droite d1 est perpendiculaire à la droite d. La droite d2 aussi. Que dire de d1 et d2 ?<span class=\"choix longs\"><span><b>a</b> On ne peut pas savoir</span><span><b>b</b> Elles sont perpendiculaires</span><span><b>c</b> Elles sont sécantes</span><span><b>d</b> Elles sont parallèles</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

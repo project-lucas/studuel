@@ -1,0 +1,115 @@
+{
+  "titre": "Dans le groupe nominal",
+  "accroche": "Le nom commande, les autres mots obéissent.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/dans-le-groupe-nominal.webp",
+    "prompt": "three colorful paper dolls holding hands in a chain"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le déterminant, le nom et l’adjectif s’accordent."
+            },
+            {
+              "texte": "Au pluriel, on ajoute le plus souvent un -s."
+            },
+            {
+              "texte": "Au féminin, on ajoute le plus souvent un -e."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le nombre",
+              "contenu": [
+                {
+                  "p": "Un seul : une fleur rouge. Plusieurs : des fleurs rouges. On ajoute un **-s** au nom, à l’adjectif, et le déterminant change."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le genre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Masculin : un ami poli. Féminin : une amie polie. On ajoute un **-e**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Masculin",
+                      "Féminin"
+                    ],
+                    [
+                      "un grand garçon",
+                      "une grande fille"
+                    ],
+                    [
+                      "un ami gentil",
+                      "une amie gentille"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Une chaîne",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "calculs": [
+                    "le nom → le déterminant → l’adjectif"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le s du pluriel ne s’entend pas : chat et chats se disent pareil. Regarde le déterminant."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel groupe est bien accordé ?<span class=\"choix longs\"><span><b>a</b> des chiens noirs</span><span><b>b</b> des chien noir</span><span><b>c</b> des chiens noir</span><span><b>d</b> des chien noirs</span></span>",
+            "Quelle phrase est correcte ?<span class=\"choix longs\"><span><b>a</b> Mes amie sont gentilles.</span><span><b>b</b> Mes amies sont gentilles.</span><span><b>c</b> Mes amis sont gentilles.</span><span><b>d</b> Mes amies sont gentille.</span></span>",
+            "Mets au pluriel : « une robe bleue ».<span class=\"choix longs\"><span><b>a</b> des robes bleue</span><span><b>b</b> des robe bleues</span><span><b>c</b> des robes bleues</span><span><b>d</b> des robes bleus</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

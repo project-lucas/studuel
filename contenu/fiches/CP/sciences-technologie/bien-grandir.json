@@ -1,0 +1,106 @@
+{
+  "titre": "Bien grandir",
+  "accroche": "Manger, dormir, bouger, se laver.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/bien-grandir.webp",
+    "prompt": "a happy child brushing teeth with a big toothbrush"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je mange des fruits et des légumes."
+            },
+            {
+              "texte": "Je dors beaucoup : je grandis la nuit."
+            },
+            {
+              "texte": "Je me lave les mains et les dents."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Pour grandir",
+              "contenu": [
+                {
+                  "liste": [
+                    "**Manger** un peu de tout, surtout des fruits et des légumes.",
+                    "**Dormir** : le corps se repose et grandit.",
+                    "**Bouger** : courir, sauter, jouer dehors."
+                  ]
+                },
+                {
+                  "figures": [
+                    "image pomme ; carotte ; pain ; lait"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Rester propre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On se lave les **mains** avant de manger et après les toilettes. On se brosse les **dents** matin et soir. Les **microbes** s’en vont !"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Mes dents",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les dents de lait tombent. De nouvelles dents poussent."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les mains ont l’air propres, mais les microbes sont trop petits pour être vus."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que fais-tu avant de manger ?<span class=\"choix longs\"><span><b>a</b> je dors</span><span><b>b</b> je cours</span><span><b>c</b> je mets un manteau</span><span><b>d</b> je me lave les mains</span></span>",
+            "Pourquoi se laver les mains ?<span class=\"choix longs\"><span><b>a</b> pour jouer</span><span><b>b</b> pour les microbes</span><span><b>c</b> pour grandir vite</span><span><b>d</b> pour avoir chaud</span></span>",
+            "Quelle boisson est la meilleure pour la soif ?<span class=\"choix longs\"><span><b>a</b> l’eau</span><span><b>b</b> le soda</span><span><b>c</b> le sirop</span><span><b>d</b> le café</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

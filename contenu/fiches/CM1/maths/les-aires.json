@@ -1,0 +1,113 @@
+{
+  "titre": "Les aires",
+  "accroche": "Combien de carreaux pour couvrir le sol ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-aires.webp",
+    "prompt": "a small floor covered with square carpet tiles in two colors, seen from above, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’aire, c’est la place qu’occupe une surface."
+            },
+            {
+              "texte": "Pour la mesurer, on compte les carreaux ou les cm²."
+            },
+            {
+              "texte": "L’aire et le périmètre sont deux mesures différentes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Compter des carreaux",
+              "contenu": [
+                {
+                  "p": "L’**aire** d’une surface, c’est la place qu’elle occupe. Pour la mesurer, on compte combien de carreaux identiques la recouvrent."
+                },
+                {
+                  "figures": [
+                    "grille 5x3 : b1-e2"
+                  ]
+                },
+                {
+                  "p": "Il y a 4 carreaux sur chaque rangée et 2 rangées : 4 × 2 = 8 carreaux."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Comparer deux surfaces",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On peut comparer des aires sans rien mesurer : on compte les carreaux de chacune."
+                },
+                {
+                  "figures": [
+                    "grille 6x3 : a1-b2 / d1-f3"
+                  ]
+                },
+                {
+                  "p": "Le violet couvre 4 carreaux, le jaune 9 carreaux. Le jaune a la plus grande aire."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le cm²",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un carré de 1 cm de côté a une aire de **1 cm²** (un centimètre carré). Un rectangle de 3 cm sur 2 cm contient 6 de ces carrés : son aire est 6 cm²."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Aire et périmètre sont différents : l’aire compte des carreaux, le périmètre mesure le tour."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est l’aire d’un carré de 1 cm de côté ?<span class=\"choix\"><span><b>a</b> 4 cm²</span><span><b>b</b> 1 cm</span><span><b>c</b> 1 cm²</span><span><b>d</b> 4 cm</span></span>",
+            "Une carte rectangulaire mesure 5 cm sur 3 cm. Quelle est son aire ?<span class=\"choix\"><span><b>a</b> 16 cm²</span><span><b>b</b> 15 cm²</span><span><b>c</b> 15 cm</span><span><b>d</b> 8 cm²</span></span>",
+            "Un couloir est carrelé avec 6 rangées de 4 carreaux. Combien de carreaux y a-t-il ?<span class=\"choix\"><span><b>a</b> 20</span><span><b>b</b> 64</span><span><b>c</b> 10</span><span><b>d</b> 24</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

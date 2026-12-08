@@ -1,0 +1,102 @@
+{
+  "titre": "Hier et il y a très longtemps",
+  "accroche": "Du temps de mamie au temps des châteaux.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/histoire-geo/hier-et-il-y-a-tres-longtemps.webp",
+    "prompt": "an old black rotary phone next to a tiny medieval castle"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le passé proche : celui de ma famille."
+            },
+            {
+              "texte": "Le passé lointain : personne ne s’en souvient."
+            },
+            {
+              "texte": "Un siècle, c’est 100 ans."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le passé proche",
+              "contenu": [
+                {
+                  "p": "C’est le temps de tes parents et de tes grands-parents. Ils peuvent te le raconter."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le passé lointain",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "C’est le temps des châteaux forts, ou des hommes des cavernes. Personne ne peut plus le raconter."
+                },
+                {
+                  "figures": [
+                    "frise Il y a très longtemps = les hommes des cavernes ; Il y a longtemps = les châteaux forts ; Hier = mamie enfant ; Aujourd’hui = toi"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Compter le temps",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **siècle**, c’est 100 ans."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Mamie n’a pas connu les chevaliers. Ils vivaient bien avant elle !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un siècle, c’est combien d’années ?<span class=\"choix\"><span><b>a</b> 1000</span><span><b>b</b> 100</span><span><b>c</b> 50</span><span><b>d</b> 10</span></span>",
+            "Qui est né en premier ?<span class=\"choix longs\"><span><b>a</b> le grand frère</span><span><b>b</b> le bébé</span><span><b>c</b> le papa</span><span><b>d</b> le papa de papi</span></span>",
+            "Quand mamie était enfant, il n’y avait pas de…<span class=\"choix longs\"><span><b>a</b> livre</span><span><b>b</b> tablette</span><span><b>c</b> ballon</span><span><b>d</b> vélo</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

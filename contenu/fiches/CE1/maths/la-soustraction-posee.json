@@ -1,0 +1,128 @@
+{
+  "titre": "La soustraction posée",
+  "accroche": "Pas assez d’unités ? On casse une dizaine !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/la-soustraction-posee.webp",
+    "prompt": "a cartoon piggy bank next to a broken cookie"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le plus grand nombre est en haut."
+            },
+            {
+              "texte": "Je commence par les unités, à droite."
+            },
+            {
+              "texte": "S’il n’y a pas assez d’unités, je casse une dizaine en 10 unités."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Pas assez d’unités !",
+              "contenu": [
+                {
+                  "p": "En haut : 2 unités. Je veux en enlever 7. **Impossible !** Alors je **casse une dizaine**."
+                },
+                {
+                  "figures": [
+                    "blocs 52"
+                  ]
+                },
+                {
+                  "p": "5 dizaines et 2 unités, c’est comme **4 dizaines et 12 unités**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "",
+                      "dizaines",
+                      "unités"
+                    ],
+                    [
+                      "",
+                      "4",
+                      "12"
+                    ],
+                    [
+                      "−",
+                      "1",
+                      "7"
+                    ],
+                    [
+                      "=",
+                      "3",
+                      "5"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "52 − 17 = 35"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Je vérifie",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le reste et ce que j’ai enlevé refont le tout."
+                },
+                {
+                  "figures": [
+                    "schema 52 : 17 ; 35"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne retourne pas les chiffres ! 2 − 7, ce n’est pas 7 − 2."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "68 − 25 = ?<span class=\"choix\"><span><b>a</b> 45</span><span><b>b</b> 43</span><span><b>c</b> 93</span><span><b>d</b> 33</span></span>",
+            "Un livre a 84 pages. Adam en a lu 37. Il en reste combien ?<span class=\"choix\"><span><b>a</b> 57</span><span><b>b</b> 47</span><span><b>c</b> 53</span><span><b>d</b> 121</span></span>",
+            "Léo a 90 euros. Il achète un jeu à 45 euros. Il lui reste…<span class=\"choix longs\"><span><b>a</b> 55 euros</span><span><b>b</b> 45 euros</span><span><b>c</b> 50 euros</span><span><b>d</b> 135 euros</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

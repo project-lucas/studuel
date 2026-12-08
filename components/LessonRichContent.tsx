@@ -1,3 +1,6 @@
+import Figure from '@/components/figures/Figure'
+import { ligneDeFigure } from '@/lib/figures/figures'
+import TexteFractions from '@/components/ui/TexteFractions'
 import { typographie } from '@/lib/typographie'
 import { cn } from '@/lib/utils'
 import styles from './LessonRichContent.module.css'
@@ -88,7 +91,7 @@ function renderInline(text: string): React.ReactNode[] {
         )
       }
       // Espace insécable avant « : ; ! ? » et dans les guillemets (lib/typographie).
-      return typographie(part)
+      return <TexteFractions key={i} texte={typographie(part)} />
     })
 }
 
@@ -370,6 +373,13 @@ export default function LessonRichContent({
     }
 
     flushTout()
+
+    // --- Figure dessinée (primaire) : `% fraction disque 3/4`, cf. lib/figures.
+    const figure = ligneDeFigure(trimmed)
+    if (figure) {
+      blocks.push(<Figure key={`fig-${blocks.length}`} source={figure} />)
+      continue
+    }
 
     const alerteTexte = litAlerte(trimmed)
     const formuleTexte = litFormule(trimmed)

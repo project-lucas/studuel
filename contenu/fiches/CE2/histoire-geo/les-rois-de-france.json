@@ -1,0 +1,102 @@
+{
+  "titre": "Les rois de France",
+  "accroche": "Du petit royaume au grand royaume.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/histoire-geo/les-rois-de-france.webp",
+    "prompt": "a golden crown with blue velvet and fleur-de-lis"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "987 : Hugues Capet devient roi."
+            },
+            {
+              "texte": "Saint Louis rend la justice."
+            },
+            {
+              "texte": "1429 : Jeanne d’Arc aide Charles VII à devenir roi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le roi est sacré",
+              "contenu": [
+                {
+                  "p": "À **Reims**, l’évêque verse une huile sainte sur le roi : c’est le **sacre**. Le roi devient l’élu de Dieu."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Agrandir et gouverner",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "**Philippe Auguste** gagne à **Bouvines** en 1214. **Saint Louis** (Louis IX) rend la **justice** : on raconte qu’il écoutait les gens sous un chêne."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Jeanne d’Arc",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pendant la **guerre de Cent Ans**, les Anglais occupent une partie du royaume. **Jeanne d’Arc** délivre **Orléans** en **1429** et mène Charles VII à son sacre."
+                },
+                {
+                  "figures": [
+                    "frise 987 = Hugues Capet ; 1214 = Bouvines ; 1226-1270 = Saint Louis ; 1429 = Jeanne d’Arc à Orléans"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les rois se suivent de père en fils : on dit une dynastie."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qui devient roi en 987 ?<span class=\"choix longs\"><span><b>a</b> Jules César</span><span><b>b</b> Napoléon</span><span><b>c</b> Louis XIV</span><span><b>d</b> Hugues Capet</span></span>",
+            "Quand le roi meurt, qui lui succède le plus souvent ?<span class=\"choix longs\"><span><b>a</b> son évêque</span><span><b>b</b> son frère</span><span><b>c</b> son fils</span><span><b>d</b> son ministre</span></span>",
+            "Pourquoi Jeanne d’Arc va-t-elle à Reims ?<span class=\"choix longs\"><span><b>a</b> pour faire sacrer Charles VII</span><span><b>b</b> pour délivrer Orléans</span><span><b>c</b> pour devenir reine</span><span><b>d</b> pour fuir les Anglais</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

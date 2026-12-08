@@ -1,0 +1,124 @@
+{
+  "titre": "Comprendre un texte",
+  "accroche": "Lire, c’est aussi deviner ce que le texte ne dit pas.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/comprendre-un-texte.webp",
+    "prompt": "an open book with a small magnifying glass resting on the page, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je cherche qui, quoi, où, quand et pourquoi."
+            },
+            {
+              "texte": "Un pronom (il, elle) remplace un nom déjà cité."
+            },
+            {
+              "texte": "Un indice du texte peut montrer une émotion sans la nommer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les questions du lecteur",
+              "contenu": [
+                {
+                  "p": "Pour comprendre un texte, pose-toi cinq questions : **qui ?** **quoi ?** **où ?** **quand ?** **pourquoi ?**"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ce qui est écrit",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La réponse est parfois dans une phrase. Il suffit de bien la repérer."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Ce qui se devine",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Parfois, la réponse n’est pas écrite. On la déduit avec des **indices**."
+                },
+                {
+                  "calculs": [
+                    "Tom claque la porte → Il serre les poings → Il est en colère"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Qui est « il » ?",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Un **pronom** remplace un nom déjà cité."
+                },
+                {
+                  "p": "« Awa offre un biscuit à Malo. Il la remercie. »"
+                },
+                {
+                  "figures": [
+                    "phrase [Il|Malo] [la|Awa] [remercie|verbe]."
+                  ]
+                },
+                {
+                  "p": "Celui qui remercie, c’est celui qui reçoit : Malo."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne réponds pas avec ce que tu imagines. Appuie-toi sur le texte."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Le vieux chat sauta du toit. L’animal retomba sur ses pattes. » Qui est « l’animal » ?<span class=\"choix longs\"><span><b>a</b> Le toit</span><span><b>b</b> On ne sait pas</span><span><b>c</b> Un chien</span><span><b>d</b> Le chat</span></span>",
+            "« Le renard flatta le corbeau, qui ouvrit le bec. Le fromage tomba. » Que voulait le renard ?<span class=\"choix longs\"><span><b>a</b> Un ami</span><span><b>b</b> Une plume</span><span><b>c</b> Une chanson</span><span><b>d</b> Le fromage</span></span>",
+            "« Bravo, tu as encore renversé ton verre ! » dit papa. Que pense-t-il vraiment ?<span class=\"choix longs\"><span><b>a</b> Il est très fier</span><span><b>b</b> Il est inquiet</span><span><b>c</b> Il n’est pas content</span><span><b>d</b> Il a soif</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

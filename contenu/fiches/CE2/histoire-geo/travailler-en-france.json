@@ -1,0 +1,109 @@
+{
+  "titre": "Travailler en France",
+  "accroche": "Champs, usines, bureaux et plages.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/histoire-geo/travailler-en-france.webp",
+    "prompt": "a tractor, a factory and an office desk as three stickers"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On travaille dans les champs, les usines, les services."
+            },
+            {
+              "texte": "Les services emploient le plus de monde."
+            },
+            {
+              "texte": "Le métier dépend souvent du lieu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois grandes familles",
+              "contenu": [
+                {
+                  "liste": [
+                    "L’**agriculture** : cultiver, élever, pêcher.",
+                    "L’**industrie** : fabriquer dans une usine.",
+                    "Les **services** : vendre, soigner, enseigner, transporter."
+                  ]
+                },
+                {
+                  "figures": [
+                    "diagramme Agriculture=1 ; Industrie=5 ; Services=19"
+                  ]
+                },
+                {
+                  "p": "Sur 25 travailleurs, la plupart sont dans les **services**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le lieu et le métier",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "À la campagne : les champs. Près des ports : le commerce et la pêche. À la montagne et à la mer : le **tourisme**. En ville : les bureaux."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Travailler autrement",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Certains travaillent **à la maison** grâce à l’ordinateur : c’est le **télétravail**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le maître et le docteur ne fabriquent rien, mais ils travaillent : ils rendent un service."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans quelle famille travaille un agriculteur ?<span class=\"choix longs\"><span><b>a</b> les services</span><span><b>b</b> l’industrie</span><span><b>c</b> le tourisme</span><span><b>d</b> l’agriculture</span></span>",
+            "Près de la mer, quel métier trouve-t-on ?<span class=\"choix longs\"><span><b>a</b> mineur</span><span><b>b</b> berger de montagne</span><span><b>c</b> pêcheur</span><span><b>d</b> moniteur de ski</span></span>",
+            "Pourquoi les usines s’installent-elles près des routes ?<span class=\"choix longs\"><span><b>a</b> pour transporter les objets</span><span><b>b</b> pour avoir du bruit</span><span><b>c</b> pour chasser</span><span><b>d</b> pour voir la mer</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "titre": "Le calendrier",
+  "accroche": "Le calendrier compte les jours pour toi.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/histoire-geo/le-calendrier.webp",
+    "prompt": "a big colourful wall calendar with a star on one day"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une semaine, c’est 7 jours."
+            },
+            {
+              "texte": "Une année, c’est 12 mois."
+            },
+            {
+              "texte": "La date dit le jour, le mois et l’année."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La semaine",
+              "contenu": [
+                {
+                  "p": "Il y a **7 jours** dans une semaine."
+                },
+                {
+                  "calculs": [
+                    "lundi → mardi → mercredi → jeudi → vendredi → samedi → dimanche"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’année",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il y a **12 mois** dans une année. Le premier est **janvier**. Le dernier est **décembre**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La date",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "La date dit le jour, le mois et l’année."
+                },
+                {
+                  "figures": [
+                    "texte lundi 8 décembre 2026"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Hier est passé. Demain n’est pas encore là."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Il y a combien de jours dans une semaine ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 10</span><span><b>c</b> 12</span><span><b>d</b> 7</span></span>",
+            "Aujourd’hui, c’est mercredi. Hier, c’était…<span class=\"choix longs\"><span><b>a</b> mardi</span><span><b>b</b> lundi</span><span><b>c</b> vendredi</span><span><b>d</b> jeudi</span></span>",
+            "Lina part deux semaines. C’est combien de jours ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 7</span><span><b>c</b> 12</span><span><b>d</b> 14</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

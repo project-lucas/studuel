@@ -1,0 +1,146 @@
+{
+  "titre": "Les mots à plusieurs sens",
+  "accroche": "Un même mot, deux sens : la phrase décide.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/les-mots-a-plusieurs-sens.webp",
+    "prompt": "a small open dictionary with a wooden bookmark, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Beaucoup de mots ont plusieurs sens : glace, feuille, pied."
+            },
+            {
+              "texte": "Le dictionnaire donne chaque sens avec un numéro."
+            },
+            {
+              "texte": "C’est la phrase qui montre le bon sens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un mot, plusieurs sens",
+              "contenu": [
+                {
+                  "p": "Beaucoup de mots ont **plusieurs sens**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mot",
+                      "Un sens",
+                      "Un autre sens"
+                    ],
+                    [
+                      "feuille",
+                      "d’un arbre",
+                      "de papier"
+                    ],
+                    [
+                      "pied",
+                      "du corps",
+                      "d’une table"
+                    ],
+                    [
+                      "bouchon",
+                      "d’une bouteille",
+                      "de voitures"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dans le dictionnaire",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Chaque sens a son numéro."
+                },
+                {
+                  "etapes": [
+                    "feuille : partie d’un arbre",
+                    "feuille : morceau de papier"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La phrase aide",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour choisir le bon sens, on lit toute la phrase."
+                },
+                {
+                  "figures": [
+                    "phrase [La glace|sujet] [fond|verbe] [au soleil|CC]."
+                  ]
+                },
+                {
+                  "p": "Une glace qui fond, ce n’est pas un miroir !"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Un mot qui fait une image",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Un mot peut aussi faire une image : « Léo est une vraie tortue » veut dire qu’il est très lent. C’est le sens **figuré**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne prends pas le premier sens qui te vient : lis la phrase entière."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Lina lèche une glace à la fraise », « glace » désigne…<span class=\"choix longs\"><span><b>a</b> une vitre</span><span><b>b</b> un miroir</span><span><b>c</b> du verglas</span><span><b>d</b> un dessert</span></span>",
+            "Dans « Le pied de la lampe est cassé », « pied » veut dire…<span class=\"choix longs\"><span><b>a</b> une pantoufle</span><span><b>b</b> le support</span><span><b>c</b> la jambe</span><span><b>d</b> le bas du corps</span></span>",
+            "Dans quelle phrase « tour » désigne-t-il un bâtiment ?<span class=\"choix longs\"><span><b>a</b> Il fait un tour de vélo.</span><span><b>b</b> C’est mon tour.</span><span><b>c</b> Elle fait un tour de magie.</span><span><b>d</b> Nous montons dans la tour.</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

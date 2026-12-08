@@ -1,0 +1,133 @@
+{
+  "titre": "Les vêtements",
+  "accroche": "What are you wearing?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/anglais/les-vetements.webp",
+    "prompt": "a red hat, a blue T-shirt and a pair of shoes"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“T-shirt”, “shoes”, “hat”, “dress”."
+            },
+            {
+              "texte": "“I’m wearing a red hat.” : Je porte un chapeau rouge."
+            },
+            {
+              "texte": "La couleur se place avant le vêtement."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les vêtements",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“T-shirt”",
+                      "le tee-shirt"
+                    ],
+                    [
+                      "“jumper”",
+                      "le pull"
+                    ],
+                    [
+                      "“trousers”",
+                      "le pantalon"
+                    ],
+                    [
+                      "“dress”",
+                      "la robe"
+                    ],
+                    [
+                      "“shoes”",
+                      "les chaussures"
+                    ],
+                    [
+                      "“hat”",
+                      "le chapeau"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image pull ; chaussure ; chapeau ; robe"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dire ce qu’on porte",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“I’m wearing a blue T-shirt.” Je porte un tee-shirt bleu."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’ordre des mots",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "En anglais, la couleur se met **avant** le vêtement : “a red hat”, un chapeau rouge."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne dit pas “a hat red”. La couleur vient toujours avant."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “hat” ?<span class=\"choix longs\"><span><b>a</b> chapeau</span><span><b>b</b> robe</span><span><b>c</b> chaussure</span><span><b>d</b> pull</span></span>",
+            "Que veut dire “I’m wearing a green jumper” ?<span class=\"choix longs\"><span><b>a</b> j’ai un pull jaune</span><span><b>b</b> j’aime le vert</span><span><b>c</b> je vends un pull</span><span><b>d</b> je porte un pull vert</span></span>",
+            "Que veut dire “My shoes are black” ?<span class=\"choix longs\"><span><b>a</b> mon pull est noir</span><span><b>b</b> mes chaussures sont noires</span><span><b>c</b> mes chaussures sont blanches</span><span><b>d</b> j’ai un chapeau noir</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

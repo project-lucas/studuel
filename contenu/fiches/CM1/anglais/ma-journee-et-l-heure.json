@@ -1,0 +1,151 @@
+{
+  "titre": "Ma journée et l’heure",
+  "accroche": "What time is it? It’s time to learn!",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/anglais/ma-journee-et-l-heure.webp",
+    "prompt": "a red alarm clock with two bells"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“It’s three o’clock.” : Il est trois heures."
+            },
+            {
+              "texte": "“It’s half past three.” : Il est trois heures et demie."
+            },
+            {
+              "texte": "“I get up at seven.” : Je me lève à sept heures."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire l’heure",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“It’s three o’clock.”",
+                      "Il est trois heures."
+                    ],
+                    [
+                      "“It’s half past three.”",
+                      "Il est trois heures et demie."
+                    ],
+                    [
+                      "“It’s quarter past three.”",
+                      "Il est trois heures et quart."
+                    ],
+                    [
+                      "“It’s quarter to four.”",
+                      "Il est quatre heures moins le quart."
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "horloge 3:00 ; 3:30"
+                  ]
+                },
+                {
+                  "p": "A : “three o’clock”. B : “half past three”."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ma journée",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“I get up at seven.”",
+                      "Je me lève à sept heures."
+                    ],
+                    [
+                      "“I have breakfast.”",
+                      "Je prends le petit déjeuner."
+                    ],
+                    [
+                      "“I go to school.”",
+                      "Je vais à l’école."
+                    ],
+                    [
+                      "“I have lunch.”",
+                      "Je déjeune."
+                    ],
+                    [
+                      "“I go to bed.”",
+                      "Je vais au lit."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le bon mot",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Avec une heure, on met “at” : “at eight o’clock”."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Half past three”, c’est la demie APRÈS trois heures : 3 h 30, pas 2 h 30."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “What time is it?” ?<span class=\"choix longs\"><span><b>a</b> Quel temps fait-il ?</span><span><b>b</b> Quelle heure est-il ?</span><span><b>c</b> Quel jour est-on ?</span><span><b>d</b> Quel âge as-tu ?</span></span>",
+            "“Quarter past six”, c’est…<span class=\"choix\"><span><b>a</b> 6 h 45</span><span><b>b</b> 6 h 15</span><span><b>c</b> 5 h 45</span><span><b>d</b> 6 h 30</span></span>",
+            "“Quarter to nine”, c’est…<span class=\"choix\"><span><b>a</b> 9 h 45</span><span><b>b</b> 8 h 45</span><span><b>c</b> 9 h 15</span><span><b>d</b> 8 h 15</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

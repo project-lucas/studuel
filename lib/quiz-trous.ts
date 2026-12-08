@@ -133,5 +133,16 @@ export function mettreEnFormeTrou(enonce: string): { consigne: string | null; ph
   return { consigne, phrase }
 }
 
+/**
+ * La consigne au-dessus d'un énoncé à trou : « 7 + ___ = 10 » n'est pas une
+ * phrase (08/12/2026, vu sur le modèle du CP). Un calcul n'a pas de mots.
+ */
+export function consigneTrou(enonce: string): string {
+  const { phrase } = mettreEnFormeTrou(enonce)
+  return /\d/.test(phrase) && /[=+×÷<>]/.test(phrase) && !/\p{L}{3,}/u.test(phrase)
+    ? 'Complète le calcul'
+    : 'Complète la phrase'
+}
+
 /** Une consigne qui ne dit que « complète » : le surtitre la porte déjà. */
 const CONSIGNE_REDITE = /^(quel(le)?s? (mot|forme|terme|verbe)s? )?compl[eè]te[sz]?( la phrase| le trou| les trous)?\s*[?:.!]?$/i

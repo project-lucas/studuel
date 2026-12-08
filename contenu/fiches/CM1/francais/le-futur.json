@@ -1,0 +1,159 @@
+{
+  "titre": "Le futur",
+  "accroche": "Le futur annonce ce qui va arriver.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/le-futur.webp",
+    "prompt": "a small telescope pointing up toward a tiny paper star, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On part de l’infinitif : -ai, -as, -a, -ons, -ez, -ont."
+            },
+            {
+              "texte": "Certains verbes changent : être → je serai, aller → j’irai."
+            },
+            {
+              "texte": "Avec ils, le futur finit par -ont : ils iront."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Quand l’employer",
+              "contenu": [
+                {
+                  "p": "Le futur annonce une action qui n’a pas encore eu lieu : demain, dans une semaine, plus tard."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les terminaisons",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On part de l’**infinitif** et on ajoute **-ai, -as, -a, -ons, -ez, -ont**."
+                },
+                {
+                  "calculs": [
+                    "je chanterai, tu finiras, nous dirons"
+                  ]
+                },
+                {
+                  "p": "Les verbes en -re perdent leur e : prendre, donc je prendrai."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les verbes à retenir",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Certains verbes changent de radical."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Verbe",
+                      "je",
+                      "nous"
+                    ],
+                    [
+                      "être",
+                      "serai",
+                      "serons"
+                    ],
+                    [
+                      "avoir",
+                      "aurai",
+                      "aurons"
+                    ],
+                    [
+                      "aller",
+                      "irai",
+                      "irons"
+                    ],
+                    [
+                      "faire",
+                      "ferai",
+                      "ferons"
+                    ],
+                    [
+                      "venir",
+                      "viendrai",
+                      "viendrons"
+                    ],
+                    [
+                      "voir",
+                      "verrai",
+                      "verrons"
+                    ],
+                    [
+                      "pouvoir",
+                      "pourrai",
+                      "pourrons"
+                    ],
+                    [
+                      "vouloir",
+                      "voudrai",
+                      "voudrons"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Demain|CC] [nous|sujet] [irons|verbe] [au zoo|CC]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le futur d’aller est « j’irai », jamais « j’allerai »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel verbe est au futur ?<span class=\"choix longs\"><span><b>a</b> Il finira</span><span><b>b</b> Il finissait</span><span><b>c</b> Il finit</span><span><b>d</b> Il a fini</span></span>",
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Demain, tu prandras le train.</span><span><b>b</b> Demain, tu prendra le train.</span><span><b>c</b> Demain, tu prendras le train.</span><span><b>d</b> Demain, tu prenras le train.</span></span>",
+            "Quel est le futur de « tu veux » ?<span class=\"choix longs\"><span><b>a</b> tu voulas</span><span><b>b</b> tu vouleras</span><span><b>c</b> tu voudras</span><span><b>d</b> tu veuras</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

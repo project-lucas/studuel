@@ -1,0 +1,116 @@
+{
+  "titre": "Complément d’objet ou circonstanciel",
+  "accroche": "Supprimer, déplacer : deux gestes pour trier les compléments.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/complement-d-objet-ou-circonstanciel.webp",
+    "prompt": "a plate with a slice of brioche on a kitchen table, seen from above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le complément circonstanciel se supprime et se déplace."
+            },
+            {
+              "texte": "Le complément d’objet ne se supprime pas et ne se déplace pas."
+            },
+            {
+              "texte": "Le circonstanciel dit le lieu, le temps ou la cause."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le complément d’objet",
+              "contenu": [
+                {
+                  "p": "Le **complément d’objet** complète le verbe : sans lui, la phrase est incomplète. On ne peut ni le supprimer, ni le déplacer."
+                },
+                {
+                  "calculs": [
+                    "Malo prend une brioche. → Malo prend. (incomplet !)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le complément circonstanciel",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **complément circonstanciel** ajoute une précision : le lieu, le temps ou la cause. On peut le **supprimer** et le **déplacer**."
+                },
+                {
+                  "calculs": [
+                    "Malo prend une brioche dans la cuisine. → Dans la cuisine, Malo prend une brioche."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Au goûter|temps], [Malo|sujet] [prend|verbe] [une brioche|COD] [dans la cuisine|lieu]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le test",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Je supprime le groupe : si la phrase reste correcte, c’est un circonstanciel.",
+                    "Je le déplace en début de phrase : si c’est possible, c’est un circonstanciel.",
+                    "Sinon, c’est un complément d’objet."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un groupe placé juste après le verbe n’est pas toujours un complément d’objet. Fais toujours le test."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Zoé casse ses crayons. », « ses crayons » est…<span class=\"choix longs\"><span><b>a</b> un complément circonstanciel</span><span><b>b</b> un complément d’objet</span><span><b>c</b> le sujet</span><span><b>d</b> le verbe</span></span>",
+            "Dans « Noé prend son cartable sous le lit. », quel groupe est circonstanciel ?<span class=\"choix longs\"><span><b>a</b> sous le lit</span><span><b>b</b> prend</span><span><b>c</b> son cartable</span><span><b>d</b> Noé</span></span>",
+            "Quelle phrase contient un complément d’objet ET un circonstanciel ?<span class=\"choix longs\"><span><b>a</b> Jade et Tom peignent.</span><span><b>b</b> Samedi, Jade peint.</span><span><b>c</b> Jade peint un tableau rouge.</span><span><b>d</b> Samedi, Jade peint un tableau.</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

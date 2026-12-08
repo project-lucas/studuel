@@ -1,0 +1,139 @@
+{
+  "titre": "La maison",
+  "accroche": "Welcome to my house!",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/anglais/la-maison.webp",
+    "prompt": "a cute cottage house cut open showing rooms"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“kitchen” : la cuisine. “bedroom” : la chambre."
+            },
+            {
+              "texte": "“bathroom” : la salle de bain. “garden” : le jardin."
+            },
+            {
+              "texte": "“There is a bed.” : Il y a un lit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les pièces",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“kitchen”",
+                      "la cuisine"
+                    ],
+                    [
+                      "“bedroom”",
+                      "la chambre"
+                    ],
+                    [
+                      "“bathroom”",
+                      "la salle de bain"
+                    ],
+                    [
+                      "“living room”",
+                      "le salon"
+                    ],
+                    [
+                      "“garden”",
+                      "le jardin"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dire ce qu’il y a",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“There is a bed.” Il y a un lit.",
+                    "“There are two chairs.” Il y a deux chaises."
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Un seul",
+                      "Plusieurs"
+                    ],
+                    [
+                      "“There is”",
+                      "“There are”"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Poser une question",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Is there a garden?” Y a-t-il un jardin ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“There is” pour un, “there are” pour plusieurs."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “kitchen” ?<span class=\"choix\"><span><b>a</b> chambre</span><span><b>b</b> jardin</span><span><b>c</b> salon</span><span><b>d</b> cuisine</span></span>",
+            "Dans quelle pièce dors-tu, en anglais ?<span class=\"choix longs\"><span><b>a</b> bathroom</span><span><b>b</b> bedroom</span><span><b>c</b> garden</span><span><b>d</b> kitchen</span></span>",
+            "Que veut dire “There is a cat in the kitchen” ?<span class=\"choix longs\"><span><b>a</b> le chat dort dans la chambre</span><span><b>b</b> le chat aime la cuisine</span><span><b>c</b> il y a un chat dans la cuisine</span><span><b>d</b> il y a deux chats au jardin</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

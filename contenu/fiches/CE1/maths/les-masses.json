@@ -1,0 +1,113 @@
+{
+  "titre": "Les masses",
+  "accroche": "Léger comme une plume, lourd comme un cartable !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-masses.webp",
+    "prompt": "a cute kitchen scale with a pear on it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La masse dit si c’est lourd ou léger."
+            },
+            {
+              "texte": "Le gramme (g) pour le léger, le kilogramme (kg) pour le lourd."
+            },
+            {
+              "texte": "1 kg = 1 000 g."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les unités",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Unité",
+                      "Pour peser"
+                    ],
+                    [
+                      "le gramme, g",
+                      "une plume, une lettre"
+                    ],
+                    [
+                      "le kilogramme, kg",
+                      "un cartable, un chat"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "1 kg = 1 000 g"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des repères",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "Un trombone : environ **1 g**",
+                    "Une tablette de chocolat : **100 g**",
+                    "Un paquet de sucre : **1 kg**"
+                  ]
+                },
+                {
+                  "figures": [
+                    "balance 1 kg : 500 g ; 500 g"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Plus gros ne veut pas dire plus lourd. Un ballon est gros, mais léger !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Pour peser un chat, je prends…<span class=\"choix longs\"><span><b>a</b> le litre</span><span><b>b</b> le mètre</span><span><b>c</b> le gramme</span><span><b>d</b> le kilogramme</span></span>",
+            "Deux paquets de 500 g, ça fait…<span class=\"choix\"><span><b>a</b> 1 kg</span><span><b>b</b> 250 g</span><span><b>c</b> 500 kg</span><span><b>d</b> 2 kg</span></span>",
+            "Un sac pèse 1 kg. On enlève 300 g. Il reste…<span class=\"choix\"><span><b>a</b> 700 g</span><span><b>b</b> 970 g</span><span><b>c</b> 300 g</span><span><b>d</b> 1 300 g</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

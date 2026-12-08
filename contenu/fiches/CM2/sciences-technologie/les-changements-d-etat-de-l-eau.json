@@ -1,0 +1,148 @@
+{
+  "titre": "Les changements d’état de l’eau",
+  "accroche": "Glace, eau, vapeur : c’est toujours de l’eau !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/les-changements-d-etat-de-l-eau.webp",
+    "prompt": "an ice cube melting into a small puddle of water with a little steam above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’eau existe à l’état solide, liquide ou gazeux."
+            },
+            {
+              "texte": "Elle gèle à 0 °C et bout à 100 °C."
+            },
+            {
+              "texte": "Pendant un changement d’état, la masse ne change pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois états",
+              "contenu": [
+                {
+                  "liste": [
+                    "**solide** : la glace, la neige, la grêle ;",
+                    "**liquide** : la pluie, la mer, les gouttes du brouillard ;",
+                    "**gazeux** : la vapeur d’eau, **invisible**, dans l’air."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Passer d’un état à l’autre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "De…",
+                      "à…",
+                      "Cela s’appelle"
+                    ],
+                    [
+                      "solide",
+                      "liquide",
+                      "la fusion"
+                    ],
+                    [
+                      "liquide",
+                      "solide",
+                      "la solidification"
+                    ],
+                    [
+                      "liquide",
+                      "gaz",
+                      "la vaporisation"
+                    ],
+                    [
+                      "gaz",
+                      "liquide",
+                      "la liquéfaction"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux températures à connaître",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "La glace fond à **0 °C**. L’eau bout à **100 °C**. Tant que l’eau bout, sa température ne monte plus : c’est un **palier**."
+                },
+                {
+                  "figures": [
+                    "courbe 0 min=20 ; 2 min=45 ; 4 min=70 ; 6 min=100 ; 8 min=100 ; 10 min=100"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "La masse, oui ; le volume, non",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Un glaçon de 20 g donne 20 g d’eau : la masse **se conserve**. Mais en gelant, l’eau prend **plus de place**. Voilà pourquoi la bouteille a éclaté !"
+                },
+                {
+                  "figures": [
+                    "image glacon ; goutte"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La buée sur la vitre n’est pas de la vapeur : ce sont de minuscules gouttes d’eau liquide."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "À quelle température l’eau pure gèle-t-elle ?<span class=\"choix\"><span><b>a</b> 10 °C</span><span><b>b</b> 100 °C</span><span><b>c</b> 0 °C</span><span><b>d</b> −10 °C</span></span>",
+            "L’eau bout à …… °C.<span class=\"choix\"><span><b>a</b> 100</span><span><b>b</b> 1 000</span><span><b>c</b> 0</span><span><b>d</b> 50</span></span>",
+            "D’où vient la buée sur la vitre froide de la salle de bains ?<span class=\"choix longs\"><span><b>a</b> De l’eau qui traverse la vitre</span><span><b>b</b> De la vapeur devenue liquide</span><span><b>c</b> De la glace en train de fondre</span><span><b>d</b> De la fumée de l’eau chaude</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

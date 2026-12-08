@@ -1,0 +1,134 @@
+{
+  "titre": "J’aime, je n’aime pas",
+  "accroche": "I like apples! And you?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/anglais/j-aime-je-n-aime-pas.webp",
+    "prompt": "a red heart and a thumbs down next to an apple and a fish"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“I like…” : J’aime…"
+            },
+            {
+              "texte": "“I don’t like…” : Je n’aime pas…"
+            },
+            {
+              "texte": "“Do you like…?” : Est-ce que tu aimes… ?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dire ce que j’aime",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“I like apples.”",
+                      "J’aime les pommes."
+                    ],
+                    [
+                      "“I don’t like milk.”",
+                      "Je n’aime pas le lait."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Demander",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Do you like cake?” Tu aimes le gâteau ?",
+                    "“Yes, I do.” Oui. “No, I don’t.” Non."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le goûter",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“apple”",
+                      "pomme"
+                    ],
+                    [
+                      "“banana”",
+                      "banane"
+                    ],
+                    [
+                      "“cake”",
+                      "gâteau"
+                    ],
+                    [
+                      "“milk”",
+                      "lait"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Don’t” dans la phrase veut dire non. “I don’t like” : je n’aime pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “I like” ?<span class=\"choix longs\"><span><b>a</b> j’aime</span><span><b>b</b> je suis</span><span><b>c</b> j’ai</span><span><b>d</b> je mange</span></span>",
+            "“Do you like cake?” Tu adores. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> No, I don’t.</span><span><b>b</b> I am seven.</span><span><b>c</b> Yes, I do.</span><span><b>d</b> Goodbye.</span></span>",
+            "Que veut dire “Do you like dogs?” ?<span class=\"choix longs\"><span><b>a</b> aimes-tu les chiens</span><span><b>b</b> as-tu un chien</span><span><b>c</b> j’aime le chien</span><span><b>d</b> où est le chien</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

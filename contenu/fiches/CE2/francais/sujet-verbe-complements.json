@@ -1,0 +1,107 @@
+{
+  "titre": "Sujet, verbe, compléments",
+  "accroche": "Une phrase se découpe en trois sortes de morceaux.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/sujet-verbe-complements.webp",
+    "prompt": "a toy train with a red engine and two colorful wagons on a small track"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le groupe sujet dit qui fait l’action : c’est… qui ?"
+            },
+            {
+              "texte": "Le verbe dit ce qu’on fait. Il change avec le temps."
+            },
+            {
+              "texte": "Les compléments précisent : quoi, à qui, où, quand."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le groupe sujet",
+              "contenu": [
+                {
+                  "p": "Il dit **qui fait l’action**. Pour le trouver, demande : c’est… qui ? Il peut avoir plusieurs mots."
+                },
+                {
+                  "calculs": [
+                    "C’est Tom qui lance le ballon."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le verbe",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il dit **ce qu’on fait**. Il change quand le temps change : Tom lance, demain Tom lancera."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les compléments",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Ils donnent des **précisions** : quoi, à qui, où, quand. En CE2, on les appelle tous compléments. On peut souvent les déplacer."
+                },
+                {
+                  "figures": [
+                    "phrase [Ce matin,|complément] [Lina|sujet] [mange|verbe] [à la cantine|complément]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le sujet n’est pas toujours le premier mot. Dans « Ce matin, Lina mange », le sujet est Lina."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Inès mange une pomme. » Quel est le verbe ?<span class=\"choix longs\"><span><b>a</b> Inès</span><span><b>b</b> pomme</span><span><b>c</b> mange</span><span><b>d</b> une pomme</span></span>",
+            "Quelle question aide à trouver le sujet ?<span class=\"choix longs\"><span><b>a</b> C’est… quand ?</span><span><b>b</b> C’est… où ?</span><span><b>c</b> C’est… qui ?</span><span><b>d</b> C’est… combien ?</span></span>",
+            "Dans quelle phrase le sujet a trois mots ?<span class=\"choix longs\"><span><b>a</b> Mon frère dort bien.</span><span><b>b</b> Mon petit frère dort.</span><span><b>c</b> Lina dort dans son lit.</span><span><b>d</b> Il dort.</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

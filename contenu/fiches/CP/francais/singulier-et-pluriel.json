@@ -1,0 +1,126 @@
+{
+  "titre": "Singulier et pluriel",
+  "accroche": "Un seul, ou plusieurs ? Le s fait la différence.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/singulier-et-pluriel.webp",
+    "prompt": "one cartoon apple on the left and a pile of three apples on the right"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un seul : c’est le singulier. Un lapin."
+            },
+            {
+              "texte": "Plusieurs : c’est le pluriel. Des lapins."
+            },
+            {
+              "texte": "Au pluriel, on ajoute un s qu’on n’entend pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un seul",
+              "contenu": [
+                {
+                  "figures": [
+                    "objets pomme 1",
+                    "mot une pomme"
+                  ]
+                },
+                {
+                  "p": "C’est le **singulier**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Plusieurs",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "objets pomme 3",
+                    "mot des pomme[s]"
+                  ]
+                },
+                {
+                  "p": "C’est le **pluriel**. Le mot prend un **s**. Chut, il est muet !"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les petits mots qui aident",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Un seul",
+                      "Plusieurs"
+                    ],
+                    [
+                      "le, la",
+                      "les"
+                    ],
+                    [
+                      "un, une",
+                      "des"
+                    ],
+                    [
+                      "mon, ma",
+                      "mes"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’entend pas le s. Alors regarde le petit mot devant !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "J’ai deux …….<span class=\"choix\"><span><b>a</b> frèrs</span><span><b>b</b> frère</span><span><b>c</b> frères</span><span><b>d</b> frèret</span></span>",
+            "…… lapins courent.<span class=\"choix\"><span><b>a</b> Un</span><span><b>b</b> La</span><span><b>c</b> Le</span><span><b>d</b> Les</span></span>",
+            "Lis. Quel groupe est bien écrit ?<span class=\"choix longs\"><span><b>a</b> des petits sapins</span><span><b>b</b> des petit sapins</span><span><b>c</b> un petits sapin</span><span><b>d</b> des petits sapin</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

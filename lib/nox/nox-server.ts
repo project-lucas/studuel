@@ -1,3 +1,4 @@
+import { aUneFigure } from '@/lib/figures/question'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { ModeQuestion } from '@/lib/defi-modes'
 import { permuteQuizOptions } from '@/lib/quiz-shuffle'
@@ -58,7 +59,7 @@ export async function lireErreursDeNox(supabase: SupabaseClient, userId: string)
   const etiquette = new Map((items ?? []).map((i) => [i.item_id, i.subject]))
   return ids.flatMap((id): ModeQuestion[] => {
     const q = parId.get(id)
-    if (!q || !Array.isArray(q.options) || q.options.length < 2 || q.correct_index < 0 || q.correct_index >= q.options.length) return []
+    if (!q || aUneFigure(q.question) || !Array.isArray(q.options) || q.options.length < 2 || q.correct_index < 0 || q.correct_index >= q.options.length) return []
     const m = permuteQuizOptions(q.kind, q.options, q.correct_index, q.id)
     return [
       {

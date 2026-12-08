@@ -1,0 +1,145 @@
+{
+  "titre": "Suites et programmes de calcul",
+  "accroche": "Un robot obéit : tu écris son programme !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/suites-et-programmes-de-calcul.webp",
+    "prompt": "a small friendly toy robot holding a card with arrows"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un programme de calcul se suit dans l’ordre, étape par étape."
+            },
+            {
+              "texte": "Une suite avance avec une règle : +4, ×2..."
+            },
+            {
+              "texte": "Pour remonter un programme, je fais les opérations inverses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Suivre un programme",
+              "contenu": [
+                {
+                  "p": "On fait les opérations dans l’ordre, une par une."
+                },
+                {
+                  "calculs": [
+                    "4 → × 3 → 12 → + 2 → 14"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Départ",
+                      "× 3",
+                      "+ 2"
+                    ],
+                    [
+                      "4",
+                      "12",
+                      "14"
+                    ],
+                    [
+                      "5",
+                      "15",
+                      "17"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les suites de nombres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une suite suit une règle. Ici, on ajoute 4 à chaque fois : 3, 7, 11, 15, 19…"
+                },
+                {
+                  "figures": [
+                    "droite 0 20 1 : 3 7 11 15 19"
+                  ]
+                },
+                {
+                  "p": "On peut aussi doubler : 2, 4, 8, 16, 32…"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Programmer un déplacement",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un robot suit des ordres : Droite, Gauche, Haut, Bas."
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 D D H H D"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Remonter un programme",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Si le robot trouve 17 avec « × 2 puis + 3 », on refait le chemin à l’envers : 17 − 3 = 14, puis 14 ÷ 2 = 7."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’ordre est important ! « × 2 puis + 3 » ne donne pas le même résultat que « + 3 puis × 2 ». Avec 5 : 13 d’un côté, 16 de l’autre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Programme : pense à 5, multiplie par 2, ajoute 1. Quel résultat ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 20</span><span><b>c</b> 12</span><span><b>d</b> 15</span></span>",
+            "Programme : pense à 6, multiplie par 4, retire 5. Quel résultat ?<span class=\"choix\"><span><b>a</b> 24</span><span><b>b</b> 4</span><span><b>c</b> 19</span><span><b>d</b> 29</span></span>",
+            "On pense à un nombre, on multiplie par 2, puis on ajoute 3 : on trouve 17. Quel est le nombre de départ ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 7</span><span><b>c</b> 20</span><span><b>d</b> 10</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

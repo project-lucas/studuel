@@ -1,0 +1,153 @@
+{
+  "titre": "Le passé composé",
+  "accroche": "Deux morceaux : l’auxiliaire et le participe passé.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/le-passe-compose.webp",
+    "prompt": "two small wooden train wagons linked together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Passé composé : avoir ou être au présent + participe passé."
+            },
+            {
+              "texte": "Chanter → chanté, faire → fait, prendre → pris, voir → vu."
+            },
+            {
+              "texte": "Au 1er groupe, le participe finit par -é : j’ai chanté."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Deux morceaux",
+              "contenu": [
+                {
+                  "p": "On met **avoir** (ou **être**) au présent, puis un **participe passé**."
+                },
+                {
+                  "figures": [
+                    "phrase [Lou|sujet] [a mangé|verbe] [une pomme|complément]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les participes passés",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Infinitif",
+                      "Participe",
+                      "Exemple"
+                    ],
+                    [
+                      "chanter",
+                      "chanté",
+                      "j’ai chanté"
+                    ],
+                    [
+                      "être",
+                      "été",
+                      "il a été"
+                    ],
+                    [
+                      "avoir",
+                      "eu",
+                      "tu as eu"
+                    ],
+                    [
+                      "faire",
+                      "fait",
+                      "il a fait"
+                    ],
+                    [
+                      "dire",
+                      "dit",
+                      "j’ai dit"
+                    ],
+                    [
+                      "prendre",
+                      "pris",
+                      "elle a pris"
+                    ],
+                    [
+                      "voir",
+                      "vu",
+                      "nous avons vu"
+                    ],
+                    [
+                      "venir",
+                      "venu",
+                      "il est venu"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "pouvoir → pu, vouloir → voulu, aller → allé"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Avoir ou être ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Presque tous les verbes prennent **avoir**. Quelques-uns prennent **être** : aller, venir, arriver, partir, tomber."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Tu hésites entre -é et -er ? Essaie « vendu » ou « vendre » : si « vendu » va, on écrit -é."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase est au passé composé ?<span class=\"choix longs\"><span><b>a</b> Hier, Awa chantait.</span><span><b>b</b> Hier, Awa a chanté.</span><span><b>c</b> Maintenant, Awa chante.</span><span><b>d</b> Demain, Awa chantera.</span></span>",
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Il a voulu partir.</span><span><b>b</b> Il à voulu partir.</span><span><b>c</b> Il a voulu parti.</span><span><b>d</b> Il a vouloir partir.</span></span>",
+            "Quel est le participe passé de « pouvoir » ?<span class=\"choix\"><span><b>a</b> pouvoir</span><span><b>b</b> pu</span><span><b>c</b> peu</span><span><b>d</b> pouvu</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

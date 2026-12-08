@@ -1,0 +1,115 @@
+{
+  "titre": "La division euclidienne",
+  "accroche": "Partager en parts égales : il reste parfois quelque chose.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/la-division-euclidienne.webp",
+    "prompt": "twenty-three colorful marbles in a pile next to four small bowls, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Dividende = diviseur × quotient + reste."
+            },
+            {
+              "texte": "Le reste est toujours plus petit que le diviseur."
+            },
+            {
+              "texte": "23 ÷ 4 : 23 = 4 × 5 + 3. Le quotient est 5, le reste est 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le partage",
+              "contenu": [
+                {
+                  "p": "On cherche le plus grand nombre de billes par sac : c’est le **quotient**. Les billes qui restent forment le **reste**."
+                },
+                {
+                  "figures": [
+                    "objets bille 20+3"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "23 = 4 × 5 + 3"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les mots",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **dividende** est 23, le **diviseur** est 4, le **quotient** est 5 et le **reste** est 3."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les multiples du diviseur",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour trouver le quotient, je cherche le plus grand multiple de 4 qui ne dépasse pas 23."
+                },
+                {
+                  "figures": [
+                    "droite 0 24 4 nombres : 23=A"
+                  ]
+                },
+                {
+                  "p": "Ici, c’est 20 = 4 × 5. Il reste 23 − 20 = 3."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le reste doit être plus petit que le diviseur. Un reste de 4 avec 4 sacs ? On peut encore mettre une bille par sac !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "24 ÷ 6 = ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 18</span><span><b>c</b> 3</span><span><b>d</b> 5</span></span>",
+            "Quelle égalité est la division euclidienne de 47 par 5 ?<span class=\"choix longs\"><span><b>a</b> 47 = 5 × 9 + 2</span><span><b>b</b> 47 = 5 × 10 + 2</span><span><b>c</b> 47 = 5 × 8 + 7</span><span><b>d</b> 47 = 5 × 9 + 3</span></span>",
+            "On divise un nombre par 7 : le quotient est 5 et le reste est 3. Quel est ce nombre ?<span class=\"choix\"><span><b>a</b> 35</span><span><b>b</b> 38</span><span><b>c</b> 15</span><span><b>d</b> 53</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

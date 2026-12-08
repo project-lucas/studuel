@@ -1,0 +1,132 @@
+{
+  "titre": "La Première Guerre mondiale",
+  "accroche": "Quatre ans de guerre, de 1914 à 1918, et le souvenir des poilus.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/histoire-geo/la-premiere-guerre-mondiale.webp",
+    "prompt": "a French soldier’s old blue helmet on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La Première Guerre mondiale dure de 1914 à 1918."
+            },
+            {
+              "texte": "Les poilus vivent dans les tranchées ; Verdun est une bataille terrible."
+            },
+            {
+              "texte": "Le 11 novembre 1918, l’armistice met fin aux combats."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comment la guerre commence",
+              "contenu": [
+                {
+                  "p": "Le 28 juin 1914, l’héritier du trône d’Autriche-Hongrie est tué à Sarajevo. Peu à peu, des pays alliés entrent dans la guerre : c’est la **Première Guerre mondiale**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Camp",
+                      "Parmi les pays"
+                    ],
+                    [
+                      "Les Alliés",
+                      "France, Royaume-Uni, Russie"
+                    ],
+                    [
+                      "Leurs adversaires",
+                      "Allemagne, Autriche-Hongrie"
+                    ]
+                  ]
+                },
+                {
+                  "p": "En août 1914, les hommes français sont **mobilisés** : ils partent à la guerre. On les appelle les **poilus**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dans les tranchées",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les armées s’enterrent dans des **tranchées**, de longs fossés. Les soldats y vivent des mois, dans la boue et le froid. En 1916, la bataille de **Verdun** est l’une des plus terribles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À l’arrière",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pendant que les hommes se battent, les femmes travaillent dans les champs et dans les usines."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "La fin de la guerre",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Le **11 novembre 1918**, l’**armistice** est signé : les combats s’arrêtent. Plus d’un million de soldats français sont morts, et des millions d’autres dans le monde. Chaque 11 novembre, on se souvient d’eux."
+                },
+                {
+                  "figures": [
+                    "frise 1914 = Le début de la guerre ; 1916 = La bataille de Verdun ; 1918 = L’armistice du 11 novembre ; 1919 = Le traité de Versailles"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Armistice et paix, ce n’est pas pareil : les combats cessent en 1918, la paix est signée en 1919."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "En quelle année commence la Première Guerre mondiale ?<span class=\"choix\"><span><b>a</b> 1918</span><span><b>b</b> 1914</span><span><b>c</b> 1870</span><span><b>d</b> 1939</span></span>",
+            "Le 11 novembre 1918, l’…… met fin aux combats.<span class=\"choix longs\"><span><b>a</b> mobilisation</span><span><b>b</b> révolution</span><span><b>c</b> invasion</span><span><b>d</b> armistice</span></span>",
+            "Pendant la guerre de 1914-1918, dans quel camp est le Royaume-Uni ?<span class=\"choix longs\"><span><b>a</b> avec l’Allemagne</span><span><b>b</b> avec l’Autriche-Hongrie</span><span><b>c</b> dans aucun camp</span><span><b>d</b> avec la France</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

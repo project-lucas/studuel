@@ -1,0 +1,127 @@
+{
+  "titre": "Les animaux",
+  "accroche": "Cat, dog, fish : qui est-ce ?",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/anglais/les-animaux.webp",
+    "prompt": "a cat, a dog and a rabbit sitting together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Cat” le chat, “dog” le chien, “fish” le poisson."
+            },
+            {
+              "texte": "“It is a dog.” : C’est un chien."
+            },
+            {
+              "texte": "Un animal de la maison se dit “pet”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les animaux",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“cat”",
+                      "le chat"
+                    ],
+                    [
+                      "“dog”",
+                      "le chien"
+                    ],
+                    [
+                      "“fish”",
+                      "le poisson"
+                    ],
+                    [
+                      "“rabbit”",
+                      "le lapin"
+                    ],
+                    [
+                      "“duck”",
+                      "le canard"
+                    ],
+                    [
+                      "“cow”",
+                      "la vache"
+                    ],
+                    [
+                      "“pig”",
+                      "le cochon"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image chien ; chaton ; canard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dire ce que c’est",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“What is it?” Qu’est-ce que c’est ?",
+                    "“It is a dog.” C’est un chien."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Duck” est le canard, “dog” est le chien. Écoute bien !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “cat” ?<span class=\"choix\"><span><b>a</b> vache</span><span><b>b</b> chat</span><span><b>c</b> chien</span><span><b>d</b> lapin</span></span>",
+            "Que veut dire “It is a pig” ?<span class=\"choix longs\"><span><b>a</b> c’est un chien</span><span><b>b</b> j’aime le chien</span><span><b>c</b> c’est un chat</span><span><b>d</b> c’est un cochon</span></span>",
+            "Quel animal vit dans l’eau, en anglais ?<span class=\"choix\"><span><b>a</b> cat</span><span><b>b</b> fish</span><span><b>c</b> rabbit</span><span><b>d</b> cow</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

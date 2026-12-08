@@ -1,0 +1,130 @@
+{
+  "titre": "Masculin et féminin",
+  "accroche": "Un ou une ? Tous les noms ont leur équipe !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/masculin-et-feminin.webp",
+    "prompt": "a cartoon rooster and a cartoon hen side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Avec un ou le, le nom est masculin : un lapin."
+            },
+            {
+              "texte": "Avec une ou la, le nom est féminin : une souris."
+            },
+            {
+              "texte": "Souvent, le féminin prend un e : petit, petite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’équipe un",
+              "contenu": [
+                {
+                  "p": "On dit **un** ou **le**. Le nom est **masculin**."
+                },
+                {
+                  "figures": [
+                    "image lapin ; bateau ; sapin"
+                  ]
+                },
+                {
+                  "p": "un lapin, un bateau, un sapin"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’équipe une",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On dit **une** ou **la**. Le nom est **féminin**."
+                },
+                {
+                  "figures": [
+                    "image souris ; maison ; fleur"
+                  ]
+                },
+                {
+                  "p": "une souris, une maison, une fleur"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le e du féminin",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Masculin",
+                      "Féminin"
+                    ],
+                    [
+                      "un ami",
+                      "une amie"
+                    ],
+                    [
+                      "petit",
+                      "petite"
+                    ],
+                    [
+                      "grand",
+                      "grande"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Devant une voyelle, on dit l’. Pour savoir, essaie avec un ou une : une école."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est féminin ?<span class=\"choix\"><span><b>a</b> jardin</span><span><b>b</b> soleil</span><span><b>c</b> lune</span><span><b>d</b> ballon</span></span>",
+            "Le chat est petit. La souris est …….<span class=\"choix\"><span><b>a</b> petis</span><span><b>b</b> petite</span><span><b>c</b> petit</span><span><b>d</b> petits</span></span>",
+            "Un maître, une…<span class=\"choix longs\"><span><b>a</b> matrice</span><span><b>b</b> maîtresse</span><span><b>c</b> maison</span><span><b>d</b> mairie</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

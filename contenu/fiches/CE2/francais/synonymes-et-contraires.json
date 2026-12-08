@@ -1,0 +1,145 @@
+{
+  "titre": "Synonymes et contraires",
+  "accroche": "Ne répète pas : trouve un autre mot !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/synonymes-et-contraires.webp",
+    "prompt": "two cartoon teddy bears holding hands, one pink and one blue"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Deux synonymes veulent dire presque pareil : content, heureux."
+            },
+            {
+              "texte": "Deux contraires disent l’inverse : facile, difficile."
+            },
+            {
+              "texte": "Un synonyme doit aller dans la phrase : relis-la."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les synonymes",
+              "contenu": [
+                {
+                  "p": "Deux **synonymes** veulent dire presque la même chose."
+                },
+                {
+                  "figures": [
+                    "texte Ma demeure est vaste. / Mon habitation est jolie."
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Un mot",
+                      "Un synonyme"
+                    ],
+                    [
+                      "content",
+                      "heureux"
+                    ],
+                    [
+                      "voiture",
+                      "auto"
+                    ],
+                    [
+                      "avoir peur",
+                      "craindre"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les contraires",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **contraire** dit l’inverse."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Un mot",
+                      "Son contraire"
+                    ],
+                    [
+                      "facile",
+                      "difficile"
+                    ],
+                    [
+                      "monter",
+                      "descendre"
+                    ],
+                    [
+                      "heureux",
+                      "malheureux"
+                    ]
+                  ]
+                },
+                {
+                  "p": "On en fabrique avec des préfixes : in-, im-, dé-, mal-."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Bien choisir son mot",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un synonyme garde le sens, mais il ne va pas dans toutes les phrases."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On dit « un grand garçon », mais pas « un vaste garçon ». Relis toujours ta phrase !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot veut dire presque pareil que « joli » ?<span class=\"choix\"><span><b>a</b> dur</span><span><b>b</b> beau</span><span><b>c</b> froid</span><span><b>d</b> laid</span></span>",
+            "Quel mot a le sens inverse de « lourd » ?<span class=\"choix\"><span><b>a</b> dur</span><span><b>b</b> léger</span><span><b>c</b> mou</span><span><b>d</b> gros</span></span>",
+            "Quelle paire est faite de deux contraires ?<span class=\"choix longs\"><span><b>a</b> chaud et froid</span><span><b>b</b> grand et immense</span><span><b>c</b> joli et beau</span><span><b>d</b> vite et rapide</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

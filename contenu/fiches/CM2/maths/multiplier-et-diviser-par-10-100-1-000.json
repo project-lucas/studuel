@@ -1,0 +1,140 @@
+{
+  "titre": "Multiplier et diviser par 10, 100, 1 000",
+  "accroche": "Les chiffres glissent, la virgule ne bouge pas !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/multiplier-et-diviser-par-10-100-1-000.webp",
+    "prompt": "a row of ten identical pencils tied together with a ribbon"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Multiplier par 10, 100, 1 000 : chaque chiffre monte de 1, 2, 3 rangs."
+            },
+            {
+              "texte": "Diviser par 10, 100, 1 000 : chaque chiffre descend de 1, 2, 3 rangs."
+            },
+            {
+              "texte": "Je n’ajoute pas un zéro à un décimal : 3,5 × 10 = 35."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Multiplier par 10, 100, 1 000",
+              "contenu": [
+                {
+                  "p": "Quand on multiplie par **10**, chaque chiffre devient **dix fois plus grand** : il monte d’un rang vers la gauche."
+                },
+                {
+                  "figures": [
+                    "numeration 3,7"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "3,7 × 10 = 37"
+                  ]
+                },
+                {
+                  "p": "Par **100**, il monte de deux rangs. Par **1 000**, de trois rangs."
+                },
+                {
+                  "calculs": [
+                    "0,35 × 100 = 35"
+                  ]
+                },
+                {
+                  "p": "Les 100 stylos coûtent **35 €**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Diviser par 10, 100, 1 000",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Diviser, c’est l’inverse : chaque chiffre descend vers la droite."
+                },
+                {
+                  "calculs": [
+                    "4 500 ÷ 100 = 45",
+                    "85 ÷ 10 = 8,5"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 0 100 10 : 85=A"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Des zéros pour combler",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Quand un rang est vide, on met un zéro : 7,3 × 100 = 730."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Avec les unités",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "4 500 g ÷ 1 000 = 4,5 kg. Et 2,5 m × 100 = 250 cm."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’ajoute pas un zéro à la fin d’un nombre décimal ! 3,5 × 10 = 35, et non 3,50."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "45 × 10 = ?<span class=\"choix\"><span><b>a</b> 450</span><span><b>b</b> 4,5</span><span><b>c</b> 405</span><span><b>d</b> 4 500</span></span>",
+            "Un paquet coûte 3,25 €. Combien coûtent 100 paquets ?<span class=\"choix longs\"><span><b>a</b> 3 250 €</span><span><b>b</b> 325 €</span><span><b>c</b> 32,5 €</span><span><b>d</b> 300,25 €</span></span>",
+            "■ × 1 000 = 6 400. Quel est le nombre ■ ?<span class=\"choix longs\"><span><b>a</b> 64</span><span><b>b</b> 0,64</span><span><b>c</b> 6 400 000</span><span><b>d</b> 6,4</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

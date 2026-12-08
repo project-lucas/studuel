@@ -5236,6 +5236,145 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     siAbsente: 'La Tour reste celle de la 628 : tout le programme, aucun palier par semaine, aucun coffre.',
     sonde: { type: 'table', table: 'tour_matieres' },
   },
+  {
+    id: '661',
+    fichier: '661_primaire_cm2_maths.sql',
+    feature:
+      'LE PRIMAIRE — MATHS CM2 (08/12/2026) : 29 chapitres, 29 cours rédigés et illustrés, 348 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CM2 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '7af7c2e5-938c-504e-9061-1bd57a1e26e3' },
+  },
+  {
+    id: '662',
+    fichier: '662_primaire_cm2_francais.sql',
+    feature:
+      'LE PRIMAIRE — FRANÇAIS CM2 (08/12/2026) : 22 chapitres, 22 cours rédigés et illustrés, 264 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CM2 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '502e03fd-a0f6-5679-a832-5373e370d4d2' },
+  },
+  {
+    id: '663',
+    fichier: '663_primaire_cm1_maths.sql',
+    feature:
+      'LE PRIMAIRE — MATHS CM1 (08/12/2026) : 34 chapitres, 34 cours rédigés et illustrés, 408 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CM1 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '69105d41-48b2-5c2a-beff-996f3171b45b' },
+  },
+  {
+    id: '664',
+    fichier: '664_primaire_cm1_francais.sql',
+    feature:
+      'LE PRIMAIRE — FRANÇAIS CM1 (08/12/2026) : 23 chapitres, 23 cours rédigés et illustrés, 276 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CM1 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '7f9ef6aa-9151-537d-bbf8-17d8b49b1834' },
+  },
+  {
+    id: '665',
+    fichier: '665_primaire_cp_maths.sql',
+    feature:
+      'LE PRIMAIRE — MATHS CP (08/12/2026) : 22 chapitres, 22 cours rédigés et illustrés, 264 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CP n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'd45fc677-4fd6-5351-b0e8-4cdb83a32b4a' },
+  },
+  {
+    id: '666',
+    fichier: '666_primaire_cp_francais.sql',
+    feature:
+      'LE PRIMAIRE — FRANÇAIS CP (08/12/2026) : 16 chapitres, 16 cours rédigés et illustrés, 192 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CP n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '0b883757-a9a6-59b5-8041-80900f72a29f' },
+  },
+  {
+    id: '667',
+    fichier: '667_primaire_ce1_francais.sql',
+    feature:
+      'LE PRIMAIRE — FRANÇAIS CE1 (08/12/2026) : 19 chapitres, 19 cours rédigés et illustrés, 228 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CE1 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '5c185421-4dac-5846-96e9-b79ae59179a1' },
+  },
+  {
+    id: '668',
+    fichier: '668_primaire_ce1_maths.sql',
+    feature:
+      'LE PRIMAIRE — MATHS CE1 (08/12/2026) : 24 chapitres, 24 cours rédigés et illustrés, 288 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CE1 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '8e05bd6a-b444-5d82-8f00-562194e182d4' },
+  },
+  {
+    id: '669',
+    fichier: '669_primaire_ce2_maths.sql',
+    feature:
+      'LE PRIMAIRE — MATHS CE2 (08/12/2026) : 26 chapitres, 26 cours rédigés et illustrés, 312 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CE2 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '33cc7227-3fb9-504f-9a6a-b861f6f8c86c' },
+  },
+  {
+    id: '670',
+    fichier: '670_primaire_ce2_francais.sql',
+    feature:
+      'LE PRIMAIRE — FRANÇAIS CE2 (08/12/2026) : 20 chapitres, 20 cours rédigés et illustrés, 240 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CE2 n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '148cd656-8f68-505b-9001-52f6cd494e8f' },
+  },
+  {
+    id: '671',
+    fichier: '671_primaire_cp_decouverte.sql',
+    feature:
+      'LE PRIMAIRE — SCIENCES, HISTOIRE-GÉO, ANGLAIS, EMC CP (08/12/2026) : 19 chapitres, 19 cours rédigés et illustrés, 228 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CP n’a ni cours ni quiz dans ces matières.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '0d181fa3-5ce1-5548-871f-e0c6bfb1f042' },
+  },
+  {
+    id: '672',
+    fichier: '672_primaire_ce1_decouverte.sql',
+    feature:
+      'LE PRIMAIRE — SCIENCES, HISTOIRE-GÉO, ANGLAIS, EMC CE1 (08/12/2026) : 21 chapitres, 21 cours rédigés et illustrés, 252 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CE1 n’a ni cours ni quiz dans ces matières.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '4aa56407-f5f1-57c5-a9fa-1fc682b08b3d' },
+  },
+  {
+    id: '673',
+    fichier: '673_primaire_ce2_decouverte.sql',
+    feature:
+      'LE PRIMAIRE — SCIENCES, HISTOIRE-GÉO, ANGLAIS, EMC CE2 (08/12/2026) : 24 chapitres, 24 cours rédigés et illustrés, 288 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CE2 n’a ni cours ni quiz dans ces matières.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: 'e38cc1bc-1af8-519d-93b4-fcf4a913b9a8' },
+  },
+  {
+    id: '674',
+    fichier: '674_primaire_cm1_decouverte.sql',
+    feature:
+      'LE PRIMAIRE — SCIENCES, HISTOIRE-GÉO, ANGLAIS, EMC CM1 (08/12/2026) : 33 chapitres, 33 cours rédigés et illustrés, 396 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CM1 n’a ni cours ni quiz dans ces matières.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '721dc428-29ba-5b7b-8aff-73faff92b6c3' },
+  },
+  {
+    id: '675',
+    fichier: '675_primaire_cm2_decouverte.sql',
+    feature:
+      'LE PRIMAIRE — SCIENCES, HISTOIRE-GÉO, ANGLAIS, EMC CM2 (08/12/2026) : 32 chapitres, 32 cours rédigés et illustrés, 384 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève de CM2 n’a ni cours ni quiz dans ces matières.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '9c15d79d-296d-5b69-895b-44eb052f27f7' },
+  },
+  {
+    id: '676',
+    fichier: '676_primaire_arts_musique.sql',
+    feature:
+      'LE PRIMAIRE — ARTS PLASTIQUES ET MUSIQUE, DU CP AU CM2 (08/12/2026) : 20 chapitres, 20 cours rédigés et illustrés, 240 questions, générés par scripts/seed-contenu.mjs depuis scripts/contenu/.',
+    siAbsente: 'Un élève du primaire n’a ni cours ni quiz dans cette matière.',
+    sonde: { type: 'ligne', table: 'chapters', colonne: 'id', valeur: '3d71e419-4049-5714-a3f7-64abed624103' },
+  },
+  {
+    id: '677',
+    fichier: '677_duel_toutes_matieres.sql',
+    feature:
+      'LE DUEL CLASSÉ DANS TOUTES LES MATIÈRES (08/12/2026) — `game_catalog` (238) connaît le duel (`programme`) de chaque matière : la roulette de l’arène propose tout le programme de la classe (`lib/defi/duel-matieres`).',
+    siAbsente:
+      'Le duel se joue dans ces matières (sciences, EMC, philosophie, SES…), mais `apply_game_trophies` refuse ses trophées.',
+    // Non sondable à la clé anonyme. Contrôle à la main :
+    //   select count(*) from public.game_catalog where game_id = 'programme';  → une par matière
+    sonde: null,
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

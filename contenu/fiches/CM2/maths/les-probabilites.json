@@ -1,0 +1,138 @@
+{
+  "titre": "Les probabilités",
+  "accroche": "Le hasard se compte : a chances sur b !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-probabilites.webp",
+    "prompt": "a white six sided dice and a coin on a wooden table"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une issue est un résultat possible d’une expérience."
+            },
+            {
+              "texte": "Probabilité : a chances sur b, avec b issues possibles en tout."
+            },
+            {
+              "texte": "Le dé ne se souvient pas de ses lancers précédents."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les issues",
+              "contenu": [
+                {
+                  "p": "Les résultats possibles s’appellent les **issues**. Ici, il y a 8 billes, donc 8 issues. « Tirer une bille rouge » est un **événement** : 3 issues le réalisent."
+                },
+                {
+                  "figures": [
+                    "sac rouge=3 ; bleu=5"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "« a chances sur b »",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand toutes les issues ont autant de chances, on écrit « a chances sur b ». Le nombre a compte les issues qui réalisent l’événement. Le nombre b compte toutes les issues."
+                },
+                {
+                  "calculs": [
+                    "rouge : 3 chances sur 8",
+                    "bleue : 5 chances sur 8"
+                  ]
+                },
+                {
+                  "p": "Sur cette roue de quatre parts égales, le vert a 2 chances sur 4."
+                },
+                {
+                  "figures": [
+                    "roue rouge=1 ; bleu=1 ; vert=2"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux lancers",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On lance deux fois une pièce. Le tableau recense les quatre issues."
+                },
+                {
+                  "tableau": [
+                    [
+                      "1er lancer",
+                      "Pile au 2e",
+                      "Face au 2e"
+                    ],
+                    [
+                      "Pile",
+                      "Pile-Pile",
+                      "Pile-Face"
+                    ],
+                    [
+                      "Face",
+                      "Face-Pile",
+                      "Face-Face"
+                    ]
+                  ]
+                },
+                {
+                  "p": "« Deux fois pile » : 1 chance sur 4."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le dé ne se souvient de rien. Même après trois 6 de suite, la chance d’avoir un 6 reste 1 chance sur 6."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "On lance un dé à six faces. Combien d’issues sont possibles ?<span class=\"choix\"><span><b>a</b> 6</span><span><b>b</b> 1</span><span><b>c</b> 3</span><span><b>d</b> 12</span></span>",
+            "On lance un dé. Quelle chance d’obtenir un multiple de 3 ?<span class=\"choix longs\"><span><b>a</b> 2 chances sur 6</span><span><b>b</b> 1 chance sur 6</span><span><b>c</b> 3 chances sur 6</span><span><b>d</b> 6 chances sur 2</span></span>",
+            "On lance deux fois une pièce. Quelle chance d’obtenir deux fois face ?<span class=\"choix longs\"><span><b>a</b> 1 chance sur 4</span><span><b>b</b> 1 chance sur 2</span><span><b>c</b> 2 chances sur 4</span><span><b>d</b> 1 chance sur 3</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

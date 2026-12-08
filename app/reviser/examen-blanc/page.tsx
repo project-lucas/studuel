@@ -1,3 +1,4 @@
+import { aUneFigure } from '@/lib/figures/question'
 import { toutLire } from '@/lib/postgrest-pages'
 import Link from 'next/link'
 import { contentLevelFor } from '@/lib/grades'
@@ -243,6 +244,7 @@ export default async function ExamenBlancPage({
     const quizById = new Map(quizList.map((q) => [q.id, q]))
     const valid = (questions ?? []).filter(
       (q) =>
+        !aUneFigure(q.question) &&
         Array.isArray(q.options) &&
         q.options.length >= 2 &&
         q.correct_index >= 0 &&

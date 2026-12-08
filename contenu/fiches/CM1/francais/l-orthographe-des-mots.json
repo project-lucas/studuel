@@ -1,0 +1,154 @@
+{
+  "titre": "L’orthographe des mots",
+  "accroche": "a ou à ? et ou est ? On teste avec un autre mot.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/l-orthographe-des-mots.webp",
+    "prompt": "a pencil with a small eraser and a notebook with a ribbon, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "a = avait ; à ne se remplace pas. Est = était ; et = et puis."
+            },
+            {
+              "texte": "On = il ; ont = avaient. Son = mon ; sont = étaient."
+            },
+            {
+              "texte": "Une lettre muette se trouve avec le féminin : petit, petite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "a ou à ?",
+              "contenu": [
+                {
+                  "p": "Si on peut dire **avait**, on écrit **a** : c’est le verbe avoir. Sinon, c’est **à**."
+                },
+                {
+                  "calculs": [
+                    "Lou a un chien (avait). Il va à la piscine."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "et ou est ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Si on peut dire **était**, on écrit **est**. Si on peut dire **et puis**, on écrit **et**."
+                },
+                {
+                  "calculs": [
+                    "Tom et Awa sont là. Le chien est gentil."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "on, ont, son, sont",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Mot",
+                      "On essaie",
+                      "Exemple"
+                    ],
+                    [
+                      "on",
+                      "il",
+                      "on chante"
+                    ],
+                    [
+                      "ont",
+                      "avaient",
+                      "elles ont un chat"
+                    ],
+                    [
+                      "son",
+                      "mon",
+                      "son sac"
+                    ],
+                    [
+                      "sont",
+                      "étaient",
+                      "elles sont là"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "La lettre muette",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "À la fin d’un mot, une lettre ne s’entend pas toujours. Pour la trouver, on pense au **féminin**."
+                },
+                {
+                  "figures": [
+                    "mot peti(t) ; froi(d)"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "petit → petite ; froid → froide"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "« Il a » ne s’écrit jamais « il à » : après il, elle ou on, c’est le verbe avoir."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Zoé …… un vélo rouge.<span class=\"choix\"><span><b>a</b> ah</span><span><b>b</b> a</span><span><b>c</b> à</span><span><b>d</b> as</span></span>",
+            "Sami …… Tom jouent au ballon.<span class=\"choix\"><span><b>a</b> ai</span><span><b>b</b> est</span><span><b>c</b> et</span><span><b>d</b> es</span></span>",
+            "Quel mot s’écrit avec un d muet à la fin ?<span class=\"choix\"><span><b>a</b> froid</span><span><b>b</b> nuit</span><span><b>c</b> lit</span><span><b>d</b> chat</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

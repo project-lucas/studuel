@@ -1,0 +1,136 @@
+{
+  "titre": "Les couleurs et les nombres",
+  "accroche": "One, two, three… red, blue, green!",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/anglais/les-couleurs-et-les-nombres.webp",
+    "prompt": "six colourful balloons, red, blue, green, yellow, black and white"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Red” rouge, “blue” bleu, “green” vert, “yellow” jaune."
+            },
+            {
+              "texte": "Je compte de “one” à “ten”."
+            },
+            {
+              "texte": "“How many?” veut dire combien."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les couleurs",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“red”",
+                      "rouge"
+                    ],
+                    [
+                      "“blue”",
+                      "bleu"
+                    ],
+                    [
+                      "“green”",
+                      "vert"
+                    ],
+                    [
+                      "“yellow”",
+                      "jaune"
+                    ],
+                    [
+                      "“black”",
+                      "noir"
+                    ],
+                    [
+                      "“white”",
+                      "blanc"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les nombres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "Le nombre"
+                    ],
+                    [
+                      "“one, two, three”",
+                      "1, 2, 3"
+                    ],
+                    [
+                      "“four, five, six”",
+                      "4, 5, 6"
+                    ],
+                    [
+                      "“seven, eight”",
+                      "7, 8"
+                    ],
+                    [
+                      "“nine, ten”",
+                      "9, 10"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Six” s’écrit comme en français, mais se dit autrement. Écoute !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “red” ?<span class=\"choix\"><span><b>a</b> rouge</span><span><b>b</b> jaune</span><span><b>c</b> vert</span><span><b>d</b> bleu</span></span>",
+            "Après “six”, quel nombre vient en anglais ?<span class=\"choix\"><span><b>a</b> nine</span><span><b>b</b> eight</span><span><b>c</b> seven</span><span><b>d</b> five</span></span>",
+            "Que veut dire “a yellow bird” ?<span class=\"choix longs\"><span><b>a</b> un chat jaune</span><span><b>b</b> un oiseau vert</span><span><b>c</b> un chat vert</span><span><b>d</b> un oiseau jaune</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

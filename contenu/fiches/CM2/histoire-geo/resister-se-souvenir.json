@@ -1,0 +1,113 @@
+{
+  "titre": "Résister, se souvenir",
+  "accroche": "Dire non à l’occupant, sauver des vies, ne jamais oublier.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/histoire-geo/resister-se-souvenir.webp",
+    "prompt": "a single lit candle in a small glass holder on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Dès le 18 juin 1940, de Gaulle appelle à continuer le combat."
+            },
+            {
+              "texte": "Des résistants et des Justes risquent leur vie pour les autres."
+            },
+            {
+              "texte": "On se souvient de la Shoah pour que cela ne recommence jamais."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dire non : la Résistance",
+              "contenu": [
+                {
+                  "p": "Le 18 juin 1940, le général de Gaulle appelle depuis Londres à continuer le combat. Des hommes et des femmes refusent la défaite et l’Occupation : ce sont des **résistants**. Ils impriment des journaux interdits et cachent des personnes menacées. Certains vivent dans le **maquis**. Jean Moulin unit les mouvements de résistance en 1943 ; arrêté la même année, il meurt peu après."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Sauver des vies",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Des Français cachent des familles juives, au risque de leur vie. On les appelle les **Justes**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La Shoah",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les nazis ont voulu faire disparaître les Juifs d’Europe. Les arrestations se font partout, même en France : en juillet 1942, à Paris, plus de douze mille personnes sont arrêtées lors de la rafle du Vél’ d’Hiv. Les victimes sont **déportées** dans des camps. Auschwitz est libéré le 27 janvier 1945."
+                },
+                {
+                  "figures": [
+                    "frise 18 juin 1940 = L’appel du général de Gaulle ; 1942 = La rafle du Vél’ d’Hiv ; 1943 = Mort de Jean Moulin ; 27 janvier 1945 = Libération d’Auschwitz"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Se souvenir",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "On construit des monuments et des musées. Le 8 mai, on commémore la victoire de 1945. Le 27 janvier est la journée du souvenir de la Shoah."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Résister, ce n’est pas seulement se battre. Cacher un enfant ou imprimer un journal interdit, c’est résister."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qui lance l’appel du 18 juin 1940 ?<span class=\"choix longs\"><span><b>a</b> Le maréchal Pétain</span><span><b>b</b> Le général de Gaulle</span><span><b>c</b> Léon Blum</span><span><b>d</b> Jean Moulin</span></span>",
+            "Un crime qui vise à faire disparaître tout un peuple s’appelle un …….<span class=\"choix longs\"><span><b>a</b> siège</span><span><b>b</b> blocus</span><span><b>c</b> génocide</span><span><b>d</b> armistice</span></span>",
+            "Quel jour fête-t-on en France la victoire de 1945 ?<span class=\"choix longs\"><span><b>a</b> Le 14 juillet</span><span><b>b</b> Le 11 novembre</span><span><b>c</b> Le 8 mai</span><span><b>d</b> Le 18 juin</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

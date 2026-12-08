@@ -1,5 +1,4 @@
 import Link from 'next/link'
-import { contentLevelFor } from '@/lib/grades'
 import { Zap, GraduationCap } from 'lucide-react'
 import {
   Card,
@@ -12,11 +11,7 @@ import { Button } from '@/components/ui/button'
 import QuickMatch from '@/components/defi/QuickMatch'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
-import {
-  preparerPoolPvp,
-  toModeQuestions,
-  type QuickQuestionRow,
-} from '@/lib/defi/quick-pool'
+import { questionsToutesMatieres } from '@/lib/duel/pool-server'
 import { ROUND_SIZE, ROUNDS_TO_WIN, type ModeQuestion } from '@/lib/defi-modes'
 
 export const metadata = { title: 'Duel en direct — Studuel' }
@@ -24,20 +19,9 @@ export const dynamic = 'force-dynamic'
 
 // BO3 : jusqu'à 3 manches de ROUND_SIZE questions à partager avec le rival.
 const MAX_QUESTIONS = ROUND_SIZE * (ROUNDS_TO_WIN * 2 - 1)
-// Nombre de quiz piochés pour composer le pool de l'hôte.
-const QUIZ_SAMPLE = 8
 
 const UUID_RE =
   /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
-
-function shuffle<T>(arr: T[]): T[] {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
 
 /**
  * Route /defi/duel-rapide — la « Partie rapide » façon Clash Royale :
@@ -116,36 +100,7 @@ export default async function DuelRapidePage({
       )
     }
 
-    const { data: quizzes } = await supabase
-      .from('quizzes')
-      .select('id, subject')
-      .eq('grade_level', contentLevelFor(grade))
-    const picked = shuffle(quizzes ?? []).slice(0, QUIZ_SAMPLE)
-
-    if (picked.length > 0) {
-      const { data: questions } = await supabase
-        .from('quiz_questions')
-        .select('id, quiz_id, question, kind, options, correct_index, explanation')
-        .in('quiz_id', picked.map((q) => q.id))
-        .returns<QuickQuestionRow[]>()
-      const subjectByQuiz = new Map(picked.map((q) => [q.id, q.subject]))
-      const brutes = shuffle(
-        toModeQuestions(questions, (id) => subjectByQuiz.get(id) ?? null),
-      )
-      pool = preparerPoolPvp(brutes, {
-        subject: 'Duel en direct',
-        grade,
-        targetCount: MAX_QUESTIONS,
-        seed: user.id,
-      }).slice(0, MAX_QUESTIONS)
-    } else {
-      pool = preparerPoolPvp([], {
-        subject: 'Duel en direct',
-        grade,
-        targetCount: MAX_QUESTIONS,
-        seed: user.id,
-      }).slice(0, MAX_QUESTIONS)
-    }
+    pool = await questionsToutesMatieres(grade, MAX_QUESTIONS, `${user.id}:${crypto.randomUUID()}`)
 
     if (pool.length < ROUND_SIZE) {
       return (

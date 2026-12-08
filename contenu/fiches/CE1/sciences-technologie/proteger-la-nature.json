@@ -1,0 +1,119 @@
+{
+  "titre": "Protéger la nature",
+  "accroche": "Chaque petit geste compte.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/proteger-la-nature.webp",
+    "prompt": "a little green plant held by two hands, seen from above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je jette mes déchets à la poubelle."
+            },
+            {
+              "texte": "Je trie : papier, verre, plastique."
+            },
+            {
+              "texte": "Je ne gaspille ni l’eau ni la lumière."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Pourquoi protéger ?",
+              "contenu": [
+                {
+                  "p": "Les arbres abritent les oiseaux. Les abeilles aident les fleurs à faire des fruits. Si l’un disparaît, les autres souffrent."
+                },
+                {
+                  "figures": [
+                    "image arbre ; abeille ; papillon"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trier",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Je jette",
+                      "Dans"
+                    ],
+                    [
+                      "le papier, le carton",
+                      "le bac à recycler"
+                    ],
+                    [
+                      "la bouteille en verre",
+                      "le bac à verre"
+                    ],
+                    [
+                      "les épluchures",
+                      "le compost"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Économiser",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Je ferme le robinet. J’éteins la lumière en sortant."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’arrache pas les fleurs sauvages. On les regarde."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où jettes-tu un papier en forêt ?<span class=\"choix longs\"><span><b>a</b> par terre</span><span><b>b</b> sous un arbre</span><span><b>c</b> dans la rivière</span><span><b>d</b> dans une poubelle</span></span>",
+            "Une bouteille en plastique dans la mer, c’est dangereux pour…<span class=\"choix longs\"><span><b>a</b> les nuages</span><span><b>b</b> le sable</span><span><b>c</b> le soleil</span><span><b>d</b> les animaux</span></span>",
+            "Un oiseau fait son nid. Que fais-tu ?<span class=\"choix longs\"><span><b>a</b> je le laisse tranquille</span><span><b>b</b> je secoue l’arbre</span><span><b>c</b> je prends les œufs</span><span><b>d</b> je crie</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

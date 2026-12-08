@@ -1,0 +1,107 @@
+{
+  "titre": "Être citoyen",
+  "accroche": "Un jour, ta voix comptera.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/emc/etre-citoyen.webp",
+    "prompt": "a voter card with a blue white red ribbon and a ballot envelope"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un citoyen français a la nationalité française et des droits politiques."
+            },
+            {
+              "texte": "À 18 ans, il peut voter et être élu."
+            },
+            {
+              "texte": "Les députés et les sénateurs votent les lois."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Nationalité et citoyenneté",
+              "contenu": [
+                {
+                  "p": "On a la **nationalité** française par exemple si l’un de ses parents est français, ou si on la demande plus tard en remplissant des conditions. À 18 ans, un Français devient **citoyen** à part entière : il peut **voter** et **être élu**. Ce sont des **droits politiques**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Comment naît une loi ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les citoyens élisent des **députés**. Avec les **sénateurs**, ils forment le **Parlement**."
+                },
+                {
+                  "calculs": [
+                    "une idée de loi → les députés et les sénateurs en discutent → ils votent → le président la signe → tout le monde la respecte"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Symboles et Europe",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le drapeau, La Marseillaise, la devise, Marianne : ces **symboles** nous rassemblent. Le **14 juillet** rappelle la prise de la Bastille (1789) et la fête de la Fédération (1790). La France fait aussi partie de l’**Union européenne**."
+                },
+                {
+                  "figures": [
+                    "drapeau France ; Europe"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Tout habitant a des droits (être soigné, aller à l’école), même s’il n’est pas français. Mais seuls les citoyens élisent le président."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel droit un citoyen français obtient-il à 18 ans ?<span class=\"choix longs\"><span><b>a</b> Le droit d’aller à l’école</span><span><b>b</b> Le droit de vote</span><span><b>c</b> Le droit d’être soigné</span><span><b>d</b> Le droit d’avoir un nom</span></span>",
+            "Dans quel ordre naît une loi ?<span class=\"choix longs\"><span><b>a</b> Signature, vote, discussion</span><span><b>b</b> Signature, discussion, vote</span><span><b>c</b> Vote, signature, discussion</span><span><b>d</b> Discussion, vote, signature</span></span>",
+            "Léa, 17 ans, est française. Que ne peut-elle pas encore faire ?<span class=\"choix longs\"><span><b>a</b> Aller au lycée</span><span><b>b</b> Donner son avis</span><span><b>c</b> Être soignée</span><span><b>d</b> Voter</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

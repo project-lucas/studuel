@@ -12,6 +12,7 @@
 // -----------------------------------------------------------------------------
 
 import { PRESTATAIRES, type Prestataire } from '@/lib/legal/editeur'
+import { estPrimaire } from '@/lib/primaire'
 
 /** Le cookie de repli, tant que la migration 620 n'est pas en base. */
 export const COOKIE_IA = 'studuel_ia_ok'
@@ -25,6 +26,15 @@ export const COOKIE_IA_DUREE_S = 60 * 60 * 24 * 365
  */
 export function cookieIaVautPour(valeur: string | undefined | null, userId: string): boolean {
   return typeof valeur === 'string' && userId.length > 0 && valeur === userId
+}
+
+/**
+ * L'IA EST FERMÉE AU PRIMAIRE (08/12/2026) : de 6 à 10 ans, rien de ce qu'écrit un
+ * enfant ne part chez un prestataire d'IA, accord donné ou pas. Marcel y lit les
+ * cours et les questions à voix haute (la voix du téléphone), il ne discute pas.
+ */
+export function iaFermeeA(classe: string | null | undefined): boolean {
+  return estPrimaire(classe)
 }
 
 /** Les IA qui reçoivent ce qu'écrit, photographie ou décrit un ÉLÈVE. */

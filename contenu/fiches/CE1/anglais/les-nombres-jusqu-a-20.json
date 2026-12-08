@@ -1,0 +1,136 @@
+{
+  "titre": "Les nombres jusqu’à 20",
+  "accroche": "From one to twenty!",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/anglais/les-nombres-jusqu-a-20.webp",
+    "prompt": "colourful number blocks stacked like a tower"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Eleven” 11, “twelve” 12."
+            },
+            {
+              "texte": "De 13 à 19, on ajoute “teen”."
+            },
+            {
+              "texte": "“Twenty”, c’est 20."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "De 11 à 20",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "Le nombre"
+                    ],
+                    [
+                      "“eleven”",
+                      "11"
+                    ],
+                    [
+                      "“twelve”",
+                      "12"
+                    ],
+                    [
+                      "“thirteen”",
+                      "13"
+                    ],
+                    [
+                      "“fourteen”",
+                      "14"
+                    ],
+                    [
+                      "“fifteen”",
+                      "15"
+                    ],
+                    [
+                      "“sixteen”",
+                      "16"
+                    ],
+                    [
+                      "“seventeen”",
+                      "17"
+                    ],
+                    [
+                      "“eighteen”",
+                      "18"
+                    ],
+                    [
+                      "“nineteen”",
+                      "19"
+                    ],
+                    [
+                      "“twenty”",
+                      "20"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Un truc",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "De 13 à 19, le mot finit par “teen”."
+                },
+                {
+                  "liste": [
+                    "“How many cats?” Combien de chats ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Thirteen” c’est 13, pas 30. Écoute bien la fin !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel nombre est “twelve” ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 20</span><span><b>c</b> 10</span><span><b>d</b> 12</span></span>",
+            "Après “seventeen”, quel nombre vient en anglais ?<span class=\"choix longs\"><span><b>a</b> seven</span><span><b>b</b> nineteen</span><span><b>c</b> eighteen</span><span><b>d</b> sixteen</span></span>",
+            "“Twelve” plus “three”, ça fait combien en anglais ?<span class=\"choix longs\"><span><b>a</b> fifteen</span><span><b>b</b> sixteen</span><span><b>c</b> thirteen</span><span><b>d</b> twenty</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

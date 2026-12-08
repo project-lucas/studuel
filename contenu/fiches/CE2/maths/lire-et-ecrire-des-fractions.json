@@ -1,0 +1,136 @@
+{
+  "titre": "Lire et écrire des fractions",
+  "accroche": "Partager une tarte en parts égales : les fractions.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/lire-et-ecrire-des-fractions.webp",
+    "prompt": "a round fruit tart cut in four equal slices, one slice pulled out, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le dénominateur (en bas) dit en combien de parts égales on coupe."
+            },
+            {
+              "texte": "Le numérateur (en haut) dit combien de parts on prend."
+            },
+            {
+              "texte": "Si on prend toutes les parts, on a un tout : {4/4} = 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Deux nombres",
+              "contenu": [
+                {
+                  "p": "Le nombre du bas est le **dénominateur**. Il dit en combien de parts égales on coupe. Le nombre du haut est le **numérateur**. Il dit combien de parts on prend."
+                },
+                {
+                  "figures": [
+                    "fraction disque 3/4 légende"
+                  ]
+                },
+                {
+                  "p": "Ici, on coupe en 4 et on prend 3 parts : {3/4}."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les noms",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Fraction",
+                      "On lit"
+                    ],
+                    [
+                      "{1/2}",
+                      "un demi"
+                    ],
+                    [
+                      "{1/3}",
+                      "un tiers"
+                    ],
+                    [
+                      "{1/4}",
+                      "un quart"
+                    ],
+                    [
+                      "{1/5}",
+                      "un cinquième"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le tout",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si on prend toutes les parts, on a le tout."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/4 ; 3/4 ; 4/4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{4/4} = 1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les parts doivent être égales !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment lit-on {1/4} ?<span class=\"choix longs\"><span><b>a</b> un quatrième</span><span><b>b</b> quatre un</span><span><b>c</b> un quart</span><span><b>d</b> un demi</span></span>",
+            "Zoé coupe un gâteau en 8 parts égales. Elle en donne 3. Quelle fraction reste ?<span class=\"choix\"><span><b>a</b> {5/3}</span><span><b>b</b> {5/8}</span><span><b>c</b> {8/5}</span><span><b>d</b> {3/8}</span></span>",
+            "Sur 10 cookies, 3 sont au chocolat. Quelle fraction est au chocolat ?<span class=\"choix\"><span><b>a</b> {10/3}</span><span><b>b</b> {3/7}</span><span><b>c</b> {3/10}</span><span><b>d</b> {7/10}</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "titre": "Les instruments",
+  "accroche": "On souffle, on gratte, on frappe !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/musique/les-instruments.webp",
+    "prompt": "a small guitar and a small flute lying side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On souffle dans une flûte ou une trompette."
+            },
+            {
+              "texte": "On gratte ou on frotte les cordes d’une guitare ou d’un violon."
+            },
+            {
+              "texte": "On frappe un tambour."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Souffler",
+              "contenu": [
+                {
+                  "p": "La flûte et la trompette : on souffle dedans."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Gratter ou frotter",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La guitare et le violon ont des cordes. On gratte la guitare. On frotte le violon avec un archet."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Frapper",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le tambour : on le frappe avec des baguettes."
+                },
+                {
+                  "figures": [
+                    "planche instruments"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "À toi de jouer",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Frappe sur une boîte avec deux crayons. Écoute le son."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une guitare ne se souffle pas : on gratte ses cordes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment joue-t-on de la flûte ?<span class=\"choix longs\"><span><b>a</b> on la secoue</span><span><b>b</b> on la frappe</span><span><b>c</b> on la gratte</span><span><b>d</b> on souffle dedans</span></span>",
+            "Sami frappe avec des baguettes. Quel instrument joue-t-il ?<span class=\"choix longs\"><span><b>a</b> le violon</span><span><b>b</b> le tambour</span><span><b>c</b> la trompette</span><span><b>d</b> la flûte</span></span>",
+            "Yanis frotte un archet sur des cordes. Il joue…<span class=\"choix longs\"><span><b>a</b> de la trompette</span><span><b>b</b> du violon</span><span><b>c</b> du tambour</span><span><b>d</b> de la flûte</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

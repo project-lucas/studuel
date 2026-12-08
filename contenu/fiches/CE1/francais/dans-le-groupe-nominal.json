@@ -1,0 +1,115 @@
+{
+  "titre": "Dans le groupe nominal",
+  "accroche": "Le nom est le chef, les autres l’imitent.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/dans-le-groupe-nominal.webp",
+    "prompt": "three cartoon ducklings walking in a line behind a mother duck"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le déterminant, le nom et l’adjectif s’accordent."
+            },
+            {
+              "texte": "Au féminin, on ajoute souvent un e : petit, petite."
+            },
+            {
+              "texte": "Au pluriel, on ajoute souvent un s : des petits chats."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Masculin ou féminin",
+              "contenu": [
+                {
+                  "p": "Au **féminin**, l’adjectif prend souvent un **e**."
+                },
+                {
+                  "figures": [
+                    "mot un petit lapin ; une petit[e] souris"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Un ou plusieurs",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Au **pluriel**, le nom et l’adjectif prennent un **s**."
+                },
+                {
+                  "figures": [
+                    "mot des petit[s] lapin[s]"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "",
+                      "Un seul",
+                      "Plusieurs"
+                    ],
+                    [
+                      "masculin",
+                      "un chat noir",
+                      "des chats noirs"
+                    ],
+                    [
+                      "féminin",
+                      "une robe noire",
+                      "des robes noires"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le s ne s’entend pas. Regarde le déterminant : des, les, mes, ces !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "une souris ……<span class=\"choix\"><span><b>a</b> grises</span><span><b>b</b> grisse</span><span><b>c</b> grise</span><span><b>d</b> gris</span></span>",
+            "Lis. Quel groupe est bien écrit ?<span class=\"choix longs\"><span><b>a</b> mes grandes sœurs</span><span><b>b</b> mes grandes sœur</span><span><b>c</b> mes grands sœurs</span><span><b>d</b> mes grande sœurs</span></span>",
+            "Je suis lourds. Je suis…<span class=\"choix longs\"><span><b>a</b> le sac</span><span><b>b</b> les cartables</span><span><b>c</b> les pierres</span><span><b>d</b> la valise</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

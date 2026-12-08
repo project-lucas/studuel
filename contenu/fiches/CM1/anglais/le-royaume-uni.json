@@ -1,0 +1,146 @@
+{
+  "titre": "Le Royaume-Uni",
+  "accroche": "Big Ben, red buses and a cup of tea!",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/anglais/le-royaume-uni.webp",
+    "prompt": "a red double-decker bus with a clock tower behind"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le Royaume-Uni : Angleterre, Écosse, pays de Galles, Irlande du Nord."
+            },
+            {
+              "texte": "Sa capitale est Londres, “London”."
+            },
+            {
+              "texte": "On y paie en livres, “pounds”, et on roule à gauche."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Quatre pays en un",
+              "contenu": [
+                {
+                  "p": "Le **Royaume-Uni** (“the United Kingdom”) réunit quatre pays."
+                },
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français",
+                      "Capitale"
+                    ],
+                    [
+                      "“England”",
+                      "l’Angleterre",
+                      "“London”"
+                    ],
+                    [
+                      "“Scotland”",
+                      "l’Écosse",
+                      "“Edinburgh”"
+                    ],
+                    [
+                      "“Wales”",
+                      "le pays de Galles",
+                      "“Cardiff”"
+                    ],
+                    [
+                      "“Northern Ireland”",
+                      "l’Irlande du Nord",
+                      "“Belfast”"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "drapeau Royaume-Uni"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le roi",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le Royaume-Uni a un roi, **Charles III**. Il vit à Londres et travaille au palais de **Buckingham**. Mais c’est le **Premier ministre** qui gouverne."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À Londres",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Big Ben”, la grande cloche de la tour de l’Horloge.",
+                    "“Tower Bridge”, le pont qui s’ouvre sur la Tamise.",
+                    "“the red bus”, le bus à deux étages."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Les habitudes",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "On roule **à gauche**. On paie en **livres** (“pounds”). On mange du “fish and chips” et on boit du thé."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’Angleterre n’est qu’une partie du Royaume-Uni. Un Écossais n’est pas anglais !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la capitale du Royaume-Uni ?<span class=\"choix longs\"><span><b>a</b> Dublin</span><span><b>b</b> Cardiff</span><span><b>c</b> Londres</span><span><b>d</b> Édimbourg</span></span>",
+            "Que veut dire “Scotland” ?<span class=\"choix longs\"><span><b>a</b> l’Écosse</span><span><b>b</b> l’Irlande</span><span><b>c</b> l’Angleterre</span><span><b>d</b> le pays de Galles</span></span>",
+            "Quel plat anglais est fait de poisson et de frites, en anglais ?<span class=\"choix longs\"><span><b>a</b> fish and chips</span><span><b>b</b> roast beef</span><span><b>c</b> pancakes</span><span><b>d</b> apple pie</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

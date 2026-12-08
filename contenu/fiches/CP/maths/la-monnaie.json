@@ -1,0 +1,115 @@
+{
+  "titre": "La monnaie",
+  "accroche": "À la boulangerie : combien d’euros dans ta main ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/la-monnaie.webp",
+    "prompt": "an open coin purse with shiny gold and silver coins"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je compte d’abord les billets, puis les pièces."
+            },
+            {
+              "texte": "Deux billets de 5 euros, c’est 10 euros."
+            },
+            {
+              "texte": "Rendre la monnaie, c’est rendre ce qui est en trop."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les billets et les pièces",
+              "contenu": [
+                {
+                  "figures": [
+                    "monnaie 10€ 5€ 2€ 1€"
+                  ]
+                },
+                {
+                  "p": "Le billet de 10 euros vaut autant que **2 billets de 5**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Compter l’argent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On commence par le plus grand."
+                },
+                {
+                  "figures": [
+                    "monnaie 10€ 5€ 2€ 2€"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "10 → 15 → 17 → 19"
+                  ]
+                },
+                {
+                  "p": "Il y a **19 euros**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Rendre la monnaie",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un gâteau coûte 7 euros. Je donne 10 euros. On me rend **3 euros**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une pièce de 2 euros, ça compte pour 2, pas pour 1 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel billet vaut le plus ?<span class=\"choix longs\"><span><b>a</b> 50 euros</span><span><b>b</b> 5 euros</span><span><b>c</b> 10 euros</span><span><b>d</b> 20 euros</span></span>",
+            "Je veux payer 12 euros. Je prends…<span class=\"choix longs\"><span><b>a</b> 5 et 2 euros</span><span><b>b</b> 10 et 1 euros</span><span><b>c</b> 5 et 5 euros</span><span><b>d</b> 10 et 2 euros</span></span>",
+            "Awa a 20 euros. Son livre coûte 8 euros. Il lui reste…<span class=\"choix longs\"><span><b>a</b> 28 euros</span><span><b>b</b> 8 euros</span><span><b>c</b> 13 euros</span><span><b>d</b> 12 euros</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

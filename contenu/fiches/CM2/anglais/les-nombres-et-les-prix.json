@@ -1,0 +1,160 @@
+{
+  "titre": "Les nombres et les prix",
+  "accroche": "How much is it? Ten pounds, please!",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/anglais/les-nombres-et-les-prix.webp",
+    "prompt": "a little market stall with price tags and coins"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les dizaines finissent par “ty” : “twenty”, “thirty”, “forty”."
+            },
+            {
+              "texte": "21 se dit “twenty-one”. 100 se dit “one hundred”."
+            },
+            {
+              "texte": "“How much is it?” : combien ça coûte ?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les dizaines",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "Nombre",
+                      "En anglais",
+                      "Nombre"
+                    ],
+                    [
+                      "“ten”",
+                      "10",
+                      "“sixty”",
+                      "60"
+                    ],
+                    [
+                      "“twenty”",
+                      "20",
+                      "“seventy”",
+                      "70"
+                    ],
+                    [
+                      "“thirty”",
+                      "30",
+                      "“eighty”",
+                      "80"
+                    ],
+                    [
+                      "“forty”",
+                      "40",
+                      "“ninety”",
+                      "90"
+                    ],
+                    [
+                      "“fifty”",
+                      "50",
+                      "“one hundred”",
+                      "100"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Entre les dizaines",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On dit la dizaine, un trait d’union, puis l’unité."
+                },
+                {
+                  "liste": [
+                    "“twenty-one” 21, “forty-five” 45, “ninety-nine” 99. C’est plus simple qu’en français !"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Au magasin",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“How much is it?”",
+                      "Combien ça coûte ?"
+                    ],
+                    [
+                      "“It’s five pounds.”",
+                      "C’est cinq livres."
+                    ],
+                    [
+                      "“It’s expensive!”",
+                      "C’est cher !"
+                    ],
+                    [
+                      "“It’s cheap.”",
+                      "Ce n’est pas cher."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Thirteen” (13) et “thirty” (30) se ressemblent. “Teen”, c’est de 13 à 19. “Ty”, ce sont les dizaines."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel nombre est “fifty” ?<span class=\"choix\"><span><b>a</b> 40</span><span><b>b</b> 50</span><span><b>c</b> 5</span><span><b>d</b> 15</span></span>",
+            "Complète “It’s five …….” Tu paies à Londres.<span class=\"choix\"><span><b>a</b> euros</span><span><b>b</b> pounds</span><span><b>c</b> pens</span><span><b>d</b> dollars</span></span>",
+            "Un livre coûte “eight pounds”, tu donnes “ten pounds”. On te rend combien, en anglais ?<span class=\"choix longs\"><span><b>a</b> eight pounds</span><span><b>b</b> twelve pounds</span><span><b>c</b> three pounds</span><span><b>d</b> two pounds</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

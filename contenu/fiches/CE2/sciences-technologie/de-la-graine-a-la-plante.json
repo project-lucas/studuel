@@ -1,0 +1,112 @@
+{
+  "titre": "De la graine à la plante",
+  "accroche": "Une graine cache une plante entière.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/de-la-graine-a-la-plante.webp",
+    "prompt": "a sprouting bean seed with a little root and two green leaves"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La graine germe avec de l’eau et de la chaleur."
+            },
+            {
+              "texte": "La plante a besoin de lumière pour grandir."
+            },
+            {
+              "texte": "La fleur donne un fruit, le fruit contient des graines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Germer",
+              "contenu": [
+                {
+                  "p": "Pour **germer**, la graine a besoin d’**eau** et de **chaleur**. D’abord sort la **racine**, puis la **tige**, puis les **feuilles**."
+                },
+                {
+                  "calculs": [
+                    "graine → racine → tige → feuilles → fleur → fruit"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Grandir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La plante a ensuite besoin de **lumière**, d’eau et de **sels minéraux** du sol."
+                },
+                {
+                  "figures": [
+                    "planche plante"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le cycle recommence",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "La fleur se transforme en **fruit**. Dans le fruit, il y a de nouvelles **graines**."
+                },
+                {
+                  "figures": [
+                    "cycle graine ; jeune plante ; fleur ; fruit"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La graine n’a pas besoin de lumière pour germer, mais la plante en a besoin pour grandir."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce qui sort en premier de la graine ?<span class=\"choix longs\"><span><b>a</b> la feuille</span><span><b>b</b> la fleur</span><span><b>c</b> la racine</span><span><b>d</b> le fruit</span></span>",
+            "Que fait la racine ?<span class=\"choix longs\"><span><b>a</b> elle sent bon</span><span><b>b</b> elle fait de l’ombre</span><span><b>c</b> elle attrape la pluie</span><span><b>d</b> elle boit l’eau</span></span>",
+            "Pourquoi trouve-t-on des graines dans une pomme ?<span class=\"choix longs\"><span><b>a</b> pour la faire flotter</span><span><b>b</b> pour la protéger du froid</span><span><b>c</b> pour la rendre sucrée</span><span><b>d</b> pour faire de nouveaux pommiers</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

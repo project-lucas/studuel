@@ -1,0 +1,110 @@
+{
+  "titre": "La symétrie",
+  "accroche": "Plie la feuille : les deux côtés se superposent.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/la-symetrie.webp",
+    "prompt": "a paper butterfly cut from a folded sheet, shown flat on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un axe de symétrie est le pli qui partage une figure."
+            },
+            {
+              "texte": "Les deux moitiés se superposent exactement."
+            },
+            {
+              "texte": "Le symétrique d’un point est de l’autre côté, à la même distance."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’axe de symétrie",
+              "contenu": [
+                {
+                  "p": "Une figure a un **axe de symétrie** si, pliée sur l’axe, ses moitiés se superposent."
+                },
+                {
+                  "figures": [
+                    "grille 8x5 : b2-c4 f2-g4 | v"
+                  ]
+                },
+                {
+                  "p": "Le trait en pointillés est un axe de symétrie."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le symétrique d’une case",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le symétrique d’une case est de l’autre côté de l’axe. Il est à la même distance de l’axe. Pour le trouver, on compte les carreaux."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Compléter une figure",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Voici la moitié d’une figure. On colorie l’autre moitié, de l’autre côté de l’axe."
+                },
+                {
+                  "figures": [
+                    "grille 8x4 : a1-b3 | v"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le symétrique est de l’autre côté de l’axe, jamais du même côté."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle la ligne de pli d’une figure symétrique ?<span class=\"choix longs\"><span><b>a</b> Un côté</span><span><b>b</b> Un axe</span><span><b>c</b> Un angle</span><span><b>d</b> Un coin</span></span>",
+            "Le point A est à 3 carreaux de l’axe. Où est son symétrique ?<span class=\"choix longs\"><span><b>a</b> Autre côté, à 6 carreaux</span><span><b>b</b> Autre côté, à 3 carreaux</span><span><b>c</b> Même côté, à 3 carreaux</span><span><b>d</b> Autre côté, à 1 carreau</span></span>",
+            "La case C2 est coloriée. L’axe est entre D et E. Quelle est la case symétrique ?<span class=\"choix\"><span><b>a</b> E2</span><span><b>b</b> C2</span><span><b>c</b> F2</span><span><b>d</b> F3</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

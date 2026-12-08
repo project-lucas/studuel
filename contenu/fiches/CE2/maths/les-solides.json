@@ -1,0 +1,121 @@
+{
+  "titre": "Les solides",
+  "accroche": "Un dé, une boîte, un ballon : des solides !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-solides.webp",
+    "prompt": "a wooden toy set with a cube, a cylinder, a cone and a ball, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le cube a 6 faces, 12 arêtes et 8 sommets."
+            },
+            {
+              "texte": "Le pavé a lui aussi 6 faces, 12 arêtes et 8 sommets."
+            },
+            {
+              "texte": "La boule n’a aucune face plate."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les solides à faces plates",
+              "contenu": [
+                {
+                  "p": "Une **face** est une surface plate. Une **arête** est un trait où deux faces se rejoignent. Un **sommet** est un coin."
+                },
+                {
+                  "figures": [
+                    "solide cube ; pavé ; pyramide"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Solide",
+                      "Faces",
+                      "Arêtes",
+                      "Sommets"
+                    ],
+                    [
+                      "Cube",
+                      "6",
+                      "12",
+                      "8"
+                    ],
+                    [
+                      "Pavé",
+                      "6",
+                      "12",
+                      "8"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les solides qui roulent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le cylindre, le cône et la boule ont une surface ronde."
+                },
+                {
+                  "figures": [
+                    "solide cylindre ; cône ; boule"
+                  ]
+                },
+                {
+                  "p": "La boule roule dans tous les sens. Elle n’a aucune face plate."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une arête est un trait, un sommet est un coin : ne les confonds pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de faces a un cube ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 6</span><span><b>c</b> 8</span><span><b>d</b> 4</span></span>",
+            "Quel solide a une face ronde et une pointe ?<span class=\"choix longs\"><span><b>a</b> Le cylindre</span><span><b>b</b> Le pavé</span><span><b>c</b> Le cône</span><span><b>d</b> Le cube</span></span>",
+            "Zoé a 2 cubes. Combien de faces ont-ils en tout ?<span class=\"choix\"><span><b>a</b> 16</span><span><b>b</b> 6</span><span><b>c</b> 8</span><span><b>d</b> 12</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

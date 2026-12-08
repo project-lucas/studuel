@@ -1,0 +1,117 @@
+{
+  "titre": "Les problèmes en plusieurs étapes",
+  "accroche": "Un problème à résoudre en plusieurs petits calculs.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-problemes-en-plusieurs-etapes.webp",
+    "prompt": "a small toy shop counter with a price tag and a red ball, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je cherche d’abord l’étape cachée."
+            },
+            {
+              "texte": "Je fais un calcul à la fois, dans l’ordre."
+            },
+            {
+              "texte": "Je termine par une phrase réponse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Chercher l’étape cachée",
+              "contenu": [
+                {
+                  "p": "Avant de répondre, il faut trouver combien coûtent les deux achats."
+                },
+                {
+                  "figures": [
+                    "schema ? : 12 ; 25"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "12 + 25 = 37 €"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Faire le deuxième calcul",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Maintenant, on répond à la question. Yanis a 50 € et dépense 37 €."
+                },
+                {
+                  "figures": [
+                    "schema 50 : 37 ; ?"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "50 − 37 = 13 €"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Écrire une phrase",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On termine toujours par une phrase réponse : « Il lui reste 13 €. »"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le premier résultat ne répond pas toujours à la question : relis-la en entier."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lina achète un cahier à 3 € et un stylo à 2 €. Combien dépense-t-elle ?<span class=\"choix\"><span><b>a</b> 5 €</span><span><b>b</b> 6 €</span><span><b>c</b> 1 €</span><span><b>d</b> 4 €</span></span>",
+            "Tom a 10 billes. Il en gagne 4, puis en perd 3. Combien en a-t-il ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 9</span><span><b>c</b> 17</span><span><b>d</b> 7</span></span>",
+            "Malo a 45 €. Il achète 2 jeux à 12 € chacun. Combien lui reste-t-il ?<span class=\"choix\"><span><b>a</b> 69 €</span><span><b>b</b> 21 €</span><span><b>c</b> 24 €</span><span><b>d</b> 33 €</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

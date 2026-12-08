@@ -1,0 +1,131 @@
+{
+  "titre": "Les figures planes",
+  "accroche": "Des figures tracées à la craie dans la cour.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-figures-planes.webp",
+    "prompt": "colorful chalk drawings of a triangle, a square and a rectangle on gray pavement, seen from above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le rectangle et le carré ont 4 angles droits."
+            },
+            {
+              "texte": "Le carré et le losange ont 4 côtés égaux."
+            },
+            {
+              "texte": "Un triangle rectangle a un angle droit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les polygones",
+              "contenu": [
+                {
+                  "p": "Un **polygone** a des côtés droits. Ils se rejoignent en des coins : les **sommets**."
+                },
+                {
+                  "figures": [
+                    "forme triangle nu ; carré nu ; rectangle nu"
+                  ]
+                },
+                {
+                  "p": "Le triangle a 3 côtés. Le carré et le rectangle ont 4 côtés."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Carré et rectangle",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **rectangle** a 4 angles droits. Ses côtés opposés ont la même longueur. Le **carré** a 4 angles droits et 4 côtés égaux."
+                },
+                {
+                  "figures": [
+                    "forme rectangle ; carré"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le losange",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le **losange** a 4 côtés égaux, comme le carré. Mais ses angles ne sont pas toujours droits."
+                },
+                {
+                  "figures": [
+                    "forme losange"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Le triangle rectangle",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Un **triangle rectangle** a un angle droit. On le vérifie avec l’équerre."
+                },
+                {
+                  "figures": [
+                    "forme triangle rectangle"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un angle droit n’est pas un coin quelconque : on le vérifie avec l’équerre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de sommets a un carré ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 5</span><span><b>c</b> 4</span><span><b>d</b> 3</span></span>",
+            "Combien de côtés ont ensemble un triangle et un carré ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 6</span><span><b>c</b> 7</span><span><b>d</b> 8</span></span>",
+            "Quel instrument sert à vérifier qu’un angle est droit ?<span class=\"choix longs\"><span><b>a</b> Le compas</span><span><b>b</b> L’équerre</span><span><b>c</b> La règle</span><span><b>d</b> Le crayon</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

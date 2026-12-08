@@ -1,0 +1,109 @@
+{
+  "titre": "Les problèmes en deux étapes",
+  "accroche": "Une question cachée, puis la grande question !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-problemes-en-deux-etapes.webp",
+    "prompt": "two stepping stones across a small stream leading to a treasure chest"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Parfois, il faut deux calculs."
+            },
+            {
+              "texte": "Je cherche la question cachée : qu’est-ce qu’il me manque ?"
+            },
+            {
+              "texte": "Je fais le premier calcul, puis le deuxième."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La question cachée",
+              "contenu": [
+                {
+                  "p": "Avant, il faut savoir : elle a dépensé **combien en tout** ?"
+                },
+                {
+                  "calculs": [
+                    "Étape 1 : 12 + 20 = 32 → Étape 2 : 50 − 32 = 18"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 50 : 12 ; 20 ; ?"
+                  ]
+                },
+                {
+                  "p": "Il lui reste **18 euros**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Un autre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Tom a 3 sachets de 5 billes. Il perd 4 billes."
+                },
+                {
+                  "figures": [
+                    "objets bille 3x5"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "3 × 5 = 15 → 15 − 4 = 11"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne t’arrête pas trop tôt ! Relis la question à la fin."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Awa a 10 billes. Elle en gagne 5, puis 3. Elle en a combien ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 13</span><span><b>c</b> 18</span><span><b>d</b> 15</span></span>",
+            "Lina a 4 sachets de 5 bonbons. Elle en mange 2. Il en reste…<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 18</span><span><b>c</b> 22</span><span><b>d</b> 20</span></span>",
+            "Zoé a 8 ans. Son frère a 4 ans de plus. À eux deux, ils ont…<span class=\"choix\"><span><b>a</b> 20 ans</span><span><b>b</b> 12 ans</span><span><b>c</b> 24 ans</span><span><b>d</b> 16 ans</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

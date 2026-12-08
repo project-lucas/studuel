@@ -1,0 +1,119 @@
+{
+  "titre": "L’attribut du sujet",
+  "accroche": "Il ne fait rien : il dit comment est le sujet.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/l-attribut-du-sujet.webp",
+    "prompt": "a small paper label tag tied with string to a blue teapot"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’attribut dit comment est le sujet : « Lina est joyeuse »."
+            },
+            {
+              "texte": "Il suit un verbe d’état : être, sembler, paraître, devenir, rester."
+            },
+            {
+              "texte": "Il s’accorde avec le sujet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le verbe d’état",
+              "contenu": [
+                {
+                  "p": "Certains verbes ne décrivent pas une action. Ils relient le sujet à une qualité : on les appelle des **verbes d’état**."
+                },
+                {
+                  "liste": [
+                    "être : Inès est contente.",
+                    "sembler, paraître : Le gâteau semble délicieux.",
+                    "devenir, rester : Tom reste calme.",
+                    "avoir l’air : Malo a l’air content."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’attribut du sujet",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le mot ou le groupe qui suit un verbe d’état s’appelle l’**attribut du sujet**. Il dit **comment est** le sujet, ou **ce qu’il est**."
+                },
+                {
+                  "figures": [
+                    "phrase [Inès|sujet] [est|verbe d’état] [contente|attribut]."
+                  ]
+                },
+                {
+                  "p": "L’attribut s’accorde avec le sujet : Les nuages deviennent gris."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Attribut ou COD ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Remplace le verbe par « **est** ». Si la phrase garde du sens, c’est un attribut."
+                },
+                {
+                  "calculs": [
+                    "Lou semble sage → Lou est sage. Attribut !",
+                    "Lou lit un livre → Lou est un livre ? Non : COD."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un attribut parle de la même personne que le sujet : Lou = sage. Un COD désigne autre chose."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Lina est joyeuse. », quel est l’attribut du sujet ?<span class=\"choix longs\"><span><b>a</b> Lina est</span><span><b>b</b> joyeuse</span><span><b>c</b> est</span><span><b>d</b> Lina</span></span>",
+            "Quelle phrase contient un attribut du sujet ?<span class=\"choix longs\"><span><b>a</b> Awa chante à la chorale.</span><span><b>b</b> Awa porte un sac.</span><span><b>c</b> Awa mange à la cantine.</span><span><b>d</b> Awa paraît fatiguée.</span></span>",
+            "Dans « Elles semblent surprises. », que dire de « surprises » ?<span class=\"choix longs\"><span><b>a</b> Il reste invariable</span><span><b>b</b> C’est un COD</span><span><b>c</b> Il s’accorde avec « Elles »</span><span><b>d</b> Il s’accorde avec « semblent »</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "titre": "Le pronom sujet",
+  "accroche": "Je, tu, il, elle : les remplaçants !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/le-pronom-sujet.webp",
+    "prompt": "a row of colorful sports jerseys hanging on hooks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les pronoms sujets : je, tu, il, elle, on, nous, vous, ils, elles."
+            },
+            {
+              "texte": "Le pronom remplace un nom : Léa chante, elle chante."
+            },
+            {
+              "texte": "Il et elle : un seul. Ils et elles : plusieurs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les neuf pronoms",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Un seul",
+                      "Plusieurs"
+                    ],
+                    [
+                      "je",
+                      "nous"
+                    ],
+                    [
+                      "tu",
+                      "vous"
+                    ],
+                    [
+                      "il, elle, on",
+                      "ils, elles"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lequel choisir ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "Le chat : **il**",
+                    "La souris : **elle**",
+                    "Les chats : **ils**",
+                    "Les souris : **elles**"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Tom et Léa, c’est ils. Dès qu’il y a un garçon, on dit ils !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Par quoi on remplace : le lapin ?<span class=\"choix\"><span><b>a</b> il</span><span><b>b</b> ils</span><span><b>c</b> elles</span><span><b>d</b> elle</span></span>",
+            "Par quoi on remplace : Tom et Léa ?<span class=\"choix\"><span><b>a</b> elles</span><span><b>b</b> il</span><span><b>c</b> ils</span><span><b>d</b> nous</span></span>",
+            "« Awa appelle Noé. Il arrive vite. » Qui est il ?<span class=\"choix longs\"><span><b>a</b> Awa</span><span><b>b</b> Les deux</span><span><b>c</b> Noé</span><span><b>d</b> Personne</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

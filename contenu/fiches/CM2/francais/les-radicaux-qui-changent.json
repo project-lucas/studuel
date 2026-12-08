@@ -1,0 +1,133 @@
+{
+  "titre": "Les radicaux qui changent",
+  "accroche": "Mangeons, commençons : le radical bouge pour garder le son.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/les-radicaux-qui-changent.webp",
+    "prompt": "a pair of wooden puzzle pieces, one slightly different from the other, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Manger : nous mangeons. Le e garde le son « j »."
+            },
+            {
+              "texte": "Commencer : nous commençons. Le ç garde le son « s »."
+            },
+            {
+              "texte": "Nettoyer : je nettoie. Appeler : j’appelle. Acheter : j’achète."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Garder le son",
+              "contenu": [
+                {
+                  "p": "Devant **-ons**, le **g** et le **c** auraient un autre son. On ajoute donc un **e** ou une **cédille**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Infinitif",
+                      "je",
+                      "nous"
+                    ],
+                    [
+                      "manger",
+                      "mange",
+                      "mangeons"
+                    ],
+                    [
+                      "commencer",
+                      "commence",
+                      "commençons"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "mot nous mang(e)ons ; nous commen[ç]ons"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le y devient i",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Avec les verbes en **-yer**, le y devient i devant un e muet."
+                },
+                {
+                  "calculs": [
+                    "je nettoie, tu nettoies, nous nettoyons"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Doubler ou ajouter un accent",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Certains verbes doublent la consonne, d’autres prennent un accent."
+                },
+                {
+                  "calculs": [
+                    "j’appelle, nous appelons",
+                    "je jette, nous jetons",
+                    "j’achète, nous achetons"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On écrit « nous mangeons », avec un e, et non « nous mangons »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Nous …… à la cantine.<span class=\"choix longs\"><span><b>a</b> mangeois</span><span><b>b</b> mangeont</span><span><b>c</b> mangeons</span><span><b>d</b> mangons</span></span>",
+            "Laquelle de ces phrases a le bon accent ?<span class=\"choix longs\"><span><b>a</b> J’achète du pain.</span><span><b>b</b> J’achete du pain.</span><span><b>c</b> J’achette du pain.</span><span><b>d</b> J’achéte du pain.</span></span>",
+            "Quelle phrase écrit bien « jeter » ?<span class=\"choix longs\"><span><b>a</b> Je jete un ballon.</span><span><b>b</b> Je jéte un ballon.</span><span><b>c</b> Je jette un ballon.</span><span><b>d</b> Je jetes un ballon.</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

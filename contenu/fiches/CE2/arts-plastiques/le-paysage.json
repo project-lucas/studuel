@@ -1,0 +1,112 @@
+{
+  "titre": "Le paysage",
+  "accroche": "Peindre ce qu’on voit au loin et tout près.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/arts-plastiques/le-paysage.webp",
+    "prompt": "a small landscape painting on an easel with hills and a tree"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un paysage montre un lieu : campagne, mer, ville."
+            },
+            {
+              "texte": "Il a trois plans : premier plan, plan moyen, fond."
+            },
+            {
+              "texte": "Ce qui est loin paraît petit et plus pâle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trois plans",
+              "contenu": [
+                {
+                  "p": "Pour peindre un paysage, on le range en **plans** :"
+                },
+                {
+                  "liste": [
+                    "le **premier plan** : ce qui est tout près",
+                    "le **plan moyen** : ce qui est au milieu",
+                    "l’**arrière-plan** : ce qui est loin, au fond"
+                  ]
+                },
+                {
+                  "p": "Dans un dessin, ce qui est loin se place plus haut sur la feuille."
+                },
+                {
+                  "figures": [
+                    "scene 4x4 : arbre a1 ; maison b2 ; sapin c3 ; soleil d4"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La ligne d’horizon",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **ligne d’horizon** est l’endroit où le ciel semble toucher la terre. Au loin, les objets sont plus petits et leurs couleurs sont plus pâles."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Regarde par la fenêtre. Dessine trois choses : une près, une au milieu, une au loin."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un objet loin n’est pas plus grand que celui qui est près : il semble plus petit."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle un tableau qui montre un lieu, comme la campagne ?<span class=\"choix longs\"><span><b>a</b> une affiche</span><span><b>b</b> une sculpture</span><span><b>c</b> un portrait</span><span><b>d</b> un paysage</span></span>",
+            "Que veut dire « la ligne d’horizon » ?<span class=\"choix longs\"><span><b>a</b> le trait du crayon</span><span><b>b</b> la ligne du cadre</span><span><b>c</b> le bord de la feuille</span><span><b>d</b> là où le ciel touche la terre</span></span>",
+            "Inès peint un champ proche, une ferme, puis des montagnes. Quel est l’arrière-plan ?<span class=\"choix longs\"><span><b>a</b> la ferme</span><span><b>b</b> le champ</span><span><b>c</b> les montagnes</span><span><b>d</b> le ciel bleu</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

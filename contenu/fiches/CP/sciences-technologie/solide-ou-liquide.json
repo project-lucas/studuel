@@ -1,0 +1,107 @@
+{
+  "titre": "Solide ou liquide",
+  "accroche": "Ça coule, ou ça se tient ?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/solide-ou-liquide.webp",
+    "prompt": "a glass of water next to a big shiny ice cube"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un solide se tient dans la main."
+            },
+            {
+              "texte": "Un liquide coule : l’eau, le lait."
+            },
+            {
+              "texte": "La glace, c’est de l’eau solide."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le solide",
+              "contenu": [
+                {
+                  "p": "Un **solide** se tient dans la main. Un caillou, un crayon, un jouet : ils gardent leur forme."
+                },
+                {
+                  "figures": [
+                    "image crayon ; livre ; cle"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le liquide",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **liquide** coule. Il prend la forme du verre. L’eau, le lait, le jus : ils coulent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La glace et l’eau",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Au soleil, le glaçon **fond** : il devient de l’eau. Au congélateur, l’eau **gèle** : elle devient de la glace."
+                },
+                {
+                  "figures": [
+                    "cycle eau ; congélateur ; glace ; soleil"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le sable coule un peu, mais chaque grain est un petit solide."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Le lait, c’est un solide ou un liquide ?<span class=\"choix longs\"><span><b>a</b> une plante</span><span><b>b</b> un liquide</span><span><b>c</b> un solide</span><span><b>d</b> les deux</span></span>",
+            "Pour faire un glaçon, où mets-tu l’eau ?<span class=\"choix longs\"><span><b>a</b> au soleil</span><span><b>b</b> au four</span><span><b>c</b> au congélateur</span><span><b>d</b> sous le lit</span></span>",
+            "Que veut dire « geler » ?<span class=\"choix longs\"><span><b>a</b> devenir de la glace</span><span><b>b</b> se casser</span><span><b>c</b> devenir chaud</span><span><b>d</b> sentir bon</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

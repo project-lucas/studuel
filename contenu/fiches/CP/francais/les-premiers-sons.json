@@ -1,0 +1,106 @@
+{
+  "titre": "Les premiers sons",
+  "accroche": "Deux lettres se donnent la main, et on lit !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/les-premiers-sons.webp",
+    "prompt": "two colorful alphabet blocks snapping together like puzzle pieces"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les voyelles : a, e, i, o, u, y."
+            },
+            {
+              "texte": "Une consonne et une voyelle font une syllabe : l et a, la."
+            },
+            {
+              "texte": "Des syllabes mises ensemble font un mot : vé-lo, vélo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les voyelles",
+              "contenu": [
+                {
+                  "p": "Il y en a six. Elles chantent toutes seules."
+                },
+                {
+                  "figures": [
+                    "mot [a] ; [e] ; [i] ; [o] ; [u] ; [y]"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La syllabe",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une **consonne** et une **voyelle** se donnent la main. Ça fait une **syllabe**."
+                },
+                {
+                  "calculs": [
+                    "l + a → la",
+                    "m + i → mi"
+                  ]
+                },
+                {
+                  "p": "On met les syllabes ensemble. Et voilà un **mot** !"
+                },
+                {
+                  "figures": [
+                    "syllabes vé-lo ; do-mi-no",
+                    "image velo"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Lis toujours de gauche à droite. Les mots la et al, ce n’est pas pareil !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot commence comme lapin ?<span class=\"choix\"><span><b>a</b> cheval</span><span><b>b</b> tapis</span><span><b>c</b> lavabo</span><span><b>d</b> salade</span></span>",
+            "Tape dans tes mains : domino. Il y a combien de syllabes ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 1</span><span><b>c</b> 3</span><span><b>d</b> 4</span></span>",
+            "Lis les mots. Lequel est un animal ?<span class=\"choix\"><span><b>a</b> rat</span><span><b>b</b> riz</span><span><b>c</b> rue</span><span><b>d</b> roi</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

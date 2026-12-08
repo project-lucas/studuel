@@ -5,7 +5,8 @@ import { avatarAffiche } from '@/lib/avatar-affiche'
 import { herosDuPortrait } from '@/lib/combat/combattants'
 import { bossById, bossForSubject } from '@/lib/bosses'
 import { getSubjectsCached } from '@/lib/catalog'
-import { preparerPoolPvp } from '@/lib/defi/quick-pool'
+import { estQuestionDeDuel, sansEtoiles } from '@/lib/duel/pool'
+import { questionsDuDuel } from '@/lib/duel/pool-server'
 import { permuteQuizOptions } from '@/lib/quiz-shuffle'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
@@ -94,6 +95,12 @@ async function bossSubjectChapters(
     .limit(POOL_CHAPTERS)
     .returns<{ id: string }[]>()
   return (data ?? []).map((c) => c.id)
+}
+
+/** La matière du gardien que suit cette classe, quand aucun chapitre ne la dit. */
+async function slugDuGardien(bossId: string, grade: string): Promise<string | null> {
+  const siennes = (await getSubjectsCached()).filter((s) => bossForSubject(s.name).id === bossId)
+  return (siennes.find((s) => s.levels?.includes(grade)) ?? siennes[0])?.slug ?? null
 }
 
 /**
@@ -245,12 +252,24 @@ export default async function TraquePage({
   const freshest = chapters.map((id) => chapterById.get(id)).find(Boolean) ?? null
   const subject = freshest?.subjects?.name ?? boss.epithet
   for (const q of pool) q.subject = q.subject ?? subject
-  pool = preparerPoolPvp(pool, {
-    subject,
-    grade,
-    targetCount: POOL_QUESTIONS,
-    seed: `${user.id}:${boss.id}:${gauge.victories}`,
-  })
+  // La révision qui a nourri la jauge d'abord ; la matière du gardien ensuite,
+  // à la classe de l'élève. Jamais une autre matière.
+  const slug = freshest?.subjects?.slug ?? (await slugDuGardien(boss.id, grade))
+  const courtes = shuffle(pool.map(sansEtoiles).filter((q) => estQuestionDeDuel(q, slug ?? '')))
+  const deja = new Set(courtes.map((q) => q.id))
+  const complement =
+    slug && courtes.length < POOL_QUESTIONS
+      ? await questionsDuDuel({
+          supabase,
+          userId: user.id,
+          slug,
+          matiere: subject,
+          classe: grade,
+          count: POOL_QUESTIONS,
+          seed: `${user.id}:${boss.id}:${gauge.victories}:${gauge.attempts}`,
+        })
+      : []
+  pool = [...courtes, ...complement.filter((q) => !deja.has(q.id))].slice(0, POOL_QUESTIONS)
 
   const chapterHref =
     freshest && freshest.subjects?.slug

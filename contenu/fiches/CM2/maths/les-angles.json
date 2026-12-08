@@ -1,0 +1,129 @@
+{
+  "titre": "Les angles",
+  "accroche": "Droit, aigu, obtus : trois coins à connaître.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-angles.webp",
+    "prompt": "a wooden set square resting on a sheet of paper"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un angle a deux côtés et un sommet ; l’angle droit mesure 90°."
+            },
+            {
+              "texte": "Aigu : plus petit que l’angle droit. Obtus : plus grand."
+            },
+            {
+              "texte": "On additionne des angles côte à côte ; on plie un angle en deux."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le vocabulaire",
+              "contenu": [
+                {
+                  "p": "Un angle est formé de deux **côtés** qui partent du même point, le **sommet**. On le nomme avec trois lettres, le sommet au milieu : dans l’angle ABC, le sommet est B."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trois sortes d’angles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le coin de l’équerre est un **angle droit**. Il mesure **90°**. On s’en sert pour comparer."
+                },
+                {
+                  "liste": [
+                    "un angle **aigu** est plus petit qu’un angle droit ;",
+                    "un angle **obtus** est plus grand qu’un angle droit."
+                  ]
+                },
+                {
+                  "figures": [
+                    "angle 40 ; 90 ; 130"
+                  ]
+                },
+                {
+                  "p": "Ici, A est aigu, B est droit et C est obtus."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Ajouter, doubler, couper en deux",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si on colle deux angles côte à côte, on additionne leurs mesures."
+                },
+                {
+                  "calculs": [
+                    "30° + 40° = 70°"
+                  ]
+                },
+                {
+                  "p": "En pliant un angle droit en deux, on obtient deux angles égaux."
+                },
+                {
+                  "calculs": [
+                    "90° ÷ 2 = 45°"
+                  ]
+                },
+                {
+                  "figures": [
+                    "angle 45 ; 45"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La longueur des côtés ne change pas l’angle. Un dessin avec de très longs côtés peut avoir un petit angle."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la mesure d’un angle droit ?<span class=\"choix\"><span><b>a</b> 180°</span><span><b>b</b> 100°</span><span><b>c</b> 90°</span><span><b>d</b> 45°</span></span>",
+            "Deux angles de 30° et 40° sont collés côte à côte. Quelle est la mesure de l’angle obtenu ?<span class=\"choix\"><span><b>a</b> 70°</span><span><b>b</b> 10°</span><span><b>c</b> 60°</span><span><b>d</b> 80°</span></span>",
+            "On colle 4 angles de 20° côte à côte. Quelle est la mesure de l’angle obtenu ?<span class=\"choix\"><span><b>a</b> 80°</span><span><b>b</b> 24°</span><span><b>c</b> 90°</span><span><b>d</b> 5°</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

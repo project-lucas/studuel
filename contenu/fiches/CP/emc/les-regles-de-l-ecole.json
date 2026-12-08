@@ -1,0 +1,117 @@
+{
+  "titre": "Les règles de l’école",
+  "accroche": "Les règles protègent tout le monde.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/emc/les-regles-de-l-ecole.webp",
+    "prompt": "a school bell and a raised hand sign board without text"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une règle protège et aide à vivre ensemble."
+            },
+            {
+              "texte": "J’ai des droits et des devoirs."
+            },
+            {
+              "texte": "Les adultes de l’école m’aident."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les règles protègent",
+              "contenu": [
+                {
+                  "p": "Je marche dans les couloirs. Je lève le doigt pour parler. Je ne tape pas."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Mes droits, mes devoirs",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **droit**, c’est ce que je peux avoir. Un **devoir**, c’est ce que je dois faire."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mon droit",
+                      "Mon devoir"
+                    ],
+                    [
+                      "apprendre",
+                      "écouter"
+                    ],
+                    [
+                      "jouer",
+                      "ne pas faire mal"
+                    ],
+                    [
+                      "parler",
+                      "lever le doigt"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les adultes m’aident",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si on m’embête, je le dis à un **adulte**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Dire à un adulte qu’un ami est en danger, ce n’est pas rapporter."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que fais-tu pour parler en classe ?<span class=\"choix longs\"><span><b>a</b> je cours partout</span><span><b>b</b> je crie très fort</span><span><b>c</b> je tape du pied</span><span><b>d</b> je lève le doigt</span></span>",
+            "« Apprendre à lire », c’est un…<span class=\"choix\"><span><b>a</b> danger</span><span><b>b</b> droit</span><span><b>c</b> métier</span><span><b>d</b> jeu</span></span>",
+            "Il n’y a plus de place pour jouer au ballon. On…<span class=\"choix longs\"><span><b>a</b> joue chacun son tour</span><span><b>b</b> crie plus fort</span><span><b>c</b> pousse les petits</span><span><b>d</b> se bat</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

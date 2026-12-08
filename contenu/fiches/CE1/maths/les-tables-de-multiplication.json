@@ -1,0 +1,124 @@
+{
+  "titre": "Les tables de multiplication",
+  "accroche": "Le super-pouvoir du calcul rapide !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-tables-de-multiplication.webp",
+    "prompt": "a cartoon superhero cape with a big multiplication cross on it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "3 × 5, c’est 5 + 5 + 5 = 15."
+            },
+            {
+              "texte": "× 2 : le double. × 5 : finit par 0 ou 5. × 10 : finit par 0."
+            },
+            {
+              "texte": "3 × 4 et 4 × 3, ça fait pareil."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trois plus faciles",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Table",
+                      "Le secret"
+                    ],
+                    [
+                      "de 2",
+                      "c’est le double"
+                    ],
+                    [
+                      "de 5",
+                      "ça finit par 0 ou 5"
+                    ],
+                    [
+                      "de 10",
+                      "ça finit par 0"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "On peut tourner",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "objets bille 2x6"
+                  ]
+                },
+                {
+                  "p": "2 × 6 et 6 × 2, ça fait **pareil** : 12."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Avancer par bonds",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour la table de 3, je saute de 3 en 3."
+                },
+                {
+                  "figures": [
+                    "droite 0 30 3 nombres"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3 × 4, ce n’est pas 3 + 4. C’est 4 + 4 + 4 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "5 × 2 = ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 10</span><span><b>c</b> 52</span><span><b>d</b> 12</span></span>",
+            "Une araignée a 8 pattes. 2 araignées ont combien de pattes ?<span class=\"choix\"><span><b>a</b> 18</span><span><b>b</b> 10</span><span><b>c</b> 14</span><span><b>d</b> 16</span></span>",
+            "Léo a 4 sachets de 5 billes et 2 billes. Ça fait combien ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 22</span><span><b>c</b> 40</span><span><b>d</b> 20</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

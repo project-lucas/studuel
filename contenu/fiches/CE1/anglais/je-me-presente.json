@@ -1,0 +1,120 @@
+{
+  "titre": "Je me présente",
+  "accroche": "Hello! My name is…",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/anglais/je-me-presente.webp",
+    "prompt": "a name badge sticker shaped like a speech bubble with a waving hand"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“My name is Lina.” : Je m’appelle Lina."
+            },
+            {
+              "texte": "“I am seven.” : J’ai sept ans."
+            },
+            {
+              "texte": "“How are you?” : Comment vas-tu ?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Mon prénom et mon âge",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“What’s your name?”",
+                      "Comment t’appelles-tu ?"
+                    ],
+                    [
+                      "“My name is Lina.”",
+                      "Je m’appelle Lina."
+                    ],
+                    [
+                      "“How old are you?”",
+                      "Quel âge as-tu ?"
+                    ],
+                    [
+                      "“I am seven.”",
+                      "J’ai sept ans."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Comment ça va ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“How are you?”",
+                      "Comment vas-tu ?"
+                    ],
+                    [
+                      "“I’m fine, thank you.”",
+                      "Ça va, merci."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "En anglais, on **est** un âge : “I am seven.” On ne dit pas “I have”."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “My name is Tom” ?<span class=\"choix longs\"><span><b>a</b> je m’appelle Tom</span><span><b>b</b> merci Tom</span><span><b>c</b> où est Tom</span><span><b>d</b> bonjour Tom</span></span>",
+            "“How are you?” Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> My name is Tom.</span><span><b>b</b> Good night.</span><span><b>c</b> I am eight.</span><span><b>d</b> I’m fine, thank you.</span></span>",
+            "Que veut dire “My name is Leo. I am six.” ?<span class=\"choix longs\"><span><b>a</b> Leo a huit ans</span><span><b>b</b> Leo a six ans</span><span><b>c</b> Leo est grand</span><span><b>d</b> Leo a un chat</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

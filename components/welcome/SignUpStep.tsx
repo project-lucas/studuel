@@ -4,6 +4,7 @@ import { useState, useTransition } from 'react'
 import Link from 'next/link'
 import { Eye, EyeOff } from 'lucide-react'
 import type { OnboardingAnswers } from '@/lib/welcome'
+import { estPrimaire } from '@/lib/primaire'
 import { auMoinsUnePorteOAuth, type PortesOAuth } from '@/lib/auth-portes'
 import { signUpWelcome } from '@/app/bienvenue/actions'
 import BoutonsOAuth from '@/components/auth/BoutonsOAuth'
@@ -37,6 +38,8 @@ export default function SignUpStep({
   // disait qu'il s'était trompé de porte. Les textes, le vouvoiement et le
   // placeholder suivent le profil ; la mécanique ne change pas.
   const parent = answers.profileType === 'parent'
+  // Du CP au CM2, c'est un parent qui tient le téléphone à cet écran.
+  const petit = !parent && estPrimaire(answers.grade)
   const [emailOuvert, setShowEmail] = useState(!oauthDisponible)
   // Dans l'app iPhone, les portes Apple / Google ne sont pas rendues
   // (BoutonsOAuth) : l'e-mail est la seule porte, on la montre d'emblée.
@@ -67,11 +70,15 @@ export default function SignUpStep({
       {/* Marcel garde la progression au chaud avec sa bulle signature */}
       <MarcelParle
         pose="cle"
-        titre={parent ? 'Créez votre espace parent' : 'Sauvegarde ta progression'}
+        titre={
+          parent ? 'Créez votre espace parent' : petit ? 'Parents, c’est à vous !' : 'Sauvegarde ta progression'
+        }
         sous={
           parent
             ? 'Un compte pour suivre les progrès de votre enfant, semaine après semaine.'
-            : 'Crée ton compte pour garder ta série, tes XP et retrouver tes duels partout.'
+            : petit
+              ? 'Créez le compte de votre enfant avec votre adresse e-mail. Le prénom suffit : il sera vu des autres joueurs.'
+              : 'Crée ton compte pour garder ta série, tes XP et retrouver tes duels partout.'
         }
       />
 
@@ -89,14 +96,14 @@ export default function SignUpStep({
         {showEmail ? (
           <form onSubmit={submitEmail} className="flex flex-col gap-2.5">
             <OnbField
-              placeholder={parent ? 'Votre prénom et nom' : 'Prénom et nom'}
+              placeholder={parent ? 'Votre prénom et nom' : petit ? 'Le prénom de votre enfant' : 'Prénom et nom'}
               autoComplete="name"
               value={fullName}
               onChange={setFullName}
             />
             <OnbField
               type="email"
-              placeholder={parent ? 'parent@exemple.fr' : 'eleve@exemple.fr'}
+              placeholder={parent || petit ? 'parent@exemple.fr' : 'eleve@exemple.fr'}
               autoComplete="email"
               required
               value={email}
@@ -124,7 +131,7 @@ export default function SignUpStep({
               </button>
             </div>
             <OnbButton type="submit" disabled={pending}>
-              {pending ? 'Un instant…' : 'Créer mon compte'}
+              {pending ? 'Un instant…' : petit ? 'Créer son compte' : 'Créer mon compte'}
             </OnbButton>
           </form>
         ) : (

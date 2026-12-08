@@ -1,0 +1,118 @@
+{
+  "titre": "L’âge industriel",
+  "accroche": "Vapeur, usines et trains : le monde accélère.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/histoire-geo/l-age-industriel.webp",
+    "prompt": "an old black steam locomotive with white smoke on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Au XIXe siècle, les machines à vapeur et les usines se multiplient."
+            },
+            {
+              "texte": "Le train et l’exode rural transforment les campagnes et les villes."
+            },
+            {
+              "texte": "Les ouvriers travaillent dur et forment des syndicats."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des machines et du charbon",
+              "contenu": [
+                {
+                  "p": "Au XIXe siècle, on invente des machines qui marchent à la **vapeur**. Elles brûlent du **charbon**. Dans les **usines**, elles fabriquent beaucoup plus vite que les artisans. Cette période s’appelle la **révolution industrielle**."
+                },
+                {
+                  "calculs": [
+                    "Charbon → machine à vapeur → usine → produits"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le train et les villes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les premiers chemins de fer français apparaissent vers 1830. Le train va plus vite que le cheval : on voyage et on transporte les marchandises plus loin. Les usines attirent les paysans. Ils quittent les campagnes pour la ville : c’est l’**exode rural**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La vie des ouvriers",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les **ouvriers** travaillent de longues journées pour un petit salaire. Des enfants travaillent aussi. Pour se défendre, les ouvriers forment des **syndicats**, autorisés en 1884."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Inventions et expositions",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "À la fin du siècle, on invente l’électricité à la maison, le téléphone, le cinéma. En 1889, pour l’Exposition universelle de Paris, l’ingénieur Gustave Eiffel construit la **tour Eiffel**."
+                },
+                {
+                  "figures": [
+                    "frise Vers 1830 = Les premiers chemins de fer ; 1884 = Les syndicats sont autorisés ; 1889 = La tour Eiffel ; 1895 = Le cinéma des frères Lumière"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les machines ne travaillent pas seules : les ouvriers y passent des journées entières."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel combustible fait marcher les machines à vapeur ?<span class=\"choix longs\"><span><b>a</b> Le pétrole</span><span><b>b</b> Le bois</span><span><b>c</b> Le gaz</span><span><b>d</b> Le charbon</span></span>",
+            "Quel ingénieur donne son nom à la tour construite en 1889 ?<span class=\"choix longs\"><span><b>a</b> Gustave Eiffel</span><span><b>b</b> Louis Lumière</span><span><b>c</b> Louis Pasteur</span><span><b>d</b> Auguste Rodin</span></span>",
+            "Comment s’appelle la période où usines et machines se multiplient ?<span class=\"choix longs\"><span><b>a</b> La Révolution française</span><span><b>b</b> La Renaissance</span><span><b>c</b> La révolution industrielle</span><span><b>d</b> La conquête coloniale</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

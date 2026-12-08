@@ -1,0 +1,103 @@
+{
+  "titre": "Comprendre un texte",
+  "accroche": "Deviens un détective de la lecture !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/comprendre-un-texte.webp",
+    "prompt": "a magnifying glass resting on an open storybook with little footprints"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je cherche : qui, où, quand, quoi, pourquoi."
+            },
+            {
+              "texte": "Je cherche qui se cache derrière il ou elle."
+            },
+            {
+              "texte": "Je trouve des indices pour deviner ce qui n’est pas écrit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les réponses écrites",
+              "contenu": [
+                {
+                  "liste": [
+                    "**Qui ?** Lou.",
+                    "**Quand ?** Samedi.",
+                    "**Où ?** Dans le jardin."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les réponses cachées",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Qui est sous le sapin ? Le texte ne le dit pas. Cherche les **indices** !"
+                },
+                {
+                  "calculs": [
+                    "deux yeux → miaou → du lait"
+                  ]
+                },
+                {
+                  "figures": [
+                    "image chaton"
+                  ]
+                },
+                {
+                  "p": "C’est un **chat** !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne devine pas au hasard. Montre du doigt le mot qui t’aide."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Noé met son maillot et prend sa serviette. Il va à la piscine avec papa. » Où va Noé ?<span class=\"choix longs\"><span><b>a</b> au marché</span><span><b>b</b> au lit</span><span><b>c</b> à l’école</span><span><b>d</b> à la piscine</span></span>",
+            "« « Ouvre grand la bouche, je regarde tes dents. » » Qui parle ?<span class=\"choix longs\"><span><b>a</b> le pompier</span><span><b>b</b> la coiffeuse</span><span><b>c</b> le boulanger</span><span><b>d</b> le dentiste</span></span>",
+            "« Awa a de la farine sur le nez. Le gâteau cuit dans le four. » Que s’est-il passé en premier ?<span class=\"choix longs\"><span><b>a</b> Awa a mangé le gâteau.</span><span><b>b</b> Awa a lavé le four.</span><span><b>c</b> Le gâteau a brûlé.</span><span><b>d</b> Awa a fait la pâte.</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

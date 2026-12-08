@@ -1,0 +1,88 @@
+{
+  "titre": "Les grandes périodes",
+  "accroche": "Cinq grandes pages de l’histoire.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/histoire-geo/les-grandes-periodes.webp",
+    "prompt": "a caveman torch, a Roman helmet and a knight shield in a row"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La Préhistoire, l’Antiquité, le Moyen Âge."
+            },
+            {
+              "texte": "Les Temps modernes, l’époque contemporaine."
+            },
+            {
+              "texte": "Chaque période a ses héros et ses traces."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dans l’ordre",
+              "contenu": [
+                {
+                  "figures": [
+                    "frise Préhistoire = des hommes peignent dans les grottes ; Antiquité = Jules César et les Romains ; Moyen Âge = Jeanne d’Arc et les chevaliers ; Temps modernes = Louis XIV à Versailles ; Époque contemporaine = Marie Curie… et nous !"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les reconnaître",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une grotte peinte ? **Préhistoire**. Une arène romaine ? **Antiquité**. Un château fort ? **Moyen Âge**. Versailles ? **Temps modernes**. La tour Eiffel ? **Époque contemporaine**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les dinosaures ont disparu bien avant les premiers hommes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la première période ?<span class=\"choix longs\"><span><b>a</b> le Moyen Âge</span><span><b>b</b> la Préhistoire</span><span><b>c</b> l’Antiquité</span><span><b>d</b> notre époque</span></span>",
+            "Quelle période vient juste après l’Antiquité ?<span class=\"choix longs\"><span><b>a</b> notre époque</span><span><b>b</b> le Moyen Âge</span><span><b>c</b> les Temps modernes</span><span><b>d</b> la Préhistoire</span></span>",
+            "La tour Eiffel est de quelle période ?<span class=\"choix longs\"><span><b>a</b> contemporaine</span><span><b>b</b> l’Antiquité</span><span><b>c</b> le Moyen Âge</span><span><b>d</b> la Préhistoire</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

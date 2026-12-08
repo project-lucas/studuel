@@ -532,8 +532,39 @@
 }
 .grille {
   display: grid;
-  grid-template-columns: repeat(var(--colonnes, 1), 1fr);
+  grid-template-columns: repeat(var(--colonnes, 1), minmax(0, 1fr));
   gap: 10px;
+}
+.grille[data-longue] {
+  max-height: 34cqh;
+  padding: 2px 2px 8px;
+  overflow-y: auto;
+}
+/* Les cycles (Primaire, Collège, Lycée, Études sup) : une rangée d'onglets. */
+.groupes {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 4px;
+  margin-bottom: 12px;
+  padding: 4px;
+  border-radius: 16px;
+  background: color-mix(in oklch, var(--onb-ink, var(--foreground)), transparent 92%);
+}
+.groupe {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+  color: var(--onb-ink, var(--foreground));
+  font-weight: 800;
+  font-size: 0.86rem;
+  line-height: 1.05;
+  cursor: pointer;
+}
+.groupe[aria-pressed='true'] {
+  background: var(--onb-pp, var(--primary));
+  color: white;
 }
 .grille[data-forme='liste'] {
   grid-template-columns: 1fr;

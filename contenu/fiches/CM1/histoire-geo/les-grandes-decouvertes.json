@@ -1,0 +1,110 @@
+{
+  "titre": "Les grandes découvertes",
+  "accroche": "Colomb, Vasco de Gama, Magellan : la Terre s’agrandit.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/histoire-geo/les-grandes-decouvertes.webp",
+    "prompt": "a small wooden sailing ship with white sails on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "En 1492, Colomb traverse l’Atlantique et arrive en Amérique."
+            },
+            {
+              "texte": "En 1498, Vasco de Gama atteint les Indes en contournant l’Afrique."
+            },
+            {
+              "texte": "L’expédition de Magellan réalise le premier tour du monde."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Pourquoi partir ?",
+              "contenu": [
+                {
+                  "p": "Les Européens veulent rapporter d’Asie des épices et de la soie. Mais la route par la terre est longue et chère. Ils cherchent donc une route par la mer."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des bateaux et des instruments",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les navigateurs utilisent des **caravelles**, des navires légers et rapides. Ils se repèrent avec la **boussole**, qui indique le nord, et avec l’astrolabe, qui mesure la hauteur des étoiles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les grands voyages",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "En 1492, **Christophe Colomb**, au service de l’Espagne, traverse l’océan Atlantique. Il arrive en Amérique mais croit être aux Indes."
+                },
+                {
+                  "figures": [
+                    "carte monde-colomb"
+                  ]
+                },
+                {
+                  "p": "En 1498, le Portugais **Vasco de Gama** atteint les Indes en contournant l’Afrique. De 1519 à 1522, l’expédition de **Magellan** fait le premier tour du monde. Magellan meurt en route. Sur cinq navires, un seul revient en Espagne."
+                },
+                {
+                  "figures": [
+                    "frise 1492 = Colomb arrive en Amérique ; 1498 = Vasco de Gama atteint les Indes ; 1519 = Départ de l’expédition de Magellan ; 1522 = Retour en Espagne"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Colomb pensait être arrivé en Asie : il n’a jamais su qu’il avait trouvé un nouveau continent."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel navigateur arrive en Amérique en 1492 ?<span class=\"choix longs\"><span><b>a</b> Vasco de Gama</span><span><b>b</b> Magellan</span><span><b>c</b> Christophe Colomb</span><span><b>d</b> Louis XIV</span></span>",
+            "Les navires légers et rapides des explorateurs s’appelaient des …….<span class=\"choix longs\"><span><b>a</b> galères</span><span><b>b</b> gondoles</span><span><b>c</b> pirogues</span><span><b>d</b> caravelles</span></span>",
+            "Quel pays finance le voyage de Colomb en 1492 ?<span class=\"choix longs\"><span><b>a</b> L’Espagne</span><span><b>b</b> Le Portugal</span><span><b>c</b> L’Angleterre</span><span><b>d</b> La France</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

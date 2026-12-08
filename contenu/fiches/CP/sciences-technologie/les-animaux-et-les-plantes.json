@@ -1,0 +1,110 @@
+{
+  "titre": "Les animaux et les plantes",
+  "accroche": "Poils, plumes, feuilles : qui est qui ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/les-animaux-et-les-plantes.webp",
+    "prompt": "a little duck beside a pretty flower with roots and leaves"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’animal mange et se déplace."
+            },
+            {
+              "texte": "La plante a des racines, une tige, des feuilles."
+            },
+            {
+              "texte": "Chaque animal a un lieu de vie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les animaux",
+              "contenu": [
+                {
+                  "p": "L’animal **se déplace** et il **mange**. Il a des poils, des plumes ou des écailles."
+                },
+                {
+                  "figures": [
+                    "image chien ; poule ; poisson"
+                  ]
+                },
+                {
+                  "p": "Le chien a des poils. La poule a des plumes. Le poisson a des écailles."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les plantes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La plante reste à sa place. Elle a des **racines**, une **tige** et des **feuilles**."
+                },
+                {
+                  "calculs": [
+                    "la graine → la tige → la fleur"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Leur maison",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le poisson vit dans l’eau. La vache vit dans le pré."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les racines sont sous la terre. On ne les voit pas, mais elles boivent l’eau !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lequel est une plante ?<span class=\"choix longs\"><span><b>a</b> le chat</span><span><b>b</b> l’abeille</span><span><b>c</b> la rose</span><span><b>d</b> la souris</span></span>",
+            "Qui a des écailles ?<span class=\"choix longs\"><span><b>a</b> le chat</span><span><b>b</b> le poisson</span><span><b>c</b> le lapin</span><span><b>d</b> le canard</span></span>",
+            "Quel animal sort d’un œuf ?<span class=\"choix longs\"><span><b>a</b> le cochon</span><span><b>b</b> la vache</span><span><b>c</b> le chat</span><span><b>d</b> le canard</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

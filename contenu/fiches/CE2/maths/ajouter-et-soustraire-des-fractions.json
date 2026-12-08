@@ -1,0 +1,122 @@
+{
+  "titre": "Ajouter et soustraire des fractions",
+  "accroche": "Deux parts de gâteau et trois autres : combien en tout ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/ajouter-et-soustraire-des-fractions.webp",
+    "prompt": "a round cake cut in eight slices, five slices placed on a plate, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Même dénominateur : j’additionne les numérateurs."
+            },
+            {
+              "texte": "Le dénominateur ne change pas : {2/8} + {3/8} = {5/8}."
+            },
+            {
+              "texte": "Pour soustraire : {5/8} − {3/8} = {2/8}. Le total d’un tout vaut {8/8}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter",
+              "contenu": [
+                {
+                  "p": "Les parts ont la même taille : on additionne les parts. Le dénominateur ne change pas."
+                },
+                {
+                  "figures": [
+                    "fraction barre 2/8 ; 3/8 ; 5/8"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{2/8} + {3/8} = {5/8}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Soustraire",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Sur un autre gâteau, il reste 5 parts. Zoé en prend 3. On enlève les parts."
+                },
+                {
+                  "figures": [
+                    "fraction barre 5/8 ; 3/8 ; 2/8"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{5/8} − {3/8} = {2/8}"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Jusqu’au tout",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour arriver au tout, on cherche ce qui manque."
+                },
+                {
+                  "calculs": [
+                    "{3/8} + {5/8} = {8/8} = 1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’additionne pas les dénominateurs : {2/8} + {3/8} ne fait pas {5/16} !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "{2/5} + {1/5} = ?<span class=\"choix\"><span><b>a</b> {2/5}</span><span><b>b</b> {3/5}</span><span><b>c</b> {3/10}</span><span><b>d</b> {1/5}</span></span>",
+            "Jade mange {2/8} d’un gâteau, Adam {3/8}. Quelle fraction ont-ils mangée ?<span class=\"choix\"><span><b>a</b> {5/8}</span><span><b>b</b> {6/8}</span><span><b>c</b> {1/8}</span><span><b>d</b> {5/16}</span></span>",
+            "Sur une tablette, Sami mange {3/10} et Lou {5/10}. Quelle fraction reste ?<span class=\"choix\"><span><b>a</b> {3/10}</span><span><b>b</b> {5/10}</span><span><b>c</b> {2/10}</span><span><b>d</b> {8/10}</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

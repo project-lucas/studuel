@@ -1,0 +1,123 @@
+{
+  "titre": "Le sujet",
+  "accroche": "Le sujet fait l’action. Sais-tu le retrouver ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/le-sujet.webp",
+    "prompt": "a small detective magnifying glass lying on a notebook"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je trouve le sujet avec « C’est… qui » ou « Qui est-ce qui ? »."
+            },
+            {
+              "texte": "Le sujet peut être un nom, un groupe nominal ou un pronom."
+            },
+            {
+              "texte": "Il peut aussi se trouver après le verbe."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le trouver",
+              "contenu": [
+                {
+                  "p": "Le sujet dit **qui** fait l’action ou **de qui** on parle. Pour le repérer, encadre-le avec « **C’est… qui** »."
+                },
+                {
+                  "calculs": [
+                    "Les élèves rangent les livres → Ce sont les élèves qui rangent."
+                  ]
+                },
+                {
+                  "p": "Tu peux aussi poser la question : « **Qui est-ce qui** range ? » Réponse : les élèves."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ses différentes formes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le sujet peut être :"
+                },
+                {
+                  "liste": [
+                    "un nom propre : **Inès** rit ;",
+                    "un groupe nominal : **Le chien de Malo** dort ;",
+                    "un pronom : **Elles** chantent ;",
+                    "plusieurs noms : **Lina et Tom** jouent."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Lina et Tom|sujet] [préparent|verbe] [un gâteau|COD]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Quand il se cache",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Parfois, le sujet est **après** le verbe. On l’appelle un sujet inversé."
+                },
+                {
+                  "figures": [
+                    "phrase [Dans la forêt|lieu] [vivent|verbe] [des loups|sujet]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le sujet n’est pas toujours le premier mot de la phrase. Cherche toujours le verbe d’abord."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Tom lit un livre. », quel est le sujet ?<span class=\"choix longs\"><span><b>a</b> un livre</span><span><b>b</b> lit</span><span><b>c</b> lit un livre</span><span><b>d</b> Tom</span></span>",
+            "Quel est le sujet dans « Dans la forêt vivent des loups. » ?<span class=\"choix longs\"><span><b>a</b> la forêt</span><span><b>b</b> Dans la forêt</span><span><b>c</b> vivent</span><span><b>d</b> des loups</span></span>",
+            "Quelle phrase a un sujet placé après le verbe ?<span class=\"choix longs\"><span><b>a</b> Le gâteau est sur la table.</span><span><b>b</b> Sur la table se trouve un gâteau.</span><span><b>c</b> Sur la table, Zoé pose un gâteau.</span><span><b>d</b> Zoé a posé le gâteau.</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

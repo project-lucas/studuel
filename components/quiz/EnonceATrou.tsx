@@ -1,3 +1,4 @@
+import TexteFractions from '@/components/ui/TexteFractions'
 import { cn } from '@/lib/utils'
 import { decouperTrou, largeurDuCreux, mettreEnFormeTrou } from '@/lib/quiz-trous'
 
@@ -50,7 +51,7 @@ export default function EnonceATrou({
       <p className="mb-2 text-base font-bold text-balance text-foreground/60">{consigne}</p>
     ) : null}
     <p className={className}>
-      {parts.avant}
+      <TexteFractions texte={parts.avant} />
       <span
         className={cn(
           'mx-1 inline-flex min-h-[1.4em] items-center justify-center px-2 align-baseline transition-colors',
@@ -80,10 +81,10 @@ export default function EnonceATrou({
         {mot === null ? (
           <span className="sr-only">blanc à compléter</span>
         ) : (
-          mot
+          <TexteFractions texte={mot} />
         )}
       </span>
-      {parts.apres}
+      <TexteFractions texte={parts.apres} />
     </p>
     </>
   )

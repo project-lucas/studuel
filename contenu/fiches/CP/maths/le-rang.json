@@ -1,0 +1,99 @@
+{
+  "titre": "Le rang",
+  "accroche": "Premier, deuxième, troisième : chacun sa place !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/le-rang.webp",
+    "prompt": "a winners podium with three steps in gold, silver and bronze"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Premier, deuxième, troisième, quatrième…"
+            },
+            {
+              "texte": "Le dernier est tout au bout de la file."
+            },
+            {
+              "texte": "Le quatrième a 3 personnes devant lui."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quelle place ?",
+              "contenu": [
+                {
+                  "figures": [
+                    "file rouge bleu vert jaune violet"
+                  ]
+                },
+                {
+                  "p": "Le rouge est **premier**. Le bleu est **deuxième**. Le vert est **troisième**."
+                },
+                {
+                  "p": "Le violet est cinquième. Il est aussi **dernier** !"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Combien devant ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "file bleu bleu bleu jaune bleu bleu"
+                  ]
+                },
+                {
+                  "p": "Le jaune est **quatrième**. Devant lui, il y a **3** jetons."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le quatrième a 3 jetons devant lui, pas 4 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Juste avant le dixième, il y a le …….<span class=\"choix longs\"><span><b>a</b> huitième</span><span><b>b</b> neuvième</span><span><b>c</b> onzième</span><span><b>d</b> dernier</span></span>",
+            "Dans une course, Sami double le deuxième. Il devient…<span class=\"choix longs\"><span><b>a</b> premier</span><span><b>b</b> troisième</span><span><b>c</b> dernier</span><span><b>d</b> deuxième</span></span>",
+            "Il y a 4 enfants devant Lou. Lou est à quelle place ?<span class=\"choix longs\"><span><b>a</b> Sixième</span><span><b>b</b> Troisième</span><span><b>c</b> Cinquième</span><span><b>d</b> Quatrième</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

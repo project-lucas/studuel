@@ -24,6 +24,7 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { spawnSync } from 'node:child_process'
+import { rendreFigure } from '../lib/figures/figures.ts'
 
 const RACINE = path.resolve(import.meta.dirname, '..')
 const SOURCES = path.join(RACINE, 'contenu', 'fiches')
@@ -44,7 +45,7 @@ export const MATIERES = {
   // Le reste du catalogue (chantier « toutes les fiches », 13/10/2026) : le nom court qui tient dans le coin de la page.
   anglais: 'Anglais', espagnol: 'Espagnol', allemand: 'Allemand', latin: 'Latin', grec: 'Grec', 'llcer-anglais': 'LLCER anglais',
   snt: 'SNT', 'enseignement-scientifique': 'Ens. scientifique', 'arts-plastiques': 'Arts plastiques', musique: 'Musique', sport: 'Sport',
-  'histoire-geo-techno': 'Histoire-géo', 'philosophie-techno': 'Philosophie', 'maths-techno': 'Maths',
+  'sciences-technologie': 'Sciences', 'histoire-geo-techno': 'Histoire-géo', 'philosophie-techno': 'Philosophie', 'maths-techno': 'Maths',
   si: 'Sciences de l’ingénieur', i2d: 'I2D', 'ingenierie-dd': 'I2D', 'innovation-technologique': 'Innovation techno.',
   'physique-chimie-maths': 'Physique-chimie', 'physique-chimie-sante': 'Physique-chimie', spcl: 'SPCL',
   'biochimie-biologie': 'Biochimie-biologie', 'biochimie-biologie-biotechnologie': 'Biochimie-biologie', biotechnologies: 'Biotechnologies',
@@ -163,6 +164,21 @@ const BLOCS = {
   citation: (b) => carte(b, 'citation', `<blockquote class="citation">« ${md(b.texte)} »${b.auteur ? `<footer>— ${md(b.auteur)}</footer>` : ''}</blockquote>`, b.teinte ?? 'lavande'),
 }
 
+// LE PRIMAIRE (scripts/primaire-fiches.mjs) : une carte par partie du cours, avec les figures exactes de l'app.
+const figurePrimaire = (source) => (rendreFigure(source) ?? '').replaceAll('/images/', fichierUrl(path.join(RACINE, 'public', 'images')) + '/')
+const CONTENU_SECTION = {
+  p: (t) => `<p>${md(t)}</p>`,
+  liste: (l) => `<ul>${l.map((t) => `<li><span>${md(t)}</span></li>`).join('')}</ul>`,
+  etapes: (l) => `<ol>${l.map((t, i) => `<li><b>${i + 1}</b><span>${md(t)}</span></li>`).join('')}</ol>`,
+  calculs: (l) => l.map((t) => `<div class="calcul">${md(t)}</div>`).join(''),
+  figures: (l) => l.map((f) => `<div class="dessin${/^planche/.test(f) ? ' planche' : /^carte france/.test(f) ? ' france' : ''}">${figurePrimaire(f)}</div>`).join(''),
+  tableau: ([tete, ...lignes]) =>
+    `<table><thead><tr>${tete.map((e) => `<th>${md(e)}</th>`).join('')}</tr></thead><tbody>${lignes.map((l) => `<tr>${l.map((c) => `<td>${md(c)}</td>`).join('')}</tr>`).join('')}</tbody></table>`,
+}
+BLOCS.section = (b) =>
+  carte(b, 'section', b.contenu.map((c) => Object.entries(c).map(([genre, v]) => CONTENU_SECTION[genre](v)).join('')).join(''))
+BLOCS.colonne = (b) => `<div class="colonne">${b.blocs.map(rendreBloc).join('')}</div>`
+
 function rendreBloc(b) {
   const f = BLOCS[b.type]
   if (!f) throw new Error(`bloc inconnu : ${b.type}`)
@@ -202,7 +218,7 @@ ${GABARIT}
 </style>
 </head>
 <body>
-<main class="fiche"${avecIllu ? ' data-illu' : marcel ? ' data-marcel' : ''}>
+<main class="fiche"${fiche.ajuste ? ' data-primaire' : ''}${avecIllu ? ' data-illu' : marcel ? ' data-marcel' : ''}>
   <div class="scotch"></div>
   <header>
     <div class="etiquettes">
@@ -228,8 +244,53 @@ ${rangs}
   // Mesure du débordement : le bas du bloc le plus bas, rapporté au haut de la fiche.
   document.fonts.ready.then(() => {
     const fiche = document.querySelector('.fiche').getBoundingClientRect()
-    let bas = 0
-    for (const el of document.querySelectorAll('.corps .rang > *')) bas = Math.max(bas, el.getBoundingClientRect().bottom - fiche.top)
+    const mesurer = () => {
+      let bas = 0
+      for (const el of document.querySelectorAll('.corps .rang > *')) bas = Math.max(bas, el.getBoundingClientRect().bottom - fiche.top)
+      return bas
+    }
+    // Une fiche du primaire s'écrit le plus GROS possible : on grossit le corps tant qu'il tient dans la page.
+    const cols = [...document.querySelectorAll('.colonne')]
+    if (document.querySelector('.fiche[data-primaire]')) {
+      // Les deux colonnes : on essaie toutes les coupes (l'ordre de lecture tient, l'encadré « Attention »
+      // va à gauche ou à droite) et on garde la plus courte ; l'écart restant devient un coin à écrire.
+      if (cols.length === 2) {
+        const cartes = cols.flatMap((c) => [...c.children])
+        const piege = cartes.find((c) => c.classList.contains('pieges'))
+        const suite = cartes.filter((c) => c !== piege)
+        const poser = ([i, aGauche]) => {
+          cols[0].replaceChildren(...suite.slice(0, i), ...(piege && aGauche ? [piege] : []))
+          cols[1].replaceChildren(...suite.slice(i), ...(piege && !aGauche ? [piege] : []))
+          return cols.map((c) => (c.lastElementChild ? c.lastElementChild.getBoundingClientRect().bottom - c.getBoundingClientRect().top : 0))
+        }
+        let choix = null
+        let mieux = Infinity
+        for (let i = 1; i <= suite.length; i++)
+          for (const aGauche of [false, true]) {
+            const h = poser([i, aGauche])
+            if (Math.max(...h) < mieux && Math.min(...h) > 0) ((mieux = Math.max(...h)), (choix = [i, aGauche]))
+          }
+        const h = poser(choix)
+        const court = cols[h[0] < h[1] ? 0 : 1]
+        if (Math.abs(h[0] - h[1]) > 95) court.insertAdjacentHTML('beforeend', '<div class="a-toi"><b>À toi !</b> Écris ton exemple ici</div>')
+        for (const c of cols) c.classList.add('etiree')
+      }
+      for (let z = 1.5; z >= 0.8; z -= 0.02) {
+        document.querySelector('.corps').style.zoom = z
+        if (mesurer() <= ${BAS_UTILE} - 6) break
+      }
+    }
+    // Un dessin ou un tableau qui sort de sa carte par le côté compte aussi comme un débordement.
+    const sorties = [0]
+    if (document.querySelector('.fiche[data-primaire]'))
+      for (const el of document.querySelectorAll('.corps .dessin *, .corps table, .corps table *')) {
+        const cadre = (el.closest('.dessin') ?? el.closest('.colonne > *, .rang > *')).getBoundingClientRect()
+        const r = el.getBoundingClientRect()
+        if (r.width > 0 && !el.closest('svg *')) sorties.push(Math.floor(r.right - cadre.right), Math.floor(cadre.left - r.left))
+      }
+    const cote = Math.max(...sorties)
+    document.documentElement.dataset.cote = String(cote > 2 ? cote : 0)
+    const bas = mesurer()
     document.documentElement.dataset.bas = String(Math.round(bas))
     document.documentElement.dataset.deborde = String(Math.max(0, Math.round(bas - ${BAS_UTILE})))
   })
@@ -256,7 +317,7 @@ export function rendre({ niveau, matiere, index, fiche, htmlSeulement = false })
   if (htmlSeulement) return { deborde: null }
   const url = fichierUrl(base + '.html')
   const dom = chrome(['--dump-dom', url]).stdout
-  const deborde = Number(dom.match(/data-deborde="(\d+)"/)?.[1] ?? -1)
+  const deborde = Math.max(Number(dom.match(/data-deborde="(\d+)"/)?.[1] ?? -1), Number(dom.match(/data-cote="(\d+)"/)?.[1] ?? 0))
   const bas = Number(dom.match(/data-bas="(\d+)"/)?.[1] ?? -1)
   chrome(['--force-device-scale-factor=2', '--window-size=794,1123', `--screenshot=${base}.png`, url])
   chrome(['--no-pdf-header-footer', `--print-to-pdf=${base}.pdf`, url])

@@ -1,0 +1,142 @@
+{
+  "titre": "Multiplier un décimal par un entier",
+  "accroche": "Quatre baguettes à 1,35 € : quelle addition de pièces !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/multiplier-un-decimal-par-un-entier.webp",
+    "prompt": "four crusty golden baguettes standing in a paper bag"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je multiplie comme des entiers, sans penser à la virgule."
+            },
+            {
+              "texte": "Je place la virgule : autant de chiffres après que dans le décimal."
+            },
+            {
+              "texte": "Je vérifie avec un ordre de grandeur : 4 × 1,35 est proche de 4 × 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Avec des pièces",
+              "contenu": [
+                {
+                  "p": "1,35 € se compose de 1 € + 20 c + 10 c + 5 c."
+                },
+                {
+                  "figures": [
+                    "monnaie 1€ 20c 10c 5c"
+                  ]
+                },
+                {
+                  "p": "Avec 4 baguettes, il y a 4 fois plus : c’est 4 € + 80 c + 40 c + 20 c."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Sans la virgule",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On multiplie 135 par 4, comme si le nombre était entier."
+                },
+                {
+                  "calculs": [
+                    "135 × 4 = 540"
+                  ]
+                },
+                {
+                  "p": "Puis on remet la virgule : 1,35 a **deux chiffres** après la virgule. Le résultat aussi."
+                },
+                {
+                  "calculs": [
+                    "4 × 1,35 = 5,40"
+                  ]
+                },
+                {
+                  "p": "Inès paie **5,40 €**."
+                },
+                {
+                  "figures": [
+                    "schema ? : 1,35 ; 1,35 ; 1,35 ; 1,35"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "En décomposant",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On sépare l’entier du reste."
+                },
+                {
+                  "calculs": [
+                    "4 × 1,35 = 4 × 1 + 4 × 0,35 = 4 + 1,40 = 5,40"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Un ordre de grandeur",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "1,35 est proche de 1. Donc 4 × 1,35 est proche de 4. Le résultat 5,40 est cohérent."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Si tu oublies la virgule, tu écris 540 €. Pose-toi la question : est-ce que 4 baguettes peuvent coûter 540 € ?"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "3 × 2,5 = ?<span class=\"choix\"><span><b>a</b> 0,75</span><span><b>b</b> 7,5</span><span><b>c</b> 75</span><span><b>d</b> 6,5</span></span>",
+            "Une baguette coûte 1,35 €. Combien coûtent 4 baguettes ?<span class=\"choix\"><span><b>a</b> 54 €</span><span><b>b</b> 4,35 €</span><span><b>c</b> 5,40 €</span><span><b>d</b> 4,20 €</span></span>",
+            "Un ruban mesure 2,4 m. Zoé en achète 5. Quelle longueur a-t-elle ?<span class=\"choix\"><span><b>a</b> 120 m</span><span><b>b</b> 12 m</span><span><b>c</b> 1,2 m</span><span><b>d</b> 10,4 m</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

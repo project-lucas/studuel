@@ -10,6 +10,7 @@
 // de la Route des trophées (le bilan par matière). Les deux écrans lisaient
 // sinon le catalogue chacun de leur côté, et auraient fini par ne plus proposer
 // la même chose.
+import type { MatiereDuDuel } from '@/lib/defi/duel-matieres'
 import { salonsPour } from '@/lib/jeux/catalog'
 import { gameFormat, formatTeaser } from '@/lib/jeux/formats'
 import {
@@ -61,6 +62,8 @@ export type RosterOptions = {
   programmeReady?: ReadonlySet<string>
   /** La classe de l'élève : un salon du supérieur ne se montre qu'à ses étudiants. */
   classe?: string | null
+  /** Les matières de sa classe qui n'ont pas de salon (lib/defi/duel-matieres). */
+  enPlus?: readonly MatiereDuDuel[]
 }
 
 /** Clé de lecture des compteurs : « slug:jeu ». */
@@ -94,8 +97,10 @@ export function buildRoster(
   trophies: ReadonlyMap<string, number>,
   options: RosterOptions = {},
 ): RosterSubject[] {
-  return salonsPour(options.classe).map((salon) => {
-    const slug = programmeSlug(salon.subject)
+  const salons = salonsPour(options.classe).map((s) => ({ ...s, slug: programmeSlug(s.subject) }))
+  const enPlus = (options.enPlus ?? []).map((m) => ({ ...m, emoji: '📘', games: [] }))
+  return [...salons, ...enPlus].map((salon) => {
+    const slug = salon.slug
 
     const games: RosterGame[] = salon.games
       .filter((game) => game.implemented)
@@ -121,7 +126,7 @@ export function buildRoster(
         emoji: '📘',
         tagline: PROGRAMME_TAGLINE,
         teaser: PROGRAMME_TEASER,
-        href: ready ? programmeHref(salon.subject) : null,
+        href: ready ? programmeHref(slug) : null,
         trophies: trophies.get(trophyKey(slug, PROGRAMME_GAME_ID)) ?? 0,
         isProgramme: true,
         unavailable: ready ? undefined : 'Bientôt dans ta classe',

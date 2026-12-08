@@ -1,0 +1,96 @@
+{
+  "titre": "La multiplication",
+  "accroche": "Toujours pareil ? On multiplie !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/la-multiplication.webp",
+    "prompt": "an egg carton with rows of identical eggs"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "4 × 6 veut dire 4 fois 6 : 6 + 6 + 6 + 6."
+            },
+            {
+              "texte": "On peut tourner : 4 × 6 = 6 × 4."
+            },
+            {
+              "texte": "Pour 5 × 14 : 5 × 10, puis 5 × 4, et j’ajoute."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "On peut tourner",
+              "contenu": [
+                {
+                  "p": "3 rangées de 6, ou 6 rangées de 3 : c’est **pareil** !"
+                },
+                {
+                  "figures": [
+                    "objets oeuf 6x3"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Un grand nombre ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "5 × 14 : je casse le 14 en 10 et 4."
+                },
+                {
+                  "calculs": [
+                    "5 × 10 = 50 → 5 × 4 = 20 → 50 + 20 = 70"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On multiplie seulement si tous les paquets sont pareils !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "5 + 5 + 5, c’est pareil que…<span class=\"choix\"><span><b>a</b> 3 × 5</span><span><b>b</b> 3 + 5</span><span><b>c</b> 5 × 5</span><span><b>d</b> 5 + 3</span></span>",
+            "3 × 12 = ?<span class=\"choix\"><span><b>a</b> 32</span><span><b>b</b> 15</span><span><b>c</b> 36</span><span><b>d</b> 30</span></span>",
+            "4 × …… = 20<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 16</span><span><b>c</b> 6</span><span><b>d</b> 4</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -33,7 +33,9 @@ import { avatarEmojiFor, type FriendGhost } from '@/lib/social'
 import type { RankPlayer } from '@/lib/trophies'
 import { HORS_NIVEAU } from '@/lib/types'
 import { composePool } from '@/lib/defi/pool'
-import { preparerPoolPvp } from '@/lib/defi/quick-pool'
+import { programmeSlug } from '@/lib/jeux/programme'
+import { estQuestionDeDuel, sansEtoiles } from '@/lib/duel/pool'
+import { questionsToutesMatieres } from '@/lib/duel/pool-server'
 import type { CommuteSlot, QuizQuestion, DeckCard } from '@/lib/types'
 
 export const metadata = { title: 'Jouer — Studuel' }
@@ -384,6 +386,16 @@ export default async function DefiJouerPage({
     }
   }
 
+  // Les modes de jeu : les chapitres fragiles d'abord, complétés par toutes les
+  // matières de la classe. Que des questions de la base (le duel en direct envoie
+  // leurs identifiants au rival).
+  const fragiles = pool.map(sansEtoiles).filter((q) => estQuestionDeDuel(q, programmeSlug(q.subject ?? '')))
+  const prises = new Set(fragiles.map((q) => q.id))
+  const poolDuel = [
+    ...fragiles,
+    ...(await questionsToutesMatieres(grade, 40, `${user.id}:${crypto.randomUUID()}`)).filter((q) => !prises.has(q.id)),
+  ].slice(0, 40)
+
   if (deck) {
     for (const c of shuffle(deckCards ?? []).slice(0, 3)) {
       items.push({
@@ -442,7 +454,7 @@ export default async function DefiJouerPage({
     <div>
       <DefiHome
         items={shuffle(items)}
-        pool={preparerPoolPvp(pool, { subject: 'Duel en direct', grade, targetCount: 40, seed: `${user.id}:${today}` })}
+        pool={poolDuel}
         streak={streak}
         doneToday={doneToday}
         level={level}

@@ -1,0 +1,131 @@
+{
+  "titre": "La multiplication",
+  "accroche": "Multiplier par un nombre à deux chiffres, ligne par ligne.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/la-multiplication.webp",
+    "prompt": "four egg cartons stacked, each tray holding twelve eggs, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je multiplie par les unités, puis par les dizaines (avec un 0 à droite)."
+            },
+            {
+              "texte": "34 × 12 = 34 × 2 + 34 × 10 = 68 + 340 = 408."
+            },
+            {
+              "texte": "Je vérifie par un calcul rapide : 30 × 12 = 360, donc environ 400."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des paquets égaux",
+              "contenu": [
+                {
+                  "p": "Multiplier, c’est compter des paquets égaux. Ici, 3 paquets de 6 bonbons : 3 × 6 = 18."
+                },
+                {
+                  "figures": [
+                    "objets bonbon 3x6"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Décomposer le 12",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Comme 12 = 10 + 2, on fait deux calculs, puis on additionne."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Ligne",
+                      "Calcul",
+                      "Résultat"
+                    ],
+                    [
+                      "× 2",
+                      "34 × 2",
+                      "68"
+                    ],
+                    [
+                      "× 10",
+                      "34 × 10",
+                      "340"
+                    ],
+                    [
+                      "Total",
+                      "68 + 340",
+                      "408"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 408 : 340 ; 68"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La multiplication posée",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On écrit 34 en haut et 12 dessous. Première ligne : on multiplie par les unités. Deuxième ligne : on écrit d’abord un **0** à droite, puis on multiplie par les dizaines. On additionne les deux lignes."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "34 × 12 n’est pas 68 + 34 : la deuxième ligne vaut 34 × 10, donc 340 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "23 × 3 = ?<span class=\"choix\"><span><b>a</b> 26</span><span><b>b</b> 609</span><span><b>c</b> 66</span><span><b>d</b> 69</span></span>",
+            "30 × 20 = ?<span class=\"choix\"><span><b>a</b> 50</span><span><b>b</b> 6 000</span><span><b>c</b> 600</span><span><b>d</b> 60</span></span>",
+            "Tom lit 36 pages par jour pendant 15 jours. Combien de pages ?<span class=\"choix\"><span><b>a</b> 360</span><span><b>b</b> 396</span><span><b>c</b> 180</span><span><b>d</b> 540</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

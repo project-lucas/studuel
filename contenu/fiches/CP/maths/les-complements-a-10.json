@@ -1,0 +1,146 @@
+{
+  "titre": "Les compléments à 10",
+  "accroche": "Deux nombres qui font 10, ce sont des amis !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-complements-a-10.webp",
+    "prompt": "two glossy violet cartoon gloves held up showing ten fingers"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "9 et 1, 8 et 2 : ça fait 10."
+            },
+            {
+              "texte": "7 et 3, 6 et 4 : ça fait 10."
+            },
+            {
+              "texte": "5 et 5 : ça fait 10 aussi !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Combien il manque ?",
+              "contenu": [
+                {
+                  "p": "Lève **7 doigts**. Compte les doigts baissés : il y en a **3**."
+                },
+                {
+                  "figures": [
+                    "boite 7+3"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "7 + 3 = 10"
+                  ]
+                },
+                {
+                  "p": "Il manque **3** pour aller de 7 à 10. On dit que 7 et 3 sont **amis**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les amis de 10",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "J’ai",
+                      "Il manque",
+                      "Ça fait 10"
+                    ],
+                    [
+                      "●●●●● ●●●●",
+                      "○",
+                      "9 + 1 = 10"
+                    ],
+                    [
+                      "●●●●● ●●●",
+                      "○○",
+                      "8 + 2 = 10"
+                    ],
+                    [
+                      "●●●●● ●●",
+                      "○○○",
+                      "7 + 3 = 10"
+                    ],
+                    [
+                      "●●●●● ●",
+                      "○○○○",
+                      "6 + 4 = 10"
+                    ],
+                    [
+                      "●●●●●",
+                      "○○○○○",
+                      "5 + 5 = 10"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dans les deux sens",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "7 et 3, ça fait **10**. Et 3 et 7, ça fait **10** aussi !"
+                },
+                {
+                  "figures": [
+                    "boite 3+7"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour aller de 7 à 10, ne compte pas le 7. On dit : 8, 9, 10. Ça fait 3."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "7 + …… = 10<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 7</span><span><b>c</b> 3</span><span><b>d</b> 2</span></span>",
+            "Quels nombres sont amis pour faire 10 ?<span class=\"choix\"><span><b>a</b> 4 et 7</span><span><b>b</b> 3 et 7</span><span><b>c</b> 8 et 3</span><span><b>d</b> 5 et 6</span></span>",
+            "Ton pion va de la case 4 à la case 10. Il avance de combien ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 10</span><span><b>c</b> 5</span><span><b>d</b> 6</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "titre": "Musiques du monde",
+  "accroche": "Un tour du monde sans bouger de son fauteuil.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/musique/musiques-du-monde.webp",
+    "prompt": "a small wooden hand drum and a string instrument on a rug"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Chaque région a ses instruments : djembé, sitar, didgeridoo…"
+            },
+            {
+              "texte": "La samba vient du Brésil, le flamenco d’Espagne."
+            },
+            {
+              "texte": "Les musiques du monde se mélangent et voyagent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des instruments venus d’ailleurs",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Instrument",
+                      "D’où vient-il ?"
+                    ],
+                    [
+                      "le djembé, un tambour",
+                      "Afrique de l’Ouest"
+                    ],
+                    [
+                      "la kora, une harpe-luth",
+                      "Afrique de l’Ouest"
+                    ],
+                    [
+                      "le sitar, un instrument à cordes",
+                      "Inde"
+                    ],
+                    [
+                      "le didgeridoo, un long tube de bois",
+                      "Australie"
+                    ],
+                    [
+                      "la cornemuse",
+                      "Écosse, Bretagne"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des styles et des danses",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **flamenco** est né dans le sud de l’Espagne : chant, guitare et danse. La **samba** vient du Brésil et rythme le carnaval de Rio. Le **gamelan** est un orchestre de gongs, d’Indonésie."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Écoute trois musiques de pays différents. Pour chacune, note les instruments que tu entends."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas un style et un instrument : le flamenco est un style, la guitare un instrument."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "D’où vient le djembé ?<span class=\"choix longs\"><span><b>a</b> d’Afrique de l’Ouest</span><span><b>b</b> d’Océanie</span><span><b>c</b> d’Amérique du Sud</span><span><b>d</b> d’Asie du Sud</span></span>",
+            "Dans quel pays est né le flamenco, avec chant, guitare et danse ?<span class=\"choix longs\"><span><b>a</b> au Portugal</span><span><b>b</b> en Espagne</span><span><b>c</b> en Italie</span><span><b>d</b> au Mexique</span></span>",
+            "Sami écoute de la musique de carnaval, jouée dans les rues de Rio. C’est…<span class=\"choix longs\"><span><b>a</b> du gamelan</span><span><b>b</b> du sitar</span><span><b>c</b> du flamenco</span><span><b>d</b> de la samba</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

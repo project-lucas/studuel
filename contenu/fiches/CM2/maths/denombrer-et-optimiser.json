@@ -1,0 +1,156 @@
+{
+  "titre": "Dénombrer et optimiser",
+  "accroche": "Combien de menus possibles ? Et le moins de pièces ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/denombrer-et-optimiser.webp",
+    "prompt": "a lunch tray with a salad bowl a plate of pasta and a fruit"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je range les possibilités dans un tableau ou un arbre."
+            },
+            {
+              "texte": "2 entrées × 3 plats = 6 menus possibles."
+            },
+            {
+              "texte": "Pour optimiser, je commence par la plus grande pièce."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Faire la liste dans un tableau",
+              "contenu": [
+                {
+                  "p": "On croise les entrées avec les plats."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Entrée",
+                      "Pâtes",
+                      "Poisson",
+                      "Pizza"
+                    ],
+                    [
+                      "Salade",
+                      "S-Pâtes",
+                      "S-Poisson",
+                      "S-Pizza"
+                    ],
+                    [
+                      "Melon",
+                      "M-Pâtes",
+                      "M-Poisson",
+                      "M-Pizza"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "objets cookie 2x3"
+                  ]
+                },
+                {
+                  "p": "2 lignes, 3 colonnes : **6 repas** possibles."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le raccourci",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour compter, on multiplie."
+                },
+                {
+                  "calculs": [
+                    "2 × 3 = 6"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Optimiser",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Optimiser, c’est trouver la meilleure solution. Pour payer **8,70 €** avec le moins de pièces, on commence par la plus grande."
+                },
+                {
+                  "figures": [
+                    "monnaie 5€ 2€ 1€ 50c 20c"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "5 € → 2 € → 1 € → 50 c → 20 c"
+                  ]
+                },
+                {
+                  "p": "Cela fait 5 pièces et billets. C’est le minimum."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Une méthode sûre",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "On range toujours dans l’ordre : on n’oublie rien, on ne compte pas deux fois."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Il ne faut pas additionner ! 2 + 3 = 5, mais il y a bien 6 menus."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Léa a 3 pulls et 2 pantalons. Combien de tenues différentes peut-elle faire ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 6</span><span><b>c</b> 3</span><span><b>d</b> 9</span></span>",
+            "Pour payer 6,30 € avec 5 €, 1 €, 20 c et 10 c, combien de pièces et billets au minimum ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 3</span><span><b>c</b> 6</span><span><b>d</b> 4</span></span>",
+            "Un code se compose d’une lettre (A, B, C, D ou E) puis d’un chiffre (1 ou 2). Combien de codes ?<span class=\"choix\"><span><b>a</b> 52</span><span><b>b</b> 25</span><span><b>c</b> 10</span><span><b>d</b> 7</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -17,6 +17,7 @@ import BoutonTelecharger from '@/components/natif/BoutonTelecharger'
 import LecteurPdf from '@/components/annales/LecteurPdf'
 import { fichePdfDe, hrefFichePdf } from '@/lib/fiches/pdf'
 import { urlFlouFiche } from '@/lib/fiches/pdf-server'
+import { estPrimaire } from '@/lib/primaire'
 import { rouleauFiche } from '@/lib/fiche-ecrin-server'
 
 /** Les phrases du lecteur PDF, au féminin de la fiche. */
@@ -159,7 +160,8 @@ export default async function MindMapPage({
                   n'est ni chargé ni signé. Le flou n'est PAS du CSS sur le
                   vrai contenu, qui partirait quand même dans le navigateur. */}
               <Image
-                src={urlFlouFiche(supabase, chapterId)}
+                // Au primaire, une seule page floutée pour toutes les fiches.
+                src={estPrimaire(fichePdf.niveau) ? '/images/primaire/fiche-floue.webp' : urlFlouFiche(supabase, chapterId)}
                 alt=""
                 width={640}
                 height={905}

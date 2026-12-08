@@ -1,0 +1,138 @@
+{
+  "titre": "Séismes et volcans",
+  "accroche": "Sous nos pieds, la Terre bouge !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/seismes-et-volcans.webp",
+    "prompt": "a small volcano with red lava flowing down its side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le dessus de la Terre est fait de plaques qui bougent lentement."
+            },
+            {
+              "texte": "Un séisme : des roches cassent et le sol tremble."
+            },
+            {
+              "texte": "Un volcan laisse sortir du magma, qui devient de la lave."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des plaques qui bougent",
+              "contenu": [
+                {
+                  "p": "La surface de la Terre est comme un puzzle : de grandes **plaques** de roche. Elles bougent de quelques **centimètres par an**. C’est à leurs bords que se trouvent la plupart des séismes et des volcans, surtout autour de l’océan Pacifique."
+                },
+                {
+                  "figures": [
+                    "carte monde-oceans"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les séismes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Deux plaques se poussent. Les roches résistent, puis **cassent** d’un coup : le sol tremble. C’est un **séisme**. Sous la mer, il peut créer une vague géante, un **tsunami**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les volcans",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Dans les profondeurs, de la roche fond : c’est le **magma**. Quand il sort, on l’appelle la **lave**."
+                },
+                {
+                  "figures": [
+                    "planche volcan"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Éruption effusive",
+                      "Éruption explosive"
+                    ],
+                    [
+                      "la lave coule",
+                      "le volcan explose"
+                    ],
+                    [
+                      "lave fluide",
+                      "lave épaisse"
+                    ],
+                    [
+                      "Piton de la Fournaise",
+                      "montagne Pelée"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Se protéger",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "On surveille les volcans jour et nuit. On construit des maisons qui résistent. Pendant un séisme : **sous une table**, loin des fenêtres."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On sait où les séismes risquent d’arriver, mais personne ne sait dire **quand**."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que se passe-t-il pendant un séisme ?<span class=\"choix longs\"><span><b>a</b> il pleut très fort</span><span><b>b</b> le vent se lève</span><span><b>c</b> le sol tremble</span><span><b>d</b> la mer gèle</span></span>",
+            "Sous la terre, la roche fondue s’appelle le …….<span class=\"choix\"><span><b>a</b> cratère</span><span><b>b</b> tsunami</span><span><b>c</b> séisme</span><span><b>d</b> magma</span></span>",
+            "Dans une région à séismes, quelle maison est la plus sûre ?<span class=\"choix longs\"><span><b>a</b> une maison qui plie sans casser</span><span><b>b</b> une maison très haute et fine</span><span><b>c</b> une maison en vieilles pierres</span><span><b>d</b> une maison sur le sable</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

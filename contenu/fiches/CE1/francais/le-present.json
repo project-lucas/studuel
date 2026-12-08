@@ -1,0 +1,128 @@
+{
+  "titre": "Le présent",
+  "accroche": "Ce qui se passe maintenant !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/le-present.webp",
+    "prompt": "a cartoon wristwatch with a smiling face"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le présent dit ce qui se passe maintenant."
+            },
+            {
+              "texte": "Verbes en er : e, es, e, ons, ez, ent."
+            },
+            {
+              "texte": "Être : je suis. Avoir : j’ai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les verbes en er",
+              "contenu": [
+                {
+                  "p": "J’enlève er, et j’ajoute la terminaison."
+                },
+                {
+                  "figures": [
+                    "mot je jou[e] ; tu jou[es] ; elle jou[e]",
+                    "mot nous jou[ons] ; vous jou[ez] ; ils jou[ent]"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Être et avoir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Qui ?",
+                      "Être",
+                      "Avoir"
+                    ],
+                    [
+                      "je, j’",
+                      "suis",
+                      "ai"
+                    ],
+                    [
+                      "tu",
+                      "es",
+                      "as"
+                    ],
+                    [
+                      "il, elle",
+                      "est",
+                      "a"
+                    ],
+                    [
+                      "nous",
+                      "sommes",
+                      "avons"
+                    ],
+                    [
+                      "vous",
+                      "êtes",
+                      "avez"
+                    ],
+                    [
+                      "ils, elles",
+                      "sont",
+                      "ont"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Avec tu, il y a un s : tu joues, tu es, tu as !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Je …… une chanson.<span class=\"choix longs\"><span><b>a</b> chantent</span><span><b>b</b> chante</span><span><b>c</b> chantes</span><span><b>d</b> chantez</span></span>",
+            "Ils …… la neige.<span class=\"choix\"><span><b>a</b> aime</span><span><b>b</b> aiment</span><span><b>c</b> aimes</span><span><b>d</b> aimons</span></span>",
+            "Lis. Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Tu est en retard.</span><span><b>b</b> Tu es en retard.</span><span><b>c</b> Tu et en retard.</span><span><b>d</b> Tu ai en retard.</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

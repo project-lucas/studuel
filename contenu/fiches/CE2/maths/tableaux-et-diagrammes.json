@@ -1,0 +1,138 @@
+{
+  "titre": "Tableaux et diagrammes",
+  "accroche": "Qui a le plus de billes ? Le diagramme répond.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/tableaux-et-diagrammes.webp",
+    "prompt": "a bar chart built with colorful wooden blocks of different heights, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un tableau se lit où une ligne croise une colonne."
+            },
+            {
+              "texte": "Dans un diagramme, plus la barre est haute, plus la valeur est grande."
+            },
+            {
+              "texte": "Pour comparer, je soustrais. Pour le total, j’additionne."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire un tableau",
+              "contenu": [
+                {
+                  "p": "Pour lire une valeur, je cherche la ligne, puis la colonne."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Prénom",
+                      "Billes"
+                    ],
+                    [
+                      "Inès",
+                      "12"
+                    ],
+                    [
+                      "Tom",
+                      "8"
+                    ],
+                    [
+                      "Awa",
+                      "16"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Awa a 16 billes."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lire un diagramme en barres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Chaque barre montre une valeur. Plus la barre est haute, plus la valeur est grande."
+                },
+                {
+                  "figures": [
+                    "diagramme Inès=12 ; Tom=8 ; Awa=16"
+                  ]
+                },
+                {
+                  "p": "Awa a la barre la plus haute : elle a le plus de billes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Répondre à des questions",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour comparer, je soustrais : 16 − 8 = 8 billes de plus pour Awa. Pour le total, j’additionne."
+                },
+                {
+                  "figures": [
+                    "schema 36 : 12 ; 8 ; 16"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "12 + 8 + 16 = 36 billes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Regarde bien l’échelle : une graduation ne vaut pas toujours 1."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lundi : 3, Mardi : 6, Mercredi : 5, Jeudi : 2. Combien de gâteaux sont vendus le mardi ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 3</span><span><b>c</b> 2</span><span><b>d</b> 6</span></span>",
+            "Une classe de 24 élèves compte 11 filles. Combien y a-t-il de garçons ?<span class=\"choix\"><span><b>a</b> 13</span><span><b>b</b> 14</span><span><b>c</b> 12</span><span><b>d</b> 35</span></span>",
+            "Awa a 15 billes. Tom en a 6 de moins. Combien Tom en a-t-il ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 21</span><span><b>c</b> 6</span><span><b>d</b> 10</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

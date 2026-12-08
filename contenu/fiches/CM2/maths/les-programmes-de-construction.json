@@ -1,0 +1,129 @@
+{
+  "titre": "Les programmes de construction",
+  "accroche": "Écris les ordres : ton ami dessinera la même figure !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-programmes-de-construction.webp",
+    "prompt": "a compass, a ruler and a set square lying on graph paper"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un programme de construction : des ordres précis, dans l’ordre."
+            },
+            {
+              "texte": "Règle graduée, équerre et compas : chaque outil a son rôle."
+            },
+            {
+              "texte": "Le diamètre d’un cercle vaut deux fois son rayon."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les outils",
+              "contenu": [
+                {
+                  "liste": [
+                    "la **règle graduée** pour mesurer et tracer un segment ;",
+                    "l’**équerre** pour tracer un angle droit ;",
+                    "le **compas** pour tracer un cercle."
+                  ]
+                },
+                {
+                  "figures": [
+                    "regle 6"
+                  ]
+                },
+                {
+                  "p": "Cette instruction se lit : « Trace un segment [AB] de 6 cm. »"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Un exemple : le rectangle",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Trace le segment [AB] de 6 cm.",
+                    "En A, trace une perpendiculaire à (AB) avec l’équerre.",
+                    "Place D sur cette perpendiculaire, à 4 cm de A.",
+                    "Trace les deux autres côtés, en gardant les angles droits."
+                  ]
+                },
+                {
+                  "figures": [
+                    "forme rectangle : 6 cm, 4 cm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le cercle",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un cercle est l’ensemble des points situés à la même distance de son centre. Cette distance est le **rayon**. Le **diamètre** vaut deux fois le rayon."
+                },
+                {
+                  "figures": [
+                    "forme cercle : rayon 3 cm"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "diamètre = 2 × 3 = 6 cm"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’ordre compte, et il faut tout préciser : le centre, le rayon, la longueur. « Trace un cercle » ne suffit pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel instrument sert à tracer un cercle ?<span class=\"choix longs\"><span><b>a</b> L’équerre</span><span><b>b</b> Le rapporteur</span><span><b>c</b> La règle graduée</span><span><b>d</b> Le compas</span></span>",
+            "Quel instrument permet de tracer un angle droit ?<span class=\"choix longs\"><span><b>a</b> Le compas</span><span><b>b</b> Les ciseaux</span><span><b>c</b> La règle seule</span><span><b>d</b> L’équerre</span></span>",
+            "Léa écarte son compas de 4 cm. Quel cercle trace-t-elle ?<span class=\"choix longs\"><span><b>a</b> Un cercle de rayon 4 cm</span><span><b>b</b> Un cercle de rayon 8 cm</span><span><b>c</b> Un cercle de diamètre 4 cm</span><span><b>d</b> Un cercle de diamètre 2 cm</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

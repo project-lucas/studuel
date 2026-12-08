@@ -1,0 +1,117 @@
+{
+  "titre": "Communiquer avec Internet",
+  "accroche": "Un message part de chez toi et fait le tour du monde.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/histoire-geo/communiquer-avec-internet.webp",
+    "prompt": "a laptop with a small globe on its screen, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Internet est un réseau mondial d’ordinateurs reliés entre eux."
+            },
+            {
+              "texte": "Les câbles sous les océans relient les continents."
+            },
+            {
+              "texte": "En ligne, on protège ses données et on vérifie ses sources."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un réseau mondial",
+              "contenu": [
+                {
+                  "p": "**Internet** est un réseau mondial d’ordinateurs reliés entre eux. Il fonctionne grâce à des câbles, des antennes et des satellites. Entre les continents, les messages voyagent surtout dans des câbles posés au fond des océans."
+                },
+                {
+                  "calculs": [
+                    "ton ordinateur → antenne ou câble → câble sous l’océan → ordinateur du cousin"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des usages variés",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Avec Internet, on envoie un **courriel**, on visite un **site web**, on cherche une information avec un **moteur de recherche**, on regarde une vidéo."
+                },
+                {
+                  "figures": [
+                    "frise 1969 = Premier message entre deux ordinateurs ; 1991 = Premier site web ; 2007 = Premier iPhone"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Rester prudent",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "En ligne, on protège ses données."
+                },
+                {
+                  "liste": [
+                    "On garde son mot de passe secret.",
+                    "On ne donne pas son adresse à un inconnu.",
+                    "On compare plusieurs sites sérieux avant de croire une information."
+                  ]
+                },
+                {
+                  "p": "En cas de message méchant, on en parle à un adulte. Le **3018** est un numéro gratuit qui aide les enfants harcelés en ligne."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une information trouvée sur Internet n’est pas toujours vraie : n’importe qui peut écrire n’importe quoi."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un courriel est un message envoyé par Internet. <b>Vrai ou faux ?</b>",
+            "Les câbles qui relient les continents sont posés au fond des …….<span class=\"choix longs\"><span><b>a</b> montagnes</span><span><b>b</b> océans</span><span><b>c</b> déserts</span><span><b>d</b> rivières</span></span>",
+            "Ton prénom est un bon mot de passe. <b>Vrai ou faux ?</b>"
+          ],
+          "reponses": "1) vrai · 2) b · 3) faux"
+        }
+      ]
+    }
+  ]
+}

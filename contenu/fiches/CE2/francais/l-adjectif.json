@@ -1,0 +1,102 @@
+{
+  "titre": "L’adjectif",
+  "accroche": "Le mot qui met de la couleur dans la phrase.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/l-adjectif.webp",
+    "prompt": "a paint palette with bright color blobs and a small brush"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’adjectif dit comment est le nom : un sac bleu."
+            },
+            {
+              "texte": "Il peut être avant ou après le nom : un petit chat noir."
+            },
+            {
+              "texte": "On peut l’enlever : la phrase reste juste, mais moins précise."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quoi sert l’adjectif ?",
+              "contenu": [
+                {
+                  "p": "Il dit **comment est** le nom : sa taille, sa couleur, son caractère. Il apporte une précision."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Où se cache-t-il ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il se place **avant** le nom (un grand sac), **après** le nom (un sac bleu), ou après le verbe être."
+                },
+                {
+                  "figures": [
+                    "phrase [Le|déterminant] [ciel|nom] [est|verbe] [bleu|adjectif]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un truc pour le repérer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On peut l’enlever : la phrase reste correcte, mais elle dit moins de choses."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Courir dit une action : c’est un verbe. Chaud dit comment est le nom : c’est un adjectif."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« un gâteau délicieux » Quel est l’adjectif ?<span class=\"choix longs\"><span><b>a</b> gâteau</span><span><b>b</b> un gâteau</span><span><b>c</b> délicieux</span><span><b>d</b> un</span></span>",
+            "« Mon petit frère porte un long manteau rouge. » Combien y a-t-il d’adjectifs ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 4</span><span><b>c</b> 3</span><span><b>d</b> 1</span></span>",
+            "Quel adjectif est le contraire de « petit » ?<span class=\"choix\"><span><b>a</b> rapide</span><span><b>b</b> léger</span><span><b>c</b> grand</span><span><b>d</b> vieux</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

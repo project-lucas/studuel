@@ -23,11 +23,14 @@ import { salonSubjectFor, subjectGameTickets } from '@/lib/defi/modes-catalog'
 export default function SubjectGames({
   subject,
   premium = false,
+  classe,
   enTete = true,
 }: {
   subject: { slug: string; name: string }
   /** Abonné Studuel+ : tous les jeux de la matière s'ouvrent (lib/jeux/acces). */
   premium?: boolean
+  /** La classe : au primaire, seuls les jeux à la portée d'un enfant. */
+  classe?: string | null
   /**
    * Sans son titre de section : les billets seuls, quand le parent les range
    * déjà sous le sien avec la dictée et le gardien (TrainingPanel, 12/10/2026).
@@ -35,7 +38,7 @@ export default function SubjectGames({
   enTete?: boolean
 }) {
   const salon = salonSubjectFor(subject)
-  const tickets = salon ? subjectGameTickets(salon, { premium }) : []
+  const tickets = salon ? subjectGameTickets(salon, { premium, classe }) : []
   const records = useRecords(
     tickets.flatMap((t) => (t.recordKey ? [t.recordKey] : [])),
   )

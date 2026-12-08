@@ -1,0 +1,130 @@
+{
+  "titre": "Météo et climat",
+  "accroche": "Un jour de pluie ne fait pas le climat.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/meteo-et-climat.webp",
+    "prompt": "a little globe wearing sunglasses with a thermometer beside it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La météo : le temps qu’il fait ici, ces jours-ci."
+            },
+            {
+              "texte": "Le climat : le temps habituel d’une région, sur 30 ans au moins."
+            },
+            {
+              "texte": "Le climat se réchauffe, surtout à cause des activités humaines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Deux mots à ne pas confondre",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "La météo",
+                      "Le climat"
+                    ],
+                    [
+                      "le temps ici, ces jours-ci",
+                      "le temps habituel d’une région"
+                    ],
+                    [
+                      "change d’heure en heure",
+                      "se mesure sur 30 ans au moins"
+                    ],
+                    [
+                      "« demain, il pleut »",
+                      "« ici, les étés sont secs »"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les climats du monde",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Près de l’équateur, il fait **chaud** toute l’année. Près des pôles, il fait **froid**. Entre les deux, le climat est **tempéré**, comme en France."
+                },
+                {
+                  "figures": [
+                    "carte monde-climats"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le climat se réchauffe",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Dans l’air, des gaz retiennent la chaleur, comme une serre : c’est l’**effet de serre**. Il est utile : sans lui, la Terre serait gelée. Mais en brûlant du pétrole, du charbon et du gaz, nous ajoutons trop de **CO₂**. Depuis 1900, la Terre a gagné **plus de 1 °C**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Agir",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "On peut marcher ou rouler à vélo, chauffer un peu moins, jeter moins, planter des arbres."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un degré de plus, c’est peu pour une journée. Pour toute la planète, c’est énorme : les glaces fondent."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Demain, il pleuvra à Lille. » De quoi parle-t-on ?<span class=\"choix longs\"><span><b>a</b> de climat</span><span><b>b</b> de saison</span><span><b>c</b> de météo</span><span><b>d</b> de marée</span></span>",
+            "Le temps habituel d’une région s’appelle le …….<span class=\"choix\"><span><b>a</b> relief</span><span><b>b</b> degré</span><span><b>c</b> nuage</span><span><b>d</b> climat</span></span>",
+            "Que provoque le réchauffement du climat ?<span class=\"choix longs\"><span><b>a</b> des volcans éteints</span><span><b>b</b> la fonte des glaciers</span><span><b>c</b> des nuits plus courtes</span><span><b>d</b> des séismes plus forts</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

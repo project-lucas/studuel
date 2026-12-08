@@ -1,0 +1,131 @@
+{
+  "titre": "Mon corps",
+  "accroche": "Head, shoulders, knees and toes!",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/anglais/mon-corps.webp",
+    "prompt": "a cartoon hand, foot, eye and ear as colourful stickers"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Head” la tête, “hand” la main, “foot” le pied."
+            },
+            {
+              "texte": "“I have two eyes.” : J’ai deux yeux."
+            },
+            {
+              "texte": "“Touch your nose!” : Touche ton nez !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les mots du corps",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“head”",
+                      "la tête"
+                    ],
+                    [
+                      "“eye”",
+                      "l’œil"
+                    ],
+                    [
+                      "“ear”",
+                      "l’oreille"
+                    ],
+                    [
+                      "“nose”",
+                      "le nez"
+                    ],
+                    [
+                      "“mouth”",
+                      "la bouche"
+                    ],
+                    [
+                      "“hand”",
+                      "la main"
+                    ],
+                    [
+                      "“finger”",
+                      "le doigt"
+                    ],
+                    [
+                      "“foot”",
+                      "le pied"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image main ; oeil ; oreille"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Faire une phrase",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“I have two hands.” J’ai deux mains.",
+                    "“Touch your nose!” Touche ton nez !"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un pied, “one foot”. Deux pieds, “two feet”. Le mot change !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “head” ?<span class=\"choix\"><span><b>a</b> pied</span><span><b>b</b> nez</span><span><b>c</b> tête</span><span><b>d</b> main</span></span>",
+            "Que veut dire “I have two eyes” ?<span class=\"choix longs\"><span><b>a</b> j’ai un nez</span><span><b>b</b> j’ai deux mains</span><span><b>c</b> je vois deux chats</span><span><b>d</b> j’ai deux yeux</span></span>",
+            "Combien d’oreilles as-tu, en anglais ?<span class=\"choix\"><span><b>a</b> ten</span><span><b>b</b> one</span><span><b>c</b> five</span><span><b>d</b> two</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

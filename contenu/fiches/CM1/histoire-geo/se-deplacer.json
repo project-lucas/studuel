@@ -1,0 +1,123 @@
+{
+  "titre": "Se déplacer",
+  "accroche": "Marcher, rouler, naviguer ou voler : bien choisir son trajet.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/histoire-geo/se-deplacer.webp",
+    "prompt": "a small red train engine with three cars on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On se déplace à pied, à vélo, en bus, en train, en bateau ou en avion."
+            },
+            {
+              "texte": "Un transport en commun transporte beaucoup de personnes à la fois."
+            },
+            {
+              "texte": "La marche et le vélo ne polluent pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des déplacements de toutes les tailles",
+              "contenu": [
+                {
+                  "liste": [
+                    "Pour un trajet court, on marche ou on roule à **vélo**.",
+                    "Pour aller en ville, on prend le **bus**, le **tram** ou le **métro**.",
+                    "Pour un long trajet, on prend le **train** ou l’**avion**.",
+                    "Pour traverser la mer, on prend le **bateau** ou l’avion."
+                  ]
+                },
+                {
+                  "figures": [
+                    "image velo ; voiture ; bateau ; avion"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Transports en commun",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **transport en commun** transporte beaucoup de personnes en même temps : le bus, le tram, le métro, le train. Il pollue moins par personne qu’une voiture seule."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les marchandises voyagent aussi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les camions, les trains et les **cargos** transportent des marchandises. Les cargos chargent leurs conteneurs dans les **ports** et les déchargent dans d’autres ports, sur d’autres continents."
+                },
+                {
+                  "figures": [
+                    "carte monde-oceans"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Penser à l’environnement",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Les moyens de transport n’ont pas tous le même effet sur la planète. La marche et le vélo ne polluent pas. Le train pollue peu par voyageur. La voiture avec une seule personne pollue davantage."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Aller vite n’est pas toujours le meilleur choix : pour un trajet court, la marche est la plus propre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel moyen de transport roule sur des rails ?<span class=\"choix longs\"><span><b>a</b> Le camion</span><span><b>b</b> L’avion</span><span><b>c</b> Le bus</span><span><b>d</b> Le train</span></span>",
+            "Inès habite à 400 m de l’école. Quel déplacement pollue le moins ?<span class=\"choix longs\"><span><b>a</b> La voiture</span><span><b>b</b> Le scooter</span><span><b>c</b> La marche</span><span><b>d</b> Le bus</span></span>",
+            "Jade part à 300 km. Quel choix pollue le moins par voyageur ?<span class=\"choix longs\"><span><b>a</b> La moto</span><span><b>b</b> Le train</span><span><b>c</b> L’avion</span><span><b>d</b> La voiture seule</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

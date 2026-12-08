@@ -1,0 +1,113 @@
+{
+  "titre": "Chanter ensemble",
+  "accroche": "Une voix, c’est bien. Cent voix, c’est une chorale !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/musique/chanter-ensemble.webp",
+    "prompt": "five small music stands in a row with sheets of paper on them"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On respire, on articule, on écoute les autres."
+            },
+            {
+              "texte": "À l’unisson, tout le monde chante la même chose."
+            },
+            {
+              "texte": "Dans un canon, les voix entrent l’une après l’autre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Bien chanter",
+              "contenu": [
+                {
+                  "p": "On se tient droit, on respire profondément, on **articule** les mots. Un son **aigu** est haut, un son **grave** est bas."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "À l’unisson",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand tout le monde chante la même mélodie en même temps, on chante à l’**unisson**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le canon",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Dans un **canon**, tout le monde chante la même mélodie, mais chaque voix commence plus tard que la précédente. « Frère Jacques » se chante souvent ainsi."
+                },
+                {
+                  "figures": [
+                    "grille 8x3 : a3-f3 / c2-h2 / e1-h1"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "À essayer chez toi",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Avec un ami, chantez un canon : le deuxième commence quand le premier finit la première ligne."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un canon n’est pas un désordre : chaque voix chante la même chose, un peu plus tard."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle un groupe de chanteurs ?<span class=\"choix longs\"><span><b>a</b> une fanfare</span><span><b>b</b> une chorale</span><span><b>c</b> une troupe</span><span><b>d</b> un orchestre</span></span>",
+            "Dans un canon, les voix…<span class=\"choix longs\"><span><b>a</b> chantent à l’envers</span><span><b>b</b> chantent des mots différents</span><span><b>c</b> entrent l’une après l’autre</span><span><b>d</b> se taisent toutes</span></span>",
+            "Malo chante plus vite que les autres. Que doit-il faire ?<span class=\"choix longs\"><span><b>a</b> couvrir leurs voix</span><span><b>b</b> écouter les autres</span><span><b>c</b> chanter plus fort</span><span><b>d</b> fermer les yeux</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "titre": "Comprendre un petit texte",
+  "accroche": "Lis, ferme les yeux, et regarde le film !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/comprendre-un-petit-texte.webp",
+    "prompt": "an open storybook with a tiny castle popping out of the pages"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je lis tout le texte, sans me presser."
+            },
+            {
+              "texte": "Je cherche : qui ? où ? quand ? quoi ?"
+            },
+            {
+              "texte": "Je relis le texte pour vérifier ma réponse."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le film dans ta tête",
+              "contenu": [
+                {
+                  "p": "Tu as vu les images ? Alors tu as **compris** !"
+                },
+                {
+                  "figures": [
+                    "image parapluie"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les questions magiques",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "**Qui ?** Lina et Tom.",
+                    "**Quand ?** Ce matin.",
+                    "**Où ?** Ils vont à l’école.",
+                    "**Quoi ?** Lina prend son parapluie."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deviner",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pourquoi un parapluie ? Le texte le dit : il pleut !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne réponds pas au hasard. Relis le texte !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Tom a un petit chat. Son chat est noir. » De quelle couleur est le chat ?<span class=\"choix\"><span><b>a</b> noir</span><span><b>b</b> roux</span><span><b>c</b> gris</span><span><b>d</b> blanc</span></span>",
+            "« Malo ouvre son parapluie. Ses bottes sont mouillées. » Il fait quel temps ?<span class=\"choix longs\"><span><b>a</b> il fait beau</span><span><b>b</b> il y a du vent</span><span><b>c</b> il pleut</span><span><b>d</b> il neige</span></span>",
+            "« Inès invite Tom. Il y a un gâteau et sept bougies. Inès souffle ! » C’est une fête pour qui ?<span class=\"choix\"><span><b>a</b> Tom</span><span><b>b</b> Papa</span><span><b>c</b> Inès</span><span><b>d</b> Sami</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

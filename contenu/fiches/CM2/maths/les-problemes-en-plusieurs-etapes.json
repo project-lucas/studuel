@@ -1,0 +1,123 @@
+{
+  "titre": "Les problèmes en plusieurs étapes",
+  "accroche": "Un problème, c’est une enquête : on avance étape par étape.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-problemes-en-plusieurs-etapes.webp",
+    "prompt": "a magnifying glass above a small notebook with a pencil"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je lis, je cherche la question, je repère les données utiles."
+            },
+            {
+              "texte": "Je fais un schéma, puis un calcul par étape."
+            },
+            {
+              "texte": "Je vérifie avec un ordre de grandeur et j’écris l’unité."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "1. Comprendre",
+              "contenu": [
+                {
+                  "p": "Je cherche la question : « Combien la caissière rend-elle ? » Je repère les données : 3 cahiers, 2,50 € pièce, un stylo à 1,80 €, un billet de 10 €."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "2. Faire un schéma",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le schéma montre ce qu’on cherche."
+                },
+                {
+                  "figures": [
+                    "schema 10 : ? ; ?"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "3. Calculer une étape à la fois",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "calculs": [
+                    "3 × 2,50 → 7,50 € → 7,50 + 1,80 → 9,30 € → 10 − 9,30 → 0,70 €"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 9,30 : 7,50 ; 1,80"
+                  ]
+                },
+                {
+                  "p": "Elle dépense 9,30 €. La caissière lui rend **0,70 €**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "4. Vérifier",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "9,30 + 0,70 = 10. C’est bon ! Et on écrit une phrase avec l’unité : « La caissière rend 0,70 €. »"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Il ne faut pas tout additionner : 3 + 2,50 + 1,80 + 10 n’a aucun sens. Chaque nombre a un rôle."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un cahier coûte 3 €. Tom achète 4 cahiers et un stylo à 2 €. Combien paie-t-il ?<span class=\"choix\"><span><b>a</b> 9 €</span><span><b>b</b> 14 €</span><span><b>c</b> 12 €</span><span><b>d</b> 20 €</span></span>",
+            "Awa achète 3 cahiers à 2,50 € et un stylo à 1,80 €. Elle paie avec 10 €. Combien lui rend-on ?<span class=\"choix\"><span><b>a</b> 1,70 €</span><span><b>b</b> 0,70 €</span><span><b>c</b> 2,50 €</span><span><b>d</b> 0,80 €</span></span>",
+            "Zoé lit 15 pages par jour pendant 6 jours. Son livre a 120 pages. Combien de pages lui reste-t-il ?<span class=\"choix\"><span><b>a</b> 90</span><span><b>b</b> 30</span><span><b>c</b> 135</span><span><b>d</b> 105</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

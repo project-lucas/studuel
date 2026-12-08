@@ -1,0 +1,92 @@
+{
+  "titre": "L’ordre alphabétique",
+  "accroche": "Vingt-six lettres, toujours dans le même ordre.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/l-ordre-alphabetique.webp",
+    "prompt": "a colorful caterpillar made of round segments crawling on a leaf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’alphabet a 26 lettres, de a jusqu’à z."
+            },
+            {
+              "texte": "Pour ranger des mots, je regarde la première lettre."
+            },
+            {
+              "texte": "Dans le dictionnaire, les mots sont dans l’ordre de l’alphabet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ranger des mots",
+              "contenu": [
+                {
+                  "p": "Je regarde la **première lettre**."
+                },
+                {
+                  "figures": [
+                    "image avion ; ballon ; citron",
+                    "mot [a]vion ; [b]allon ; [c]itron"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le dictionnaire",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le dictionnaire range tous les mots dans cet ordre. Avion est au début. Zèbre est à la fin !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne range pas les mots du plus court au plus long. Seule la première lettre compte !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle lettre vient juste après b ?<span class=\"choix\"><span><b>a</b> d</span><span><b>b</b> p</span><span><b>c</b> a</span><span><b>d</b> c</span></span>",
+            "« d — e — … — g » Quelle lettre manque ?<span class=\"choix\"><span><b>a</b> v</span><span><b>b</b> h</span><span><b>c</b> c</span><span><b>d</b> f</span></span>",
+            "« q — r — … — t » Quelle lettre manque ?<span class=\"choix\"><span><b>a</b> p</span><span><b>b</b> c</span><span><b>c</b> s</span><span><b>d</b> u</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

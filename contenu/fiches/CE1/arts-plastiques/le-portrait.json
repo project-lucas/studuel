@@ -1,0 +1,105 @@
+{
+  "titre": "Le portrait",
+  "accroche": "Dessiner un visage, comme les grands peintres.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/arts-plastiques/le-portrait.webp",
+    "prompt": "an empty oval picture frame on a wall with a small brush beside it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un portrait montre une personne, surtout son visage."
+            },
+            {
+              "texte": "Un autoportrait, c’est un portrait de soi."
+            },
+            {
+              "texte": "Les yeux sont au milieu de la tête."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les bonnes places",
+              "contenu": [
+                {
+                  "p": "Le visage ressemble à un œuf. Les **yeux** sont au milieu de la tête, pas en haut. Le nez est entre les yeux et la bouche."
+                },
+                {
+                  "figures": [
+                    "planche visage"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Plusieurs façons de poser",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "de **face** : on voit les deux yeux",
+                    "de **profil** : on voit un seul côté"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Se dessiner soi-même",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un portrait de soi s’appelle un **autoportrait**. Des peintres en ont fait beaucoup. À la maison, regarde-toi dans un miroir et dessine-toi."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les yeux ne sont pas en haut du visage, mais au milieu."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle un dessin qui montre une personne ?<span class=\"choix longs\"><span><b>a</b> un cadre</span><span><b>b</b> un objet</span><span><b>c</b> un portrait</span><span><b>d</b> un paysage</span></span>",
+            "Tom dessine son visage en regardant dans un miroir. Il fait…<span class=\"choix longs\"><span><b>a</b> une sculpture</span><span><b>b</b> un autoportrait</span><span><b>c</b> un paysage</span><span><b>d</b> une affiche</span></span>",
+            "Yanis a mis les yeux tout en haut de la tête. Que lui dis-tu ?<span class=\"choix longs\"><span><b>a</b> de les descendre au milieu</span><span><b>b</b> de les mettre sous le nez</span><span><b>c</b> de tout recommencer</span><span><b>d</b> de les effacer</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

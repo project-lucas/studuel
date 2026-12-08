@@ -1,0 +1,121 @@
+{
+  "titre": "Couleurs chaudes, couleurs froides",
+  "accroche": "Une couleur peut donner chaud ou froid.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/arts-plastiques/couleurs-chaudes-couleurs-froides.webp",
+    "prompt": "a split painting palette with warm orange tones on one side and cool blue tones on the other"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Chaudes : rouge, orange, jaune. Froides : bleu, vert, violet."
+            },
+            {
+              "texte": "Elles créent une ambiance : joyeuse, calme, triste."
+            },
+            {
+              "texte": "Deux couleurs opposées se font ressortir."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les deux familles",
+              "contenu": [
+                {
+                  "p": "Les couleurs **chaudes** rappellent le feu et le soleil."
+                },
+                {
+                  "figures": [
+                    "file rouge orange jaune"
+                  ]
+                },
+                {
+                  "p": "Les couleurs **froides** rappellent la glace, l’eau et la forêt."
+                },
+                {
+                  "figures": [
+                    "file vert bleu violet"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des ambiances",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les chaudes rendent une scène joyeuse, vive, parfois agressive. Les froides la rendent calme, lointaine ou triste. Au début du XXe siècle, Pablo Picasso a peint beaucoup de tableaux presque tout en bleu : c’est sa « période bleue »."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Des opposées qui se renforcent",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une petite tache orange dans un grand ciel bleu attire l’œil. Un contraste fait ressortir chaque couleur."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "À essayer chez toi",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Dessine la même maison deux fois : une fois en couleurs chaudes, une fois en froides. Compare l’ambiance."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le blanc et le noir ne sont ni chauds ni froids : ils ne comptent pas dans les deux familles."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Laquelle de ces couleurs est une couleur chaude ?<span class=\"choix longs\"><span><b>a</b> le violet</span><span><b>b</b> le bleu</span><span><b>c</b> l’orange</span><span><b>d</b> le vert</span></span>",
+            "Un glacier est le plus souvent peint avec des couleurs…<span class=\"choix\"><span><b>a</b> froides</span><span><b>b</b> orange</span><span><b>c</b> chaudes</span><span><b>d</b> rouges</span></span>",
+            "Pour un tableau de plage en plein été, quelle palette est la plus juste ?<span class=\"choix longs\"><span><b>a</b> vert foncé, gris</span><span><b>b</b> noir, bleu, violet</span><span><b>c</b> jaune, orange, rouge</span><span><b>d</b> bleu, violet, gris</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

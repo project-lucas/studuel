@@ -37,7 +37,10 @@ import {
   type OnboardingAnswers,
   type Source,
 } from '@/lib/welcome'
+import { GRADE_CYCLES } from '@/lib/grades'
 import { isPortraitKey } from '@/lib/portraits'
+import { estPrimaire } from '@/lib/primaire'
+import { courtClasseSup } from '@/lib/superieur/cursus'
 
 const DOSSIER = '/images/onboarding/portail'
 
@@ -244,6 +247,19 @@ export type ChoixPortail = {
   reponse?: string
 }
 
+export type GroupeDeChoix = {
+  id: string
+  libelle: string
+  colonnes: number
+  choix: readonly ChoixPortail[]
+}
+
+/** Le groupe à montrer : celui du choix déjà fait, sinon celui ouvert d'office. */
+export function groupeAMontrer(q: QuestionPortail, choisi: string | undefined): string | null {
+  if (!q.groupes) return null
+  return q.groupes.find((g) => g.choix.some((c) => c.valeur === choisi))?.id ?? q.groupeOuvert ?? q.groupes[0].id
+}
+
 export type QuestionPortail = {
   cle: CleQuestion
   pose: PoseMarcel
@@ -253,31 +269,44 @@ export type QuestionPortail = {
   /** Le nombre de colonnes d'une grille. */
   colonnes?: number
   choix: readonly ChoixPortail[]
+  /** Les mêmes choix rangés en groupes, un seul ouvert à la fois (les classes par cycle). */
+  groupes?: readonly GroupeDeChoix[]
+  /** Le groupe ouvert tant que rien n'est choisi. */
+  groupeOuvert?: string
   /** Ce que Marcel répond une fois le choix fait (`{choix}` = le libellé). */
   reponse: Replique
 }
 
 /**
- * La première question : la classe. Les valeurs sont celles de l'onboarding
- * (`OnboardingAnswers.grade`) ; au branchement, la liste viendra du catalogue
- * des classes, pas d'ici.
+ * La première question : la classe, rangée par cycle (08/12/2026). Le panneau
+ * ouvre sur le collège ; un tap sur « Primaire », « Lycée » ou « Études sup » montre
+ * les autres. Les valeurs sont celles de `GRADE_LEVELS`, sans exception : jusqu'au
+ * 08/12 la Terminale partait en « tle » et le supérieur en « superieur », deux classes
+ * inconnues — l'élève arrivait dans l'app SANS classe.
  */
+const NOM_DE_CLASSE: Record<string, string> = { Tle: 'Terminale', 'Tle techno': 'Term. techno' }
+
+const GROUPES_DE_CLASSES: readonly GroupeDeChoix[] = [
+  { id: 'primaire', libelle: 'Primaire', colonnes: 3 },
+  { id: 'college', libelle: 'Collège', colonnes: 4 },
+  { id: 'lycee', libelle: 'Lycée', colonnes: 3 },
+  { id: 'superieur', libelle: 'Études sup', colonnes: 2 },
+].map((groupe) => ({
+  ...groupe,
+  choix: (GRADE_CYCLES.find((c) => c.id === groupe.id)?.grades ?? []).map((g) => ({
+    valeur: g,
+    libelle: NOM_DE_CLASSE[g] ?? (groupe.id === 'superieur' ? courtClasseSup(g) : g),
+  })),
+}))
+
 export const QUESTION_CLASSE: QuestionPortail = {
   cle: 'grade',
   pose: 'cafe',
   question: 'Avant d’entrer, dis-moi : tu es en quelle classe ?',
   forme: 'grille',
-  colonnes: 4,
-  choix: [
-    { valeur: '6e', libelle: '6e' },
-    { valeur: '5e', libelle: '5e' },
-    { valeur: '4e', libelle: '4e' },
-    { valeur: '3e', libelle: '3e' },
-    { valeur: '2de', libelle: '2de' },
-    { valeur: '1re', libelle: '1re' },
-    { valeur: 'tle', libelle: 'Tle' },
-    { valeur: 'superieur', libelle: 'Études sup' },
-  ],
+  groupes: GROUPES_DE_CLASSES,
+  groupeOuvert: 'college',
+  choix: GROUPES_DE_CLASSES.flatMap((g) => g.choix),
   reponse: { pose: 'pouce', texte: '{choix} ? Parfait. J’ai exactement ce qu’il te faut.' },
 }
 
@@ -447,7 +476,7 @@ export const ADIEU_MARCEL: readonly Replique[] = [
 ]
 
 export type EtapePortail =
-  | { genre: 'replique'; replique: Replique }
+  | { genre: 'replique'; replique: Replique; seulement?: 'primaire' }
   | { genre: 'question'; question: QuestionPortail }
   /** L'élève passe l'arche et choisit son héros (components/heros/ChoixHeros). */
   | { genre: 'heros' }
@@ -458,6 +487,28 @@ function repliques(liste: readonly Replique[]): EtapePortail[] {
 
 function question(q: QuestionPortail): EtapePortail {
   return { genre: 'question', question: q }
+}
+
+/**
+ * LE PARCOURS D'UN PETIT (08/12/2026) : du CP au CM2, Marcel ne demande ni l'âge
+ * (les tranches commencent à 11 ans), ni le blocage, ni l'examen visé — et il
+ * appelle un parent avant le compte, que l'enfant ne crée pas seul.
+ */
+const PAS_POUR_LE_PRIMAIRE: readonly CleQuestion[] = ['age', 'frustration', 'goal']
+
+/** Cette étape concerne-t-elle l'élève qui a fait ces choix ? */
+export function etapeConcerne(etape: EtapePortail, choix: ChoixDuPortail): boolean {
+  const petit = estPrimaire(choix.grade)
+  if (etape.genre === 'question') return !petit || !PAS_POUR_LE_PRIMAIRE.includes(etape.question.cle)
+  if (etape.genre === 'replique') return etape.seulement !== 'primaire' || petit
+  return true
+}
+
+/** Le rang de l'étape d'après, en sautant celles qui ne le concernent pas. */
+export function rangSuivant(rang: number, choix: ChoixDuPortail): number {
+  let i = rang + 1
+  while (i < PARCOURS_PORTAIL.length && !etapeConcerne(PARCOURS_PORTAIL[i], choix)) i++
+  return i
 }
 
 /** Tout ce qui se passe entre le blanc du portail et la création du compte. */
@@ -472,6 +523,11 @@ export const PARCOURS_PORTAIL: readonly EtapePortail[] = [
   { genre: 'heros' },
   ...repliques([RETOUR_DU_HEROS]),
   question(QUESTION_RYTHME),
+  {
+    genre: 'replique',
+    seulement: 'primaire',
+    replique: { pose: 'cafe', texte: 'Va chercher un parent : c’est lui qui crée ton compte.' },
+  },
   ...repliques(ADIEU_MARCEL),
 ]
 
@@ -484,16 +540,17 @@ function estJalon(etape: EtapePortail): boolean {
 export const RANG_PREMIERE_QUESTION = PARCOURS_PORTAIL.findIndex(estJalon)
 
 /** La part du chemin déjà faite au rang `rang`, de 0 à 1 (les jalons seuls comptent). */
-export function avancement(rang: number): number {
-  const total = PARCOURS_PORTAIL.filter(estJalon).length
-  const faits = PARCOURS_PORTAIL.slice(0, Math.max(0, rang)).filter(estJalon).length
+export function avancement(rang: number, choix: ChoixDuPortail = {}): number {
+  const compte = (e: EtapePortail) => estJalon(e) && etapeConcerne(e, choix)
+  const total = PARCOURS_PORTAIL.filter(compte).length
+  const faits = PARCOURS_PORTAIL.slice(0, Math.max(0, rang)).filter(compte).length
   return Math.min(1, faits / total)
 }
 
 /** Le jalon d'avant (pour le bouton retour), ou null s'il n'y en a pas. */
-export function jalonPrecedent(rang: number): number | null {
+export function jalonPrecedent(rang: number, choix: ChoixDuPortail = {}): number | null {
   for (let i = Math.min(rang, PARCOURS_PORTAIL.length) - 1; i >= 0; i--) {
-    if (estJalon(PARCOURS_PORTAIL[i])) return i
+    if (estJalon(PARCOURS_PORTAIL[i]) && etapeConcerne(PARCOURS_PORTAIL[i], choix)) return i
   }
   return null
 }
@@ -542,12 +599,14 @@ function parmi<T extends string>(valeur: string | undefined, catalogue: readonly
 /** Les choix de l'élève, vérifiés contre les catalogues — jamais une valeur inconnue. */
 export function reponsesDuPortail(choix: ChoixDuPortail, avatar: string | null): ReponsesPortail {
   const minutes = Number(choix.dailyGoalMinutes)
+  // Un élève revenu en arrière choisir CE2 ne garde pas ses réponses de collégien.
+  const petit = estPrimaire(choix.grade)
   return {
     grade: QUESTION_CLASSE.choix.some((c) => c.valeur === choix.grade) ? (choix.grade ?? null) : null,
     source: parmi(choix.source, SOURCES),
-    age: parmi(choix.age, AGES),
-    frustration: parmi(choix.frustration, FRUSTRATIONS),
-    goal: parmi(choix.goal, GOALS),
+    age: petit ? null : parmi(choix.age, AGES),
+    frustration: petit ? null : parmi(choix.frustration, FRUSTRATIONS),
+    goal: petit ? null : parmi(choix.goal, GOALS),
     dailyGoalMinutes: isDailyGoalMinutes(minutes) ? minutes : EMPTY_ANSWERS.dailyGoalMinutes,
     avatar: isPortraitKey(avatar) ? avatar : null,
   }

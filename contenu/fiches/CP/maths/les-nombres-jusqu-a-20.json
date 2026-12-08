@@ -1,0 +1,136 @@
+{
+  "titre": "Les nombres jusqu’à 20",
+  "accroche": "Dix, et encore un peu : on compte jusqu’à 20 !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-nombres-jusqu-a-20.webp",
+    "prompt": "two cartoon egg cartons side by side, one full and one half full"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "13, c’est 10 et 3."
+            },
+            {
+              "texte": "11, 12, 13, 14, 15, 16 : onze, douze, treize, quatorze, quinze, seize."
+            },
+            {
+              "texte": "20, c’est 10 et 10."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dix, et après ?",
+              "contenu": [
+                {
+                  "p": "Voici **10** ronds et encore **3** ronds."
+                },
+                {
+                  "figures": [
+                    "boite 10+3"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "10 + 3 = 13"
+                  ]
+                },
+                {
+                  "p": "On dit **treize**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les noms à connaître",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "J’ai",
+                      "Ça s’appelle"
+                    ],
+                    [
+                      "10 + 1",
+                      "onze"
+                    ],
+                    [
+                      "10 + 2",
+                      "douze"
+                    ],
+                    [
+                      "10 + 3",
+                      "treize"
+                    ],
+                    [
+                      "10 + 4",
+                      "quatorze"
+                    ],
+                    [
+                      "10 + 5",
+                      "quinze"
+                    ],
+                    [
+                      "10 + 6",
+                      "seize"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Après, c’est facile : dix-sept, dix-huit, dix-neuf, **vingt** !"
+                },
+                {
+                  "figures": [
+                    "droite 10 20 1 nombres"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "10 + 6, ce n’est pas 106. C’est 16 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel nombre vient juste après 15 ?<span class=\"choix\"><span><b>a</b> 17</span><span><b>b</b> 5</span><span><b>c</b> 16</span><span><b>d</b> 14</span></span>",
+            "Je suis entre 18 et 20. Je suis quel nombre ?<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 17</span><span><b>c</b> 8</span><span><b>d</b> 19</span></span>",
+            "On compte à l’envers : 20, 19, ……, 17.<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 15</span><span><b>c</b> 18</span><span><b>d</b> 16</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

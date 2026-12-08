@@ -1,0 +1,123 @@
+{
+  "titre": "Les familles d’instruments",
+  "accroche": "Cordes, vents, percussions : trois grandes familles.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/musique/les-familles-d-instruments.webp",
+    "prompt": "a violin, a trumpet and a small drum standing together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les cordes : violon, guitare, harpe."
+            },
+            {
+              "texte": "Les vents : flûte, trompette, clarinette."
+            },
+            {
+              "texte": "Les percussions : tambour, xylophone, triangle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois familles",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Famille",
+                      "Comment on joue",
+                      "Exemples"
+                    ],
+                    [
+                      "les cordes",
+                      "on pince ou on frotte",
+                      "violon, guitare, harpe"
+                    ],
+                    [
+                      "les vents",
+                      "on souffle",
+                      "flûte, trompette, clarinette"
+                    ],
+                    [
+                      "les percussions",
+                      "on frappe ou on secoue",
+                      "tambour, xylophone, triangle"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "planche instruments"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Un indice : la façon de jouer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand tu vois un musicien souffler, c’est un vent. S’il frappe, c’est une percussion."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Fais une percussion avec une boîte et des cuillères. Puis un vent avec une paille dans l’eau."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une flûte est un vent, même si elle est en métal."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "À quelle famille appartient la flûte ?<span class=\"choix longs\"><span><b>a</b> les claviers</span><span><b>b</b> les percussions</span><span><b>c</b> les cordes</span><span><b>d</b> les vents</span></span>",
+            "Quel instrument est une percussion ?<span class=\"choix longs\"><span><b>a</b> le violon</span><span><b>b</b> la harpe</span><span><b>c</b> la clarinette</span><span><b>d</b> le xylophone</span></span>",
+            "Inès entend un archet frotter des cordes. Quel instrument est-ce ?<span class=\"choix longs\"><span><b>a</b> le xylophone</span><span><b>b</b> le tambour</span><span><b>c</b> le violon</span><span><b>d</b> la trompette</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

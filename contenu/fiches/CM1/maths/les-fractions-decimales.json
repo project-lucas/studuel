@@ -1,0 +1,123 @@
+{
+  "titre": "Les fractions décimales",
+  "accroche": "Dixièmes et centièmes : couper en 10 ou en 100.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-fractions-decimales.webp",
+    "prompt": "a flat square toy board made of one hundred small squares, a few of them colored, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une fraction décimale a pour dénominateur 10 ou 100."
+            },
+            {
+              "texte": "1 dixième = {1/10} ; 1 centième = {1/100} ; 1 = {10/10} = {100/100}."
+            },
+            {
+              "texte": "{3/10} = {30/100}, car un dixième est fait de 10 centièmes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les dixièmes",
+              "contenu": [
+                {
+                  "p": "Quand on coupe un tout en **10 parts égales**, chaque part vaut **{1/10}**, un **dixième**."
+                },
+                {
+                  "figures": [
+                    "fraction barre 3/10"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{3/10} se lit « trois dixièmes »"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les centièmes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Coupons chaque dixième en 10. Le tout est alors en **100 parts** : chaque part vaut **{1/100}**, un **centième**."
+                },
+                {
+                  "figures": [
+                    "grille 10x10 : a1-c10"
+                  ]
+                },
+                {
+                  "p": "Ici, 30 cases sur 100 sont coloriées : c’est la même part que 3 dixièmes."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Des fractions décimales",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une **fraction décimale** a pour dénominateur 10 ou 100."
+                },
+                {
+                  "calculs": [
+                    "{3/10} = {30/100}"
+                  ]
+                },
+                {
+                  "p": "Dix dixièmes font un entier, et cent centièmes aussi : {10/10} = 1 et {100/100} = 1."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "{1/10} est plus grand que {1/100} : plus on coupe, plus les parts sont petites !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment lit-on {7/10} ?<span class=\"choix longs\"><span><b>a</b> soixante-dix</span><span><b>b</b> sept centièmes</span><span><b>c</b> sept dixièmes</span><span><b>d</b> dix septièmes</span></span>",
+            "{3/10} = ?/100<span class=\"choix\"><span><b>a</b> 300</span><span><b>b</b> 13</span><span><b>c</b> 3</span><span><b>d</b> 30</span></span>",
+            "Comment écrire {12/10} avec un entier et une fraction ?<span class=\"choix longs\"><span><b>a</b> 1 + {2/10}</span><span><b>b</b> 2 + {1/10}</span><span><b>c</b> 10 + {2/10}</span><span><b>d</b> 1 + {1/10}</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "titre": "Les tables de multiplication",
+  "accroche": "Des œufs en boîtes : les tables, ça se retient !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-tables-de-multiplication.webp",
+    "prompt": "a cardboard egg box with six eggs inside, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une table donne les multiples : 6, 12, 18, 24… Et 4 × 6 = 6 × 4."
+            },
+            {
+              "texte": "Table de 5 : le résultat finit par 0 ou 5. Table de 2 : le double."
+            },
+            {
+              "texte": "Table de 9 : × 10 puis − le nombre. 9 × 7 = 70 − 7 = 63."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le sens",
+              "contenu": [
+                {
+                  "p": "Une table donne les multiples d’un nombre : 6, 12, 18, 24…"
+                },
+                {
+                  "figures": [
+                    "objets oeuf 4x6"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "4 × 6 = 24"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les astuces",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Table",
+                      "Astuce"
+                    ],
+                    [
+                      "2",
+                      "le double"
+                    ],
+                    [
+                      "4",
+                      "le double du double"
+                    ],
+                    [
+                      "5",
+                      "finit par 0 ou 5"
+                    ],
+                    [
+                      "9",
+                      "× 10 puis − le nombre"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dans l’autre sens",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "L’ordre ne change pas le résultat : 4 × 6 = 6 × 4."
+                },
+                {
+                  "figures": [
+                    "droite 0 36 4 : 24=A"
+                  ]
+                },
+                {
+                  "p": "Ici, A est au 6e pas de 4 : 6 × 4 = 24."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "7 × 8 = 56, pas 54 ! Répète tes tables chaque jour."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "6 × 7 = ?<span class=\"choix\"><span><b>a</b> 36</span><span><b>b</b> 42</span><span><b>c</b> 13</span><span><b>d</b> 48</span></span>",
+            "Awa a 9 sachets de 7 bonbons. Combien de bonbons a-t-elle ?<span class=\"choix\"><span><b>a</b> 63</span><span><b>b</b> 16</span><span><b>c</b> 72</span><span><b>d</b> 56</span></span>",
+            "Lou a 5 boîtes de 8 œufs. Il en casse 4. Combien lui en reste-t-il ?<span class=\"choix\"><span><b>a</b> 40</span><span><b>b</b> 44</span><span><b>c</b> 32</span><span><b>d</b> 36</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

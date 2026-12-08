@@ -1,0 +1,118 @@
+{
+  "titre": "Comparer des fractions",
+  "accroche": "Quelle part de gâteau est la plus grosse ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/comparer-des-fractions.webp",
+    "prompt": "a chocolate cake cut in eight slices with two slices pulled out, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Même dénominateur : la plus grande fraction a le plus grand numérateur."
+            },
+            {
+              "texte": "Même numérateur : la plus grande fraction a le plus petit dénominateur."
+            },
+            {
+              "texte": "Je compare aussi à 1 : {3/4} est plus petit que {4/4}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Même dénominateur",
+              "contenu": [
+                {
+                  "p": "Les parts ont la même taille. On compare le nombre de parts."
+                },
+                {
+                  "figures": [
+                    "fraction barre 3/8 ; 5/8"
+                  ]
+                },
+                {
+                  "p": "5 parts, c’est plus que 3 parts : {5/8} > {3/8}. **Awa** a mangé le plus."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Même numérateur",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On prend autant de parts, mais elles n’ont pas la même taille."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/4 ; 1/8"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/4} > {1/8}"
+                  ]
+                },
+                {
+                  "p": "Plus on coupe en parts, plus les parts sont petites."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Comparer à 1",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un tout, c’est 1. La fraction {3/4} est plus petite que 1, car {3/4} &lt; {4/4}."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "{1/8} n’est pas plus grand que {1/4} sous prétexte que 8 est plus grand que 4."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle fraction est la plus grande ?<span class=\"choix\"><span><b>a</b> {7/9}</span><span><b>b</b> {4/9}</span><span><b>c</b> {5/9}</span><span><b>d</b> {2/9}</span></span>",
+            "Malo mange {3/4} d’un gâteau, Lou {3/8} d’un gâteau pareil. Qui en mange le plus ?<span class=\"choix longs\"><span><b>a</b> Impossible à savoir</span><span><b>b</b> Pareil</span><span><b>c</b> Malo</span><span><b>d</b> Lou</span></span>",
+            "Quelle fraction est la plus proche de 1 ?<span class=\"choix\"><span><b>a</b> {3/10}</span><span><b>b</b> {1/10}</span><span><b>c</b> {9/10}</span><span><b>d</b> {5/10}</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "titre": "Suites et programmes de calcul",
+  "accroche": "Une suite de nombres : trouve la règle, continue.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/suites-et-programmes-de-calcul.webp",
+    "prompt": "a row of wooden blocks forming a staircase that grows by one block each step, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Dans 4, 7, 10, 13… on ajoute 3 à chaque fois : la suite continue avec 16."
+            },
+            {
+              "texte": "Un programme de calcul, ce sont des étapes à suivre dans l’ordre."
+            },
+            {
+              "texte": "Pour la règle, je regarde l’écart entre deux nombres qui se suivent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une suite de nombres",
+              "contenu": [
+                {
+                  "p": "Une **suite** est une liste de nombres rangés, avec une règle pour passer de l’un au suivant."
+                },
+                {
+                  "figures": [
+                    "droite 0 20 1 nombres : 2 5 8 11 14"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "2 → 5 → 8 → 11 → 14"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trouver la règle",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Je regarde l’écart entre deux nombres qui se suivent. S’il est toujours le même, c’est la règle : ici, on ajoute 3 à chaque fois."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un programme de calcul",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **programme de calcul** donne des étapes à faire dans l’ordre."
+                },
+                {
+                  "etapes": [
+                    "Choisis un nombre.",
+                    "Multiplie-le par 2.",
+                    "Ajoute 1."
+                  ]
+                },
+                {
+                  "p": "Avec 5 : 5 × 2 = 10, puis 10 + 1 = 11."
+                },
+                {
+                  "figures": [
+                    "droite 0 12 1 nombres : 5=A 10 11=B"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’ordre compte : « ajoute 1 puis multiplie par 2 » ne donne pas le même résultat !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la règle de la suite 5, 10, 15, 20 ?<span class=\"choix\"><span><b>a</b> × 2</span><span><b>b</b> + 10</span><span><b>c</b> × 5</span><span><b>d</b> + 5</span></span>",
+            "Programme : choisis 6, multiplie par 3, retire 2. Résultat ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 16</span><span><b>c</b> 18</span><span><b>d</b> 20</span></span>",
+            "Léo choisit un nombre, le double, puis ajoute 4. Il trouve 14. Quel nombre a-t-il choisi ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 5</span><span><b>c</b> 10</span><span><b>d</b> 7</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

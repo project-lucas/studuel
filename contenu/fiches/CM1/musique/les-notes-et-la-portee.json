@@ -1,0 +1,121 @@
+{
+  "titre": "Les notes et la portée",
+  "accroche": "Sept notes pour écrire toute la musique.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/musique/les-notes-et-la-portee.webp",
+    "prompt": "a sheet of music paper with five lines and a few round notes"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Sept notes : do, ré, mi, fa, sol, la, si."
+            },
+            {
+              "texte": "On les écrit sur une portée de cinq lignes."
+            },
+            {
+              "texte": "La ronde dure 4 temps, la blanche 2, la noire 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les sept notes",
+              "contenu": [
+                {
+                  "p": "Il y a sept notes : do, ré, mi, fa, sol, la, si. Après si, on recommence à do, plus aigu."
+                },
+                {
+                  "figures": [
+                    "portee do ré mi fa sol la si do2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La portée",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les notes s’écrivent sur la **portée** : cinq lignes et quatre interlignes. Plus une note est haute sur la portée, plus le son est **aigu**. Au début de la portée se trouve une **clé**, la clé de sol pour les sons plutôt aigus."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les durées",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Chaque note a une durée, comptée en temps."
+                },
+                {
+                  "figures": [
+                    "traits 4 ; 2 ; 1"
+                  ]
+                },
+                {
+                  "p": "La **ronde** dure 4 temps (A). La **blanche** dure 2 temps (B). La **noire** dure 1 temps (C)."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "À essayer chez toi",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Frappe dans tes mains : une ronde en comptant 1-2-3-4, deux blanches, puis quatre noires."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une note plus petite n’est pas plus aiguë : c’est sa place sur la portée qui compte."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle note vient juste après « mi » ?<span class=\"choix\"><span><b>a</b> sol</span><span><b>b</b> do</span><span><b>c</b> fa</span><span><b>d</b> ré</span></span>",
+            "Combien de blanches faut-il pour remplir une ronde ?<span class=\"choix\"><span><b>a</b> deux</span><span><b>b</b> trois</span><span><b>c</b> une</span><span><b>d</b> quatre</span></span>",
+            "Une mesure de 4 temps contient une blanche et…<span class=\"choix longs\"><span><b>a</b> une autre blanche et une noire</span><span><b>b</b> une ronde</span><span><b>c</b> trois noires</span><span><b>d</b> deux noires</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

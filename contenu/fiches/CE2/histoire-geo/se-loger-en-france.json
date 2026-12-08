@@ -1,0 +1,123 @@
+{
+  "titre": "Se loger en France",
+  "accroche": "Appartement, pavillon ou ferme ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/histoire-geo/se-loger-en-france.webp",
+    "prompt": "a tall apartment building, a small house and a farmhouse"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le centre-ville, la banlieue, le village."
+            },
+            {
+              "texte": "Le logement change selon le lieu."
+            },
+            {
+              "texte": "On cherche à loger tout le monde."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des paysages différents",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Lieu",
+                      "Logement courant"
+                    ],
+                    [
+                      "le centre-ville",
+                      "l’immeuble ancien"
+                    ],
+                    [
+                      "la banlieue",
+                      "l’immeuble ou le pavillon"
+                    ],
+                    [
+                      "le village",
+                      "la maison ancienne"
+                    ],
+                    [
+                      "la campagne",
+                      "la ferme"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image maison ; arbre"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ville et périphérie",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Autour d’une ville, il y a la **banlieue**. Plus loin, des quartiers de maisons avec jardin : le **périurbain**. Beaucoup y vivent et travaillent en ville."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Bien se loger",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un bon logement est **propre**, **chauffé** et **sûr**. Des gens ont du mal à se loger : l’État et les communes construisent des **logements sociaux**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Habiter la campagne ne veut pas dire cultiver la terre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où trouve-t-on surtout des immeubles ?<span class=\"choix longs\"><span><b>a</b> sur une île</span><span><b>b</b> en forêt</span><span><b>c</b> dans une ferme</span><span><b>d</b> en ville</span></span>",
+            "Pourquoi les immeubles montent-ils si haut en ville ?<span class=\"choix longs\"><span><b>a</b> il y fait froid</span><span><b>b</b> l’air est meilleur</span><span><b>c</b> la place manque</span><span><b>d</b> le sol est mou</span></span>",
+            "Une grande famille cherche un logement pas cher. Elle peut demander…<span class=\"choix longs\"><span><b>a</b> un logement social</span><span><b>b</b> un gîte rural</span><span><b>c</b> une chambre d’hôtel</span><span><b>d</b> une maison de vacances</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

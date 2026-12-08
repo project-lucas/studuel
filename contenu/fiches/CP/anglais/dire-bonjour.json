@@ -1,0 +1,141 @@
+{
+  "titre": "Dire bonjour",
+  "accroche": "Hello! Tes premiers mots en anglais.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/anglais/dire-bonjour.webp",
+    "prompt": "a friendly waving cartoon hand with a small British flag"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Hello” et “hi” veulent dire bonjour."
+            },
+            {
+              "texte": "“Goodbye” et “bye” veulent dire au revoir."
+            },
+            {
+              "texte": "“Please” : s’il te plaît. “Thank you” : merci."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Bonjour, au revoir",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“Hello!”",
+                      "Bonjour !"
+                    ],
+                    [
+                      "“Hi!”",
+                      "Salut !"
+                    ],
+                    [
+                      "“Goodbye!”",
+                      "Au revoir !"
+                    ],
+                    [
+                      "“Good night!”",
+                      "Bonne nuit !"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les mots polis",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“please”",
+                      "s’il te plaît"
+                    ],
+                    [
+                      "“thank you”",
+                      "merci"
+                    ],
+                    [
+                      "“yes”",
+                      "oui"
+                    ],
+                    [
+                      "“no”",
+                      "non"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Mon prénom",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“My name is Lily.” Je m’appelle Lily."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Good night” se dit au moment d’aller dormir."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “hello” ?<span class=\"choix longs\"><span><b>a</b> merci</span><span><b>b</b> au revoir</span><span><b>c</b> bonjour</span><span><b>d</b> oui</span></span>",
+            "Tu vas au lit. Que dis-tu en anglais ?<span class=\"choix longs\"><span><b>a</b> hello</span><span><b>b</b> good night</span><span><b>c</b> yes</span><span><b>d</b> thank you</span></span>",
+            "Tu veux un gâteau. Quel mot poli dis-tu en anglais ?<span class=\"choix\"><span><b>a</b> no</span><span><b>b</b> bye</span><span><b>c</b> hello</span><span><b>d</b> please</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

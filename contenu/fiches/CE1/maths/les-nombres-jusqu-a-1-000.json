@@ -1,0 +1,117 @@
+{
+  "titre": "Les nombres jusqu’à 1 000",
+  "accroche": "Dix dizaines, et hop : une centaine !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-nombres-jusqu-a-1-000.webp",
+    "prompt": "a big toy chest full of colorful wooden cubes sorted in stacks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "10 unités font 1 dizaine. 10 dizaines font 1 centaine."
+            },
+            {
+              "texte": "Dans 245 : 2 centaines, 4 dizaines, 5 unités."
+            },
+            {
+              "texte": "10 centaines font 1 000 : mille !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Centaines, dizaines, unités",
+              "contenu": [
+                {
+                  "figures": [
+                    "blocs 245"
+                  ]
+                },
+                {
+                  "p": "Il y a **2 centaines**, **4 dizaines** et **5 unités**."
+                },
+                {
+                  "calculs": [
+                    "200 + 40 + 5 = 245"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Chaque chiffre a sa place",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "numeration 245"
+                  ]
+                },
+                {
+                  "p": "À gauche, les centaines. Au milieu, les dizaines. À droite, les unités."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Jusqu’à mille",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On compte de 100 en 100 : 100, 200, 300… jusqu’à **1 000**."
+                },
+                {
+                  "figures": [
+                    "droite 0 1000 100 nombres"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "305 et 350, ce n’est pas pareil ! Le zéro garde la place vide."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans 582, quel est le chiffre des centaines ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 2</span><span><b>c</b> 8</span><span><b>d</b> 58</span></span>",
+            "Lina a 4 boîtes de 100 perles et 7 perles. Ça fait combien ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 47</span><span><b>c</b> 470</span><span><b>d</b> 407</span></span>",
+            "Avec 25 paquets de 10 images, ça fait combien d’images ?<span class=\"choix\"><span><b>a</b> 250</span><span><b>b</b> 205</span><span><b>c</b> 25</span><span><b>d</b> 35</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

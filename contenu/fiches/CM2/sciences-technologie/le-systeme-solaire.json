@@ -1,0 +1,129 @@
+{
+  "titre": "Le système solaire",
+  "accroche": "Huit planètes dansent autour du Soleil.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/le-systeme-solaire.webp",
+    "prompt": "a small sun with eight little planets on rings around it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le Soleil est une étoile. Huit planètes tournent autour."
+            },
+            {
+              "texte": "La Terre tourne sur elle-même en 24 heures : le jour et la nuit."
+            },
+            {
+              "texte": "Elle fait le tour du Soleil en un an environ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le Soleil au centre",
+              "contenu": [
+                {
+                  "p": "Le **Soleil** est une **étoile** : une énorme boule de gaz très chaude, qui fabrique sa lumière. **Huit planètes** tournent autour de lui."
+                },
+                {
+                  "calculs": [
+                    "Mercure → Vénus → Terre → Mars → Jupiter → Saturne → Uranus → Neptune"
+                  ]
+                },
+                {
+                  "figures": [
+                    "planche systeme-solaire"
+                  ]
+                },
+                {
+                  "p": "Les quatre premières sont petites et **rocheuses**. Les quatre dernières sont **géantes** et faites surtout de gaz ou de glaces."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La Terre tourne deux fois",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "**sur elle-même**, en **24 heures** : c’est le jour et la nuit ;",
+                    "**autour du Soleil**, en **365 jours** environ : c’est l’année."
+                  ]
+                },
+                {
+                  "figures": [
+                    "planche saisons"
+                  ]
+                },
+                {
+                  "p": "La Terre est **penchée**. Voilà pourquoi il y a des saisons."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Plus loin, plus long",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Plus une planète est loin du Soleil, plus son tour est long et plus il y fait froid."
+                },
+                {
+                  "figures": [
+                    "diagramme Terre=1 ; Mars=2 ; Jupiter=12 ; Saturne=29"
+                  ]
+                },
+                {
+                  "p": "La durée d’un tour, en années de chez nous."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "S’il fait chaud en été, ce n’est pas parce que la Terre est plus près du Soleil ! C’est parce qu’elle est penchée."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de planètes tournent autour du Soleil ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 8</span><span><b>c</b> 12</span><span><b>d</b> 7</span></span>",
+            "La plus grosse planète du système solaire est …….<span class=\"choix longs\"><span><b>a</b> Mars</span><span><b>b</b> Saturne</span><span><b>c</b> la Terre</span><span><b>d</b> Jupiter</span></span>",
+            "Entre quelles planètes se trouve la Terre ?<span class=\"choix longs\"><span><b>a</b> Mars et Jupiter</span><span><b>b</b> Vénus et Mars</span><span><b>c</b> Mercure et Vénus</span><span><b>d</b> Jupiter et Saturne</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

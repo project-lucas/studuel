@@ -114,3 +114,20 @@ Idée de Lucas : « une sorte d'ombre noire ; ton ombre te défie sur tes erreur
 - **Id** : `ombre`, car `nox` est l'id du Proviseur dans le catalogue (supabase/165) ; Nox ne vit pas dans `lib/bosses.ts`.
 - **Illustrations** : Google Flow (Nano Banana Pro, 0 crédit, compte potierlucas77, projet « déc. 03 - 16:43 ») ; portrait détouré sur fond crème (remplissage depuis les bords), `public/images/boss/nox-ombre.webp` (512 px) ; repaire 9:16, `nox-repaire.webp` (768 × 1376).
 - Reste : verdict de Lucas ; pas de récompense propre à Nox (celle de `BossMode` par défaut).
+
+## Le primaire, du CP au CM2 (08/12/2026, déployé le 09/12)
+
+Lucas : « studuel n'a pas le primaire ??? », puis « lance le chantier du primaire, CP au CM2 ». Lancé = le socle, un modèle à juger, le cadrage (`docs/CADRAGE-PRIMAIRE.md`) ; la série attend son verdict.
+
+- **La voix** : `lib/primaire.ts` (testé) décide qui écoute (`lectureVoix` : d'office CP-CE1, bouton CE2, rien au CM1-CM2 — Lucas : « c'est nécessaire ? » ; voix enregistrées écartées pour l'instant, sept essais dans `assets-sources/primaire/voix/`) et ce qui se dit (`phrasesDeQuestion`, `phrasesDeCorrection`, `phrasesDuCours`) ; `useVoixHaute` parle par Web Speech, voix françaises seulement ; la référence `enCours` empêche un message coupé de refermer la bouche de Marcel pendant le suivant.
+- **Le quiz** : pas de chrono (`chrono={!estPrimaire(quiz.grade_level)}`), pas de compteur de temps, bouton « Écouter la question » sur la bulle ; « Complète le calcul » quand l'énoncé à trou n'a pas de mots (`consigneTrou`).
+- **Le modèle** : `scripts/contenu/maths-cp.mjs` ; les règles d'écriture du CP sont en tête du fichier. Pas de migration tant qu'il n'est pas validé.
+- **Le modèle CM2** (Lucas : « oui lance le CM2 ») : `scripts/contenu/maths-cm2.mjs`, « Comparer et ranger les nombres décimaux » ; règles d'écriture du CM2 en tête du fichier.
+- **Aperçus** : `/dev/primaire` (`?classe=cp` pour le CP) et `/dev/primaire/quiz` (plein écran, `lib/quiz-chrome`). Vérifiés au navigateur en 375 px le 08/12 ; la voix reste à écouter sur un vrai téléphone.
+
+**LA SÉRIE ENTIÈRE (08/12/2026, déployée le 09/12).** Lucas : « terminer le CP au CM2 […] haut de gamme, propre, carré ».
+- **Contenu** : 384 chapitres, 4 608 questions, huit matières ; migrations 661 → 676. Écrit et contrôlé par `scripts/primaire-verifier.mjs` (mots par phrase, réponse qui se devine à sa longueur, figures valides…).
+- **Les figures** : une ligne « % nom arguments » dans un cours ou sous un énoncé devient un dessin (`lib/figures/figures.ts`, sans import : node la lit telle quelle pour les fiches). Seize planches légendées (système solaire, volcan, digestion, orchestre…), la portée de musique, les cartes (`scripts/primaire-cartes.mjs`), les objets à compter. Toute planche a son exemple dans `exemples.ts` (testé).
+- **Les fiches** : `scripts/primaire-fiches.mjs` compose la fiche depuis le cours ; le gabarit essaie toutes les coupes en deux colonnes et grossit le corps tant que la page tient ; un coin « À toi ! » comble le vide. Chaque fiche a son image Flow (384) ; `fiches-rendre` mesure aussi ce qui sort d'une carte par le côté.
+- **L'anglais** : les mots entre “ ” sont dits par une voix anglaise, le reste en français.
+- **Pièges** : une question à figure ne tombe jamais en duel ; le slug de « Sciences et technologie » est `sciences-technologie` (pas celui qu'on tirerait du nom) ; l'histoire-géo, les sciences et l'anglais suivent déjà les programmes 2026-2027.

@@ -1,0 +1,121 @@
+{
+  "titre": "Les déplacements",
+  "accroche": "Une chasse au trésor : explique le chemin sans te tromper.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-deplacements.webp",
+    "prompt": "a small treasure chest with a red cross drawn on a folded map, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une case se repère par sa colonne (lettre) et sa ligne (chiffre)."
+            },
+            {
+              "texte": "D, G, H, B : droite, gauche, haut, bas."
+            },
+            {
+              "texte": "Un programme se suit dans l’ordre, une lettre par case."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Se repérer",
+              "contenu": [
+                {
+                  "p": "Chaque case a un nom : une lettre pour la colonne, un chiffre pour la ligne."
+                },
+                {
+                  "figures": [
+                    "grille 6x4 repère : c3"
+                  ]
+                },
+                {
+                  "p": "La case coloriée est C3 : colonne C, ligne 3."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Se déplacer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On décrit un chemin avec des lettres, une par case : **D** droite, **G** gauche, **H** haut, **B** bas."
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 D D H D"
+                  ]
+                },
+                {
+                  "p": "Le départ est le point rouge. L’arrivée est le point jaune."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un programme",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un programme est une suite d’instructions à suivre dans l’ordre : D D H D."
+                },
+                {
+                  "calculs": [
+                    "A1 → B1 → C1 → C2 → D2"
+                  ]
+                },
+                {
+                  "p": "Un **quart de tour** correspond à un angle droit, un **demi-tour** à deux quarts de tour."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Compte une case par lettre : D D, c’est deux cases vers la droite, pas une."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que signifie la lettre G dans un programme de déplacement ?<span class=\"choix longs\"><span><b>a</b> Aller en bas d’une case</span><span><b>b</b> Aller à gauche d’une case</span><span><b>c</b> Faire un demi-tour</span><span><b>d</b> Aller tout droit</span></span>",
+            "Un robot part de A1 et suit D D H H D. Où arrive-t-il ?<span class=\"choix\"><span><b>a</b> D3</span><span><b>b</b> E3</span><span><b>c</b> C3</span><span><b>d</b> D2</span></span>",
+            "Un robot part de C3 et fait B B G D D D. Où arrive-t-il ?<span class=\"choix\"><span><b>a</b> E1</span><span><b>b</b> D1</span><span><b>c</b> C1</span><span><b>d</b> E3</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,111 @@
+{
+  "titre": "Multiplier par 10",
+  "accroche": "Les unités deviennent des dizaines !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/multiplier-par-10.webp",
+    "prompt": "a magic wand touching a small coin that becomes a stack of ten coins"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "7 × 10, c’est 7 dizaines : 70."
+            },
+            {
+              "texte": "23 × 10, c’est 23 dizaines : 230."
+            },
+            {
+              "texte": "Chaque chiffre avance d’une place vers la gauche."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le secret",
+              "contenu": [
+                {
+                  "p": "Multiplier par 10, c’est magique. Les **unités** deviennent des **dizaines**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Le nombre",
+                      "Fois 10"
+                    ],
+                    [
+                      "7",
+                      "70"
+                    ],
+                    [
+                      "12",
+                      "120"
+                    ],
+                    [
+                      "35",
+                      "350"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Pourquoi ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "12 × 10, c’est 12 dizaines. Et 12 dizaines, c’est 120."
+                },
+                {
+                  "figures": [
+                    "blocs 120"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "30 × 10, ce n’est pas 30. C’est 30 dizaines : 300 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "6 × 10 = ?<span class=\"choix\"><span><b>a</b> 16</span><span><b>b</b> 60</span><span><b>c</b> 6</span><span><b>d</b> 600</span></span>",
+            "Tom a 24 paquets de 10 images. Il a combien d’images ?<span class=\"choix\"><span><b>a</b> 24</span><span><b>b</b> 204</span><span><b>c</b> 240</span><span><b>d</b> 34</span></span>",
+            "Lina achète 5 livres à 10 euros. Elle paie…<span class=\"choix longs\"><span><b>a</b> 500 euros</span><span><b>b</b> 15 euros</span><span><b>c</b> 5 euros</span><span><b>d</b> 50 euros</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

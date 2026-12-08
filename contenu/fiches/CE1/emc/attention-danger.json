@@ -1,0 +1,123 @@
+{
+  "titre": "Attention, danger !",
+  "accroche": "Je reconnais le danger et j’alerte.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/emc/attention-danger.webp",
+    "prompt": "a red fire truck with a ladder"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le 112 : les secours, dans toute l’Europe."
+            },
+            {
+              "texte": "Je dis qui je suis, où je suis, ce qui se passe."
+            },
+            {
+              "texte": "À pied, je traverse sur le passage piéton."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les numéros à connaître",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Numéro",
+                      "Pour qui ?"
+                    ],
+                    [
+                      "15",
+                      "le médecin, le SAMU"
+                    ],
+                    [
+                      "17",
+                      "la police"
+                    ],
+                    [
+                      "18",
+                      "les pompiers"
+                    ],
+                    [
+                      "112",
+                      "tous les secours"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Que dire ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Je dis mon nom.",
+                    "Je dis **où** je suis.",
+                    "Je dis **ce qui** se passe.",
+                    "J’attends : je ne raccroche pas le premier."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les dangers de la route",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Je traverse sur le **passage piéton**. Je regarde à gauche, puis à droite."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’appelle jamais les secours pour faire une blague."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel numéro marche pour tous les secours ?<span class=\"choix\"><span><b>a</b> 1000</span><span><b>b</b> 10</span><span><b>c</b> 99</span><span><b>d</b> 112</span></span>",
+            "Que dis-tu d’abord aux secours ?<span class=\"choix longs\"><span><b>a</b> la météo</span><span><b>b</b> ma couleur</span><span><b>c</b> où je suis</span><span><b>d</b> mon jeu</span></span>",
+            "Un produit du placard sent la fraise. Tu…<span class=\"choix longs\"><span><b>a</b> le bois</span><span><b>b</b> le goûtes</span><span><b>c</b> le renverses</span><span><b>d</b> ne le bois pas</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

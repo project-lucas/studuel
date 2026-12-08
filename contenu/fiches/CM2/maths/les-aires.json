@@ -1,0 +1,131 @@
+{
+  "titre": "Les aires",
+  "accroche": "Combien de carreaux pour couvrir le sol ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-aires.webp",
+    "prompt": "a small floor covered with square tiles in two colors"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’aire, c’est la place occupée par une surface."
+            },
+            {
+              "texte": "Aire d’un rectangle = longueur × largeur, en cm², dm² ou m²."
+            },
+            {
+              "texte": "1 dm² = 100 cm² et 1 m² = 100 dm²."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Compter des carreaux",
+              "contenu": [
+                {
+                  "p": "L’aire d’une figure, c’est la place qu’elle occupe. On peut la mesurer en comptant des carreaux tous identiques."
+                },
+                {
+                  "figures": [
+                    "grille 5x3 : a1-e3"
+                  ]
+                },
+                {
+                  "p": "Ici, il y a 3 rangées de 5 carreaux : 5 × 3 = 15 carreaux."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les unités d’aire",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On mesure une aire avec un carré de référence."
+                },
+                {
+                  "liste": [
+                    "le **cm²** (centimètre carré) est un carré de 1 cm de côté ;",
+                    "le **dm²** est un carré de 10 cm de côté ;",
+                    "le **m²** est un carré de 1 m de côté."
+                  ]
+                },
+                {
+                  "calculs": [
+                    "1 dm² = 100 cm²",
+                    "1 m² = 100 dm²"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Aire d’un rectangle et d’un carré",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "L’aire d’un rectangle, c’est sa longueur multipliée par sa largeur."
+                },
+                {
+                  "figures": [
+                    "forme rectangle : 6 cm, 4 cm"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "6 × 4 = 24 cm²"
+                  ]
+                },
+                {
+                  "p": "Un carré est un rectangle dont les côtés sont égaux. Pour un carré de 5 cm de côté : 5 × 5 = 25 cm²."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas aire et périmètre ! Le périmètre est la longueur du tour : 6 + 4 + 6 + 4 = 20 cm. L’aire, elle, s’écrit en cm²."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est l’aire d’un rectangle de 8 cm sur 3 cm ?<span class=\"choix\"><span><b>a</b> 24 cm²</span><span><b>b</b> 24 cm</span><span><b>c</b> 11 cm²</span><span><b>d</b> 22 cm²</span></span>",
+            "Combien de cm² y a-t-il dans 1 dm² ?<span class=\"choix longs\"><span><b>a</b> 100 cm²</span><span><b>b</b> 1 000 cm²</span><span><b>c</b> 10 cm²</span><span><b>d</b> 1 cm²</span></span>",
+            "3 m² = ? dm²<span class=\"choix longs\"><span><b>a</b> 30 dm²</span><span><b>b</b> 3 000 dm²</span><span><b>c</b> 3 dm²</span><span><b>d</b> 300 dm²</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

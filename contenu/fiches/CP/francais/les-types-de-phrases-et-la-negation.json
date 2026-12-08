@@ -1,0 +1,116 @@
+{
+  "titre": "Les types de phrases et la négation",
+  "accroche": "Raconter, demander, ordonner, ou dire non !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/les-types-de-phrases-et-la-negation.webp",
+    "prompt": "a big question mark balloon and an exclamation mark balloon floating together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour poser une question, j’écris un point d’interrogation : ?"
+            },
+            {
+              "texte": "Pour crier ou s’étonner, j’écris un point d’exclamation : !"
+            },
+            {
+              "texte": "Pour dire non, j’encadre le verbe : ne… pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois phrases",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "La phrase",
+                      "Elle sert à"
+                    ],
+                    [
+                      "Tu manges.",
+                      "raconter"
+                    ],
+                    [
+                      "Tu manges ?",
+                      "demander"
+                    ],
+                    [
+                      "Mange ta soupe !",
+                      "donner un ordre"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Le point qui crie sert aussi quand on est surpris. Quel beau gâteau !"
+                },
+                {
+                  "figures": [
+                    "image gateau"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dire non",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour dire le contraire, on ajoute **ne** et **pas**."
+                },
+                {
+                  "figures": [
+                    "phrase Le chat [ne|non] dort [pas|non]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Il faut les deux ! On n’écrit pas : je dors pas. On écrit : je ne dors pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Tu viens ? » Cette phrase sert à quoi ?<span class=\"choix longs\"><span><b>a</b> demander</span><span><b>b</b> dire non</span><span><b>c</b> raconter</span><span><b>d</b> crier</span></span>",
+            "« Comment tu t’appelles » Lis. Quel est le bon point ?<span class=\"choix\"><span><b>a</b> ,</span><span><b>b</b> .</span><span><b>c</b> !</span><span><b>d</b> ?</span></span>",
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Je pas sais.</span><span><b>b</b> Je ne sais.</span><span><b>c</b> Je sais pas.</span><span><b>d</b> Je ne sais pas.</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

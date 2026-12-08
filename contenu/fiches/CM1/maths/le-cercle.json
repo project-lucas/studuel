@@ -1,0 +1,112 @@
+{
+  "titre": "Le cercle",
+  "accroche": "Un piquet, une corde : le cercle se trace tout seul.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/le-cercle.webp",
+    "prompt": "a compass with a pencil drawing a perfect circle on white paper"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Tous les points d’un cercle sont à la même distance du centre."
+            },
+            {
+              "texte": "Le rayon va du centre au cercle."
+            },
+            {
+              "texte": "Le diamètre vaut deux rayons : diamètre = rayon × 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le centre et le rayon",
+              "contenu": [
+                {
+                  "p": "Le piquet, c’est le **centre**. La corde tendue, du centre à un point du cercle, c’est le **rayon**."
+                },
+                {
+                  "figures": [
+                    "forme cercle : rayon 3 cm"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le diamètre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **diamètre** va d’un bord à l’autre du cercle en passant par le centre. Il mesure deux rayons."
+                },
+                {
+                  "figures": [
+                    "forme cercle : diamètre 6 cm"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "diamètre = rayon × 2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Tracer avec le compas",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On pique la pointe sur le centre. On écarte le compas de la longueur du rayon, puis on tourne."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Si le rayon est 4 cm, le compas s’écarte de 4 cm, pas de 8 cm."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Le diamètre d’un cercle mesure 10 cm. Combien mesure son rayon ?<span class=\"choix\"><span><b>a</b> 5 cm</span><span><b>b</b> 2 cm</span><span><b>c</b> 10 cm</span><span><b>d</b> 20 cm</span></span>",
+            "Lina trace un cercle de diamètre 12 cm. De combien écarte-t-elle son compas ?<span class=\"choix\"><span><b>a</b> 6 cm</span><span><b>b</b> 12 cm</span><span><b>c</b> 24 cm</span><span><b>d</b> 3 cm</span></span>",
+            "Sami plante un piquet et tend une corde de 3 m. Il tourne autour. Quel est le diamètre du cercle tracé ?<span class=\"choix\"><span><b>a</b> 1,5 m</span><span><b>b</b> 6 m</span><span><b>c</b> 9 m</span><span><b>d</b> 3 m</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

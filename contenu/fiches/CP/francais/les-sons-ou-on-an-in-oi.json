@@ -1,0 +1,96 @@
+{
+  "titre": "Les sons ou, on, an, in, oi",
+  "accroche": "Deux lettres ensemble, un seul son !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/les-sons-ou-on-an-in-oi.webp",
+    "prompt": "a cute cartoon wolf cub howling at a small moon"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "o et u : ou, comme dans loup. o et i : oi, comme dans roi."
+            },
+            {
+              "texte": "o et n : on, comme dans ballon. i et n : in, comme dans lapin."
+            },
+            {
+              "texte": "a et n, ou bien e et n : le même son, comme dans maman et dent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le loup et le roi",
+              "contenu": [
+                {
+                  "figures": [
+                    "mot l[ou]p ; s[ou]ris",
+                    "mot r[oi] ; p[oi]re"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les sons du nez",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pince ton nez et dis : ballon. Tu sens ? Ça vibre !"
+                },
+                {
+                  "figures": [
+                    "mot ball[on] ; mais[on]",
+                    "mot lap[in] ; sap[in]",
+                    "mot mam[an] ; d[en]t"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Dans lion, regarde bien l’ordre : o puis n. Si tu écris no, ça change tout !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot rime avec lapin ?<span class=\"choix\"><span><b>a</b> ballon</span><span><b>b</b> sapin</span><span><b>c</b> souris</span><span><b>d</b> roi</span></span>",
+            "Quel mot rime avec maman ?<span class=\"choix\"><span><b>a</b> ruban</span><span><b>b</b> matin</span><span><b>c</b> genou</span><span><b>d</b> maison</span></span>",
+            "Lis les mots. Lequel se mange ?<span class=\"choix\"><span><b>a</b> biberon</span><span><b>b</b> balcon</span><span><b>c</b> bouton</span><span><b>d</b> bonbon</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

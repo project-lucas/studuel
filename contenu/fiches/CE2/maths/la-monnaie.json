@@ -1,0 +1,117 @@
+{
+  "titre": "La monnaie",
+  "accroche": "Chez le boulanger : payer et rendre la monnaie.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/la-monnaie.webp",
+    "prompt": "a few euro coins and a banknote next to a small paper bag with bread, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 € = 100 c."
+            },
+            {
+              "texte": "Une somme se lit en euros puis en centimes : 3 € 50."
+            },
+            {
+              "texte": "Pour rendre la monnaie, je compte jusqu’à la somme donnée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les pièces et les billets",
+              "contenu": [
+                {
+                  "p": "Il y a des pièces de 1 c à 2 €. Il y a aussi des billets de 5 € à 100 €."
+                },
+                {
+                  "figures": [
+                    "monnaie 5€ 2€ 1€ 50c 20c"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "1 € = 100 c"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Calculer une somme",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Sami a un billet de 5 €, une pièce de 2 € et une pièce de 50 c."
+                },
+                {
+                  "figures": [
+                    "monnaie 5€ 2€ 50c"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "5 € + 2 € + 50 c = 7 € 50"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Rendre la monnaie",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le pain coûte 3 €. Sami donne 5 €. De 3 € à 5 €, il y a 2 €. Le boulanger lui rend 2 €."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "1 € ne vaut pas 10 c : 1 € = 100 c."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de centimes y a-t-il dans 1 euro ?<span class=\"choix\"><span><b>a</b> 100</span><span><b>b</b> 10</span><span><b>c</b> 50</span><span><b>d</b> 1 000</span></span>",
+            "Tom a 10 €. Il achète un livre à 6 € 50. Combien lui reste-t-il ?<span class=\"choix\"><span><b>a</b> 3 € 05</span><span><b>b</b> 3 € 50</span><span><b>c</b> 4 € 50</span><span><b>d</b> 4 €</span></span>",
+            "Inès doit payer 7 € avec un billet de 5 € et des pièces de 2 €. Combien de pièces ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 3</span><span><b>c</b> 1</span><span><b>d</b> 2</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

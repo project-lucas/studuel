@@ -13,6 +13,7 @@
 // -----------------------------------------------------------------------------
 
 import type { AvatarConfig } from '@/lib/avatar'
+import { allureDeLaGraine } from '@/lib/duel/allure'
 import { botById, temperamentLabel } from '@/lib/duel/bots'
 import { goldenIndex } from '@/lib/duel/course'
 import {
@@ -100,7 +101,8 @@ export function opponentTimeline(
   const bot = botById(opponent.botId)
   if (!bot) return null
   const tuning = tuningForTrophies(opponent.trophiesRef, bot.strength)
-  return buildTimeline(seed, { ...tuning, temperament: bot.temperament }, golden)
+  const paceMs = tuning.paceMs * allureDeLaGraine(seed)
+  return buildTimeline(seed, { ...tuning, paceMs, temperament: bot.temperament }, golden)
 }
 
 /** La ligne sous le nom sur l'écran VS : honnête sur ce qu'on a trouvé. */

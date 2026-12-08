@@ -1,0 +1,153 @@
+{
+  "titre": "Programmer",
+  "accroche": "Parle aux robots : donne-leur des ordres clairs !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/programmer.webp",
+    "prompt": "a small friendly robot toy with coloured arrow blocks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un programme est une suite d’instructions, dans l’ordre."
+            },
+            {
+              "texte": "La boucle « répéter » évite d’écrire dix fois la même chose."
+            },
+            {
+              "texte": "« Si… alors… » : le programme choisit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un algorithme",
+              "contenu": [
+                {
+                  "p": "Un **algorithme** est une suite d’étapes dans l’ordre, comme une recette. Écrit dans la langue de la machine, c’est un **programme**. Chaque ordre est une **instruction**."
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 D D D H H"
+                  ]
+                },
+                {
+                  "p": "Ici : avance de 3 cases vers la droite, puis monte de 2 cases."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La boucle",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Au lieu d’écrire quatre fois « avance, tourne à droite », on écrit :"
+                },
+                {
+                  "calculs": [
+                    "répéter 4 fois : avancer, tourner à droite"
+                  ]
+                },
+                {
+                  "p": "Le robot dessine un carré !"
+                },
+                {
+                  "figures": [
+                    "forme carré"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La condition",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un robot a des **capteurs**, comme des yeux. Il peut choisir :"
+                },
+                {
+                  "calculs": [
+                    "si obstacle alors tourner, sinon avancer"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Objet",
+                      "Si…",
+                      "alors…"
+                    ],
+                    [
+                      "porte automatique",
+                      "quelqu’un arrive",
+                      "elle s’ouvre"
+                    ],
+                    [
+                      "lampe du jardin",
+                      "il fait nuit",
+                      "elle s’allume"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Le bug",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Une erreur dans un programme s’appelle un **bug**. On relit, on cherche, on corrige."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’ordre compte ! « Mets tes chaussures, puis tes chaussettes » : le robot obéit, et c’est raté."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce qu’un programme ?<span class=\"choix longs\"><span><b>a</b> un robot très malin</span><span><b>b</b> une suite d’instructions</span><span><b>c</b> une pile pour robot</span><span><b>d</b> un écran très rapide</span></span>",
+            "« Répéter 3 fois : avancer de 2 cases. » De combien de cases le robot avance-t-il ?<span class=\"choix\"><span><b>a</b> 3</span><span><b>b</b> 6</span><span><b>c</b> 5</span><span><b>d</b> 8</span></span>",
+            "« Si obstacle alors tourner, sinon avancer. » Il n’y a pas d’obstacle. Que fait le robot ?<span class=\"choix longs\"><span><b>a</b> il tourne</span><span><b>b</b> il avance</span><span><b>c</b> il s’arrête</span><span><b>d</b> il recule</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

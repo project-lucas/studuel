@@ -1,0 +1,150 @@
+{
+  "titre": "Dire ce que je sais faire",
+  "accroche": "I can swim! And you, can you dance?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/anglais/dire-ce-que-je-sais-faire.webp",
+    "prompt": "a pair of swimming goggles, a guitar and a football"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“I can swim.” : Je sais nager."
+            },
+            {
+              "texte": "“I can’t fly.” : Je ne peux pas voler."
+            },
+            {
+              "texte": "“Can” ne change jamais : “I can”, “he can”, “they can”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "“Can” : je sais, je peux",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“I can swim.”",
+                      "Je sais nager."
+                    ],
+                    [
+                      "“I can’t cook.”",
+                      "Je ne sais pas cuisiner."
+                    ],
+                    [
+                      "“Can you run fast?”",
+                      "Sais-tu courir vite ?"
+                    ]
+                  ]
+                },
+                {
+                  "liste": [
+                    "“Can” ne change **jamais** : “I can”, “she can”, “they can”. Après, le verbe reste tout simple."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des verbes utiles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“swim”",
+                      "nager"
+                    ],
+                    [
+                      "“sing”",
+                      "chanter"
+                    ],
+                    [
+                      "“dance”",
+                      "danser"
+                    ],
+                    [
+                      "“jump”",
+                      "sauter"
+                    ],
+                    [
+                      "“read”",
+                      "lire"
+                    ],
+                    [
+                      "“ride a bike”",
+                      "faire du vélo"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Répondre",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Can you dance?” “Yes, I can.” ou “No, I can’t.”"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne dit pas “she cans” ni “I can to swim”. “Can”, puis le verbe, c’est tout."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “I can swim” ?<span class=\"choix longs\"><span><b>a</b> Je sais nager</span><span><b>b</b> J’aime nager</span><span><b>c</b> Je veux nager</span><span><b>d</b> Je vais nager</span></span>",
+            "Complète “A dog …… fly.”<span class=\"choix\"><span><b>a</b> not</span><span><b>b</b> is</span><span><b>c</b> can’t</span><span><b>d</b> can</span></span>",
+            "“Emma can sing but she can’t cook.” Que sait faire Emma ?<span class=\"choix longs\"><span><b>a</b> chanter</span><span><b>b</b> ni l’un ni l’autre</span><span><b>c</b> cuisiner</span><span><b>d</b> chanter et cuisiner</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -23,6 +23,7 @@ import {
   type GameModeId,
 } from '@/lib/defi-modes'
 import { SALONS, salonsPour } from '@/lib/jeux/catalog'
+import { estPrimaire } from '@/lib/primaire'
 import { formatTeaser, gameFormat } from '@/lib/jeux/formats'
 import { gameBestKey } from '@/lib/jeux/records'
 import { LIEN_STUDUEL_PLUS, jeuLibre, jeuOuvert } from '@/lib/jeux/acces'
@@ -299,9 +300,11 @@ export function vignetteMatiere(subject: string): string | null {
  */
 export function subjectGameTickets(
   subject: string,
-  { premium = true }: { premium?: boolean } = {},
+  { premium = true, classe }: { premium?: boolean; classe?: string | null } = {},
 ): ModeTicket[] {
-  const salon = SALONS.find((s) => s.subject === subject)
+  // Le primaire n'a que ses jeux à lui ; ailleurs, le salon tel quel (même d'une
+  // autre classe : un dossier ouvert montre ses jeux).
+  const salon = (estPrimaire(classe) ? salonsPour(classe) : SALONS).find((s) => s.subject === subject)
   if (!salon) return []
   const teinte = TEINTE_MATIERE[subject] ?? 'violet'
   const vignette = vignetteMatiere(subject)
@@ -352,7 +355,7 @@ export function sectionsMatieres(
   classe?: string | null,
 ): SectionMatiere[] {
   return salonsPour(classe).map((s) => {
-    const tickets = subjectGameTickets(s.subject, { premium })
+    const tickets = subjectGameTickets(s.subject, { premium, classe })
     const libre = tickets.find((t) => t.gameId !== undefined && jeuLibre(t.gameId))
     return {
       subject: s.subject,
@@ -360,7 +363,7 @@ export function sectionsMatieres(
       vignette: vignetteMatiere(s.subject),
       tickets: tout ? tickets : tickets.filter((t) => t === (libre ?? tickets[0])),
     }
-  })
+  }).filter((s) => s.tickets.length > 0)
 }
 
 /** Combien de billets de jeux la vue par défaut garde repliés. */
@@ -482,6 +485,10 @@ export function vueModes({
   arene: ModeTicket[]
   replies: number
 } {
+  // Au CP et au CE1, on lit encore lentement : pas de modes chronométrés.
+  if (classe === 'CP' || classe === 'CE1') {
+    return { vedette: null, sections: sectionsMatieres(premium, true, classe), arene: [], replies: 0 }
+  }
   const modes = funModeTickets(dayKey)
   const vedette = modes.find((m) => m.vedette) ?? null
   const areneComplete: ModeTicket[] = [

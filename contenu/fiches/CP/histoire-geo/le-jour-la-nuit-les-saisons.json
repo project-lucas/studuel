@@ -1,0 +1,104 @@
+{
+  "titre": "Le jour, la nuit, les saisons",
+  "accroche": "Le temps revient toujours : c’est un cycle.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/histoire-geo/le-jour-la-nuit-les-saisons.webp",
+    "prompt": "a tree split in four parts showing spring, summer, autumn and winter"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le jour, le soleil brille. La nuit, il fait noir."
+            },
+            {
+              "texte": "Matin, midi, après-midi, soir."
+            },
+            {
+              "texte": "Quatre saisons : printemps, été, automne, hiver."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le jour et la nuit",
+              "contenu": [
+                {
+                  "p": "Le jour, il fait clair. La nuit, il fait noir."
+                },
+                {
+                  "figures": [
+                    "planche jour-nuit"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "le matin → le midi → l’après-midi → le soir"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les quatre saisons",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Au **printemps**, les fleurs poussent. En **été**, il fait chaud. En **automne**, les feuilles tombent. En **hiver**, il fait froid."
+                },
+                {
+                  "figures": [
+                    "cycle printemps ; été ; automne ; hiver"
+                  ]
+                },
+                {
+                  "p": "Après l’hiver, le printemps revient. C’est un **cycle**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "En été, les jours sont longs. En hiver, il fait nuit très tôt."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Il y a combien de saisons ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 7</span><span><b>c</b> 4</span><span><b>d</b> 12</span></span>",
+            "Quelle saison vient après l’hiver ?<span class=\"choix longs\"><span><b>a</b> l’été</span><span><b>b</b> l’automne</span><span><b>c</b> le printemps</span><span><b>d</b> la nuit</span></span>",
+            "Les bourgeons s’ouvrent, les oiseaux font leur nid. C’est…<span class=\"choix longs\"><span><b>a</b> l’hiver</span><span><b>b</b> le printemps</span><span><b>c</b> l’automne</span><span><b>d</b> la nuit</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

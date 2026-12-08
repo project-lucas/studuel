@@ -1,0 +1,140 @@
+{
+  "titre": "La nourriture",
+  "accroche": "I’m hungry! What’s for lunch?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/anglais/la-nourriture.webp",
+    "prompt": "a sandwich, a glass of milk and an apple on a tray"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“bread”, “cheese”, “egg”, “milk”, “water”."
+            },
+            {
+              "texte": "“I’m hungry” : j’ai faim. “I’m thirsty” : j’ai soif."
+            },
+            {
+              "texte": "“Can I have some bread, please?”"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La nourriture",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“bread”",
+                      "le pain"
+                    ],
+                    [
+                      "“cheese”",
+                      "le fromage"
+                    ],
+                    [
+                      "“egg”",
+                      "l’œuf"
+                    ],
+                    [
+                      "“chicken”",
+                      "le poulet"
+                    ],
+                    [
+                      "“milk”",
+                      "le lait"
+                    ],
+                    [
+                      "“water”",
+                      "l’eau"
+                    ],
+                    [
+                      "“carrot”",
+                      "la carotte"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image pain ; lait ; carotte"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Demander poliment",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Can I have some bread, please?” Je peux avoir du pain, s’il te plaît ?",
+                    "“Here you are!” Voilà !"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "J’ai faim, j’ai soif",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“I’m hungry.” J’ai faim. “I’m thirsty.” J’ai soif."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "En anglais, on est affamé : “I’m hungry”, pas “I have hungry”."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “bread” ?<span class=\"choix\"><span><b>a</b> fromage</span><span><b>b</b> pain</span><span><b>c</b> œuf</span><span><b>d</b> lait</span></span>",
+            "Que veut dire “I’m hungry” ?<span class=\"choix longs\"><span><b>a</b> j’ai faim</span><span><b>b</b> j’ai chaud</span><span><b>c</b> j’ai soif</span><span><b>d</b> je suis fatigué</span></span>",
+            "Que veut dire “I don’t like eggs” ?<span class=\"choix longs\"><span><b>a</b> j’ai un œuf</span><span><b>b</b> je n’aime pas les œufs</span><span><b>c</b> j’aime les œufs</span><span><b>d</b> je mange un œuf</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

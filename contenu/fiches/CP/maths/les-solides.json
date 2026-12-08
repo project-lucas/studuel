@@ -1,0 +1,99 @@
+{
+  "titre": "Les solides",
+  "accroche": "Un dé, un ballon, une boîte : des solides !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-solides.webp",
+    "prompt": "a red dice, a blue ball and a yellow box side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le cube a 6 faces carrées, comme un dé."
+            },
+            {
+              "texte": "Le pavé ressemble à une boîte."
+            },
+            {
+              "texte": "La boule roule dans tous les sens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Leurs noms",
+              "contenu": [
+                {
+                  "figures": [
+                    "solide cube ; pavé ; boule"
+                  ]
+                },
+                {
+                  "p": "A est un **cube**, comme un dé. B est un **pavé**, comme une boîte. C est une **boule**, comme un ballon."
+                },
+                {
+                  "figures": [
+                    "solide cylindre ; cône"
+                  ]
+                },
+                {
+                  "p": "A est un **cylindre**, comme un rouleau. B est un **cône**, comme un cornet de glace."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les faces",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une **face**, c’est un côté plat. Le cube a **6 faces** carrées. Le pavé a 6 faces aussi."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La boule n’a pas de face plate. C’est pour ça qu’elle roule !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un cube a combien de faces ?<span class=\"choix\"><span><b>a</b> 3</span><span><b>b</b> 8</span><span><b>c</b> 6</span><span><b>d</b> 4</span></span>",
+            "Quel solide roule dans tous les sens ?<span class=\"choix longs\"><span><b>a</b> Le cube</span><span><b>b</b> Le pavé</span><span><b>c</b> La boule</span><span><b>d</b> Le cône</span></span>",
+            "Tom colle une étoile sur chaque face d’un dé. Il en colle combien ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 4</span><span><b>c</b> 6</span><span><b>d</b> 5</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

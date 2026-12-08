@@ -1,0 +1,116 @@
+{
+  "titre": "Le maire et le président",
+  "accroche": "Qui décide dans ta ville, dans ton pays ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/emc/le-maire-et-le-president.webp",
+    "prompt": "a blue white red tricolour sash on a wooden desk"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le maire dirige la commune."
+            },
+            {
+              "texte": "Le président de la République dirige le pays."
+            },
+            {
+              "texte": "On les choisit en votant."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le maire et la commune",
+              "contenu": [
+                {
+                  "p": "La **commune** est une ville ou un village. Le **maire** s’occupe des écoles, des routes, des fêtes. Il travaille avec le **conseil municipal**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le président de la République",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **président** dirige la France. Il travaille au palais de l’**Élysée**, à Paris. Il est élu pour **5 ans**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le vote",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "En France, à **18 ans**, on peut **voter**. On choisit le président directement. Les habitants élisent leurs conseillers municipaux, qui choisissent le maire."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Élu",
+                      "Il dirige",
+                      "Pour"
+                    ],
+                    [
+                      "le maire",
+                      "la commune",
+                      "6 ans"
+                    ],
+                    [
+                      "le président",
+                      "la France",
+                      "5 ans"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le maire ne commande pas à toute la France : seulement à sa commune."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qui dirige la commune ?<span class=\"choix longs\"><span><b>a</b> le juge</span><span><b>b</b> le président</span><span><b>c</b> le maire</span><span><b>d</b> le policier</span></span>",
+            "La route devant l’école est abîmée. À qui en parler ?<span class=\"choix longs\"><span><b>a</b> à l’hôpital</span><span><b>b</b> à la mairie</span><span><b>c</b> aux pompiers</span><span><b>d</b> à l’Élysée</span></span>",
+            "Louis a 10 ans. Peut-il voter ?<span class=\"choix longs\"><span><b>a</b> oui, s’il est sage</span><span><b>b</b> oui, avec un parent</span><span><b>c</b> oui, dès 10 ans</span><span><b>d</b> non, pas avant 18 ans</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

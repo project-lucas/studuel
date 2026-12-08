@@ -1,0 +1,125 @@
+{
+  "titre": "Où vivent les Français",
+  "accroche": "Villes pleines, campagnes calmes.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/histoire-geo/ou-vivent-les-francais.webp",
+    "prompt": "a map of France pin with a busy city and a quiet mountain"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La France compte environ 69 millions d’habitants."
+            },
+            {
+              "texte": "On vit surtout en ville et près des côtes."
+            },
+            {
+              "texte": "Les montagnes sont peu peuplées."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Où y a-t-il beaucoup de monde ?",
+              "contenu": [
+                {
+                  "liste": [
+                    "Dans les **grandes villes** : Paris, Lyon, Marseille, Toulouse…",
+                    "Le long des **fleuves** et des **littoraux**."
+                  ]
+                },
+                {
+                  "figures": [
+                    "carte france-villes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Où y a-t-il peu de monde ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Dans les hautes **montagnes** et dans certaines campagnes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Pourquoi ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On s’installe là où il y a du **travail**, des **transports**, de l’**eau** et un relief facile."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Lieu",
+                      "Beaucoup de monde ?"
+                    ],
+                    [
+                      "Paris",
+                      "oui"
+                    ],
+                    [
+                      "les Alpes, en altitude",
+                      "non"
+                    ],
+                    [
+                      "la côte méditerranéenne",
+                      "oui"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une région peu peuplée n’est pas une région sans intérêt."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la ville la plus peuplée de France ?<span class=\"choix\"><span><b>a</b> Reims</span><span><b>b</b> Brest</span><span><b>c</b> Paris</span><span><b>d</b> Nice</span></span>",
+            "Quelle ville est dans le nord ?<span class=\"choix longs\"><span><b>a</b> Toulouse</span><span><b>b</b> Marseille</span><span><b>c</b> Nice</span><span><b>d</b> Lille</span></span>",
+            "Une plaine est plus facile à habiter qu’une montagne car…<span class=\"choix longs\"><span><b>a</b> elle est froide</span><span><b>b</b> elle est pleine de neige</span><span><b>c</b> elle est haute</span><span><b>d</b> elle est plate</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

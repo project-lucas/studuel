@@ -1,0 +1,140 @@
+{
+  "titre": "Le futur",
+  "accroche": "Le futur annonce ce qui va arriver.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/le-futur.webp",
+    "prompt": "a small telescope pointing up toward a tiny paper star"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Au 1er groupe : infinitif + -ai, -as, -a, -ons, -ez, -ont."
+            },
+            {
+              "texte": "Certains verbes changent : être → je serai, aller → j’irai."
+            },
+            {
+              "texte": "On entend toujours r avant la terminaison."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Quand l’employer ?",
+              "contenu": [
+                {
+                  "p": "Le futur parle de demain, de la semaine prochaine, de plus tard."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le 1er groupe",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On garde l’**infinitif** et on ajoute **-ai, -as, -a, -ons, -ez, -ont**."
+                },
+                {
+                  "calculs": [
+                    "jouer → jouer + ai → je jouerai",
+                    "je chanterai, tu danseras, nous mangerons"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les verbes à connaître",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Certains verbes changent de radical. On entend toujours r avant la terminaison."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Verbe",
+                      "je",
+                      "ils"
+                    ],
+                    [
+                      "être",
+                      "serai",
+                      "seront"
+                    ],
+                    [
+                      "avoir",
+                      "aurai",
+                      "auront"
+                    ],
+                    [
+                      "aller",
+                      "irai",
+                      "iront"
+                    ],
+                    [
+                      "faire",
+                      "ferai",
+                      "feront"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Demain|complément] [nous|sujet] [irons|verbe] [au zoo|complément]."
+                  ]
+                },
+                {
+                  "p": "D’autres : dire (je dirai), venir (je viendrai), pouvoir (je pourrai), voir (je verrai), vouloir (je voudrai), prendre (je prendrai)."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le futur d’aller est « j’irai », jamais « j’allerai »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase est au futur ?<span class=\"choix longs\"><span><b>a</b> Demain, Tom jouera au foot.</span><span><b>b</b> Avant, Tom jouait au foot.</span><span><b>c</b> Maintenant, Tom joue au foot.</span><span><b>d</b> Hier, Tom a joué au foot.</span></span>",
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Ils aurons un chat.</span><span><b>b</b> Ils aurez un chat.</span><span><b>c</b> Ils aura un chat.</span><span><b>d</b> Ils auront un chat.</span></span>",
+            "Quel est le futur de « nous voulons » ?<span class=\"choix longs\"><span><b>a</b> nous voudrons</span><span><b>b</b> nous voulons</span><span><b>c</b> nous voulerons</span><span><b>d</b> nous voulions</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

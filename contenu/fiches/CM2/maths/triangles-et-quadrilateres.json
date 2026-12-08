@@ -1,0 +1,125 @@
+{
+  "titre": "Triangles et quadrilatères",
+  "accroche": "Chaque figure se reconnaît à ses côtés et ses angles.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/triangles-et-quadrilateres.webp",
+    "prompt": "a wooden board with colorful triangles and squares cut out"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Triangle : rectangle, isocèle (2 côtés égaux), équilatéral (3)."
+            },
+            {
+              "texte": "Carré, rectangle, losange et trapèze ont quatre côtés."
+            },
+            {
+              "texte": "Un carré est aussi un rectangle et un losange."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les triangles",
+              "contenu": [
+                {
+                  "p": "Un **triangle** a trois côtés."
+                },
+                {
+                  "liste": [
+                    "le **triangle rectangle** a un angle droit ;",
+                    "le **triangle isocèle** a deux côtés de même longueur ;",
+                    "le **triangle équilatéral** a trois côtés de même longueur."
+                  ]
+                },
+                {
+                  "figures": [
+                    "forme triangle rectangle ; triangle isocèle ; triangle équilatéral"
+                  ]
+                },
+                {
+                  "p": "Les petits traits sur les côtés montrent les longueurs égales."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les quadrilatères",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **quadrilatère** a quatre côtés."
+                },
+                {
+                  "liste": [
+                    "le **carré** : quatre côtés égaux et quatre angles droits ;",
+                    "le **rectangle** : quatre angles droits ;",
+                    "le **losange** : quatre côtés égaux ;",
+                    "le **trapèze** : une paire de côtés parallèles."
+                  ]
+                },
+                {
+                  "figures": [
+                    "forme carré ; rectangle ; losange ; trapèze"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Plus de côtés",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le **pentagone** a 5 côtés et l’**hexagone** en a 6."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un carré est aussi un rectangle (il a quatre angles droits) et un losange (il a quatre côtés égaux)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de côtés a un pentagone ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 6</span><span><b>c</b> 5</span><span><b>d</b> 4</span></span>",
+            "Un triangle a deux côtés de 5 cm et un côté de 3 cm. Quel est ce triangle ?<span class=\"choix longs\"><span><b>a</b> Un triangle isocèle</span><span><b>b</b> Un triangle équilatéral</span><span><b>c</b> Un triangle rectangle</span><span><b>d</b> Un quadrilatère</span></span>",
+            "Un triangle équilatéral a un côté de 6 cm. Quel est son périmètre ?<span class=\"choix\"><span><b>a</b> 36 cm</span><span><b>b</b> 18 cm</span><span><b>c</b> 6 cm</span><span><b>d</b> 12 cm</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

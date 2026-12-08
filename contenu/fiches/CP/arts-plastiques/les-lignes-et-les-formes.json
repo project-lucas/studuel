@@ -1,0 +1,109 @@
+{
+  "titre": "Les lignes et les formes",
+  "accroche": "Un trait, et le dessin commence !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/arts-plastiques/les-lignes-et-les-formes.webp",
+    "prompt": "a pencil drawing a wavy line next to a circle, a square and a triangle"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une ligne peut être droite, courbe ou en zigzag."
+            },
+            {
+              "texte": "Une ligne qui se ferme fait une forme."
+            },
+            {
+              "texte": "Rond, carré, triangle : trois formes pour tout dessiner."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les lignes",
+              "contenu": [
+                {
+                  "liste": [
+                    "la ligne **droite** va tout droit",
+                    "la ligne **courbe** tourne",
+                    "la ligne en **zigzag** fait des pointes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les formes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand une ligne se ferme, elle fait une **forme**."
+                },
+                {
+                  "figures": [
+                    "forme cercle ; carré ; triangle"
+                  ]
+                },
+                {
+                  "p": "Le cercle est tout rond. Le carré a quatre côtés. Le triangle a trois côtés."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À toi de jouer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Chez toi, dessine un robot. Utilise un carré, un rond et un triangle."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une ligne courbe n’est pas une ligne droite."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle ligne tourne ?<span class=\"choix longs\"><span><b>a</b> le point</span><span><b>b</b> la droite</span><span><b>c</b> la courbe</span><span><b>d</b> le zigzag</span></span>",
+            "Noé dessine des pointes, comme des dents. Quelle ligne est-ce ?<span class=\"choix longs\"><span><b>a</b> une courbe</span><span><b>b</b> un rond</span><span><b>c</b> un zigzag</span><span><b>d</b> une droite</span></span>",
+            "Tom dessine des vagues. Quelle ligne utilise-t-il ?<span class=\"choix longs\"><span><b>a</b> un zigzag</span><span><b>b</b> une droite</span><span><b>c</b> un carré</span><span><b>d</b> une courbe</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "titre": "Infinitif, radical, terminaison",
+  "accroche": "Le verbe a un début qui reste, une fin qui change.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/infinitif-radical-terminaison.webp",
+    "prompt": "a toy train made of two wooden wagons, one long and one short, linked together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’infinitif est le nom du verbe : chanter, finir, prendre."
+            },
+            {
+              "texte": "Le radical est le début, la terminaison est la fin."
+            },
+            {
+              "texte": "Les verbes en -er sont du 1er groupe, sauf aller."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’infinitif",
+              "contenu": [
+                {
+                  "p": "Un infinitif finit souvent par **-er**, **-ir** ou **-re**. Les verbes en -er sont du **1er groupe** : jouer, danser, manger."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le radical et la terminaison",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un verbe a deux morceaux. Le **radical** est le début : il ne change presque pas. La **terminaison** est la fin : elle change avec le sujet."
+                },
+                {
+                  "figures": [
+                    "mot [chant]er ; [jou]er ; [dans]er"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Sujet",
+                      "Radical",
+                      "Terminaison"
+                    ],
+                    [
+                      "je",
+                      "chant",
+                      "e"
+                    ],
+                    [
+                      "nous",
+                      "chant",
+                      "ons"
+                    ],
+                    [
+                      "ils",
+                      "chant",
+                      "ent"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Retrouver l’infinitif",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Tu lis « ils dansent » ? Mets le verbe après « je veux » : je veux danser."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Aller finit par -er, mais il n’est pas du 1er groupe : je vais, nous allons."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est l’infinitif de « il chante » ?<span class=\"choix longs\"><span><b>a</b> chantir</span><span><b>b</b> chantait</span><span><b>c</b> chanté</span><span><b>d</b> chanter</span></span>",
+            "Nous …… au ballon dans la cour.<span class=\"choix\"><span><b>a</b> jouont</span><span><b>b</b> jouent</span><span><b>c</b> jouez</span><span><b>d</b> jouons</span></span>",
+            "Quelle phrase contient un verbe à l’infinitif ?<span class=\"choix longs\"><span><b>a</b> Tom jouera.</span><span><b>b</b> Tom veut jouer.</span><span><b>c</b> Tom joue.</span><span><b>d</b> Tom jouait.</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

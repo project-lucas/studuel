@@ -1,0 +1,119 @@
+{
+  "titre": "Les tables d’addition",
+  "accroche": "Par cœur, et dans les deux sens !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-tables-d-addition.webp",
+    "prompt": "two colorful dice and a small scoreboard"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "7 + 5 = 12, alors 5 + 7 = 12 aussi."
+            },
+            {
+              "texte": "Je passe par 10 : 8 + 5, c’est 10 + 3."
+            },
+            {
+              "texte": "À l’envers : 12 − 5 = 7."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Passer par 10",
+              "contenu": [
+                {
+                  "p": "Je donne 2 ronds au 8 pour faire **10**. Il reste 3."
+                },
+                {
+                  "figures": [
+                    "boite 8+5"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "8 + 5 = 10 + 3 = 13"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les presque doubles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Je connais 6 + 6 = 12. Alors **6 + 7**, c’est un de plus : 13."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dans l’autre sens",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les trois nombres sont amis : 7, 5 et 12."
+                },
+                {
+                  "figures": [
+                    "schema 12 : 7 ; 5"
+                  ]
+                },
+                {
+                  "liste": [
+                    "7 + 5 = 12",
+                    "5 + 7 = 12",
+                    "12 − 5 = 7"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Si tu sais 9 + 4, tu sais aussi 4 + 9. Deux pour le prix d’un !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "8 + 4 = ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 11</span><span><b>c</b> 13</span><span><b>d</b> 14</span></span>",
+            "15 − 7 = ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 8</span><span><b>c</b> 9</span><span><b>d</b> 12</span></span>",
+            "14 − 6 = ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 20</span><span><b>c</b> 9</span><span><b>d</b> 8</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

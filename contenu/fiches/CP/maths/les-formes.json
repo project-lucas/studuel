@@ -1,0 +1,123 @@
+{
+  "titre": "Les formes",
+  "accroche": "Carré, rond, triangle : il y en a partout !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-formes.webp",
+    "prompt": "colorful wooden toy blocks: a square, a triangle and a round one"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le triangle a 3 côtés et 3 sommets."
+            },
+            {
+              "texte": "Le carré a 4 côtés, tous pareils."
+            },
+            {
+              "texte": "Le disque est tout rond : il n’a pas de coin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Quatre formes",
+              "contenu": [
+                {
+                  "figures": [
+                    "forme carré nu ; rectangle nu ; triangle nu ; cercle"
+                  ]
+                },
+                {
+                  "p": "A est un **carré**. B est un **rectangle**. C est un **triangle**. D est un **disque**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Côtés et sommets",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **côté**, c’est un trait droit. Un **sommet**, c’est un coin."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Forme",
+                      "Côtés",
+                      "Sommets"
+                    ],
+                    [
+                      "triangle",
+                      "3",
+                      "3"
+                    ],
+                    [
+                      "carré",
+                      "4",
+                      "4"
+                    ],
+                    [
+                      "rectangle",
+                      "4",
+                      "4"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "forme triangle rectangle nu ; triangle isocèle nu"
+                  ]
+                },
+                {
+                  "p": "Ces deux formes ont 3 côtés. Ce sont des triangles !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un carré penché reste un carré."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un triangle a combien de côtés ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 3</span><span><b>c</b> 4</span><span><b>d</b> 5</span></span>",
+            "Une roue de vélo ressemble à…<span class=\"choix longs\"><span><b>a</b> un disque</span><span><b>b</b> un rectangle</span><span><b>c</b> un triangle</span><span><b>d</b> un carré</span></span>",
+            "J’ai 4 côtés : 2 longs et 2 courts. Je suis un…<span class=\"choix longs\"><span><b>a</b> triangle</span><span><b>b</b> rectangle</span><span><b>c</b> disque</span><span><b>d</b> carré</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

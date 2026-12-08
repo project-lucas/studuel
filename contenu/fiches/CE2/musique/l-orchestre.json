@@ -1,0 +1,126 @@
+{
+  "titre": "L’orchestre",
+  "accroche": "Quatre familles et un chef : un grand concert !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/musique/l-orchestre.webp",
+    "prompt": "a conductor baton lying on a music stand with a sheet of music"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’orchestre rassemble cordes, bois, cuivres et percussions."
+            },
+            {
+              "texte": "Le chef d’orchestre guide les musiciens."
+            },
+            {
+              "texte": "Chaque famille a son rôle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les familles de l’orchestre",
+              "contenu": [
+                {
+                  "p": "Un grand orchestre peut avoir plus de 80 musiciens, rangés en familles."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Famille",
+                      "Exemples"
+                    ],
+                    [
+                      "les cordes",
+                      "violon, violoncelle, contrebasse"
+                    ],
+                    [
+                      "les bois",
+                      "flûte, hautbois, clarinette"
+                    ],
+                    [
+                      "les cuivres",
+                      "trompette, cor, trombone"
+                    ],
+                    [
+                      "les percussions",
+                      "timbales, grosse caisse, triangle"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "planche orchestre"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le rôle du chef",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Avec sa baguette et ses mains, il donne le départ, le rythme et la force du son."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Mets une musique et dirige-la avec un crayon. Lent, la baguette bouge doucement ; fort, elle bouge grand."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La flûte est en métal, mais elle est dans la famille des bois."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle la personne qui dirige l’orchestre ?<span class=\"choix longs\"><span><b>a</b> le professeur</span><span><b>b</b> le chef d’orchestre</span><span><b>c</b> le directeur</span><span><b>d</b> le présentateur</span></span>",
+            "Dans quelle famille range-t-on la clarinette ?<span class=\"choix longs\"><span><b>a</b> les bois</span><span><b>b</b> les percussions</span><span><b>c</b> les cuivres</span><span><b>d</b> les cordes</span></span>",
+            "Que fait le chef d’orchestre pour les musiciens ?<span class=\"choix longs\"><span><b>a</b> il vend les billets</span><span><b>b</b> il les guide</span><span><b>c</b> il tourne leurs pages</span><span><b>d</b> il joue tous les rôles</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,102 @@
+{
+  "titre": "Tous égaux",
+  "accroche": "Différents, oui. Inégaux, jamais.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/emc/tous-egaux.webp",
+    "prompt": "colourful wooden figures of different shapes standing on the same level podium"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Tous les humains naissent libres et égaux en droits."
+            },
+            {
+              "texte": "Discriminer, c’est traiter quelqu’un moins bien pour ce qu’il est."
+            },
+            {
+              "texte": "Un stéréotype est une idée toute faite : on la vérifie !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Égaux en droits",
+              "contenu": [
+                {
+                  "p": "La **Déclaration des droits de l’homme et du citoyen**, en 1789, l’affirme : les hommes naissent « libres et égaux en droits ». Être égaux, ce n’est pas être pareils : on peut être grand, petit, blond, brun, croyant ou non. Mais chacun a les **mêmes droits** et mérite le même respect. C’est la **dignité**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le stéréotype et le préjugé",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **stéréotype** est une idée toute faite sur un groupe : « les filles ne savent pas jouer ». Juger quelqu’un avant de le connaître, c’est un **préjugé**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La discrimination",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "**Discriminer**, c’est traiter quelqu’un moins bien à cause de son origine, de son sexe, de sa religion, de son handicap… C’est **interdit par la loi**."
+                },
+                {
+                  "calculs": [
+                    "une idée toute faite → un jugement → une injustice"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Aider davantage un élève en fauteuil n’est pas une injustice : une rampe lui permet d’entrer comme les autres."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire « égaux en droits » ?<span class=\"choix longs\"><span><b>a</b> Avoir les mêmes droits</span><span><b>b</b> Avoir la même taille</span><span><b>c</b> Avoir les mêmes notes</span><span><b>d</b> Avoir les mêmes goûts</span></span>",
+            "Un magasin refuse d’embaucher Awa à cause de sa couleur de peau. C’est…<span class=\"choix longs\"><span><b>a</b> une incivilité</span><span><b>b</b> une opinion</span><span><b>c</b> une élection</span><span><b>d</b> une discrimination</span></span>",
+            "Dans quelle situation l’égalité n’est-elle PAS respectée ?<span class=\"choix longs\"><span><b>a</b> Tous ont le même temps</span><span><b>b</b> Chacun joue à son tour</span><span><b>c</b> On tire au sort les équipes</span><span><b>d</b> Les garçons choisissent en premier</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

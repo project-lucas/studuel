@@ -6,6 +6,8 @@ import {
   PAYSAGE,
   POSES_MARCEL,
   QUESTION_CLASSE,
+  groupeAMontrer,
+  rangSuivant,
   TEMPS_ENTREE,
   PAROLE_MAX_MS,
   MS_PAR_MOT,
@@ -24,6 +26,7 @@ import {
   repliqueAuRang,
   reponsesDuPortail,
 } from './portail'
+import { GRADE_LEVELS } from '@/lib/types'
 import { FAST_PATH } from '../welcome'
 
 const PUBLIC = path.join(__dirname, '..', '..', 'public')
@@ -217,6 +220,12 @@ describe('l’entrée de Studuel', () => {
       dailyGoalMinutes: 15,
       avatar: 'elfe-rodeur',
     })
+    // Au primaire : ni âge, ni blocage, ni examen, même donnés avant de changer de classe.
+    expect(reponsesDuPortail({ grade: 'CE2', age: '14-15', goal: 'examen' }, null)).toMatchObject({
+      grade: 'CE2',
+      age: null,
+      goal: null,
+    })
     // Une valeur inconnue ne passe pas ; le rythme retombe sur celui par défaut.
     expect(reponsesDuPortail({ grade: 'cp', source: 'minitel', dailyGoalMinutes: '7' }, 'personne')).toEqual({
       grade: null,
@@ -227,6 +236,30 @@ describe('l’entrée de Studuel', () => {
       dailyGoalMinutes: 10,
       avatar: null,
     })
+  })
+
+  it('ne propose que des classes que l’app connaît, et les propose toutes', () => {
+    expect(QUESTION_CLASSE.choix.map((c) => c.valeur)).toEqual([...GRADE_LEVELS])
+    expect(groupeAMontrer(QUESTION_CLASSE, undefined)).toBe('college')
+    expect(groupeAMontrer(QUESTION_CLASSE, 'CE1')).toBe('primaire')
+    expect(groupeAMontrer(QUESTION_CLASSE, 'Tle')).toBe('lycee')
+  })
+
+  it('raccourcit le parcours d’un petit, et appelle un parent', () => {
+    const suivre = (grade: string) => {
+      const vus: string[] = []
+      for (let i = RANG_PREMIERE_QUESTION; i < PARCOURS_PORTAIL.length; i = rangSuivant(i, { grade })) {
+        const e = PARCOURS_PORTAIL[i]
+        vus.push(e.genre === 'question' ? e.question.cle : e.genre === 'heros' ? 'heros' : e.replique.texte)
+      }
+      return vus
+    }
+    expect(suivre('CP').filter((v) => /^\w+$/.test(v))).toEqual(['grade', 'source', 'heros', 'dailyGoalMinutes'])
+    expect(suivre('CP').join(' ')).toMatch(/parent/)
+    expect(suivre('6e').join(' ')).not.toMatch(/parent/)
+    expect(suivre('6e')).toContain('frustration')
+    const heros = PARCOURS_PORTAIL.findIndex((e) => e.genre === 'heros')
+    expect(jalonPrecedent(heros, { grade: 'CP' })).toBe(RANG_PREMIERE_QUESTION + 1)
   })
 
   it('garde le passage sous l’arche vif', () => {

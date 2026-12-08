@@ -1,0 +1,115 @@
+{
+  "titre": "Multiplier et partager",
+  "accroche": "Des gâteaux à ranger, à compter, à partager.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/multiplier-et-partager.webp",
+    "prompt": "a tray of twelve small round cakes in three rows of four, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Des rangées égales : je multiplie pour trouver le total."
+            },
+            {
+              "texte": "Pour partager en parts égales, je cherche la taille d’une part."
+            },
+            {
+              "texte": "Partager 12 en 3 : comme 3 × 4 = 12, chacun reçoit 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des rangées égales : je multiplie",
+              "contenu": [
+                {
+                  "p": "Lou pose 3 rangées de 4 gâteaux."
+                },
+                {
+                  "figures": [
+                    "objets gateau 3x4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "3 × 4 = 12 gâteaux"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Partager : je divise",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Lou partage ses 12 gâteaux entre 3 enfants. Chaque part est la même."
+                },
+                {
+                  "figures": [
+                    "schema 12 : 4 ; 4 ; 4"
+                  ]
+                },
+                {
+                  "p": "Chacun reçoit 4 gâteaux, car 3 × 4 = 12."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Grouper : combien de paquets ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Avec 12 gâteaux, Lou fait des paquets de 4. Je cherche combien de fois 4 va dans 12. Il y a 3 paquets."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Partager 12 entre 3 enfants donne 4 chacun, pas 3. Ne confonds pas les parts et leur taille."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Il y a 4 sachets de 6 bonbons. Combien de bonbons y a-t-il en tout ?<span class=\"choix\"><span><b>a</b> 10</span><span><b>b</b> 28</span><span><b>c</b> 24</span><span><b>d</b> 20</span></span>",
+            "Un cinéma a 7 rangées de 8 fauteuils. Combien y a-t-il de fauteuils ?<span class=\"choix\"><span><b>a</b> 54</span><span><b>b</b> 48</span><span><b>c</b> 15</span><span><b>d</b> 56</span></span>",
+            "Tom a 3 sacs de 8 billes. Il en perd 5. Combien lui en reste-t-il ?<span class=\"choix\"><span><b>a</b> 19</span><span><b>b</b> 24</span><span><b>c</b> 6</span><span><b>d</b> 29</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

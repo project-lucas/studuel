@@ -1,0 +1,107 @@
+{
+  "titre": "Fabriquer un objet",
+  "accroche": "Une idée, un dessin, un essai !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/fabriquer-un-objet.webp",
+    "prompt": "a paper plane with scissors, glue and a ruler"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On part d’un besoin."
+            },
+            {
+              "texte": "On dessine, on choisit le matériel, on fabrique."
+            },
+            {
+              "texte": "On teste, puis on améliore."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les étapes",
+              "contenu": [
+                {
+                  "calculs": [
+                    "le besoin → le dessin → le matériel → la fabrication → le test"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Bien choisir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour un bateau, il faut une matière qui **flotte** et qui ne **prend pas l’eau**. Le liège, le plastique et le bois conviennent."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Tester et améliorer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On essaie. Ça ne marche pas ? On **change une chose** à la fois : la forme, la taille, la matière."
+                },
+                {
+                  "figures": [
+                    "diagramme Papier=1 ; Plastique=6 ; Liège=8"
+                  ]
+                },
+                {
+                  "p": "Ici, chaque barre montre le nombre de billes portées."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un échec n’est pas une honte : il apprend quoi changer."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la première étape pour fabriquer un objet ?<span class=\"choix longs\"><span><b>a</b> tester l’objet</span><span><b>b</b> trouver le besoin</span><span><b>c</b> l’améliorer</span><span><b>d</b> le peindre</span></span>",
+            "Son bateau coule. Pour comprendre pourquoi, Lina doit changer…<span class=\"choix longs\"><span><b>a</b> trois choses à la fois</span><span><b>b</b> une chose à la fois</span><span><b>c</b> rien du tout</span><span><b>d</b> tout d’un coup</span></span>",
+            "Inès veut une voiture qui roule loin. Que teste-t-elle ?<span class=\"choix longs\"><span><b>a</b> la couleur des portes</span><span><b>b</b> le dessin du capot</span><span><b>c</b> la taille des roues</span><span><b>d</b> le nom de la voiture</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

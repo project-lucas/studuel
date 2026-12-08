@@ -1,0 +1,138 @@
+{
+  "titre": "Multiples et diviseurs",
+  "accroche": "Des billes en rangées égales : multiples et diviseurs.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/multiples-et-diviseurs.webp",
+    "prompt": "twelve colorful marbles arranged in three neat rows of four, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un multiple de 6 est dans la table de 6 : 6, 12, 18, 24…"
+            },
+            {
+              "texte": "Si 24 = 6 × 4, alors 6 et 4 sont des diviseurs de 24."
+            },
+            {
+              "texte": "Multiple de 2 : fini par 0, 2, 4, 6, 8. De 5 : par 0 ou 5. De 10 : par 0."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les multiples",
+              "contenu": [
+                {
+                  "p": "Un **multiple** de 8 se trouve dans la table de 8 : 8, 16, 24, 32…"
+                },
+                {
+                  "figures": [
+                    "objets bille 3x8"
+                  ]
+                },
+                {
+                  "p": "24 est un multiple de 8, car 24 = 8 × 3."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les diviseurs",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Si 24 se range **sans reste** en rangées de 6, on dit que 6 est un **diviseur** de 24."
+                },
+                {
+                  "calculs": [
+                    "24 = 6 × 4"
+                  ]
+                },
+                {
+                  "p": "Donc 6 et 4 sont des diviseurs de 24."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les critères",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour 2, 5 et 10, on regarde le **dernier chiffre**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Nombre",
+                      "Il est multiple si le dernier chiffre est"
+                    ],
+                    [
+                      "2",
+                      "0, 2, 4, 6 ou 8"
+                    ],
+                    [
+                      "5",
+                      "0 ou 5"
+                    ],
+                    [
+                      "10",
+                      "0"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 0 20 1 nombres : 10=A 15=B"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "6 est un multiple de 3, mais 3 est un diviseur de 6. Ne mélange pas les deux !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel nombre est un multiple de 5 ?<span class=\"choix\"><span><b>a</b> 52</span><span><b>b</b> 35</span><span><b>c</b> 43</span><span><b>d</b> 28</span></span>",
+            "Léo a 36 images. Il fait des piles de 9. Reste-t-il des images ?<span class=\"choix longs\"><span><b>a</b> Oui, il en reste 1</span><span><b>b</b> Non, 36 = 9 × 4</span><span><b>c</b> Oui, il en reste 3</span><span><b>d</b> Oui, il en reste 2</span></span>",
+            "Quel nombre n’est PAS un diviseur de 20 ?<span class=\"choix\"><span><b>a</b> 10</span><span><b>b</b> 4</span><span><b>c</b> 5</span><span><b>d</b> 6</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

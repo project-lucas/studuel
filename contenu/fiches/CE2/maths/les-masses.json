@@ -1,0 +1,133 @@
+{
+  "titre": "Les masses",
+  "accroche": "Au marché, peser les fruits sans se tromper.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-masses.webp",
+    "prompt": "a kitchen scale with a bowl of red apples on it, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 kg = 1 000 g. Un demi-kilo pèse 500 g."
+            },
+            {
+              "texte": "Avant de calculer, j’écris les masses dans la même unité."
+            },
+            {
+              "texte": "2 kg 50 g font 2 050 g, pas 250 g."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les unités de masse",
+              "contenu": [
+                {
+                  "p": "La **masse** d’un objet se mesure avec une balance. Les unités sont le gramme (g) et le kilogramme (kg)."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mesure",
+                      "Valeur"
+                    ],
+                    [
+                      "1 kg",
+                      "1 000 g"
+                    ],
+                    [
+                      "Un demi-kilo",
+                      "500 g"
+                    ],
+                    [
+                      "Un quart de kilo",
+                      "250 g"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Équilibrer la balance",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand les deux plateaux portent la même masse, la balance est en équilibre."
+                },
+                {
+                  "figures": [
+                    "balance 1 kg : 500 g ; 500 g"
+                  ]
+                },
+                {
+                  "p": "Deux fois 500 g font 1 kg."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Comparer deux objets",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le plateau le plus lourd descend."
+                },
+                {
+                  "figures": [
+                    "balance poire > fraise"
+                  ]
+                },
+                {
+                  "p": "La poire est plus lourde que la fraise."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "2 kg 50 g ne font pas 250 g : 2 kg valent déjà 2 000 g."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de grammes y a-t-il dans 1 kg ?<span class=\"choix longs\"><span><b>a</b> 10 000 g</span><span><b>b</b> 10 g</span><span><b>c</b> 1 000 g</span><span><b>d</b> 100 g</span></span>",
+            "Combien de grammes font 2 kg 50 g ?<span class=\"choix\"><span><b>a</b> 2 500 g</span><span><b>b</b> 2 005 g</span><span><b>c</b> 250 g</span><span><b>d</b> 2 050 g</span></span>",
+            "Inès achète 2 kg de pommes à 3 € le kilo. Combien paie-t-elle ?<span class=\"choix\"><span><b>a</b> 8 €</span><span><b>b</b> 3 €</span><span><b>c</b> 5 €</span><span><b>d</b> 6 €</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

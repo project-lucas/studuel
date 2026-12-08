@@ -1,0 +1,126 @@
+{
+  "titre": "Les nombres jusqu’à 999 999",
+  "accroche": "Des milliers de places : comment lire un grand nombre ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-nombres-jusqu-a-999-999.webp",
+    "prompt": "a small toy stadium with rows of tiny colorful seats, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un nombre se lit par tranches de trois chiffres : milliers, puis unités."
+            },
+            {
+              "texte": "La valeur d’un chiffre dépend de sa place : le 5 de 45 328 vaut 5 000."
+            },
+            {
+              "texte": "10 unités font une dizaine, 10 dizaines une centaine, 10 centaines un millier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les deux tranches",
+              "contenu": [
+                {
+                  "p": "La tranche de gauche compte les **milliers**. Celle de droite compte les **unités**."
+                },
+                {
+                  "figures": [
+                    "numeration 45 328"
+                  ]
+                },
+                {
+                  "p": "On lit : quarante-cinq mille trois cent vingt-huit."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La valeur d’un chiffre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un chiffre ne vaut pas toujours la même chose : sa valeur dépend de sa **place**. Dans 45 328, le 5 est au rang des **unités de mille** : il vaut **5 000**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dix fois plus grand",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Chaque rang vaut **dix fois** le rang d’à côté. Dix centaines font un millier."
+                },
+                {
+                  "figures": [
+                    "blocs 1342"
+                  ]
+                },
+                {
+                  "p": "Ici : 1 millier, 3 centaines, 4 dizaines et 2 unités."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Décomposer",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "calculs": [
+                    "45 328 = 40 000 + 5 000 + 300 + 20 + 8"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3 000 n’est pas 300 : si tu oublies un zéro, le nombre est dix fois trop petit !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le chiffre des centaines dans 45 328 ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 8</span><span><b>c</b> 2</span><span><b>d</b> 3</span></span>",
+            "Quelle est la valeur du chiffre 6 dans 36 410 ?<span class=\"choix\"><span><b>a</b> 6</span><span><b>b</b> 6 000</span><span><b>c</b> 600</span><span><b>d</b> 60 000</span></span>",
+            "Comment s’écrit « trois cent mille quarante » ?<span class=\"choix\"><span><b>a</b> 30 040</span><span><b>b</b> 300 400</span><span><b>c</b> 300 040</span><span><b>d</b> 3 040</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

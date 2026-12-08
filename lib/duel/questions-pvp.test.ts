@@ -9,7 +9,6 @@ import {
   questionsPvpPour,
   type NiveauPvp,
 } from '@/lib/duel/questions-pvp'
-import { preparerPoolPvp } from '@/lib/defi/quick-pool'
 
 describe('banque de questions PvP par niveau', () => {
   it('garde chaque énoncé et chaque réponse sous le plafond de lecture rapide', () => {
@@ -71,6 +70,8 @@ describe('banque de questions PvP par niveau', () => {
     expect(familleMatierePvp('psycho-cognitive')).toBe('Psychologie')
     expect(familleMatierePvp('physiologie-exercice')).toBe('STAPS')
     expect(familleMatierePvp('Duel en direct', 'L2 droit')).toBe('Droit')
+    // Une matière inconnue de la banque n'est PAS du français.
+    for (const m of ['Arts plastiques', 'Sport', 'Musique', 'Allemand']) expect(familleMatierePvp(m), m).toBeNull()
   })
 
   it('sert un pool complet et homogène dans chaque matière sans mélanger d’autres matières', () => {
@@ -78,15 +79,14 @@ describe('banque de questions PvP par niveau', () => {
       const pool = questionsPvpPour({ subject: 'Maths', grade, count: 25, seed: 'test' })
       expect(pool).toHaveLength(25)
       for (const q of pool) {
-        expect(estQuestionCalibreePvp(q), q.prompt).toBe(true)
-        expect(q.id.startsWith('pvp-math-')).toBe(true)
+        expect(q.id.startsWith('calc-')).toBe(true)
         expect(q.correctIndex).toBeGreaterThanOrEqual(0)
         expect(q.correctIndex).toBeLessThan(4)
       }
     }
   })
 
-  it('preparerPoolPvp priorise la banque PvP rapide et rejette les questions de second degré ou trop longues', () => {
+  it('le calibrage rejette les questions de second degré ou trop longues', () => {
     const secondDegre = {
       id: 'db-second-degre',
       prompt: 'Quelle est la forme canonique de la fonction du second degré f(x) = 2x² - 8x + 6 ?',
@@ -106,15 +106,12 @@ describe('banque de questions PvP par niveau', () => {
     }
     expect(estQuestionCalibreePvp(secondDegre)).toBe(false)
     expect(estQuestionCalibreePvp(tropLongue)).toBe(false)
+  })
 
-    const pool = preparerPoolPvp([secondDegre, tropLongue], {
-      subject: 'Maths',
-      grade: '2de',
-      targetCount: 20,
-      seed: 'filtre',
-    })
-    expect(pool).toHaveLength(20)
-    expect(pool.every((q) => q.id.startsWith('pvp-math-'))).toBe(true)
-    expect(pool.some((q) => q.id === 'db-second-degre' || q.id === 'longue')).toBe(false)
+  it('un élève ne reçoit jamais une question de plus d’une classe au-dessus', () => {
+    const niveauDe = new Map(BANQUE_QUESTIONS_PVP.map((q) => [q.id, q.niveau]))
+    for (const q of questionsPvpPour({ subject: 'Français', grade: '6e', count: 40, seed: 'x' })) {
+      expect(['6e', '5e']).toContain(niveauDe.get(q.id.replace(/#r\d+$/, '') as string))
+    }
   })
 })

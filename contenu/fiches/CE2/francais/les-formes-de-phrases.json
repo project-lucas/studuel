@@ -1,0 +1,124 @@
+{
+  "titre": "Les formes de phrases",
+  "accroche": "Dire non, ou montrer une émotion !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/les-formes-de-phrases.webp",
+    "prompt": "a cartoon balloon with a surprised face next to a red crossed circle sign"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La forme négative entoure le verbe : ne… pas."
+            },
+            {
+              "texte": "On dit aussi : ne… plus, ne… jamais, ne… rien."
+            },
+            {
+              "texte": "La forme exclamative montre une émotion : Quelle belle fête !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La forme négative",
+              "contenu": [
+                {
+                  "p": "Pour dire non, deux petits mots **entourent le verbe**."
+                },
+                {
+                  "figures": [
+                    "phrase [Sami|sujet] [ne|négation] [mange|verbe] [pas|négation] [de poisson|complément]."
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "On écrit",
+                      "Ça veut dire"
+                    ],
+                    [
+                      "ne… pas",
+                      "non"
+                    ],
+                    [
+                      "ne… plus",
+                      "c’est fini"
+                    ],
+                    [
+                      "ne… jamais",
+                      "pas une seule fois"
+                    ],
+                    [
+                      "ne… rien",
+                      "aucune chose"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Devant une voyelle, ne devient **n’** : Lina n’aime pas ça."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La forme exclamative",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Elle montre la joie, la peur ou la surprise. Elle finit par un point d’exclamation."
+                },
+                {
+                  "calculs": [
+                    "Quelle belle fête !",
+                    "Lou ferme la porte. → Lou ne ferme pas la porte."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "À l’oral, on oublie souvent ne. À l’écrit, on écrit les deux mots."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase est négative ?<span class=\"choix longs\"><span><b>a</b> Je chante bien.</span><span><b>b</b> Chantes-tu ?</span><span><b>c</b> Je ne chante pas.</span><span><b>d</b> Chante avec moi !</span></span>",
+            "Quelle phrase veut dire que la pluie est finie ?<span class=\"choix longs\"><span><b>a</b> Il pleut encore.</span><span><b>b</b> Il pleut déjà.</span><span><b>c</b> Il ne pleut plus.</span><span><b>d</b> Il ne pleut jamais.</span></span>",
+            "Quelle phrase est négative ET exclamative ?<span class=\"choix longs\"><span><b>a</b> Faut-il pleurer ?</span><span><b>b</b> Il faut pleurer !</span><span><b>c</b> Il ne faut pas pleurer !</span><span><b>d</b> Il ne faut pas pleurer.</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

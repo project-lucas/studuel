@@ -1,0 +1,128 @@
+{
+  "titre": "Les grands compositeurs",
+  "accroche": "Des génies qui ont inventé la musique qu’on joue encore.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/musique/les-grands-compositeurs.webp",
+    "prompt": "an old grand piano with an open lid and a sheet of music"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Bach, Mozart et Beethoven ont vécu au XVIIIe et au début du XIXe siècle."
+            },
+            {
+              "texte": "Beethoven a continué à composer en devenant sourd."
+            },
+            {
+              "texte": "Debussy et Ravel sont des compositeurs français."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Cinq compositeurs",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Compositeur",
+                      "Pays",
+                      "On le connaît pour"
+                    ],
+                    [
+                      "Jean-Sébastien Bach",
+                      "Allemagne",
+                      "les Concertos brandebourgeois"
+                    ],
+                    [
+                      "Wolfgang Amadeus Mozart",
+                      "Autriche",
+                      "Une petite musique de nuit"
+                    ],
+                    [
+                      "Ludwig van Beethoven",
+                      "Allemagne",
+                      "la 9e symphonie"
+                    ],
+                    [
+                      "Claude Debussy",
+                      "France",
+                      "Clair de lune"
+                    ],
+                    [
+                      "Maurice Ravel",
+                      "France",
+                      "le Boléro, en 1928"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des destins",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Mozart, né à Salzbourg, compose dès l’enfance. Beethoven devient sourd, mais il écrit des chefs-d’œuvre. Le final de sa 9e symphonie est devenu un hymne européen."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Écoute un morceau de chaque compositeur. Note celui que tu préfères, et pourquoi."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas le compositeur (celui qui écrit) et l’interprète (celui qui joue)."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel compositeur est né à Salzbourg, en 1756 ?<span class=\"choix longs\"><span><b>a</b> Beethoven</span><span><b>b</b> Debussy</span><span><b>c</b> Mozart</span><span><b>d</b> Bach</span></span>",
+            "Quel compositeur français a écrit le Boléro, en 1928 ?<span class=\"choix longs\"><span><b>a</b> Mozart</span><span><b>b</b> Bach</span><span><b>c</b> Claude Debussy</span><span><b>d</b> Maurice Ravel</span></span>",
+            "Quelle symphonie sert de base à l’hymne européen ?<span class=\"choix longs\"><span><b>a</b> la 5e de Mozart</span><span><b>b</b> la 3e de Debussy</span><span><b>c</b> la 9e de Beethoven</span><span><b>d</b> la 1re de Bach</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

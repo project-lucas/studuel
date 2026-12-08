@@ -1,0 +1,111 @@
+{
+  "titre": "Le verbe conjugué",
+  "accroche": "Le verbe change avec le sujet et avec le temps.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/le-verbe-conjugue.webp",
+    "prompt": "a small wooden football next to a whistle on green grass"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe conjugué change quand le sujet ou le temps change."
+            },
+            {
+              "texte": "Je le repère avec « ne… pas » ou en changeant le temps."
+            },
+            {
+              "texte": "L’infinitif ne change jamais : jouer, finir, prendre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un verbe qui change",
+              "contenu": [
+                {
+                  "p": "Le **verbe conjugué** change quand le sujet change, ou quand le temps change."
+                },
+                {
+                  "calculs": [
+                    "Inès joue → Les filles jouent → Hier, Inès a joué"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trois manipulations pour le repérer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Je change le temps : Elle court → Elle courra.",
+                    "Je change le sujet : Elle court → Nous courons.",
+                    "Je l’encadre avec « ne… pas » : Elle ne court pas."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Inès|sujet] [ne|négation] [joue|verbe] [pas|négation] [aujourd’hui|temps]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’infinitif",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le verbe à l’**infinitif** ne change jamais : jouer, finir, prendre. Il n’a pas de sujet. Dans « Inès veut jouer », seul « veut » est conjugué."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un mot en -er n’est pas toujours conjugué : dans « Tom aime chanter », « chanter » est à l’infinitif."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Mon voisin répare le vélo. », quel mot est le verbe conjugué ?<span class=\"choix\"><span><b>a</b> vélo</span><span><b>b</b> voisin</span><span><b>c</b> répare</span><span><b>d</b> Mon</span></span>",
+            "Dans « Yanis veut gagner la course. », quel est le verbe conjugué ?<span class=\"choix longs\"><span><b>a</b> gagner</span><span><b>b</b> veut gagner</span><span><b>c</b> course</span><span><b>d</b> veut</span></span>",
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Les chiens aboies fort.</span><span><b>b</b> Les chiens aboient fort.</span><span><b>c</b> Les chiens aboyer fort.</span><span><b>d</b> Les chiens aboie fort.</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

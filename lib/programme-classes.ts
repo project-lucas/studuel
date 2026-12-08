@@ -1,3 +1,4 @@
+import { estPrimaire } from '@/lib/primaire'
 import type { ClasseSup, GradeLevel } from '@/lib/types'
 import { CLASSES_SUP, matieresDeClasse } from '@/lib/superieur/cursus'
 
@@ -10,8 +11,6 @@ import { CLASSES_SUP, matieresDeClasse } from '@/lib/superieur/cursus'
  * La base (`subjects.levels`) dit où il y a du CONTENU ; cette table dit ce
  * qu'un élève de la classe suit vraiment. L'onboarding croise les deux.
  * Repères (Éducation nationale, rentrée 2025) :
- * - cycle 2 (CP → CE2) : pas encore d'histoire-géo, c'est « Questionner le
- *   monde » (ici sciences et technologie) ;
  * - la technologie a quitté la 6e à la rentrée 2023 ;
  * - la LV2 (allemand, espagnol) est un choix, l'anglais est la LV1 par défaut ;
  * - en 1re et Tle générales, maths, physique-chimie, SVT… sont des
@@ -31,33 +30,23 @@ export type ProgrammeClasse = {
 
 const LANGUES_VIVANTES_2 = ['allemand', 'espagnol'] as const
 
-const PRIMAIRE_CYCLE_2: ProgrammeClasse = {
+/**
+ * LE PRIMAIRE (08/12/2026) : les mêmes matières du CP au CM2, toutes écrites
+ * (migrations 661 → 676, docs/CADRAGE-PRIMAIRE.md). Le sport n'en est pas : un enfant
+ * qui ouvre une carte « Bientôt » croit l'app cassée.
+ */
+const PRIMAIRE: ProgrammeClasse = {
   obligatoires: [
     'francais',
     'maths',
-    'anglais',
     'sciences-technologie',
+    'histoire-geo',
+    'anglais',
     'emc',
     'arts-plastiques',
     'musique',
-    'sport',
   ],
   aChoisir: [],
-}
-
-const PRIMAIRE_CYCLE_3: ProgrammeClasse = {
-  obligatoires: [
-    'francais',
-    'maths',
-    'anglais',
-    'histoire-geo',
-    'sciences-technologie',
-    'emc',
-    'arts-plastiques',
-    'musique',
-    'sport',
-  ],
-  aChoisir: [...LANGUES_VIVANTES_2],
 }
 
 const COLLEGE_TRONC = [
@@ -117,11 +106,11 @@ const SPECIALITES_TECHNO_TLE = [
 ]
 
 export const PROGRAMME_PAR_CLASSE: Record<GradeLevel, ProgrammeClasse> = {
-  CP: PRIMAIRE_CYCLE_2,
-  CE1: PRIMAIRE_CYCLE_2,
-  CE2: PRIMAIRE_CYCLE_2,
-  CM1: PRIMAIRE_CYCLE_3,
-  CM2: PRIMAIRE_CYCLE_3,
+  CP: PRIMAIRE,
+  CE1: PRIMAIRE,
+  CE2: PRIMAIRE,
+  CM1: PRIMAIRE,
+  CM2: PRIMAIRE,
   '6e': {
     obligatoires: COLLEGE_TRONC,
     // Classe bilangue : une seconde langue dès la 6e, sur choix.
@@ -240,7 +229,8 @@ export function estDansLaClasse(
   grade: string,
 ): boolean {
   if (!subject.levels.includes(grade)) return false
-  if (subject.category === 'culture') return true
+  // Ni fiscalité ni économie avant le collège.
+  if (subject.category === 'culture') return !estPrimaire(grade)
   const programme = programmeDeClasse(grade)
   if (!programme) return false
   return (

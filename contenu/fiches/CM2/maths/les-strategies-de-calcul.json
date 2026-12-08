@@ -1,0 +1,140 @@
+{
+  "titre": "Les stratégies de calcul",
+  "accroche": "Calculer vite, sans poser, c’est un jeu d’astuces.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-strategies-de-calcul.webp",
+    "prompt": "a small magician hat with colorful number blocks coming out of it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je décompose : 6 × 23 = 6 × 20 + 6 × 3."
+            },
+            {
+              "texte": "Je compense : 99 + 47 = 100 + 47 − 1."
+            },
+            {
+              "texte": "Pour × 5 : je multiplie par 10, puis je prends la moitié."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Décomposer",
+              "contenu": [
+                {
+                  "p": "On coupe un nombre en morceaux faciles."
+                },
+                {
+                  "calculs": [
+                    "6 × 23 = 6 × 20 + 6 × 3 = 120 + 18 = 138"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema ? : 120 ; 18"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Compenser",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour ajouter 99, on ajoute 100 puis on retire 1."
+                },
+                {
+                  "calculs": [
+                    "99 + 47 = 100 + 47 − 1 = 146"
+                  ]
+                },
+                {
+                  "p": "Pour ajouter 9 : on ajoute 10 puis on retire 1."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Compléter à la dizaine",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour 38 + 7, on complète 38 jusqu’à 40."
+                },
+                {
+                  "figures": [
+                    "droite 35 50 1 : 38 40 45"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "38 + 2 = 40, puis 40 + 5 = 45"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Doubler, prendre la moitié",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "× 4 : on double deux fois. 4 × 15 = 30 puis 60.",
+                    "× 5 : × 10 puis moitié. 5 × 18 = 180 ÷ 2 = 90.",
+                    "× 25 : 4 × 25 = 100 !"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "N’oublie pas la moitié à la fin : 5 × 18, ce n’est pas 180, c’est 90 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "25 × 4 = ?<span class=\"choix\"><span><b>a</b> 29</span><span><b>b</b> 90</span><span><b>c</b> 125</span><span><b>d</b> 100</span></span>",
+            "Un livre coûte 25 €. Malo en achète 8. Combien paie-t-il ?<span class=\"choix\"><span><b>a</b> 160 €</span><span><b>b</b> 175 €</span><span><b>c</b> 200 €</span><span><b>d</b> 250 €</span></span>",
+            "78 − 19 = ?<span class=\"choix\"><span><b>a</b> 61</span><span><b>b</b> 59</span><span><b>c</b> 57</span><span><b>d</b> 69</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

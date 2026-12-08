@@ -1,0 +1,116 @@
+{
+  "titre": "Les lettres muettes",
+  "accroche": "Chut ! Certaines lettres ne font pas de bruit.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/les-lettres-muettes.webp",
+    "prompt": "a small cartoon bell wrapped in a soft scarf, quiet"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une lettre muette s’écrit, mais ne s’entend pas."
+            },
+            {
+              "texte": "Pour la trouver, je cherche un mot de la famille : petit, petite."
+            },
+            {
+              "texte": "La lettre h est souvent muette : un homme, une horloge."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Elles ne font pas de bruit",
+              "contenu": [
+                {
+                  "figures": [
+                    "mot cha(t) ; lou(p) ; gro(s) ; tortu(e)"
+                  ]
+                },
+                {
+                  "p": "Les lettres en gris sont **muettes**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’astuce",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Cherche un mot de la famille. La lettre se réveille !"
+                },
+                {
+                  "tableau": [
+                    [
+                      "On n’entend pas",
+                      "On entend"
+                    ],
+                    [
+                      "un chat",
+                      "un chaton"
+                    ],
+                    [
+                      "petit",
+                      "petite"
+                    ],
+                    [
+                      "grand",
+                      "grande"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "mot (h)omme ; (h)orloge"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Au début d’un mot, h est muette aussi : un homme."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot t’aide à trouver la fin de grand ?<span class=\"choix\"><span><b>a</b> grande</span><span><b>b</b> grain</span><span><b>c</b> gras</span><span><b>d</b> graine</span></span>",
+            "Comment on écrit ? Le contraire de petit, c’est…<span class=\"choix\"><span><b>a</b> gran</span><span><b>b</b> grand</span><span><b>c</b> grant</span><span><b>d</b> grans</span></span>",
+            "Dans quel mot la dernière lettre s’entend ?<span class=\"choix\"><span><b>a</b> loup</span><span><b>b</b> rat</span><span><b>c</b> nid</span><span><b>d</b> sac</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

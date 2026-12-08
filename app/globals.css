@@ -6252,3 +6252,27 @@ html.arene-figee body {
     0 0 0 4px color-mix(in oklch, var(--primary), black 45%),
     0 3px 5px rgb(40 20 80 / 0.3);
 }
+
+/* LES FRACTIONS À L'ÉTAGE (primaire, components/ui/TexteFractions) : « 3/4 »
+   reste en ligne partout ailleurs. */
+[data-primaire] .fraction {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  margin-inline: 0.12em;
+  vertical-align: middle;
+  font-size: 0.9em;
+  font-weight: 800;
+  line-height: 1.02;
+}
+[data-primaire] .fraction-barre {
+  align-self: stretch;
+  height: 0.1em;
+  min-width: 1em;
+  margin-block: 0.06em;
+  overflow: hidden;
+  border-radius: 1em;
+  background: currentColor;
+  color: inherit;
+  text-indent: -9em;
+}

@@ -1,0 +1,106 @@
+{
+  "titre": "Les chaînes alimentaires",
+  "accroche": "Qui mange qui dans la nature ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/les-chaines-alimentaires.webp",
+    "prompt": "a leaf, a caterpillar, a bird and a fox linked by chain rings"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La chaîne commence toujours par une plante."
+            },
+            {
+              "texte": "La flèche veut dire « est mangé par »."
+            },
+            {
+              "texte": "Si un maillon disparaît, les autres souffrent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire une chaîne",
+              "contenu": [
+                {
+                  "p": "La flèche veut dire « **est mangé par** ». On commence toujours par une plante."
+                },
+                {
+                  "figures": [
+                    "chaine salade → chenille → oiseau → renard"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trois rôles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "Le **producteur** : la plante fabrique sa nourriture grâce au soleil.",
+                    "Les **consommateurs** : les animaux qui mangent.",
+                    "Les **décomposeurs** : champignons et vers qui nettoient la terre."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un équilibre fragile",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si les chenilles disparaissent, les oiseaux ont faim. Et les salades poussent trop !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne lis pas la flèche à l’envers : elle va du mangé vers le mangeur."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Par quoi commence une chaîne alimentaire ?<span class=\"choix longs\"><span><b>a</b> un renard</span><span><b>b</b> un lion</span><span><b>c</b> un oiseau</span><span><b>d</b> une plante</span></span>",
+            "À quoi servent les vers de terre ?<span class=\"choix longs\"><span><b>a</b> à chasser les lions</span><span><b>b</b> à décomposer les déchets</span><span><b>c</b> à produire du lait</span><span><b>d</b> à colorer l’eau</span></span>",
+            "Dans « algue → poisson → phoque », le poisson…<span class=\"choix longs\"><span><b>a</b> n’est mangé par personne</span><span><b>b</b> mange le phoque</span><span><b>c</b> est une plante</span><span><b>d</b> mange l’algue</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

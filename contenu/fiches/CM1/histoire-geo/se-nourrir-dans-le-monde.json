@@ -1,0 +1,125 @@
+{
+  "titre": "Se nourrir dans le monde",
+  "accroche": "Du champ à l’assiette : comment le monde se nourrit.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/histoire-geo/se-nourrir-dans-le-monde.webp",
+    "prompt": "a wicker basket with bread, a carrot and an apple on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On se nourrit grâce à l’agriculture, à l’élevage et à la pêche."
+            },
+            {
+              "texte": "Le blé, le riz et le maïs sont des céréales très cultivées."
+            },
+            {
+              "texte": "Dans le monde, certaines personnes n’ont pas assez à manger."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Cultiver, élever, pêcher",
+              "contenu": [
+                {
+                  "p": "Pour manger, on pratique trois activités."
+                },
+                {
+                  "liste": [
+                    "L’**agriculture** cultive la terre : blé, riz, maïs, légumes, fruits.",
+                    "L’**élevage** nourrit des animaux pour leur viande, leur lait ou leurs œufs.",
+                    "La **pêche** attrape des poissons."
+                  ]
+                },
+                {
+                  "figures": [
+                    "image vache ; poisson ; poule"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les céréales",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les **céréales** sont la base de l’alimentation dans le monde : le blé sert à faire le pain, le riz pousse dans des rizières inondées, surtout en Asie, et le maïs est cultivé dans beaucoup de pays."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux façons de cultiver",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Dans l’agriculture **intensive**, de grandes fermes utilisent des machines pour produire beaucoup et vendre. Dans l’agriculture **vivrière**, une famille cultive pour se nourrir elle-même, avec des outils simples."
+                },
+                {
+                  "figures": [
+                    "carte monde-climats"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Une faim qui existe encore",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Une sécheresse, une guerre ou la pauvreté empêchent encore des millions de personnes de manger à leur faim. Pourtant, une partie de la nourriture est gaspillée."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Il n’y a pas pénurie partout : certains pays jettent de la nourriture quand d’autres en manquent."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle céréale sert à faire le pain ?<span class=\"choix longs\"><span><b>a</b> Le blé</span><span><b>b</b> L’avoine</span><span><b>c</b> Le riz</span><span><b>d</b> Le maïs</span></span>",
+            "Une agriculture qui nourrit surtout la famille du paysan est dite …….<span class=\"choix longs\"><span><b>a</b> vivrière</span><span><b>b</b> mécanique</span><span><b>c</b> industrielle</span><span><b>d</b> intensive</span></span>",
+            "Quelle situation peut provoquer la faim ?<span class=\"choix longs\"><span><b>a</b> Une récolte abondante</span><span><b>b</b> Une longue sécheresse</span><span><b>c</b> Une pluie régulière</span><span><b>d</b> Un marché bien rempli</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,113 @@
+{
+  "titre": "Les longueurs",
+  "accroche": "Du petit crayon à la longue route !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-longueurs.webp",
+    "prompt": "a yellow folding ruler next to a tiny pencil"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le centimètre (cm) pour les petites choses."
+            },
+            {
+              "texte": "Le mètre (m) pour une pièce : 1 m = 100 cm."
+            },
+            {
+              "texte": "Le kilomètre (km) pour un voyage : 1 km = 1 000 m."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Avec la règle",
+              "contenu": [
+                {
+                  "p": "Je pose le **zéro** au début du trait. Je lis le nombre au bout."
+                },
+                {
+                  "figures": [
+                    "regle 7"
+                  ]
+                },
+                {
+                  "p": "Ce trait mesure **7 cm**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les égalités",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "calculs": [
+                    "1 m = 100 cm",
+                    "1 km = 1 000 m"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Comparer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "figures": [
+                    "traits 6 ; 9"
+                  ]
+                },
+                {
+                  "p": "B est plus long que A."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On part du zéro, pas du bord de la règle !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Pour mesurer un crayon, je prends…<span class=\"choix longs\"><span><b>a</b> le centimètre</span><span><b>b</b> le kilomètre</span><span><b>c</b> le kilogramme</span><span><b>d</b> le mètre</span></span>",
+            "Un ruban mesure 1 m. On coupe 40 cm. Il reste…<span class=\"choix\"><span><b>a</b> 140 cm</span><span><b>b</b> 39 cm</span><span><b>c</b> 40 cm</span><span><b>d</b> 60 cm</span></span>",
+            "Awa court 500 m, deux fois. Elle a couru…<span class=\"choix\"><span><b>a</b> 1 km</span><span><b>b</b> 100 m</span><span><b>c</b> 2 km</span><span><b>d</b> 502 m</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

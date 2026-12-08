@@ -151,7 +151,7 @@ export default async function ConfidentialitePage() {
 
       <Section titre="Les moins de 15 ans">
         <p>
-          {EDITEUR.marque} est fait pour les collégiens et les lycéens. Avant 15 ans, l’accord d’un parent est
+          {EDITEUR.marque} s’adresse aux élèves du CP aux études supérieures. Du CP au CM2, c’est un parent qui crée le compte, et rien n’est jamais envoyé à une intelligence artificielle. Avant 15 ans, l’accord d’un parent est
           nécessaire pour utiliser l’app{versionStore ? '.' : ' ; l’abonnement Studuel+ est toujours souscrit par un adulte.'}
         </p>
       </Section>

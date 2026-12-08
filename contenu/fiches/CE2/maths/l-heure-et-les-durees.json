@@ -1,0 +1,135 @@
+{
+  "titre": "L’heure et les durées",
+  "accroche": "Un film de 2 h : à quelle heure finit-il ?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/l-heure-et-les-durees.webp",
+    "prompt": "a round alarm clock with two bells on top, showing half past three, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 h = 60 min et 1 demi-heure = 30 min."
+            },
+            {
+              "texte": "Un quart d’heure dure 15 minutes."
+            },
+            {
+              "texte": "Pour une durée, j’avance jusqu’à l’heure pile."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire l’heure",
+              "contenu": [
+                {
+                  "p": "La petite aiguille donne les heures. La grande aiguille donne les minutes."
+                },
+                {
+                  "figures": [
+                    "horloge 3:30 ; 10:15"
+                  ]
+                },
+                {
+                  "p": "L’horloge A indique 3 h 30. L’horloge B indique 10 h 15."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Heure, demi-heure, quart d’heure",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Durée",
+                      "Minutes"
+                    ],
+                    [
+                      "1 heure",
+                      "60 min"
+                    ],
+                    [
+                      "1 demi-heure",
+                      "30 min"
+                    ],
+                    [
+                      "1 quart d’heure",
+                      "15 min"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Calculer une durée",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On avance jusqu’à l’heure pile, puis on continue."
+                },
+                {
+                  "calculs": [
+                    "14 h 30 → 15 h → 16 h"
+                  ]
+                },
+                {
+                  "figures": [
+                    "horloge 14:30 ; 16:00"
+                  ]
+                },
+                {
+                  "p": "De 14 h 30 à 15 h, il y a 30 min. De 15 h à 16 h, il y a 1 h. Le film finit à 16 h."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "1 h 30 ne fait pas 130 minutes : 1 h 30 = 60 + 30 = 90 minutes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de minutes y a-t-il dans une heure ?<span class=\"choix\"><span><b>a</b> 100</span><span><b>b</b> 24</span><span><b>c</b> 30</span><span><b>d</b> 60</span></span>",
+            "Un film commence à 14 h 30 et dure 1 h 30. À quelle heure finit-il ?<span class=\"choix\"><span><b>a</b> 15 h 30</span><span><b>b</b> 16 h 30</span><span><b>c</b> 16 h</span><span><b>d</b> 15 h</span></span>",
+            "Une chanson dure 3 minutes. Combien de secondes cela fait-il ?<span class=\"choix\"><span><b>a</b> 180 s</span><span><b>b</b> 63 s</span><span><b>c</b> 300 s</span><span><b>d</b> 90 s</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

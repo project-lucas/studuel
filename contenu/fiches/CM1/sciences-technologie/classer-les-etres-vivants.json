@@ -1,0 +1,152 @@
+{
+  "titre": "Classer les êtres vivants",
+  "accroche": "Mammifère, oiseau, insecte : à chacun son groupe.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/classer-les-etres-vivants.webp",
+    "prompt": "a magnifying glass resting on a green oak leaf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On range les êtres vivants selon leurs caractères communs."
+            },
+            {
+              "texte": "Les groupes s’emboîtent : animaux, vertébrés, mammifères…"
+            },
+            {
+              "texte": "Un insecte a six pattes. L’araignée en a huit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les caractères communs",
+              "contenu": [
+                {
+                  "p": "Classer, c’est regrouper les êtres vivants qui ont des **caractères communs**. On regarde comment ils sont faits, pas où ils vivent. La baleine vit dans l’eau. Pourtant, elle est rangée avec l’écureuil, car les deux allaitent leurs petits."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des groupes qui s’emboîtent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les groupes s’emboîtent, comme des poupées russes."
+                },
+                {
+                  "calculs": [
+                    "êtres vivants → animaux → vertébrés → mammifères → écureuil"
+                  ]
+                },
+                {
+                  "p": "Les **vertébrés** ont une colonne vertébrale."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Groupe",
+                      "Ce qu’on observe"
+                    ],
+                    [
+                      "mammifères",
+                      "poils, petits allaités"
+                    ],
+                    [
+                      "oiseaux",
+                      "plumes et bec"
+                    ],
+                    [
+                      "reptiles",
+                      "peau couverte d’écailles"
+                    ],
+                    [
+                      "amphibiens",
+                      "peau nue et humide"
+                    ],
+                    [
+                      "poissons",
+                      "écailles et branchies"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image chaton ; canard ; tortue ; poisson"
+                  ]
+                },
+                {
+                  "p": "Voici un mammifère (A), un oiseau (B), un reptile (C) et un poisson (D)."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les invertébrés",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les **invertébrés** n’ont pas de colonne vertébrale : l’escargot, le ver de terre, l’araignée. Un insecte a six pattes."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Plantes et champignons",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Le chêne est une plante. Le champignon n’est ni une plante ni un animal : il forme un groupe à part."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’araignée n’est pas un insecte : elle a huit pattes, et un insecte en a six."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’ont en commun tous les mammifères ?<span class=\"choix longs\"><span><b>a</b> Ils vivent dans l’eau</span><span><b>b</b> Ils allaitent leurs petits</span><span><b>c</b> Ils ont des plumes</span><span><b>d</b> Ils ont huit pattes</span></span>",
+            "Quel animal est un invertébré ?<span class=\"choix longs\"><span><b>a</b> La tortue</span><span><b>b</b> Le lapin</span><span><b>c</b> Le canard</span><span><b>d</b> L’escargot</span></span>",
+            "Quelle suite de groupes va du plus grand au plus petit ?<span class=\"choix longs\"><span><b>a</b> Vertébrés, animaux, mammifères</span><span><b>b</b> Mammifères, vertébrés, animaux</span><span><b>c</b> Mammifères, animaux, vertébrés</span><span><b>d</b> Animaux, vertébrés, mammifères</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

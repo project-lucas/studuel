@@ -1,0 +1,126 @@
+{
+  "titre": "Les déplacements",
+  "accroche": "Avance, tourne, recule : un robot suit tes ordres.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-deplacements.webp",
+    "prompt": "a small toy robot standing at the start of a tiled path"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On décrit un déplacement avec des mots précis et dans l’ordre."
+            },
+            {
+              "texte": "Un quart de tour correspond à un angle droit."
+            },
+            {
+              "texte": "Sur un quadrillage : D, G, H, B pour droite, gauche, haut, bas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le vocabulaire",
+              "contenu": [
+                {
+                  "p": "On utilise des mots précis : avancer, reculer, tourner à droite, tourner à gauche, devant, derrière, au-dessus, en dessous. Un **quart de tour** correspond à un angle droit, un **demi-tour** à deux quarts de tour."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Sur un quadrillage",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Chaque lettre est un déplacement d’un carreau : **D** pour droite, **G** pour gauche, **H** pour haut, **B** pour bas."
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 D D H H D"
+                  ]
+                },
+                {
+                  "p": "Le point rouge est le départ, A1. Le point jaune est l’arrivée."
+                },
+                {
+                  "calculs": [
+                    "A1 → D D → C1 → H H → C3 → D → D3"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un programme pour un robot",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un programme est une suite d’instructions, dans l’ordre. Si on change l’ordre, le robot n’arrive plus au même endroit."
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 H D H D"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Les assemblages de cubes",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Pour compter les cubes d’un assemblage, on les compte étage par étage. Deux étages de 6 cubes font 6 × 2 = 12 cubes."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "« Tourner à droite » se dit du point de vue de celui qui avance, pas du point de vue de celui qui regarde."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un robot fait un quart de tour à droite. Quel angle forme-t-il ?<span class=\"choix longs\"><span><b>a</b> Un angle de 45°</span><span><b>b</b> Un demi-tour</span><span><b>c</b> Un angle droit</span><span><b>d</b> Un tour entier</span></span>",
+            "Un robot est en A1. Il fait : D, D, H. Sur quelle case arrive-t-il ?<span class=\"choix\"><span><b>a</b> C2</span><span><b>b</b> D2</span><span><b>c</b> C1</span><span><b>d</b> B3</span></span>",
+            "Quel programme mène de A1 à C3 en 4 déplacements ?<span class=\"choix\"><span><b>a</b> D H H H</span><span><b>b</b> D D H H</span><span><b>c</b> H H H D</span><span><b>d</b> D D D H</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

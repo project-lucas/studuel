@@ -1,0 +1,108 @@
+{
+  "titre": "De Monet à Picasso",
+  "accroche": "Quand la peinture a cessé de copier le réel.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/arts-plastiques/de-monet-a-picasso.webp",
+    "prompt": "a paint palette with blobs of pastel colors and a thick brush leaning on a canvas"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Monet : l’impressionnisme, la lumière en un instant."
+            },
+            {
+              "texte": "Van Gogh : la couleur pour dire ce qu’on ressent."
+            },
+            {
+              "texte": "Picasso : le cubisme, plusieurs points de vue à la fois."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’impressionnisme",
+              "contenu": [
+                {
+                  "p": "En 1872, Claude Monet peint le port du Havre au lever du jour. Ce tableau a donné son nom au mouvement : l’**impressionnisme**. Les peintres travaillent vite, dehors, avec des touches de couleur visibles, pour garder l’**impression** d’un instant."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Van Gogh",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Vincent van Gogh pose de la peinture épaisse. Dans « La Nuit étoilée », les étoiles tourbillonnent : il peint ce qu’il ressent plus que ce qu’il voit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le cubisme",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Au début du XXe siècle, Pablo Picasso et Georges Braque inventent le **cubisme** : un visage est montré de face et de profil en même temps, avec des formes géométriques."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "À essayer chez toi",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Dessine un objet de ta table de trois façons : très précis, flou comme Monet, découpé en formes comme Picasso."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un tableau flou ou déformé n’est pas raté : c’est un choix de l’artiste."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel peintre a donné son nom à l’impressionnisme, avec un tableau de 1872 ?<span class=\"choix longs\"><span><b>a</b> Claude Monet</span><span><b>b</b> Pablo Picasso</span><span><b>c</b> Georges Braque</span><span><b>d</b> Vincent van Gogh</span></span>",
+            "Qui a peint « La Nuit étoilée » ?<span class=\"choix longs\"><span><b>a</b> Claude Monet</span><span><b>b</b> Vincent van Gogh</span><span><b>c</b> Pablo Picasso</span><span><b>d</b> Georges Braque</span></span>",
+            "Quelle œuvre est un tableau cubiste de Picasso ?<span class=\"choix longs\"><span><b>a</b> Les Tournesols de Van Gogh</span><span><b>b</b> La Nuit étoilée de Van Gogh</span><span><b>c</b> Les Nymphéas de Monet</span><span><b>d</b> Les Demoiselles d’Avignon</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

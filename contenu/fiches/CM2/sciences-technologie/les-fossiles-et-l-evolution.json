@@ -1,0 +1,123 @@
+{
+  "titre": "Les fossiles et l’évolution",
+  "accroche": "Des dinosaures… aux oiseaux du jardin !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/les-fossiles-et-l-evolution.webp",
+    "prompt": "a spiral ammonite fossil in a piece of grey rock"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un fossile est la trace d’un être vivant, conservée dans la roche."
+            },
+            {
+              "texte": "Les espèces changent au fil du temps : c’est l’évolution."
+            },
+            {
+              "texte": "Les êtres vivants sont tous parents, de près ou de loin."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comment naît un fossile ?",
+              "contenu": [
+                {
+                  "p": "Un **fossile** est la trace d’un être vivant très ancien, conservée dans la roche : un os, une coquille, une empreinte de pas."
+                },
+                {
+                  "calculs": [
+                    "l’animal meurt → la boue le recouvre → la boue devient roche → on le découvre"
+                  ]
+                },
+                {
+                  "p": "Plus une couche de roche est **profonde**, plus elle est **ancienne**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La longue histoire de la vie",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "frise Il y a plus de 3 milliards d’années = les premiers êtres vivants ; Il y a 230 millions d’années = les premiers dinosaures ; Il y a 66 millions d’années = la disparition des dinosaures ; Il y a 300 000 ans = les premiers humains comme nous"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’évolution",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les êtres vivants **changent** au fil des générations : c’est l’**évolution**. Dans une espèce, chacun est un peu différent. Ceux qui sont les mieux adaptés à leur milieu vivent plus longtemps et ont plus de petits. Leurs caractères se répandent."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Tous cousins",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Les êtres vivants ont des **ancêtres communs**. Les oiseaux descendent de petits dinosaures à plumes !"
+                },
+                {
+                  "figures": [
+                    "image canard ; poule"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’humain ne descend pas du chimpanzé. Ce sont deux cousins : ils ont un ancêtre commun, disparu depuis longtemps."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce qu’un fossile ?<span class=\"choix longs\"><span><b>a</b> La trace d’un être vivant ancien</span><span><b>b</b> Un caillou venu de l’espace</span><span><b>c</b> Une pierre taillée par l’homme</span><span><b>d</b> Un animal qui dort sous terre</span></span>",
+            "Deux fossiles sont dans deux couches de roche. Lequel est le plus ancien ?<span class=\"choix longs\"><span><b>a</b> celui de la couche du bas</span><span><b>b</b> le plus gros des deux</span><span><b>c</b> le plus abîmé des deux</span><span><b>d</b> celui de la couche du haut</span></span>",
+            "Dans la neige, quels lapins ont le plus de chances de survivre ?<span class=\"choix longs\"><span><b>a</b> les lapins noirs</span><span><b>b</b> les lapins bruns</span><span><b>c</b> les lapins blancs</span><span><b>d</b> les lapins roux</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

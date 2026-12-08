@@ -1,0 +1,110 @@
+{
+  "titre": "Fondre et geler",
+  "accroche": "À 0 degré, l’eau change d’état.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/fondre-et-geler.webp",
+    "prompt": "a melting snowman with a thermometer next to it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La fusion : la glace devient de l’eau."
+            },
+            {
+              "texte": "La solidification : l’eau devient de la glace."
+            },
+            {
+              "texte": "Les deux se passent à 0 degré."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La glace fond",
+              "contenu": [
+                {
+                  "p": "Quand il fait plus de **0 degré**, la glace devient liquide : elle **fond**. On appelle ce changement la **fusion**."
+                },
+                {
+                  "figures": [
+                    "thermometre -5 ; 10"
+                  ]
+                },
+                {
+                  "p": "À gauche, il gèle. À droite, la glace fond."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’eau gèle",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Au congélateur, l’eau devient solide : c’est la **solidification**. Elle commence à geler à **0 degré**."
+                },
+                {
+                  "calculs": [
+                    "eau liquide → il fait froid → glace solide"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un détail étonnant",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Quand l’eau gèle, elle **prend plus de place**. Une bouteille pleine d’eau peut éclater au congélateur !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La glace ne disparaît pas quand elle fond : elle devient de l’eau."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "À quelle température l’eau gèle-t-elle ?<span class=\"choix longs\"><span><b>a</b> 0 degré</span><span><b>b</b> 20 degrés</span><span><b>c</b> 10 degrés</span><span><b>d</b> 100 degrés</span></span>",
+            "Pourquoi une bouteille pleine peut-elle éclater au congélateur ?<span class=\"choix longs\"><span><b>a</b> l’air gèle</span><span><b>b</b> l’eau gelée est plus chaude</span><span><b>c</b> l’eau gelée prend plus de place</span><span><b>d</b> le bouchon fond</span></span>",
+            "On met du sel sur les routes en hiver pour…<span class=\"choix longs\"><span><b>a</b> empêcher la glace</span><span><b>b</b> nourrir les vaches</span><span><b>c</b> faire de la pluie</span><span><b>d</b> colorer la neige</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

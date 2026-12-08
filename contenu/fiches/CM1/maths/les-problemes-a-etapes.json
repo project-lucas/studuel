@@ -1,0 +1,117 @@
+{
+  "titre": "Les problèmes à étapes",
+  "accroche": "Un problème, plusieurs étapes : je fais un plan.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-problemes-a-etapes.webp",
+    "prompt": "a short staircase with three steps and a small flag on top, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je lis, je repère ce qu’on cherche, puis je découpe en étapes."
+            },
+            {
+              "texte": "Chaque étape donne un résultat utile pour la suivante."
+            },
+            {
+              "texte": "Je relis la question et je vérifie que ma réponse a du sens."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire et repérer",
+              "contenu": [
+                {
+                  "p": "Je cherche **ce qu’on demande** (l’argent qui reste) et **les données utiles** (20 €, 3 cahiers à 4 €, 2 stylos à 2 €)."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Découper en étapes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Prix des cahiers : 3 × 4 = 12 €",
+                    "Prix des stylos : 2 × 2 = 4 €",
+                    "Total dépensé : 12 + 4 = 16 €",
+                    "Il reste : 20 − 16 = 4 €"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 20 : 16 ; ?"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Vérifier",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Je relis la question. Je contrôle : 16 + 4 = 20, le compte est bon."
+                },
+                {
+                  "calculs": [
+                    "20 − (3 × 4 + 2 × 2) = 4"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 16 : 12 ; 4"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le résultat d’une étape n’est pas toujours la réponse : 16 €, c’est ce qu’elle dépense, pas ce qui lui reste !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Tom a 5 billes bleues et 7 rouges. Il en perd 3. Combien lui en reste-t-il ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 2</span><span><b>c</b> 15</span><span><b>d</b> 9</span></span>",
+            "Un cinéma a 8 rangées de 12 places. 75 personnes sont assises. Combien de places libres ?<span class=\"choix\"><span><b>a</b> 171</span><span><b>b</b> 23</span><span><b>c</b> 20</span><span><b>d</b> 21</span></span>",
+            "Un car part avec 45 élèves. À l’arrêt, 12 descendent et 8 montent. Combien dans le car ?<span class=\"choix\"><span><b>a</b> 41</span><span><b>b</b> 25</span><span><b>c</b> 49</span><span><b>d</b> 65</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

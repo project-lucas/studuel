@@ -1,0 +1,149 @@
+{
+  "titre": "Présent, imparfait, futur",
+  "accroche": "Hier, aujourd’hui, demain : trois temps à ne pas mélanger.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/present-imparfait-futur.webp",
+    "prompt": "a small calendar page with a yellow sticky note next to a wooden hourglass, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le présent dit ce qui se passe maintenant : il joue."
+            },
+            {
+              "texte": "L’imparfait raconte le passé : il jouait. Le futur annonce : il jouera."
+            },
+            {
+              "texte": "Au futur, le r de l’infinitif reste : tu joueras."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois moments, trois temps",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Temps",
+                      "Quand ?",
+                      "Exemple"
+                    ],
+                    [
+                      "présent",
+                      "maintenant",
+                      "il joue"
+                    ],
+                    [
+                      "imparfait",
+                      "avant, une habitude",
+                      "il jouait"
+                    ],
+                    [
+                      "futur",
+                      "plus tard",
+                      "il jouera"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le présent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Au présent, les verbes en **-er** se terminent par **-e, -es, -e, -ons, -ez, -ent**."
+                },
+                {
+                  "calculs": [
+                    "je joue, tu joues, nous jouons, ils jouent"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’imparfait",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "À l’imparfait, on trouve **-ais, -ais, -ait, -ions, -iez, -aient**."
+                },
+                {
+                  "calculs": [
+                    "nous jouions, vous jouiez"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Le futur",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Au futur, on garde l’infinitif et on ajoute **-ai, -as, -a, -ons, -ez, -ont**."
+                },
+                {
+                  "figures": [
+                    "phrase [Tom|sujet] [jouera|verbe] [demain|CC]."
+                  ]
+                },
+                {
+                  "calculs": [
+                    "je finirai, tu joueras, ils chanteront"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Au futur, le r de l’infinitif reste : tu joueras, et non « tu jouras »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel verbe est au futur ?<span class=\"choix longs\"><span><b>a</b> Il chante</span><span><b>b</b> Il a chanté</span><span><b>c</b> Il chantera</span><span><b>d</b> Il chantait</span></span>",
+            "« Tu mangeais » est à quel temps ?<span class=\"choix longs\"><span><b>a</b> Au futur</span><span><b>b</b> À l’imparfait</span><span><b>c</b> Au présent</span><span><b>d</b> Au passé composé</span></span>",
+            "Quel est le futur de « vous finissez » ?<span class=\"choix longs\"><span><b>a</b> vous finirez</span><span><b>b</b> vous finissez</span><span><b>c</b> vous finissiez</span><span><b>d</b> vous finirai</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

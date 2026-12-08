@@ -1,0 +1,111 @@
+{
+  "titre": "Le verbe et son sujet",
+  "accroche": "Le verbe écoute son sujet : il s’accorde avec lui.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/le-verbe-et-son-sujet.webp",
+    "prompt": "a bowl of steaming soup with a wooden spoon on a school canteen tray"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe prend la personne et le nombre de son sujet."
+            },
+            {
+              "texte": "Deux sujets reliés par « et » : verbe au pluriel."
+            },
+            {
+              "texte": "Des mots peuvent séparer le sujet du verbe : l’accord reste."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le verbe s’accorde avec son sujet",
+              "contenu": [
+                {
+                  "p": "Le verbe prend la **personne** et le **nombre** de son sujet."
+                },
+                {
+                  "liste": [
+                    "Un seul sujet : Noé mange. (il, singulier)",
+                    "Plusieurs sujets : Awa et Noé mangent. (ils, pluriel)"
+                  ]
+                },
+                {
+                  "p": "Je trouve d’abord le sujet avec « c’est… qui »."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Quand des mots s’intercalent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un groupe peut se glisser entre le sujet et le verbe. L’accord ne change pas."
+                },
+                {
+                  "figures": [
+                    "phrase [Les enfants|sujet] [de ma classe|complément du nom] [mangent|verbe] [dehors|lieu]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le test du pronom",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour vérifier, je remplace le sujet par un pronom : Les enfants de ma classe → **ils** mangent."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le verbe ne s’accorde pas avec le mot juste avant lui. Dans « Le chien de mes cousins aboie », le sujet est « chien » : on écrit « aboie »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Les élèves lis un conte.</span><span><b>b</b> Les élèves lisent un conte.</span><span><b>c</b> Les élèves lit un conte.</span><span><b>d</b> Les élèves lisez un conte.</span></span>",
+            "Quel est le sujet du verbe dans « Awa et Noé mangent. » ?<span class=\"choix longs\"><span><b>a</b> Noé</span><span><b>b</b> Awa</span><span><b>c</b> mangent</span><span><b>d</b> Awa et Noé</span></span>",
+            "Elles …… un gâteau.<span class=\"choix longs\"><span><b>a</b> préparer</span><span><b>b</b> préparent</span><span><b>c</b> prépare</span><span><b>d</b> préparons</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

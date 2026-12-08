@@ -57,7 +57,9 @@ import {
   avancement,
   dureeDeParole,
   finEntree,
+  groupeAMontrer,
   jalonPrecedent,
+  rangSuivant,
   paroleDeMarcel,
   porteDuPaysage,
   repliqueAuRang,
@@ -356,7 +358,7 @@ function MarcelALArche({
     else setRang(vers)
   }
 
-  const precedent = jalonPrecedent(rang)
+  const precedent = jalonPrecedent(rang, choix)
   const retour = () => {
     if (precedent !== null) aller(precedent)
   }
@@ -385,7 +387,7 @@ function MarcelALArche({
           <ChoixHeros
             choisi={avatar}
             onChoisir={setAvatar}
-            onConfirmer={() => aller(rang + 1)}
+            onConfirmer={() => aller(rangSuivant(rang, choix))}
             onRetour={retour}
           />
         </div>
@@ -428,14 +430,14 @@ function MarcelALArche({
                   size="xl"
                   className="mt-4 w-full"
                   disabled={choisi === undefined}
-                  onClick={() => aller(rang + 1)}
+                  onClick={() => aller(rangSuivant(rang, choix))}
                 >
                   Continuer
                 </Button>
               </div>
             </div>
           ) : (
-            <button type="button" className={s.suite} onClick={() => aller(rang + 1)} aria-label="Continuer">
+            <button type="button" className={s.suite} onClick={() => aller(rangSuivant(rang, choix))} aria-label="Continuer">
               <span className={s.suiteMot}>Touche pour continuer</span>
             </button>
           )}
@@ -455,9 +457,9 @@ function MarcelALArche({
                 aria-label="Avancement"
                 aria-valuemin={0}
                 aria-valuemax={100}
-                aria-valuenow={Math.round(avancement(rang) * 100)}
+                aria-valuenow={Math.round(avancement(rang, choix) * 100)}
               >
-                <span style={{ transform: `scaleX(${Math.max(0.04, avancement(rang))})` }} />
+                <span style={{ transform: `scaleX(${Math.max(0.04, avancement(rang, choix))})` }} />
               </div>
             </div>
           ) : (
@@ -483,16 +485,42 @@ function ChoixDeLaQuestion({
   choisi: string | undefined
   onChoisir: (valeur: string) => void
 }) {
+  // Les classes sont rangées par cycle : un cycle ouvert à la fois.
+  const [ouvert, setOuvert] = useState(() => groupeAMontrer(question, choisi))
+  const groupe = question.groupes?.find((g) => g.id === ouvert)
+  const colonnes = groupe?.colonnes ?? question.colonnes ?? 1
+  const choix = groupe?.choix ?? question.choix
   return (
+    <>
+    {question.groupes ? (
+      <div className={s.groupes} role="group" aria-label="Choisis ton école">
+        {question.groupes.map((g) => (
+          <button
+            key={g.id}
+            type="button"
+            aria-pressed={g.id === ouvert}
+            className={s.groupe}
+            onClick={() => {
+              sfx.tap()
+              setOuvert(g.id)
+            }}
+          >
+            {g.libelle}
+          </button>
+        ))}
+      </div>
+    ) : null}
     <div
+      key={ouvert ?? 'tout'}
       className={s.grille}
       data-forme={question.forme}
-      data-serre={(question.colonnes ?? 1) >= 3 ? '' : undefined}
-      style={{ '--colonnes': question.colonnes ?? 1 } as CSSProperties}
+      data-serre={colonnes >= 3 ? '' : undefined}
+      data-longue={choix.length > 12 ? '' : undefined}
+      style={{ '--colonnes': colonnes } as CSSProperties}
       role="radiogroup"
       aria-label={question.question}
     >
-      {question.choix.map((c, i) => {
+      {choix.map((c, i) => {
         const coche = choisi === c.valeur
         const Icone = c.icone ? ICONES[c.icone] : null
         return (
@@ -502,7 +530,7 @@ function ChoixDeLaQuestion({
             role="radio"
             aria-checked={coche}
             className={cn('onb-card', s.choix, coche && 'onb-card-on')}
-            style={{ animationDelay: `${90 + i * 45}ms` }}
+            style={{ animationDelay: `${90 + Math.min(i, 8) * 45}ms` }}
             onClick={() => onChoisir(c.valeur)}
           >
             {Icone ? <Icone className={s.choixIcone} strokeWidth={2.2} aria-hidden="true" /> : null}
@@ -519,6 +547,7 @@ function ChoixDeLaQuestion({
         )
       })}
     </div>
+    </>
   )
 }
 

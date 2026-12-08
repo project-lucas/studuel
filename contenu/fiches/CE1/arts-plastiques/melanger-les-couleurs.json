@@ -1,0 +1,109 @@
+{
+  "titre": "Mélanger les couleurs",
+  "accroche": "Trois tubes, et toutes les couleurs !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/arts-plastiques/melanger-les-couleurs.webp",
+    "prompt": "a painter palette with blobs of red, blue and yellow paint mixing together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Rouge, bleu, jaune : je les mélange deux par deux."
+            },
+            {
+              "texte": "Du blanc éclaircit, du noir fonce."
+            },
+            {
+              "texte": "Blanc et noir font du gris."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Deux couleurs, une nouvelle",
+              "contenu": [
+                {
+                  "liste": [
+                    "bleu et jaune font du **vert**",
+                    "jaune et rouge font de l’**orange**",
+                    "rouge et bleu font du **violet**"
+                  ]
+                },
+                {
+                  "figures": [
+                    "file rouge orange jaune vert bleu violet"
+                  ]
+                },
+                {
+                  "p": "Regarde : chaque couleur nouvelle est entre ses deux parents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Plus clair, plus foncé",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un peu de **blanc** éclaircit la couleur. Un peu de **noir** la rend plus foncée. Blanc et noir ensemble font du **gris**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Prends trois feutres. Mélange-les deux par deux sur une feuille mouillée."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Du rouge et du vert ne font pas de l’orange. Retiens les bons parents !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que fait le bleu mélangé avec le jaune ?<span class=\"choix longs\"><span><b>a</b> du vert</span><span><b>b</b> du violet</span><span><b>c</b> de l’orange</span><span><b>d</b> du marron</span></span>",
+            "Que fait le blanc mélangé avec le noir ?<span class=\"choix longs\"><span><b>a</b> du rose</span><span><b>b</b> du bleu</span><span><b>c</b> du gris</span><span><b>d</b> du marron</span></span>",
+            "Pour peindre un ciel du soir violet, Tom mélange…<span class=\"choix longs\"><span><b>a</b> jaune et rouge</span><span><b>b</b> blanc et noir</span><span><b>c</b> rouge et bleu</span><span><b>d</b> jaune et bleu</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

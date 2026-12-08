@@ -1,0 +1,120 @@
+{
+  "titre": "Liberté, Égalité, Fraternité",
+  "accroche": "Trois mots qui veulent dire beaucoup.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/emc/liberte-egalite-fraternite.webp",
+    "prompt": "three golden medals tied with a blue white red ribbon"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Liberté : faire des choix, sans nuire aux autres."
+            },
+            {
+              "texte": "Égalité : mêmes droits pour tous."
+            },
+            {
+              "texte": "Fraternité : s’aider et se respecter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Liberté",
+              "contenu": [
+                {
+                  "p": "Je peux penser, parler et croire ce que je veux. Mais ma liberté s’arrête où commence celle des autres : je ne peux pas faire mal."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Égalité",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les filles et les garçons, les riches et les pauvres ont **les mêmes droits**. La loi est la même pour tous."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Fraternité",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On s’**aide** comme une grande famille."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Le mot",
+                      "Un exemple"
+                    ],
+                    [
+                      "Liberté",
+                      "choisir sa religion ou n’en avoir aucune"
+                    ],
+                    [
+                      "Égalité",
+                      "voter à 18 ans, fille ou garçon"
+                    ],
+                    [
+                      "Fraternité",
+                      "aider un camarade"
+                    ]
+                  ]
+                },
+                {
+                  "p": "À l’école, la **laïcité** permet à chacun de croire ou non, sans imposer aux autres."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Être libre ne veut pas dire tout faire : il y a des lois."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire « égalité » ?<span class=\"choix longs\"><span><b>a</b> mêmes droits pour tous</span><span><b>b</b> aimer le même jeu</span><span><b>c</b> avoir la même taille</span><span><b>d</b> être le plus fort</span></span>",
+            "Un élève dit : « Les filles ne savent pas jouer au foot. » Que dis-tu ?<span class=\"choix longs\"><span><b>a</b> c’est la loi qui le dit</span><span><b>b</b> c’est faux, elles aussi</span><span><b>c</b> c’est vrai, c’est trop dur</span><span><b>d</b> seules les grandes peuvent</span></span>",
+            "Inès et Tom ont le même devoir. Inès est notée plus sévèrement. C’est contraire…<span class=\"choix longs\"><span><b>a</b> à l’égalité</span><span><b>b</b> à la laïcité</span><span><b>c</b> à la politesse</span><span><b>d</b> à la liberté</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

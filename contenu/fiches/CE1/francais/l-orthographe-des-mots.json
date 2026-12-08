@@ -1,0 +1,122 @@
+{
+  "titre": "L’orthographe des mots",
+  "accroche": "Les accents, la cédille et les lettres cachées.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/l-orthographe-des-mots.webp",
+    "prompt": "a cartoon detective magnifying glass over a hidden letter tile"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "é, è, ê : trois accents, trois façons d’écrire."
+            },
+            {
+              "texte": "Devant a, o, u, j’écris ç pour siffler : garçon."
+            },
+            {
+              "texte": "Lettre muette : je cherche un mot de la famille."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les accents",
+              "contenu": [
+                {
+                  "liste": [
+                    "L’accent **aigu** : le vélo.",
+                    "L’accent **grave** : la mère.",
+                    "L’accent **circonflexe** : la fête."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La lettre c",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Devant a, o et u, je mets une **cédille** pour qu’elle siffle."
+                },
+                {
+                  "figures": [
+                    "mot gar[ç]on ; le[ç]on ; [c]itron"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les lettres muettes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Je cherche un mot de la famille."
+                },
+                {
+                  "calculs": [
+                    "un lit, la literie ; froid, froide"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Les mots invariables",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Toujours, jamais, avec, dans : ils s’écrivent **toujours pareil**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Devant m, b et p, j’écris m : une jambe, une lampe."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment on écrit ? Tom n’est pas une fille, c’est un…<span class=\"choix\"><span><b>a</b> garsson</span><span><b>b</b> garcon</span><span><b>c</b> garçom</span><span><b>d</b> garçon</span></span>",
+            "Quel mot t’aide à écrire la fin de long ?<span class=\"choix\"><span><b>a</b> loin</span><span><b>b</b> lent</span><span><b>c</b> lire</span><span><b>d</b> longue</span></span>",
+            "Le contraire de jamais, c’est …….<span class=\"choix longs\"><span><b>a</b> tousjours</span><span><b>b</b> toujours</span><span><b>c</b> toujour</span><span><b>d</b> toujourd</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

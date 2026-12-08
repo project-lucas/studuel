@@ -1,0 +1,113 @@
+{
+  "titre": "Le futur",
+  "accroche": "Demain, je serai astronaute !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/le-futur.webp",
+    "prompt": "a cartoon rocket taking off toward the stars"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le futur dit ce qui va se passer : demain, je jouerai."
+            },
+            {
+              "texte": "Le verbe en entier, plus : ai, as, a, ons, ez, ont."
+            },
+            {
+              "texte": "Être : je serai. Avoir : j’aurai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les verbes en er",
+              "contenu": [
+                {
+                  "p": "Je garde **tout le verbe** : jouer. Puis j’ajoute la terminaison."
+                },
+                {
+                  "figures": [
+                    "mot je jouer[ai] ; tu jouer[as] ; il jouer[a]",
+                    "mot nous jouer[ons] ; vous jouer[ez] ; ils jouer[ont]"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Être et avoir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Être",
+                      "Avoir"
+                    ],
+                    [
+                      "je serai",
+                      "j’aurai"
+                    ],
+                    [
+                      "tu seras",
+                      "tu auras"
+                    ],
+                    [
+                      "il sera",
+                      "il aura"
+                    ],
+                    [
+                      "nous serons",
+                      "nous aurons"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "N’oublie pas le e qu’on n’entend pas : je jouerai, il pliera."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase parle de demain ?<span class=\"choix longs\"><span><b>a</b> J’ai chanté.</span><span><b>b</b> Je chante.</span><span><b>c</b> Je chantais.</span><span><b>d</b> Je chanterai.</span></span>",
+            "Un jour, j’…… un chien.<span class=\"choix\"><span><b>a</b> avais</span><span><b>b</b> aurai</span><span><b>c</b> aura</span><span><b>d</b> ai</span></span>",
+            "Lis. Quel verbe est bien écrit ?<span class=\"choix longs\"><span><b>a</b> je pliérai</span><span><b>b</b> je plirai</span><span><b>c</b> je plierrai</span><span><b>d</b> je plierai</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

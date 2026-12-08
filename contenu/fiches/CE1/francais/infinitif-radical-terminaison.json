@@ -1,0 +1,107 @@
+{
+  "titre": "Infinitif, radical, terminaison",
+  "accroche": "Le prénom du verbe, et son costume.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/infinitif-radical-terminaison.webp",
+    "prompt": "a cartoon paper doll with several colorful outfits laid out"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’infinitif, c’est le nom du verbe : chanter."
+            },
+            {
+              "texte": "Le radical ne change pas : chant."
+            },
+            {
+              "texte": "La terminaison change : je chante, nous chantons."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’infinitif",
+              "contenu": [
+                {
+                  "p": "C’est le **nom du verbe**. On le trouve dans le dictionnaire. Pour le trouver, je dis : **il faut…**"
+                },
+                {
+                  "calculs": [
+                    "nous jouons : il faut jouer"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le radical et la terminaison",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le verbe a deux parties."
+                },
+                {
+                  "figures": [
+                    "phrase nous [chant|radical][ons|terminaison]"
+                  ]
+                },
+                {
+                  "liste": [
+                    "Le **radical** reste pareil.",
+                    "La **terminaison** change de costume."
+                  ]
+                },
+                {
+                  "figures": [
+                    "famille chant : je chante ; nous chantons ; vous chantez"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les verbes en er comme chanter sont du premier groupe. Mais pas aller !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« nous jouons » Quel est l’infinitif ?<span class=\"choix\"><span><b>a</b> joué</span><span><b>b</b> jouer</span><span><b>c</b> joue</span><span><b>d</b> jouons</span></span>",
+            "Quel mot est un verbe à l’infinitif ?<span class=\"choix longs\"><span><b>a</b> marché</span><span><b>b</b> boulanger</span><span><b>c</b> hier</span><span><b>d</b> marcher</span></span>",
+            "« Tom veut manger une pomme. » Quel verbe est à l’infinitif ?<span class=\"choix\"><span><b>a</b> manger</span><span><b>b</b> veut</span><span><b>c</b> pomme</span><span><b>d</b> une</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

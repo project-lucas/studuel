@@ -1,0 +1,118 @@
+{
+  "titre": "De la République à l’Empire",
+  "accroche": "Du roi à la République, puis à l’empereur Napoléon.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/histoire-geo/de-la-republique-a-l-empire.webp",
+    "prompt": "a black bicorne hat of the Napoleonic era on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "En 1792, la France devient une République : il n’y a plus de roi."
+            },
+            {
+              "texte": "Napoléon Bonaparte devient empereur des Français en 1804."
+            },
+            {
+              "texte": "Il crée le Code civil, mais il est vaincu à Waterloo en 1815."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "De la Révolution à la République",
+              "contenu": [
+                {
+                  "p": "En 1789, la Révolution commence. En 1792, la France devient une **République** : il n’y a plus de roi. Louis XVI meurt en 1793. Les rois d’Europe font la guerre à la France. La jeune République doit se défendre."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Napoléon Bonaparte",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Napoléon naît en 1769, en Corse. Jeune général, il gagne de grandes victoires. En 1799, il prend le pouvoir. En 1804, il devient **empereur** des Français. Il est sacré à Notre-Dame de Paris."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un chef qui organise la France",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Napoléon crée les lycées et la Légion d’honneur. En 1804, il fait écrire le **Code civil** : des lois écrites, les mêmes dans toute la France."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "La chute",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Napoléon fait la guerre à l’Europe. Il gagne à Austerlitz en 1805. Mais en 1815, il est battu à **Waterloo**. Il est exilé à Sainte-Hélène, une île lointaine de l’Atlantique, où il meurt en 1821. Un roi revient alors sur le trône."
+                },
+                {
+                  "figures": [
+                    "frise 1792 = La République est proclamée ; 1799 = Bonaparte prend le pouvoir ; 1804 = Napoléon devient empereur ; 1815 = Défaite de Waterloo"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "Révolution → République → Empire"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Napoléon n’est pas un roi : il est empereur, et la France devient un Empire."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "En quelle année la France devient-elle une République ?<span class=\"choix\"><span><b>a</b> 1815</span><span><b>b</b> 1799</span><span><b>c</b> 1792</span><span><b>d</b> 1804</span></span>",
+            "En 1804, Napoléon fait écrire le …… civil, un recueil de lois.<span class=\"choix\"><span><b>a</b> Traité</span><span><b>b</b> Code</span><span><b>c</b> Livre</span><span><b>d</b> Décret</span></span>",
+            "Dans quelle ville Napoléon est-il sacré empereur ?<span class=\"choix longs\"><span><b>a</b> À Reims, à la cathédrale</span><span><b>b</b> À Ajaccio, en Corse</span><span><b>c</b> À Paris, à Notre-Dame</span><span><b>d</b> À Versailles, au château</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

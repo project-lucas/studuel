@@ -1,0 +1,112 @@
+{
+  "titre": "Les climats du monde",
+  "accroche": "Froid, doux, chaud : trois zones.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/histoire-geo/les-climats-du-monde.webp",
+    "prompt": "a penguin, a leafy tree and a palm tree side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Près des pôles, il fait froid."
+            },
+            {
+              "texte": "En France, il fait doux : c’est le climat tempéré."
+            },
+            {
+              "texte": "Près de l’équateur, il fait chaud."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois zones",
+              "contenu": [
+                {
+                  "liste": [
+                    "La zone **froide**, près des pôles.",
+                    "La zone **tempérée**, où vit la France. Quatre saisons !",
+                    "La zone **chaude**, près de l’équateur."
+                  ]
+                },
+                {
+                  "figures": [
+                    "carte monde-climats"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les plantes changent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Le lieu",
+                      "Ce qui pousse"
+                    ],
+                    [
+                      "la forêt",
+                      "beaucoup d’arbres"
+                    ],
+                    [
+                      "la prairie",
+                      "de l’herbe"
+                    ],
+                    [
+                      "le désert",
+                      "presque rien"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le désert n’est pas toujours chaud : la nuit, il peut y faire très froid."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où vit l’ours polaire ?<span class=\"choix longs\"><span><b>a</b> en ville</span><span><b>b</b> dans le désert</span><span><b>c</b> sur la glace</span><span><b>d</b> dans la jungle</span></span>",
+            "Que trouve-t-on dans la zone chaude ?<span class=\"choix longs\"><span><b>a</b> l’igloo</span><span><b>b</b> la banquise</span><span><b>c</b> la jungle</span><span><b>d</b> l’ours polaire</span></span>",
+            "Awa voyage du pôle à l’équateur. Il fait…<span class=\"choix longs\"><span><b>a</b> de plus en plus froid</span><span><b>b</b> toujours nuit</span><span><b>c</b> pareil</span><span><b>d</b> de plus en plus chaud</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

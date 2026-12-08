@@ -1,0 +1,143 @@
+{
+  "titre": "Nature et fonction",
+  "accroche": "Ce que je suis, ce que je fais : nature et fonction.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/nature-et-fonction.webp",
+    "prompt": "a small paper name badge next to a toolbox with a hammer, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La nature, c’est ce qu’est le mot : nom, verbe, adjectif, pronom…"
+            },
+            {
+              "texte": "La fonction, c’est son rôle dans la phrase : sujet, COD, attribut…"
+            },
+            {
+              "texte": "Un même mot peut avoir des fonctions différentes selon la phrase."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La nature",
+              "contenu": [
+                {
+                  "p": "La **nature** d’un mot dit **ce qu’il est**. Elle ne change pas d’une phrase à l’autre (« chat » est un nom). Les principales natures :"
+                },
+                {
+                  "tableau": [
+                    [
+                      "Nature",
+                      "Exemples"
+                    ],
+                    [
+                      "nom",
+                      "chat, Tom"
+                    ],
+                    [
+                      "déterminant",
+                      "le, une, mon, ce"
+                    ],
+                    [
+                      "adjectif",
+                      "petit, joyeuse"
+                    ],
+                    [
+                      "pronom",
+                      "il, elle, nous"
+                    ],
+                    [
+                      "verbe",
+                      "dort, mangeons"
+                    ],
+                    [
+                      "adverbe",
+                      "vite, très"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La fonction",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **fonction** d’un mot (ou d’un groupe de mots) dit **son rôle dans la phrase**."
+                },
+                {
+                  "figures": [
+                    "phrase [Le chat|sujet] [mange|verbe] [une souris|COD] [dans le jardin|CC]."
+                  ]
+                },
+                {
+                  "p": "« Le chat » est un groupe nominal. Sa fonction : sujet."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Même nature, autre fonction",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le nom « Lou » peut être sujet ou COD."
+                },
+                {
+                  "calculs": [
+                    "Lou voit Tom. (Lou est sujet.)",
+                    "Tom voit Lou. (Lou est COD.)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne mélange pas : « sujet » est une fonction, pas une nature."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la nature du mot « chat » ?<span class=\"choix longs\"><span><b>a</b> Un nom</span><span><b>b</b> Un verbe</span><span><b>c</b> Un adjectif</span><span><b>d</b> Un déterminant</span></span>",
+            "Dans « Le chien aboie. », quelle est la nature et la fonction de « chien » ?<span class=\"choix longs\"><span><b>a</b> Adjectif, sujet</span><span><b>b</b> Nom, COD</span><span><b>c</b> Nom, sujet</span><span><b>d</b> Verbe, sujet</span></span>",
+            "Dans « Mon voisin marche lentement. », quel mot est un adverbe ?<span class=\"choix longs\"><span><b>a</b> marche</span><span><b>b</b> voisin</span><span><b>c</b> lentement</span><span><b>d</b> Mon</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

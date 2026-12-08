@@ -1,0 +1,115 @@
+{
+  "titre": "Pluriels et féminins irréguliers",
+  "accroche": "Des chevaux, une chanteuse : les accords rebelles.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/pluriels-et-feminins-irreguliers.webp",
+    "prompt": "a brown horse standing next to a small wooden gate"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les noms en -al font souvent -aux : un cheval, des chevaux."
+            },
+            {
+              "texte": "Les noms en -eau, -eu prennent -x : des gâteaux, des jeux."
+            },
+            {
+              "texte": "Joyeux devient joyeuse, lecteur devient lectrice."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des pluriels en -x",
+              "contenu": [
+                {
+                  "p": "Certains noms ne prennent pas de s."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Singulier",
+                      "Pluriel"
+                    ],
+                    [
+                      "un cheval",
+                      "des chevaux"
+                    ],
+                    [
+                      "un journal",
+                      "des journaux"
+                    ],
+                    [
+                      "un gâteau",
+                      "des gâteaux"
+                    ],
+                    [
+                      "un jeu",
+                      "des jeux"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Les|déterminant] [chevaux|nom] [joyeux|adjectif] courent."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des féminins qui changent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le mot se transforme parfois : joyeux, **joyeuse** ; lecteur, **lectrice** ; chanteur, **chanteuse** ; chien, **chienne**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Des chevals n’existe pas. Pense à des chevaux."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le pluriel de « un cheval » ?<span class=\"choix longs\"><span><b>a</b> des cheveaux</span><span><b>b</b> des chevaux</span><span><b>c</b> des chevals</span><span><b>d</b> des chevaus</span></span>",
+            "Quelle phrase est correcte ?<span class=\"choix longs\"><span><b>a</b> Léa est une bonne chanteur.</span><span><b>b</b> Léa est une bonne chanteuse.</span><span><b>c</b> Léa est une bonne chanteure.</span><span><b>d</b> Léa est une bon chanteuse.</span></span>",
+            "« Deux animals dorment. » Que faut-il corriger ?<span class=\"choix longs\"><span><b>a</b> dorment → dort</span><span><b>b</b> animals → animaux</span><span><b>c</b> animals → animales</span><span><b>d</b> dorment → dormez</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

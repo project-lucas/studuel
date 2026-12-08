@@ -1,0 +1,133 @@
+{
+  "titre": "Le sens de la division",
+  "accroche": "Partager en parts égales : à quoi sert diviser ?",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/le-sens-de-la-division.webp",
+    "prompt": "twenty marbles split into four equal piles, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Diviser, c’est partager en parts égales ou faire des groupes égaux."
+            },
+            {
+              "texte": "20 ÷ 4 = 5, car 4 × 5 = 20. La table de multiplication m’aide."
+            },
+            {
+              "texte": "Parfois il reste quelques objets : 22 = 4 × 5 + 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Partager",
+              "contenu": [
+                {
+                  "p": "On répartit les billes une par une. Chacun en reçoit 5."
+                },
+                {
+                  "figures": [
+                    "schema 20 : 5 ; 5 ; 5 ; 5"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "20 ÷ 4 = 5"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Grouper",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Noé range ses 20 billes par sachets de 5. Combien de sachets ?"
+                },
+                {
+                  "figures": [
+                    "objets bille 4x5"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "20 ÷ 5 = 4"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Avec la table",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour diviser, je cherche dans la table de multiplication : 4 × 5 = 20."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "S’il reste des objets",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "22 billes, 4 amis : chacun en reçoit 5, et il en reste 2."
+                },
+                {
+                  "calculs": [
+                    "22 = 4 × 5 + 2"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Diviser n’est pas soustraire : 20 ÷ 4 ne fait pas 16 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "12 ÷ 3 = ?<span class=\"choix\"><span><b>a</b> 36</span><span><b>b</b> 4</span><span><b>c</b> 9</span><span><b>d</b> 15</span></span>",
+            "Sami a 30 cartes. Il fait 5 tas égaux. Combien de cartes par tas ?<span class=\"choix\"><span><b>a</b> 25</span><span><b>b</b> 150</span><span><b>c</b> 35</span><span><b>d</b> 6</span></span>",
+            "Une classe de 28 élèves fait des équipes de 5. Combien d’équipes complètes ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 3</span><span><b>c</b> 5</span><span><b>d</b> 6</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,135 @@
+{
+  "titre": "Les durées",
+  "accroche": "Un film de 1 h 45 : à quelle heure finit-il ?",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-durees.webp",
+    "prompt": "a round alarm clock with two bells on top, showing half past three, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 h = 60 min et 1 min = 60 s."
+            },
+            {
+              "texte": "Pour une durée, j’avance jusqu’à l’heure pile, puis je continue."
+            },
+            {
+              "texte": "70 minutes font 1 h 10 : jamais plus de 59 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les unités de temps",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Unité",
+                      "Valeur"
+                    ],
+                    [
+                      "1 heure",
+                      "60 minutes"
+                    ],
+                    [
+                      "1 minute",
+                      "60 secondes"
+                    ],
+                    [
+                      "1 jour",
+                      "24 heures"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lire l’heure",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La petite aiguille donne les heures, la grande donne les minutes."
+                },
+                {
+                  "figures": [
+                    "horloge 3:30 ; 10:05"
+                  ]
+                },
+                {
+                  "p": "L’horloge A indique 3 h 30. L’horloge B indique 10 h 05."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Calculer une durée",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On avance par étapes, en passant par l’heure pile."
+                },
+                {
+                  "calculs": [
+                    "14 h 30 → 15 h → 16 h → 16 h 15"
+                  ]
+                },
+                {
+                  "figures": [
+                    "horloge 14:30 ; 16:15"
+                  ]
+                },
+                {
+                  "p": "De 14 h 30 à 15 h, il y a 30 min. De 15 h à 16 h, 1 h. De 16 h à 16 h 15, 15 min. Le film dure bien 1 h 45."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "1 h 50 + 20 min ne fait pas 1 h 70 : 70 min, c’est 1 h 10 min, donc le total est 2 h 10 min."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de minutes y a-t-il dans une heure ?<span class=\"choix\"><span><b>a</b> 100</span><span><b>b</b> 24</span><span><b>c</b> 30</span><span><b>d</b> 60</span></span>",
+            "Un film commence à 14 h 30 et dure 1 h 45. À quelle heure finit-il ?<span class=\"choix\"><span><b>a</b> 15 h 75</span><span><b>b</b> 16 h 15</span><span><b>c</b> 16 h 05</span><span><b>d</b> 15 h 45</span></span>",
+            "Une chanson dure 3 minutes. Combien de secondes cela fait-il ?<span class=\"choix\"><span><b>a</b> 180 s</span><span><b>b</b> 63 s</span><span><b>c</b> 300 s</span><span><b>d</b> 90 s</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

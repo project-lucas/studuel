@@ -1,0 +1,105 @@
+{
+  "titre": "Les boîtes de mots",
+  "accroche": "Chaque mot a sa boîte. À toi de ranger !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/les-boites-de-mots.webp",
+    "prompt": "four colorful toy boxes in a row with open lids"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un nom, c’est une personne, un animal ou une chose : lapin."
+            },
+            {
+              "texte": "Un verbe, c’est souvent une action : sauter."
+            },
+            {
+              "texte": "Un adjectif dit comment c’est : petit, rouge, doux."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La boîte des noms",
+              "contenu": [
+                {
+                  "p": "Une personne, un animal ou une chose."
+                },
+                {
+                  "figures": [
+                    "image lapin ; bateau ; pomme"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La boîte des verbes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Ce qu’on fait : sauter, manger, dormir."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les autres boîtes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "**Déterminants** : le, la, les, un, une, des. Ils marchent devant le nom.",
+                    "**Adjectifs** : petit, rouge, doux. Ils disent comment c’est."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Danser, c’est un verbe. Une danse, c’est un nom !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans quelle boîte on range le mot lapin ?<span class=\"choix longs\"><span><b>a</b> les noms</span><span><b>b</b> les déterminants</span><span><b>c</b> les verbes</span><span><b>d</b> les adjectifs</span></span>",
+            "« Le canard nage. » Quel est le verbe ?<span class=\"choix longs\"><span><b>a</b> nage</span><span><b>b</b> il n’y en a pas</span><span><b>c</b> canard</span><span><b>d</b> Le</span></span>",
+            "Quel mot est un nom de personne ?<span class=\"choix longs\"><span><b>a</b> la table</span><span><b>b</b> la poire</span><span><b>c</b> le maître</span><span><b>d</b> le chien</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

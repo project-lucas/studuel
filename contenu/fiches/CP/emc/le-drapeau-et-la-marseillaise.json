@@ -1,0 +1,97 @@
+{
+  "titre": "Le drapeau et La Marseillaise",
+  "accroche": "Bleu, blanc, rouge : c’est la France !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/emc/le-drapeau-et-la-marseillaise.webp",
+    "prompt": "a waving blue white red French flag on a pole"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le drapeau français est bleu, blanc, rouge."
+            },
+            {
+              "texte": "La Marseillaise est la chanson de la France."
+            },
+            {
+              "texte": "On les voit et on l’entend aux grandes fêtes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le drapeau",
+              "contenu": [
+                {
+                  "p": "Le drapeau français a trois couleurs. Le **bleu** est du côté du mât."
+                },
+                {
+                  "figures": [
+                    "drapeau France"
+                  ]
+                },
+                {
+                  "p": "On le voit sur la mairie et sur l’école."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La chanson",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "L’**hymne** est la chanson d’un pays. L’hymne de la France s’appelle **La Marseillaise**."
+                },
+                {
+                  "p": "On la chante le **14 juillet**, le jour de la fête nationale."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le drapeau de l’Italie est vert, blanc, rouge. Ne confonds pas !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "De quelles couleurs est notre drapeau ?<span class=\"choix longs\"><span><b>a</b> bleu et jaune</span><span><b>b</b> noir jaune rouge</span><span><b>c</b> vert blanc rouge</span><span><b>d</b> bleu blanc rouge</span></span>",
+            "Quelle est la date de la fête nationale ?<span class=\"choix longs\"><span><b>a</b> le 1er janvier</span><span><b>b</b> le 14 juillet</span><span><b>c</b> le 8 mai</span><span><b>d</b> le 25 décembre</span></span>",
+            "Pendant La Marseillaise, on…<span class=\"choix longs\"><span><b>a</b> reste debout</span><span><b>b</b> dort</span><span><b>c</b> mange</span><span><b>d</b> court</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "titre": "Les continents et les océans",
+  "accroche": "La Terre est une boule bleue et verte.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/histoire-geo/les-continents-et-les-oceans.webp",
+    "prompt": "a cute round planet Earth globe on a stand"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La Terre est ronde comme un ballon."
+            },
+            {
+              "texte": "Un continent est une très grande terre."
+            },
+            {
+              "texte": "Un océan est une très grande mer salée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le globe et la carte",
+              "contenu": [
+                {
+                  "p": "Le **globe** est rond, comme la Terre. La **carte du monde** est plate."
+                },
+                {
+                  "figures": [
+                    "carte monde"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les continents",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **continent** est une très grande terre. Nous vivons en **Europe**. Il y a aussi l’Afrique, l’Asie, l’Amérique et l’Océanie. Au sud, l’Antarctique est glacé."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les océans",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **océan** est une immense étendue d’eau salée."
+                },
+                {
+                  "figures": [
+                    "carte monde-oceans"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Il y a plus d’eau que de terre sur notre planète !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle forme a la Terre ?<span class=\"choix longs\"><span><b>a</b> un carré</span><span><b>b</b> une boule</span><span><b>c</b> un cube</span><span><b>d</b> un triangle</span></span>",
+            "Lequel est un océan ?<span class=\"choix longs\"><span><b>a</b> l’Afrique</span><span><b>b</b> l’Asie</span><span><b>c</b> l’Europe</span><span><b>d</b> l’Atlantique</span></span>",
+            "Pour aller de France en Amérique en bateau, on traverse…<span class=\"choix longs\"><span><b>a</b> un océan</span><span><b>b</b> un lac</span><span><b>c</b> un désert</span><span><b>d</b> une rivière</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

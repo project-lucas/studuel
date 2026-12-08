@@ -1,0 +1,106 @@
+{
+  "titre": "Les couleurs",
+  "accroche": "Rouge, bleu, jaune : le reste se fabrique !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/arts-plastiques/les-couleurs.webp",
+    "prompt": "three paint tubes, red, blue and yellow, with a small brush"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Trois couleurs de base : rouge, bleu, jaune."
+            },
+            {
+              "texte": "En les mélangeant, je fabrique d’autres couleurs."
+            },
+            {
+              "texte": "Le blanc éclaircit, le noir fonce."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois couleurs de base",
+              "contenu": [
+                {
+                  "p": "Il y a trois couleurs de base. Le **rouge**, le **bleu** et le **jaune**."
+                },
+                {
+                  "figures": [
+                    "file rouge bleu jaune"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Je mélange",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "le jaune et le bleu font du vert",
+                    "le jaune et le rouge font de l’orange",
+                    "le rouge et le bleu font du violet"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À toi de jouer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Avec du **blanc**, la couleur devient claire. Avec du **noir**, elle devient sombre. Essaie chez toi avec de la peinture ou des feutres."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le vert ne fait pas partie des couleurs de base : on le fabrique."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que fait le jaune mélangé avec le bleu ?<span class=\"choix longs\"><span><b>a</b> du violet</span><span><b>b</b> de l’orange</span><span><b>c</b> du rose</span><span><b>d</b> du vert</span></span>",
+            "Combien y a-t-il de couleurs de base ?<span class=\"choix\"><span><b>a</b> cinq</span><span><b>b</b> deux</span><span><b>c</b> trois</span><span><b>d</b> quatre</span></span>",
+            "Tom mélange rouge, bleu et jaune. Il obtient…<span class=\"choix longs\"><span><b>a</b> du marron</span><span><b>b</b> du blanc</span><span><b>c</b> de l’orange</span><span><b>d</b> du vert</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

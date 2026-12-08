@@ -1,0 +1,127 @@
+{
+  "titre": "Châteaux et villages du Moyen Âge",
+  "accroche": "Seigneurs, chevaliers et paysans : qui fait quoi ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/histoire-geo/chateaux-et-villages-du-moyen-age.webp",
+    "prompt": "a small stone castle with a tall tower on a green hill, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le Moyen Âge dure environ mille ans, de 476 à 1492."
+            },
+            {
+              "texte": "Le seigneur vit dans un château fort et protège les paysans."
+            },
+            {
+              "texte": "Les paysans cultivent la terre et donnent une part des récoltes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le Moyen Âge",
+              "contenu": [
+                {
+                  "p": "Le **Moyen Âge** est la période qui va de 476 à 1492. Elle dure environ mille ans."
+                },
+                {
+                  "figures": [
+                    "frise 476 = Fin de l’Empire romain d’Occident ; 800 = Charlemagne devient empereur ; 1492 = Colomb arrive en Amérique"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le château fort",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **seigneur** habite dans un **château fort**. Il le fait construire pour se défendre. Un fossé, de hauts **remparts** et un **pont-levis** que l’on relève protègent l’entrée. Au centre se dresse le **donjon**, la tour la plus haute et la plus solide. Le **chevalier** est un guerrier à cheval qui sert le seigneur."
+                },
+                {
+                  "figures": [
+                    "planche chateau"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le village",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Autour du château, des **paysans** cultivent les champs. Ils vivent dans de petites maisons, près de l’église, du moulin et du four. Le seigneur les protège. En échange, ils lui donnent une partie de leurs récoltes et travaillent pour lui."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Qui ?",
+                      "Son rôle"
+                    ],
+                    [
+                      "le seigneur",
+                      "il protège et il commande"
+                    ],
+                    [
+                      "le chevalier",
+                      "il combat à cheval"
+                    ],
+                    [
+                      "le paysan",
+                      "il cultive la terre"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un château fort n’est pas un palais de roi : c’est la maison fortifiée d’un seigneur."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qui habitait dans le château fort ?<span class=\"choix longs\"><span><b>a</b> Le seigneur et sa famille</span><span><b>b</b> Les marchands de la ville</span><span><b>c</b> Les moines de l’abbaye</span><span><b>d</b> Les paysans du village</span></span>",
+            "Pourquoi les paysans donnaient-ils une partie de leurs récoltes au seigneur ?<span class=\"choix longs\"><span><b>a</b> Parce qu’ils l’avaient élu</span><span><b>b</b> Parce qu’il les protégeait</span><span><b>c</b> Parce qu’il cultivait leurs champs</span><span><b>d</b> Parce qu’il les payait chaque mois</span></span>",
+            "Des ennemis attaquent un château. Qu’est-ce qui les gêne le plus ?<span class=\"choix longs\"><span><b>a</b> Le fossé et les murs épais</span><span><b>b</b> La grange et l’étable</span><span><b>c</b> Les champs et les vergers</span><span><b>d</b> Le moulin et le four</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

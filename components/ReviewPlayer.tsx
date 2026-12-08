@@ -1,5 +1,7 @@
 'use client'
 
+import FigureDeQuestion from '@/components/figures/FigureDeQuestion'
+import { separerFigure } from '@/lib/figures/question'
 import { useEffect, useRef, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { Check, Swords, X } from 'lucide-react'
@@ -296,7 +298,8 @@ export default function ReviewPlayer({
 
         {item.kind === 'question' ? (
           <>
-            <h2 className="font-heading text-xl leading-snug font-extrabold text-balance">{item.prompt}</h2>
+            <h2 className="font-heading text-xl leading-snug font-extrabold text-balance">{separerFigure(item.prompt).enonce}</h2>
+            <FigureDeQuestion texte={item.prompt} />
             <AnswerBoard
               options={item.options}
               correctIndex={item.correctIndex}

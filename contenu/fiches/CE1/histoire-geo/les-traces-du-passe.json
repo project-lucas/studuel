@@ -1,0 +1,107 @@
+{
+  "titre": "Les traces du passé",
+  "accroche": "Le passé a laissé des indices.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/histoire-geo/les-traces-du-passe.webp",
+    "prompt": "an archaeologist brush uncovering an old clay pot in sand"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une trace : un objet, un monument, une lettre."
+            },
+            {
+              "texte": "L’archéologue fouille la terre."
+            },
+            {
+              "texte": "L’historien lit et raconte le passé."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les traces",
+              "contenu": [
+                {
+                  "p": "Une **trace** est un indice du passé. Un objet, un château, une photo, une lettre, un mot gravé."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les détectives",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "L’**archéologue** fouille la terre avec un petit pinceau. L’**historien** lit les vieux textes. Ensemble, ils racontent le passé."
+                },
+                {
+                  "calculs": [
+                    "fouiller → nettoyer → étudier → raconter"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Où les voir ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les traces se trouvent au **musée**, dans les rues, parfois chez toi."
+                },
+                {
+                  "figures": [
+                    "frise Préhistoire = une hache en pierre ; Moyen Âge = un château ; Hier = une photo"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne touche pas un vieil objet : il est fragile."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qui fouille la terre pour trouver des traces ?<span class=\"choix longs\"><span><b>a</b> le maire</span><span><b>b</b> le boulanger</span><span><b>c</b> le pompier</span><span><b>d</b> l’archéologue</span></span>",
+            "On trouve une hache en pierre. Elle date sans doute de…<span class=\"choix longs\"><span><b>a</b> l’an dernier</span><span><b>b</b> notre époque</span><span><b>c</b> hier</span><span><b>d</b> la Préhistoire</span></span>",
+            "Pourquoi étudier les traces ?<span class=\"choix longs\"><span><b>a</b> pour faire du sport</span><span><b>b</b> pour connaître le passé</span><span><b>c</b> pour dormir</span><span><b>d</b> pour cuisiner</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "titre": "Mes émotions",
+  "accroche": "Joie, peur, colère : tout se dit.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/emc/mes-emotions.webp",
+    "prompt": "three round smiley balls: one happy yellow, one sad blue, one angry red"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Toutes les émotions ont le droit d’exister."
+            },
+            {
+              "texte": "Je dis ce que je ressens avec des mots."
+            },
+            {
+              "texte": "Je regarde aussi ce que ressentent les autres."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les émotions",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Émotion",
+                      "Quand ?"
+                    ],
+                    [
+                      "la joie",
+                      "j’ai un cadeau"
+                    ],
+                    [
+                      "la tristesse",
+                      "je perds un jouet"
+                    ],
+                    [
+                      "la peur",
+                      "j’entends un gros bruit"
+                    ],
+                    [
+                      "la colère",
+                      "on prend ma place"
+                    ],
+                    [
+                      "la surprise",
+                      "je ne m’y attendais pas"
+                    ],
+                    [
+                      "le dégoût",
+                      "ça sent mauvais"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le dire avec des mots",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Je peux dire : « Je suis en colère. » Je ne tape pas. Je **respire** et je parle."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les autres aussi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le visage montre l’émotion. Si un ami pleure, je le console."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pleurer n’est pas pour les bébés. Tout le monde peut pleurer."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lou reçoit un beau cadeau. Que ressent Lou ?<span class=\"choix longs\"><span><b>a</b> de la joie</span><span><b>b</b> de la colère</span><span><b>c</b> du dégoût</span><span><b>d</b> de la peur</span></span>",
+            "Ton ami pleure. Que fais-tu ?<span class=\"choix longs\"><span><b>a</b> je le console</span><span><b>b</b> je pars</span><span><b>c</b> je le pousse</span><span><b>d</b> je ris</span></span>",
+            "J’ai raté mon dessin. Que me dire ?<span class=\"choix longs\"><span><b>a</b> je vais réessayer</span><span><b>b</b> je suis nul</span><span><b>c</b> j’arrête tout</span><span><b>d</b> c’est ta faute</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

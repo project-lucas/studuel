@@ -1,0 +1,135 @@
+{
+  "titre": "La digestion",
+  "accroche": "Le grand voyage d’une pomme dans ton corps.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/la-digestion.webp",
+    "prompt": "a red apple with a bite taken out of it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Bouche, œsophage, estomac, intestin grêle, gros intestin."
+            },
+            {
+              "texte": "La digestion change les aliments en nutriments."
+            },
+            {
+              "texte": "Les nutriments passent dans le sang, dans l’intestin grêle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le trajet",
+              "contenu": [
+                {
+                  "calculs": [
+                    "bouche → œsophage → estomac → intestin grêle → gros intestin → anus"
+                  ]
+                },
+                {
+                  "figures": [
+                    "planche digestion"
+                  ]
+                },
+                {
+                  "liste": [
+                    "la **bouche** : les dents broient, la salive ramollit ;",
+                    "l’**œsophage** : un tuyau qui pousse vers le bas ;",
+                    "l’**estomac** : une poche qui brasse tout avec un jus acide ;",
+                    "l’**intestin grêle** : 6 mètres où les nutriments passent dans le sang ;",
+                    "le **gros intestin** : il récupère l’eau et prépare les selles."
+                  ]
+                },
+                {
+                  "figures": [
+                    "frise 12 h = Lou avale sa pomme ; de 12 h à 15 h = dans l’estomac ; de 15 h à 20 h = dans l’intestin grêle ; le lendemain = les déchets sortent"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "À quoi ça sert ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La digestion change les aliments en morceaux minuscules : les **nutriments**. Ils entrent dans le **sang**, qui les apporte à tout le corps. Ils donnent de l’**énergie** et font **grandir**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Bien manger",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Aliments",
+                      "Ils apportent"
+                    ],
+                    [
+                      "pain, pâtes, riz",
+                      "de l’énergie"
+                    ],
+                    [
+                      "viande, œufs, lentilles",
+                      "de quoi bâtir les muscles"
+                    ],
+                    [
+                      "fruits, légumes",
+                      "des vitamines, des fibres"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les aliments ne vont pas dans le sang tels quels. Seuls les nutriments passent, à travers la paroi de l’intestin."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où commence la digestion ?<span class=\"choix longs\"><span><b>a</b> dans l’estomac</span><span><b>b</b> dans l’œsophage</span><span><b>c</b> dans la bouche</span><span><b>d</b> dans l’intestin</span></span>",
+            "La digestion change les aliments en …….<span class=\"choix longs\"><span><b>a</b> vitamines</span><span><b>b</b> muscles</span><span><b>c</b> déchets</span><span><b>d</b> nutriments</span></span>",
+            "Pourquoi faut-il bien mâcher ?<span class=\"choix longs\"><span><b>a</b> Pour faciliter la digestion</span><span><b>b</b> Pour remplir l’œsophage</span><span><b>c</b> Pour avoir des dents plus longues</span><span><b>d</b> Pour avaler plus de vitamines</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

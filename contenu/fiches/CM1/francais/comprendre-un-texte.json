@@ -1,0 +1,124 @@
+{
+  "titre": "Comprendre un texte",
+  "accroche": "Lire, c’est aussi comprendre ce qui n’est pas écrit.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/comprendre-un-texte.webp",
+    "prompt": "an open book with a small magnifying glass resting on the page, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je cherche qui, quoi, où, quand et pourquoi."
+            },
+            {
+              "texte": "Un pronom (il, elle, lui) remplace un nom déjà cité."
+            },
+            {
+              "texte": "Un indice du texte montre ce qu’un personnage ressent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un petit récit",
+              "contenu": [
+                {
+                  "p": "Samedi matin, Inès entre dans la boulangerie avec une pièce de deux euros. Devant elle, un petit garçon regarde les gâteaux, le nez collé à la vitre. Il compte ses pièces, soupire, puis recompte. « Il m’en manque une », murmure-t-il."
+                },
+                {
+                  "p": "Inès hésite un instant. Puis elle pose sa pièce sur le comptoir et dit à la boulangère : « Pour lui, s’il vous plaît. » Le garçon rougit et sourit."
+                },
+                {
+                  "p": "Inès, elle, sort sans acheter de gâteau, mais elle marche plus légèrement qu’en arrivant. Dehors, elle chantonne même un peu. Un peu plus loin, elle se retourne : le garçon sort, un petit sac à la main."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ce que dit le texte",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Qui ? Inès et un garçon. Où ? Dans une boulangerie. Quand ? Samedi matin. Ces réponses sont écrites."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Ce que le texte ne dit pas",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pourquoi Inès donne-t-elle sa pièce ? Personne ne l’explique. On le devine avec des **indices**."
+                },
+                {
+                  "calculs": [
+                    "Il compte ses pièces → Il lui en manque une → Inès l’aide"
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Inès|sujet] [pose|verbe] [sa pièce|COD] [sur le comptoir|CC]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Qui est « il » ?",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Un **pronom** remplace un nom déjà cité. Dans « Il compte ses pièces », « il » est le petit garçon."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne réponds pas avec ce que tu imagines : appuie-toi sur les mots du texte."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Zoé range sa trousse et son cahier, puis ferme son sac. La cloche sonne. » Où est Zoé ?<span class=\"choix longs\"><span><b>a</b> À l’école</span><span><b>b</b> À la piscine</span><span><b>c</b> Au marché</span><span><b>d</b> Au cinéma</span></span>",
+            "« Léo regarde la pendule, tapote la table, puis se lève en soupirant. » Que ressent Léo ?<span class=\"choix longs\"><span><b>a</b> De l’impatience</span><span><b>b</b> De la peur</span><span><b>c</b> De la tristesse</span><span><b>d</b> De la joie</span></span>",
+            "« Nour sort un pull de son sac et le tend à sa sœur, qui frissonne. » Pourquoi Nour tend-elle un pull ?<span class=\"choix longs\"><span><b>a</b> Sa sœur a perdu son sac</span><span><b>b</b> Sa sœur a froid</span><span><b>c</b> Sa sœur est fâchée</span><span><b>d</b> Sa sœur a faim</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

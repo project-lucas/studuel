@@ -1,0 +1,117 @@
+{
+  "titre": "Montagnes, plaines et fleuves",
+  "accroche": "Le relief dessine nos paysages.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/histoire-geo/montagnes-plaines-et-fleuves.webp",
+    "prompt": "a snowy mountain with a river flowing to the sea"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La montagne est haute, la plaine est plate."
+            },
+            {
+              "texte": "Le fleuve se jette dans la mer."
+            },
+            {
+              "texte": "La rivière se jette dans un autre cours d’eau."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les reliefs",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Relief",
+                      "À quoi il ressemble"
+                    ],
+                    [
+                      "la montagne",
+                      "très haute, pointue"
+                    ],
+                    [
+                      "la plaine",
+                      "basse et plate"
+                    ],
+                    [
+                      "le plateau",
+                      "haut et plat"
+                    ],
+                    [
+                      "la vallée",
+                      "un creux entre deux hauteurs"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "planche relief"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’eau qui coule",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **rivière** se jette dans un autre cours d’eau. Le **fleuve** se jette dans la mer. En France, la Seine, la Loire, la Garonne et le Rhône sont des fleuves."
+                },
+                {
+                  "figures": [
+                    "carte france-fleuves"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un fleuve n’est pas toujours le plus grand : c’est celui qui arrive à la mer."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel relief est très haut ?<span class=\"choix longs\"><span><b>a</b> la mer</span><span><b>b</b> la rivière</span><span><b>c</b> la montagne</span><span><b>d</b> la plaine</span></span>",
+            "Où fait-on du ski ?<span class=\"choix longs\"><span><b>a</b> à la montagne</span><span><b>b</b> dans la mer</span><span><b>c</b> dans la plaine</span><span><b>d</b> sur la plage</span></span>",
+            "Pourquoi les villages sont-ils souvent près des rivières ?<span class=\"choix longs\"><span><b>a</b> pour avoir de l’eau</span><span><b>b</b> pour la neige</span><span><b>c</b> pour avoir froid</span><span><b>d</b> pour skier</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

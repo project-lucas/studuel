@@ -1,0 +1,127 @@
+{
+  "titre": "COD et COI",
+  "accroche": "Deux compléments du verbe, deux façons de les trouver.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/cod-et-coi.webp",
+    "prompt": "a wooden spoon and a small gift box tied with a ribbon side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le COD suit le verbe directement : « Awa mange une pomme »."
+            },
+            {
+              "texte": "Le COI est introduit par « à » ou « de » : « Awa parle à Tom »."
+            },
+            {
+              "texte": "Pronoms : le, la, les pour le COD ; lui, leur pour le COI."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le COD",
+              "contenu": [
+                {
+                  "p": "Le **COD** (complément d’objet direct) suit le verbe **sans mot de liaison**. Pour le trouver, pose « verbe + quoi ? » ou « verbe + qui ? »."
+                },
+                {
+                  "p": "Awa mange quoi ? Une pomme."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le COI",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **COI** (complément d’objet indirect) est introduit par une **préposition**, le plus souvent « à » ou « de »."
+                },
+                {
+                  "p": "Awa parle à qui ? À Tom."
+                },
+                {
+                  "figures": [
+                    "phrase [Awa|sujet] [donne|verbe] [un livre|COD] [à Tom|COI]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les pronoms qui les remplacent",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Complément",
+                      "Pronoms"
+                    ],
+                    [
+                      "COD",
+                      "le, la, l’, les"
+                    ],
+                    [
+                      "COI",
+                      "lui, leur"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "Awa mange une pomme → Awa la mange.",
+                    "Awa parle à Tom → Awa lui parle."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un COD ne se déplace pas dans la phrase. Ne le confonds pas avec un complément circonstanciel, qu’on peut mettre au début."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans « Zoé mange une orange. », quel est le COD ?<span class=\"choix longs\"><span><b>a</b> une orange</span><span><b>b</b> Zoé</span><span><b>c</b> mange</span><span><b>d</b> Zoé mange</span></span>",
+            "Dans « Tom offre un livre à Lina. », quel groupe est le COI ?<span class=\"choix longs\"><span><b>a</b> à Lina</span><span><b>b</b> offre</span><span><b>c</b> Tom</span><span><b>d</b> un livre</span></span>",
+            "Dans « Lina offre des fleurs à sa mère. », combien y a-t-il de compléments d’objet ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 3</span><span><b>c</b> 0</span><span><b>d</b> 1</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

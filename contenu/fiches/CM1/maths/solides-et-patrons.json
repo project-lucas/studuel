@@ -1,0 +1,140 @@
+{
+  "titre": "Solides et patrons",
+  "accroche": "Une boîte à plat : le patron du cadeau.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/solides-et-patrons.webp",
+    "prompt": "a flat cardboard cross shaped template next to a small folded cube box, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un cube a 6 faces, 12 arêtes et 8 sommets."
+            },
+            {
+              "texte": "Un patron est le solide déplié à plat."
+            },
+            {
+              "texte": "Le patron d’un cube est fait de 6 carrés qui ne se superposent pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les solides",
+              "contenu": [
+                {
+                  "p": "Voici les solides à connaître. Les premiers ont des faces plates."
+                },
+                {
+                  "figures": [
+                    "solide cube ; pavé ; pyramide"
+                  ]
+                },
+                {
+                  "p": "Les suivants ont une surface courbe."
+                },
+                {
+                  "figures": [
+                    "solide cylindre ; cône ; boule"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Faces, arêtes, sommets",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une **face** est une surface plate, une **arête** est un bord où deux faces se touchent, un **sommet** est un coin."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Solide",
+                      "Faces",
+                      "Arêtes",
+                      "Sommets"
+                    ],
+                    [
+                      "Cube",
+                      "6",
+                      "12",
+                      "8"
+                    ],
+                    [
+                      "Pavé",
+                      "6",
+                      "12",
+                      "8"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le patron",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **patron** est le solide déplié à plat. Voici un patron de cube : six carrés."
+                },
+                {
+                  "figures": [
+                    "grille 4x3 : a2-d2 b3 c1"
+                  ]
+                },
+                {
+                  "p": "On le plie : chaque carré devient une face."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Six carrés ne font pas toujours un patron de cube : en pliant, deux carrés ne doivent jamais se superposer."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de faces a un pavé droit ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 12</span><span><b>c</b> 6</span><span><b>d</b> 4</span></span>",
+            "Combien de faces rectangulaires a un prisme droit à base triangulaire ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 5</span><span><b>c</b> 6</span><span><b>d</b> 3</span></span>",
+            "Chaque face d’un cube mesure 3 cm de côté. Quelle est l’aire totale de son patron ?<span class=\"choix\"><span><b>a</b> 18 cm²</span><span><b>b</b> 9 cm²</span><span><b>c</b> 54 cm²</span><span><b>d</b> 36 cm²</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

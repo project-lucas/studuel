@@ -1,0 +1,137 @@
+{
+  "titre": "Se repérer et se déplacer",
+  "accroche": "Une lettre, un chiffre : je trouve la bonne case.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/se-reperer-et-se-deplacer.webp",
+    "prompt": "a hopscotch grid drawn with chalk on pavement, seen from above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La lettre donne la colonne, le chiffre donne la ligne."
+            },
+            {
+              "texte": "Les lignes se lisent en partant du bas : A1 est en bas à gauche."
+            },
+            {
+              "texte": "D, G, H, B : droite, gauche, haut, bas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Repérer une case",
+              "contenu": [
+                {
+                  "p": "La **lettre** donne la colonne. Le **chiffre** donne la ligne. On commence en bas à gauche."
+                },
+                {
+                  "figures": [
+                    "grille 6x4 repère : b3"
+                  ]
+                },
+                {
+                  "p": "La case coloriée est B3 : colonne B, ligne 3."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Se déplacer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On code un déplacement avec des lettres."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Code",
+                      "Sens"
+                    ],
+                    [
+                      "D",
+                      "à droite"
+                    ],
+                    [
+                      "G",
+                      "à gauche"
+                    ],
+                    [
+                      "H",
+                      "vers le haut"
+                    ],
+                    [
+                      "B",
+                      "vers le bas"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Suivre un chemin",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le chemin part de A1 : D D H H D."
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 D D H H D"
+                  ]
+                },
+                {
+                  "p": "Il arrive en D3."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les lignes se comptent à partir du bas : A1 est en bas à gauche."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Dans la case C2, que donne la lettre C ?<span class=\"choix longs\"><span><b>a</b> La colonne</span><span><b>b</b> La ligne</span><span><b>c</b> Le côté</span><span><b>d</b> Le sommet</span></span>",
+            "On part de B1 avec le code D D H H D. Où arrive-t-on ?<span class=\"choix\"><span><b>a</b> E2</span><span><b>b</b> D3</span><span><b>c</b> C3</span><span><b>d</b> E3</span></span>",
+            "Zoé va de C1 à C4 en montant. Combien de cases monte-t-elle ?<span class=\"choix\"><span><b>a</b> 3</span><span><b>b</b> 4</span><span><b>c</b> 2</span><span><b>d</b> 5</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

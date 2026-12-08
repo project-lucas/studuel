@@ -1,0 +1,116 @@
+{
+  "titre": "Le circuit électrique",
+  "accroche": "Une pile, des fils, une lampe : et la lumière fut !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/le-circuit-electrique.webp",
+    "prompt": "a battery connected by two wires to a glowing light bulb"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le courant ne circule que si le circuit est fermé."
+            },
+            {
+              "texte": "Les métaux conduisent le courant ; le plastique l’isole."
+            },
+            {
+              "texte": "Les prises de la maison sont dangereuses : on n’y touche pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un circuit fermé",
+              "contenu": [
+                {
+                  "p": "Une **pile**, des **fils**, une **lampe**, un **interrupteur** : c’est un circuit. Le courant circule si le chemin fait une **boucle fermée**, d’une borne de la pile à l’autre."
+                },
+                {
+                  "figures": [
+                    "circuit fermé"
+                  ]
+                },
+                {
+                  "p": "Si l’interrupteur est ouvert, la boucle est coupée : la lampe s’éteint."
+                },
+                {
+                  "figures": [
+                    "circuit ouvert"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Conducteur ou isolant ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "Un **conducteur** laisse passer le courant : le cuivre, le fer, l’aluminium… et l’eau du robinet.",
+                    "Un **isolant** le bloque : le plastique, le bois sec, le verre, l’air."
+                  ]
+                },
+                {
+                  "p": "Les fils sont en cuivre, entourés de plastique."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Une boucle ou deux ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "**En série**, les lampes sont sur la même boucle : si l’une grille, tout s’éteint. **En dérivation**, chaque lampe a sa boucle : les autres restent allumées. À la maison, tout est en dérivation."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Danger ! Une pile de 4,5 volts ne fait pas mal. Une prise de 230 volts peut tuer. Jamais d’appareil électrique près de l’eau."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel matériau laisse passer le courant ?<span class=\"choix longs\"><span><b>a</b> le bois sec</span><span><b>b</b> le verre</span><span><b>c</b> le cuivre</span><span><b>d</b> le plastique</span></span>",
+            "Dans une guirlande en série, une lampe grille. Que se passe-t-il ?<span class=\"choix longs\"><span><b>a</b> Seule cette lampe s’éteint</span><span><b>b</b> Une lampe sur deux s’éteint</span><span><b>c</b> Tout s’éteint</span><span><b>d</b> Les autres brillent plus</span></span>",
+            "Pourquoi ne faut-il pas toucher un sèche-cheveux les mains mouillées ?<span class=\"choix longs\"><span><b>a</b> L’eau bloque le courant</span><span><b>b</b> L’eau use la pile</span><span><b>c</b> L’eau conduit le courant</span><span><b>d</b> L’eau éteint le moteur</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

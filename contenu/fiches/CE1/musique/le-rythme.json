@@ -1,0 +1,113 @@
+{
+  "titre": "Le rythme",
+  "accroche": "Tape, tape, tape : le cœur de la musique !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/musique/le-rythme.webp",
+    "prompt": "a small wooden metronome standing on a table"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La pulsation est un battement régulier."
+            },
+            {
+              "texte": "Le rythme est une suite de sons longs et courts."
+            },
+            {
+              "texte": "ta : un son. ti-ti : deux sons courts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La pulsation",
+              "contenu": [
+                {
+                  "p": "La pulsation ne change pas. Elle est régulière comme une horloge."
+                },
+                {
+                  "figures": [
+                    "objets etoile 4"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le rythme",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **rythme**, c’est une suite de sons longs et courts. On le dit avec des syllabes."
+                },
+                {
+                  "liste": [
+                    "ta : un son sur un battement",
+                    "ti-ti : deux sons courts sur un battement"
+                  ]
+                },
+                {
+                  "figures": [
+                    "syllabes ta ; ti-ti ; ta"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Tape la pulsation avec ton pied. Avec tes mains, tape le rythme de ton prénom."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La pulsation et le rythme sont deux choses différentes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle le battement régulier de la musique ?<span class=\"choix longs\"><span><b>a</b> le refrain</span><span><b>b</b> la pulsation</span><span><b>c</b> la mélodie</span><span><b>d</b> le silence</span></span>",
+            "Combien de sons dans le rythme « ta ti-ti ta » ?<span class=\"choix\"><span><b>a</b> cinq</span><span><b>b</b> deux</span><span><b>c</b> quatre</span><span><b>d</b> trois</span></span>",
+            "Quel rythme a six sons ?<span class=\"choix longs\"><span><b>a</b> ti-ti ti-ti ti-ti</span><span><b>b</b> ta ti-ti ta</span><span><b>c</b> ti-ti ta ta</span><span><b>d</b> ta ta ta ta</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

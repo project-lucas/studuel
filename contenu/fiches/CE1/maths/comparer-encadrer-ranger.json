@@ -1,0 +1,120 @@
+{
+  "titre": "Comparer, encadrer, ranger",
+  "accroche": "Qui a le plus de points ? On compare !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/comparer-encadrer-ranger.webp",
+    "prompt": "a winners podium with three steps and a golden star on top"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je compare d’abord les centaines, puis les dizaines, puis les unités."
+            },
+            {
+              "texte": "&lt; veut dire plus petit que. > veut dire plus grand que."
+            },
+            {
+              "texte": "Encadrer : 340 &lt; 347 &lt; 350."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comparer",
+              "contenu": [
+                {
+                  "p": "Je regarde les **centaines** : 3 et 3, pareil ! Alors je regarde les **dizaines** : 5 et 2."
+                },
+                {
+                  "calculs": [
+                    "352 > 325"
+                  ]
+                },
+                {
+                  "p": "Awa gagne ! Le signe s’ouvre toujours du côté du **plus grand**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ranger",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Du plus petit au plus grand, c’est l’ordre **croissant**."
+                },
+                {
+                  "figures": [
+                    "droite 0 1000 100 : 200=A 500=B 900=C"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Encadrer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Je coince le nombre entre deux dizaines."
+                },
+                {
+                  "calculs": [
+                    "340 &lt; 347 &lt; 350"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 340 350 1 : 347=?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "99 est plus petit que 102. Il n’a que deux chiffres !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le plus grand nombre ?<span class=\"choix\"><span><b>a</b> 421</span><span><b>b</b> 241</span><span><b>c</b> 142</span><span><b>d</b> 412</span></span>",
+            "Quelle liste va du plus petit au plus grand ?<span class=\"choix longs\"><span><b>a</b> 189, 98, 89</span><span><b>b</b> 98, 89, 189</span><span><b>c</b> 89, 189, 98</span><span><b>d</b> 89, 98, 189</span></span>",
+            "Quel est le plus grand nombre avec 2, 7 et 4 ?<span class=\"choix\"><span><b>a</b> 724</span><span><b>b</b> 472</span><span><b>c</b> 427</span><span><b>d</b> 742</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

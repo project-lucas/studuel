@@ -1,0 +1,127 @@
+{
+  "titre": "COD et COI",
+  "accroche": "Deux compléments d’objet, deux façons de les reconnaître.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/cod-et-coi.webp",
+    "prompt": "a birthday cake with three candles next to a small wrapped gift"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le COD suit le verbe sans petit mot : « Lou cueille une rose »."
+            },
+            {
+              "texte": "Le COI est relié au verbe par « à » ou « de »."
+            },
+            {
+              "texte": "Pronoms : le, la, les pour le COD ; lui, leur pour le COI."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le COD",
+              "contenu": [
+                {
+                  "p": "Le **COD** (complément d’objet direct) est collé au verbe, **sans petit mot** entre les deux. Je pose : sujet + verbe + **quoi ?** ou **qui ?**"
+                },
+                {
+                  "p": "Jade prépare quoi ? Un gâteau."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le COI",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **COI** (complément d’objet indirect) est relié au verbe par « **à** » ou « **de** ». Je pose : verbe + **à qui ?** ou **de quoi ?**"
+                },
+                {
+                  "p": "Jade parle à qui ? À ses invités."
+                },
+                {
+                  "figures": [
+                    "phrase [Jade|sujet] [offre|verbe] [un cadeau|COD] [à Lou|COI]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Remplacer par un pronom",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Complément",
+                      "Pronoms"
+                    ],
+                    [
+                      "COD",
+                      "le, la, l’, les"
+                    ],
+                    [
+                      "COI",
+                      "lui, leur"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "Jade prépare un gâteau → Jade le prépare.",
+                    "Jade parle à ses invités → Jade leur parle."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un COD n’a pas de petit mot devant lui : on ne dit pas « Jade prépare à un gâteau »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Pour trouver le COD de « Awa ramasse un caillou. », quelle question poser ?<span class=\"choix longs\"><span><b>a</b> Quand Awa ramasse ?</span><span><b>b</b> Qui ramasse ?</span><span><b>c</b> Où Awa ramasse ?</span><span><b>d</b> Awa ramasse quoi ?</span></span>",
+            "Dans « Tom offre une fleur à Inès. », quel groupe est le COI ?<span class=\"choix longs\"><span><b>a</b> Tom</span><span><b>b</b> à Inès</span><span><b>c</b> offre</span><span><b>d</b> une fleur</span></span>",
+            "Quelle phrase contient un COD ET un COI ?<span class=\"choix longs\"><span><b>a</b> Inès parle à Noé.</span><span><b>b</b> Inès montre son dessin.</span><span><b>c</b> Inès regarde Noé.</span><span><b>d</b> Inès montre son dessin à Noé.</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

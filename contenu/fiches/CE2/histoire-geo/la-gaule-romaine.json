@@ -1,0 +1,102 @@
+{
+  "titre": "La Gaule romaine",
+  "accroche": "Vercingétorix contre Jules César.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/histoire-geo/la-gaule-romaine.webp",
+    "prompt": "a stone Roman arch bridge over a river"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "En 52 av. J.-C., César bat Vercingétorix à Alésia."
+            },
+            {
+              "texte": "La Gaule devient romaine."
+            },
+            {
+              "texte": "On construit des arènes, des routes, des ponts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La défaite",
+              "contenu": [
+                {
+                  "p": "La **Gaule** était peuplée de nombreux peuples. **Vercingétorix** les rassemble contre Rome. Mais en **52 avant J.-C.**, il est battu à **Alésia** et se rend à César."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La Gaule devient romaine",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les Gaulois gardent leurs fêtes, mais apprennent le **latin**. On construit des **villes** : Lyon s’appelle Lugdunum. On bâtit des **routes**, des **arènes**, des **aqueducs**, comme le **pont du Gard**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les traces",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Aujourd’hui encore, on peut voir les arènes de **Nîmes** et le pont du Gard."
+                },
+                {
+                  "figures": [
+                    "frise 52 av. J.-C. = Alésia ; Ier siècle = la Gaule se romanise ; Aujourd’hui = on visite Nîmes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Vercingétorix est un chef gaulois, pas un Romain."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qui a battu Vercingétorix ?<span class=\"choix longs\"><span><b>a</b> Charlemagne</span><span><b>b</b> Jules César</span><span><b>c</b> Louis XIV</span><span><b>d</b> Clovis</span></span>",
+            "Dans quelle ville voit-on encore des arènes romaines ?<span class=\"choix longs\"><span><b>a</b> Paris</span><span><b>b</b> Nîmes</span><span><b>c</b> Versailles</span><span><b>d</b> Brest</span></span>",
+            "Le pont du Gard a été construit…<span class=\"choix longs\"><span><b>a</b> au Paléolithique</span><span><b>b</b> au temps des chevaliers</span><span><b>c</b> après Alésia</span><span><b>d</b> l’an dernier</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,112 @@
+{
+  "titre": "Les mouvements",
+  "accroche": "Chemin, vitesse, repère : décrire un mouvement.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/les-mouvements.webp",
+    "prompt": "a small red rubber ball on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La trajectoire est le chemin suivi : droite, cercle ou courbe."
+            },
+            {
+              "texte": "Un objet peut accélérer, ralentir ou garder la même vitesse."
+            },
+            {
+              "texte": "Un mouvement se décrit toujours par rapport à un repère."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La trajectoire",
+              "contenu": [
+                {
+                  "p": "La **trajectoire** est le chemin suivi par un objet qui bouge."
+                },
+                {
+                  "liste": [
+                    "**rectiligne** : une ligne droite, comme une pomme qui tombe ;",
+                    "**circulaire** : un cercle, comme un manège ;",
+                    "**courbe** : une ligne courbée, comme le ballon de Tom."
+                  ]
+                },
+                {
+                  "figures": [
+                    "horloge 3:30"
+                  ]
+                },
+                {
+                  "p": "Le bout d’une aiguille tourne en cercle : sa trajectoire est circulaire."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Vite ou lentement",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La vitesse d’un objet peut changer. Un vélo qui démarre **accélère** : il va de plus en plus vite. Un vélo qui s’arrête **ralentit**. Un mouvement **uniforme** garde toujours la même vitesse."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Par rapport à quoi ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un mouvement se décrit **par rapport à un repère**. Dans un train, Awa lit, assise sur son siège. Elle est immobile par rapport à son siège. Mais elle est en mouvement par rapport au quai."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Dire « il bouge » ne suffit pas. Il faut dire par rapport à quoi."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Les wagons d’un manège tournent autour du centre. Leur trajectoire est…<span class=\"choix longs\"><span><b>a</b> circulaire</span><span><b>b</b> uniforme</span><span><b>c</b> rectiligne</span><span><b>d</b> accélérée</span></span>",
+            "Dans un train qui roule, Awa lit, assise. Elle est immobile par rapport…<span class=\"choix longs\"><span><b>a</b> au quai</span><span><b>b</b> aux arbres</span><span><b>c</b> à la route</span><span><b>d</b> à son siège</span></span>",
+            "Un train roule. Par rapport à ce train, lequel de ces éléments est immobile ?<span class=\"choix longs\"><span><b>a</b> Un poteau</span><span><b>b</b> Le quai</span><span><b>c</b> Un voyageur</span><span><b>d</b> Un arbre</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "titre": "Perpendiculaires et parallèles",
+  "accroche": "Des droites qui se croisent à angle droit, ou jamais.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/perpendiculaires-et-paralleles.webp",
+    "prompt": "a pair of railway tracks stretching away on a green field"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Perpendiculaires : elles se coupent en formant un angle droit."
+            },
+            {
+              "texte": "Parallèles : elles ne se coupent jamais, l’écart reste le même."
+            },
+            {
+              "texte": "L’équerre sert à vérifier un angle droit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les droites perpendiculaires",
+              "contenu": [
+                {
+                  "p": "Deux droites sont **perpendiculaires** quand elles se coupent en formant un **angle droit**. On le vérifie avec l’**équerre** et on le code avec un petit carré."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les droites parallèles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Deux droites sont **parallèles** quand elles ne se coupent jamais. L’écart entre elles est toujours le même."
+                },
+                {
+                  "figures": [
+                    "droites parallèles ; perpendiculaires ; sécantes"
+                  ]
+                },
+                {
+                  "p": "Le dessin A montre des droites parallèles, le B des droites perpendiculaires, le C des droites qui se croisent sans angle droit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dans les figures",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un rectangle a ses côtés opposés parallèles, et ses côtés voisins perpendiculaires."
+                },
+                {
+                  "figures": [
+                    "forme rectangle"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Les tracer",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "Pour une perpendiculaire : on pose un côté de l’équerre sur la droite et on trace le long de l’autre côté.",
+                    "Pour une parallèle : on glisse l’équerre le long d’une règle."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Deux droites qui se croisent ne sont pas toujours perpendiculaires : il faut un angle droit."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel instrument permet de vérifier qu’un angle est droit ?<span class=\"choix longs\"><span><b>a</b> La règle graduée</span><span><b>b</b> L’équerre</span><span><b>c</b> Le compas</span><span><b>d</b> Le rapporteur</span></span>",
+            "Que signifie le petit carré dessiné à l’endroit où deux droites se croisent ?<span class=\"choix longs\"><span><b>a</b> Un angle aigu</span><span><b>b</b> Un angle droit</span><span><b>c</b> Un point milieu</span><span><b>d</b> Deux droites égales</span></span>",
+            "Quelle phrase décrit des droites parallèles ?<span class=\"choix longs\"><span><b>a</b> Elles ne se coupent jamais</span><span><b>b</b> Elles forment un angle droit</span><span><b>c</b> Elles se coupent en un point</span><span><b>d</b> Elles ont la même longueur</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

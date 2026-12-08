@@ -1,0 +1,130 @@
+{
+  "titre": "Ombre et lumière",
+  "accroche": "Pourquoi ton ombre te suit-elle partout ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/ombre-et-lumiere.webp",
+    "prompt": "a small flashlight shining on a pencil standing upright, with its shadow on a white table"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La lumière voyage en ligne droite."
+            },
+            {
+              "texte": "Un objet opaque arrête la lumière : derrière lui, il y a une ombre."
+            },
+            {
+              "texte": "L’ombre change de longueur selon la hauteur du Soleil."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La lumière va tout droit",
+              "contenu": [
+                {
+                  "p": "Le Soleil, une lampe ou une bougie produisent de la lumière : ce sont des **sources de lumière**. La lumière voyage en **ligne droite**. Elle est très rapide : celle du Soleil met environ 8 minutes pour arriver jusqu’à nous. La Lune, elle, ne fait que renvoyer la lumière du Soleil."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’ombre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un objet **opaque**, comme un carton, arrête la lumière. Derrière lui, il y a une zone sombre : l’**ombre**."
+                },
+                {
+                  "figures": [
+                    "planche ombre"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Matière",
+                      "Ce qu’elle fait"
+                    ],
+                    [
+                      "carton",
+                      "arrête la lumière (opaque)"
+                    ],
+                    [
+                      "vitre",
+                      "laisse tout passer (transparente)"
+                    ],
+                    [
+                      "papier calque",
+                      "laisse passer une partie (translucide)"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Plus un objet est près de la lampe, plus son ombre est grande."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’ombre du Soleil",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le Soleil se déplace dans le ciel. Le matin et le soir, il est bas : les ombres sont longues. Quand il est haut dans le ciel, les ombres sont courtes."
+                },
+                {
+                  "figures": [
+                    "frise Matin = Soleil bas, ombre longue ; Midi = Soleil haut, ombre courte ; Soir = Soleil bas, ombre longue"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une ombre est toujours du côté opposé à la source de lumière."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Laquelle de ces choses est une source de lumière ?<span class=\"choix longs\"><span><b>a</b> Une vitre</span><span><b>b</b> Une bougie</span><span><b>c</b> Un miroir</span><span><b>d</b> La Lune</span></span>",
+            "Lina rapproche une balle de la lampe de poche. Que devient l’ombre de la balle sur le mur ?<span class=\"choix longs\"><span><b>a</b> Elle ne change pas</span><span><b>b</b> Elle rétrécit</span><span><b>c</b> Elle grandit</span><span><b>d</b> Elle change de couleur</span></span>",
+            "Combien de temps la lumière du Soleil met-elle environ pour arriver sur Terre ?<span class=\"choix longs\"><span><b>a</b> 8 secondes</span><span><b>b</b> 8 heures</span><span><b>c</b> 8 jours</span><span><b>d</b> 8 minutes</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

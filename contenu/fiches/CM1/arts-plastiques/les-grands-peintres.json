@@ -1,0 +1,134 @@
+{
+  "titre": "Les grands peintres",
+  "accroche": "Cinq peintres qu’on reconnaît entre mille.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/arts-plastiques/les-grands-peintres.webp",
+    "prompt": "a framed painting of sunflowers in a vase hanging on a museum wall"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Léonard de Vinci a peint « La Joconde », au Louvre."
+            },
+            {
+              "texte": "Van Gogh peignait des tournesols et des ciels tourbillonnants."
+            },
+            {
+              "texte": "Picasso a inventé de nouvelles façons de montrer le monde."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Quelques noms",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Peintre",
+                      "Œuvre célèbre"
+                    ],
+                    [
+                      "Léonard de Vinci",
+                      "La Joconde"
+                    ],
+                    [
+                      "Claude Monet",
+                      "Les Nymphéas"
+                    ],
+                    [
+                      "Vincent van Gogh",
+                      "Les Tournesols"
+                    ],
+                    [
+                      "Pablo Picasso",
+                      "Guernica"
+                    ]
+                  ]
+                },
+                {
+                  "p": "« La Joconde » est exposée au musée du Louvre, à Paris. Léonard de Vinci était italien. Van Gogh venait des Pays-Bas, Monet de France et Picasso d’Espagne."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Quand vivaient-ils ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "frise 1519 = Mort de Léonard de Vinci ; 1890 = Mort de Vincent van Gogh ; 1926 = Mort de Claude Monet ; 1973 = Mort de Pablo Picasso"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Comment les reconnaître ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Léonard peint des visages doux, très fins. Van Gogh pose des touches épaisses et colorées. Monet peint la lumière, avec des taches de couleur. Picasso découpe et recompose les visages."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "À essayer chez toi",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Choisis une reproduction de tableau dans un livre. Recopie une toute petite partie avec tes crayons."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une œuvre n’est pas toujours signée en grand : on reconnaît souvent le peintre à sa façon de peindre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel peintre a fait « La Joconde » ?<span class=\"choix longs\"><span><b>a</b> Claude Monet</span><span><b>b</b> Léonard de Vinci</span><span><b>c</b> Vincent van Gogh</span><span><b>d</b> Pablo Picasso</span></span>",
+            "Quel peintre a fait la série des « Nymphéas » ?<span class=\"choix longs\"><span><b>a</b> Léonard de Vinci</span><span><b>b</b> Claude Monet</span><span><b>c</b> Vincent van Gogh</span><span><b>d</b> Pablo Picasso</span></span>",
+            "Un élève dit : « Monet peint la lumière avec des taches de couleur. » Il a…<span class=\"choix longs\"><span><b>a</b> tort : c’est Picasso</span><span><b>b</b> tort : c’est Léonard</span><span><b>c</b> raison</span><span><b>d</b> tort : c’est Van Gogh</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

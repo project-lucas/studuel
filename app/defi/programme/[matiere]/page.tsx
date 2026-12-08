@@ -1,53 +1,37 @@
 import { redirect } from 'next/navigation'
-import { contentLevelFor } from '@/lib/grades'
 import DuelCourse from '@/components/duel/DuelCourse'
 import { SALONS } from '@/lib/jeux/catalog'
-import {
-  MIN_PROGRAMME_QUESTIONS,
-  orderQuizzesByWeakness,
-  programmeSlug,
-  subjectFromProgrammeSlug,
-} from '@/lib/jeux/programme'
-import { preparerPoolPvp, toModeQuestions, type QuickQuestionRow } from '@/lib/defi/quick-pool'
+import { programmeSlug, subjectFromProgrammeSlug } from '@/lib/jeux/programme'
+import { getSubjectsCached } from '@/lib/catalog'
+import { questionsDuDuel } from '@/lib/duel/pool-server'
 import { MATIERES_SUP } from '@/lib/superieur/cursus'
-import { getChapterMastery } from '@/lib/mastery-server'
 import { createClient } from '@/lib/supabase/server'
 import { getCurrentUser } from '@/lib/supabase/user'
-import { drawSubjectSession } from '@/lib/questions/server-draw'
 import { subjectTotal, type GameTrophyRow } from '@/lib/trophy-road'
 import { normalizeAvatarConfig } from '@/lib/avatar'
 import { toDayKey } from '@/lib/streak'
+import { graineALAllure } from '@/lib/duel/allure'
 import { COURSE_QUESTION_BUFFER } from '@/lib/duel/course'
 import { botOpponent, type Opponent } from '@/lib/duel/opponent'
 import { chooseOpponent, fetchReplayCandidates } from '@/lib/duel/opponent-server'
-import type { ModeQuestion } from '@/lib/defi-modes'
 import { avatarAffiche } from '@/lib/avatar-affiche'
 import { herosDuPortrait, herosDuRival } from '@/lib/combat/combattants'
 import { lireEchelonDuRival, lireMaPlace } from '@/lib/ligue-server'
 import { rangDeCombat } from '@/lib/ligue-place'
-import { QUESTIONS_DEMO } from '@/app/dev/duel-heros/questions'
 
 export const metadata = { title: 'Duel classé — Studuel' }
 export const dynamic = 'force-dynamic'
 
-function shuffle<T>(arr: readonly T[]): T[] {
-  const a = [...arr]
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1))
-    ;[a[i], a[j]] = [a[j], a[i]]
-  }
-  return a
-}
+/** En dessous, la course reposerait les mêmes questions à chaque manche. */
+const MIN_QUESTIONS = 8
 
 /**
  * Route /defi/programme/[matiere] — LE DUEL CLASSÉ d'une matière, devenu une
  * COURSE (components/duel). C'est ce que lance le bouton DUEL de l'arène.
  *
  * La page décide trois choses, et rien d'autre :
- *   1. LES QUESTIONS — celles du programme de la classe, servies par le moteur
- *      de sélection (60 % d'échues, 30 % d'inédites, fenêtre anti-répétition),
- *      avec le classement par faiblesse de chapitre en repli tant que la 239
- *      n'est pas passée. Une course consomme jusqu'à trente questions.
+ *   1. LES QUESTIONS — celles de la matière, à la classe de l'élève, jamais vues
+ *      d'abord (lib/duel/pool) ; en maths, du calcul mental tiré à chaque course.
  *   2. L'ADVERSAIRE — un vrai élève du même niveau, à portée de trophées, dont
  *      on rejoue la course (migration 351) ; sinon un robot du banc, marqué
  *      comme tel. `?vs=` demande la revanche contre le même, `?sans=` écarte le
@@ -55,8 +39,7 @@ function shuffle<T>(arr: readonly T[]): T[] {
  *   3. LA GRAINE — elle change à chaque `?n=`, donc la question dorée, l'ordre
  *      et le rival aussi. Deux courses ne se ressemblent jamais.
  *
- * Sous `MIN_PROGRAMME_QUESTIONS`, on renvoie à l'arène : un trophée gagné sur
- * une banque trop courte ne mesure plus rien.
+ * Sous `MIN_QUESTIONS`, on renvoie à l'arène : jamais une autre matière à la place.
  */
 export default async function ProgrammePage({
   params,
@@ -69,19 +52,20 @@ export default async function ProgrammePage({
   const wantedSlug = programmeSlug(matiere)
   const subject =
     subjectFromProgrammeSlug(matiere) ??
-    (wantedSlug === 'philosophie' ? 'Philosophie' : null) ??
     MATIERES_SUP.find((m) => m.slug === wantedSlug)?.nom ??
+    (await getSubjectsCached()).find((m) => m.slug === wantedSlug)?.name ??
     null
   if (!subject) redirect('/defi')
 
   const [supabase, user] = await Promise.all([createClient(), getCurrentUser()])
 
-  const wanted = programmeSlug(subject)
+  // Le slug du contenu : celui de l'adresse, sauf pour une matière nommée autrement.
+  const wanted = subjectFromProgrammeSlug(matiere) ? programmeSlug(subject) : wantedSlug
   const round = Number.isFinite(Number(n)) ? Math.max(0, Math.floor(Number(n))) : 0
   const today = toDayKey(new Date())
   // La graine : un élève (ou visiteur), une matière, un jour, un tour. Le tour
   // change à chaque « Revanche » ou « Nouvel adversaire » (?n=), donc la course entière.
-  const seed = `${user?.id ?? 'visiteur'}#${wanted}#${today}#${round}`
+  const graine = `${user?.id ?? 'visiteur'}#${wanted}#${today}#${round}`
 
   // TOUT EN PARALLÈLE, CHAÎNÉ SUR CE DONT ÇA DÉPEND (19/09/2026). La page
   // enchaînait cinq vagues avant de rendre la course : profil, puis quiz +
@@ -122,43 +106,27 @@ export default async function ProgrammePage({
       supabase,
       wanted,
       myTrophies,
-      seed,
+      seed: graine,
       myName: profile?.full_name ?? null,
       vs,
       sans,
     }),
   )
-  // Le tirage du moteur, puis les questions tirées — dès que la classe est connue.
-  const engineP = profileP.then(async ({ data: profile }): Promise<ModeQuestion[]> => {
-    if (!user) return []
-    const niveau = profile?.grade_level ?? '3e'
-    const drawn = await drawSubjectSession({
+  // Les questions, dès que la classe est connue.
+  const poolP = profileP.then(({ data: profile }) =>
+    questionsDuDuel({
       supabase,
-      userId: user.id,
-      subjectSlug: wanted,
-      level: niveau,
+      userId: user?.id ?? null,
+      slug: wanted,
+      matiere: subject,
+      classe: profile?.grade_level || '3e',
       count: COURSE_QUESTION_BUFFER,
-    })
-    if (drawn.length < MIN_PROGRAMME_QUESTIONS) return []
-    const { data: engineRows } = await supabase
-      .from('quiz_questions')
-      .select('id, quiz_id, question, kind, options, correct_index, explanation')
-      .in('id', drawn.map((ref) => ref.questionId))
-      .returns<QuickQuestionRow[]>()
-    // `.in()` rend les lignes dans un ordre arbitraire : on rejoue l'ordre du
-    // moteur, sinon le mélange qui empêche de lire les buckets serait perdu.
-    const parId = new Map((engineRows ?? []).map((row) => [row.id, row]))
-    return toModeQuestions(
-      drawn.flatMap((ref) => {
-        const row = parId.get(ref.questionId)
-        return row ? [row] : []
-      }),
-      () => subject,
-    )
-  })
+      seed: graine,
+    }),
+  )
   // Rien ne reste en l'air si la page s'arrête avant de les attendre.
   opponentP.catch(() => {})
-  engineP.catch(() => {})
+  poolP.catch(() => {})
 
   // LES RANGS DES DEUX COMBATTANTS (12/11/2026) : ma division de ligue, et
   // celle du rival — un élève rejoué a la sienne (562), un robot est réglé sur moi.
@@ -169,83 +137,16 @@ export default async function ProgrammePage({
   maPlaceP.catch(() => {})
   echelonRivalP.catch(() => {})
 
-  const [{ data: profile }, myTrophies, enginePool, maPlace] = await Promise.all([
+  const [{ data: profile }, myTrophies, pool, maPlace] = await Promise.all([
     profileP,
     myTrophiesP,
-    engineP,
+    poolP,
     maPlaceP,
   ])
-  const grade = profile?.grade_level || '3e'
+  if (pool.length < MIN_QUESTIONS) redirect('/defi')
 
-  // ------------------------------------------------------------ LES QUESTIONS
-  let pool: ModeQuestion[] = enginePool
-
-  // LE REPLI, tant que la 239 n'est pas passée (ou pour un visiteur) :
-  // lecture des quiz de la matière au niveau de l'élève (ou tous niveaux si vide).
-  if (pool.length < MIN_PROGRAMME_QUESTIONS) {
-    const { data: allQuizzes } = await supabase
-      .from('quizzes')
-      .select('id, subject, lesson_id')
-      .eq('grade_level', contentLevelFor(grade))
-    let quizzes = (allQuizzes ?? []).filter(
-      (q) => programmeSlug(String(q.subject ?? '')) === wanted,
-    )
-    if (quizzes.length === 0) {
-      const { data: anyGradeQuizzes } = await supabase
-        .from('quizzes')
-        .select('id, subject, lesson_id')
-        .limit(80)
-      quizzes = (anyGradeQuizzes ?? []).filter(
-        (q) => programmeSlug(String(q.subject ?? '')) === wanted,
-      )
-    }
-    if (quizzes.length > 0) {
-      const lessonIds = quizzes.map((q) => q.lesson_id).filter((id): id is string => !!id)
-      const [mastery, { data: lessons }] = await Promise.all([
-        user ? getChapterMastery(supabase, user.id) : Promise.resolve(new Map()),
-        lessonIds.length > 0
-          ? supabase.from('lessons').select('id, chapter_id').in('id', lessonIds)
-          : Promise.resolve({ data: null }),
-      ])
-      const chapterByLesson = new Map<string, string>()
-      for (const lesson of lessons ?? []) {
-        chapterByLesson.set(String(lesson.id), String(lesson.chapter_id))
-      }
-      const ordered = orderQuizzesByWeakness(
-        shuffle(quizzes),
-        chapterByLesson,
-        (chapterId) => mastery.get(chapterId)?.value,
-      )
-      const picked = ordered.slice(0, Math.max(8, Math.ceil(COURSE_QUESTION_BUFFER / 4)))
-      const { data: fallbackRows } = await supabase
-        .from('quiz_questions')
-        .select('id, quiz_id, question, kind, options, correct_index, explanation')
-        .in('quiz_id', picked.map((q) => q.id))
-        .returns<QuickQuestionRow[]>()
-      const rankOfQuiz = new Map(picked.map((q, index) => [q.id, index]))
-      const sortedRows = shuffle(fallbackRows ?? [])
-        .map((row, index) => ({
-          row,
-          index,
-          rank: rankOfQuiz.get(row.quiz_id) ?? Number.MAX_SAFE_INTEGER,
-        }))
-        .sort((a, b) => a.rank - b.rank || a.index - b.index)
-        .map((entry) => entry.row)
-      pool = toModeQuestions(sortedRows, () => subject).slice(0, COURSE_QUESTION_BUFFER)
-    }
-  }
-  // Calibrage PvP : on écarte les énoncés-fleuves ou les options trop longues
-  // qui poussaient à répondre au hasard, et on complète avec la banque PvP
-  // réflexive calibrée au niveau exact de l'élève (6e → Tle & Supérieur).
-  pool = preparerPoolPvp(pool, {
-    subject,
-    grade,
-    targetCount: COURSE_QUESTION_BUFFER,
-    seed,
-  })
-  if (pool.length < MIN_PROGRAMME_QUESTIONS) {
-    pool = shuffle(QUESTIONS_DEMO).map((q) => ({ ...q, subject }))
-  }
+  // Au primaire, le robot est ralenti : l'allure voyage dans la graine (lib/duel/allure).
+  const seed = graineALAllure(graine, profile?.grade_level)
 
   // ------------------------------------------------------------ L'ADVERSAIRE
   const opponent = await opponentP
@@ -279,7 +180,7 @@ export default async function ProgrammePage({
 
   return (
     <DuelCourse
-      pool={pool.slice(0, COURSE_QUESTION_BUFFER)}
+      pool={pool}
       subject={subject}
       subjectSlug={wanted}
       subjectEmoji={emoji}

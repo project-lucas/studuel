@@ -1,0 +1,130 @@
+{
+  "titre": "L’addition posée",
+  "accroche": "Bien aligner, bien retenir : le résultat est là !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/l-addition-posee.webp",
+    "prompt": "a notebook with squared paper and a sharp pencil"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "J’aligne les unités sous les unités, les dizaines sous les dizaines."
+            },
+            {
+              "texte": "Je commence par les unités, à droite."
+            },
+            {
+              "texte": "Si ça fait 10 ou plus, je pose les unités et je retiens 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les unités d’abord",
+              "contenu": [
+                {
+                  "p": "7 + 5 = 12. Douze, c’est **1 dizaine** et **2 unités**. J’écris 2, et je **retiens 1**."
+                },
+                {
+                  "figures": [
+                    "boite 7+5"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Puis les dizaines",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "4 + 2 = 6. Et j’ajoute ma retenue : 6 + 1 = **7**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "",
+                      "dizaines",
+                      "unités"
+                    ],
+                    [
+                      "retenue",
+                      "1",
+                      ""
+                    ],
+                    [
+                      "",
+                      "4",
+                      "7"
+                    ],
+                    [
+                      "+",
+                      "2",
+                      "5"
+                    ],
+                    [
+                      "=",
+                      "7",
+                      "2"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "47 + 25 = 72"
+                  ]
+                },
+                {
+                  "figures": [
+                    "blocs 72"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "N’oublie pas la retenue ! Sans elle, tu trouves 62."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "On pose une addition. On commence par…<span class=\"choix longs\"><span><b>a</b> le milieu</span><span><b>b</b> les unités</span><span><b>c</b> les dizaines</span><span><b>d</b> les centaines</span></span>",
+            "145 + 238 = ?<span class=\"choix\"><span><b>a</b> 383</span><span><b>b</b> 3 713</span><span><b>c</b> 393</span><span><b>d</b> 373</span></span>",
+            "Au stade, il y a 350 adultes et 275 enfants. Ça fait combien ?<span class=\"choix\"><span><b>a</b> 525</span><span><b>b</b> 615</span><span><b>c</b> 75</span><span><b>d</b> 625</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

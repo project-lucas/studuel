@@ -1,0 +1,123 @@
+{
+  "titre": "Les sens des animaux",
+  "accroche": "L’aigle voit loin, le chien sent tout.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/les-sens-des-animaux.webp",
+    "prompt": "a dog with a big nose sniffing a flower"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les animaux ont des sens pour vivre."
+            },
+            {
+              "texte": "Le chien a un odorat incroyable."
+            },
+            {
+              "texte": "La chauve-souris se guide avec ses oreilles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quoi servent les sens ?",
+              "contenu": [
+                {
+                  "p": "Les animaux voient, entendent, sentent. Ils trouvent à manger. Ils fuient le danger."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les champions",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Animal",
+                      "Son sens fort"
+                    ],
+                    [
+                      "le chien",
+                      "l’odorat"
+                    ],
+                    [
+                      "l’aigle",
+                      "la vue"
+                    ],
+                    [
+                      "la chauve-souris",
+                      "l’ouïe"
+                    ],
+                    [
+                      "le chat, la nuit",
+                      "la vue et les moustaches"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image chien ; chaton ; abeille"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Pour voir dans le noir",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les yeux du chat s’ouvrent grand la nuit. Ils laissent entrer plus de lumière."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La chauve-souris n’est pas aveugle. Elle se guide surtout avec ses oreilles."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel sens est très fort chez le chien ?<span class=\"choix longs\"><span><b>a</b> le toucher</span><span><b>b</b> l’odorat</span><span><b>c</b> le goût</span><span><b>d</b> la vue</span></span>",
+            "La nuit, comment sont les yeux du chat ?<span class=\"choix longs\"><span><b>a</b> rouges</span><span><b>b</b> fermés</span><span><b>c</b> grands ouverts</span><span><b>d</b> tout petits</span></span>",
+            "L’abeille cherche des fleurs grâce à…<span class=\"choix longs\"><span><b>a</b> le goût seul</span><span><b>b</b> l’ouïe</span><span><b>c</b> la peau</span><span><b>d</b> la vue et l’odorat</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

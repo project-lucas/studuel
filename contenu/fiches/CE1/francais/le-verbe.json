@@ -1,0 +1,99 @@
+{
+  "titre": "Le verbe",
+  "accroche": "Le moteur de la phrase !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/le-verbe.webp",
+    "prompt": "a shiny cartoon engine with a red heart on it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe dit ce qu’on fait ou comment on est."
+            },
+            {
+              "texte": "Pour le trouver : ne… pas l’encadre."
+            },
+            {
+              "texte": "Il change avec le temps : je joue, je jouais, je jouerai."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quoi il sert",
+              "contenu": [
+                {
+                  "p": "Le **verbe** dit ce qu’on fait : sauter, lire. Il dit aussi comment on est : **être** content."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Deux trucs pour le trouver",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "etapes": [
+                    "J’essaie avec **ne… pas**. Le mot au milieu, c’est le verbe.",
+                    "Je change le **temps**. Le mot qui change, c’est le verbe."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase Le chien ne [mange|verbe] pas."
+                  ]
+                },
+                {
+                  "calculs": [
+                    "Hier, il mangeait. → Maintenant, il mange. → Demain, il mangera."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Être et avoir sont aussi des verbes. Dans : Tom est grand, le verbe, c’est est."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est un verbe ?<span class=\"choix\"><span><b>a</b> lit</span><span><b>b</b> nuit</span><span><b>c</b> doux</span><span><b>d</b> dormir</span></span>",
+            "« Tom est grand. » Quel est le verbe ?<span class=\"choix longs\"><span><b>a</b> est</span><span><b>b</b> Tom</span><span><b>c</b> grand</span><span><b>d</b> il n’y en a pas</span></span>",
+            "Quel verbe va avec un oiseau ?<span class=\"choix\"><span><b>a</b> rouler</span><span><b>b</b> aboyer</span><span><b>c</b> miauler</span><span><b>d</b> voler</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

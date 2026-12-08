@@ -1,0 +1,127 @@
+{
+  "titre": "Bien manger",
+  "accroche": "Un peu de tout, beaucoup de fruits.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/bien-manger.webp",
+    "prompt": "a plate with fruits, vegetables, bread and a glass of water"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Cinq fruits et légumes par jour."
+            },
+            {
+              "texte": "De l’eau quand j’ai soif."
+            },
+            {
+              "texte": "Peu de bonbons, de gâteaux, de frites."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les familles d’aliments",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Famille",
+                      "Exemples"
+                    ],
+                    [
+                      "fruits et légumes",
+                      "pomme, carotte"
+                    ],
+                    [
+                      "féculents",
+                      "pain, riz, pâtes"
+                    ],
+                    [
+                      "viande, poisson, œufs",
+                      "poulet, thon"
+                    ],
+                    [
+                      "produits laitiers",
+                      "lait, yaourt"
+                    ],
+                    [
+                      "produits sucrés",
+                      "bonbon, gâteau"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image pomme ; carotte ; pain ; lait"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Combien ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Cinq **fruits et légumes** chaque jour. Le sucré, **rarement**. De l’**eau** quand on a soif."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Pourquoi ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les aliments donnent de la **force** et font **grandir**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une assiette de frites et de bonbons n’est pas équilibrée."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de fruits et légumes par jour ?<span class=\"choix\"><span><b>a</b> 1</span><span><b>b</b> 5</span><span><b>c</b> 20</span><span><b>d</b> 2</span></span>",
+            "Le pain et le riz sont des…<span class=\"choix longs\"><span><b>a</b> fruits</span><span><b>b</b> légumes</span><span><b>c</b> boissons</span><span><b>d</b> féculents</span></span>",
+            "D’où vient le lait de vache ?<span class=\"choix longs\"><span><b>a</b> de la pluie</span><span><b>b</b> du magasin</span><span><b>c</b> de la vache</span><span><b>d</b> de l’herbe</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,145 @@
+{
+  "titre": "Le verbe et son sujet",
+  "accroche": "Le verbe fait toujours comme son sujet.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/le-verbe-et-son-sujet.webp",
+    "prompt": "two matching wooden gears fitting together on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe s’accorde avec son sujet, même s’il en est éloigné."
+            },
+            {
+              "texte": "Au présent, « ils » donne -ent : ils chantent."
+            },
+            {
+              "texte": "Avec deux sujets, le verbe se met au pluriel."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le verbe s’accorde avec son sujet",
+              "contenu": [
+                {
+                  "p": "Le verbe prend la **personne** et le **nombre** de son sujet. Pour accorder, il faut d’abord **trouver le sujet** : « C’est… qui »."
+                },
+                {
+                  "figures": [
+                    "phrase [Les enfants de la voisine|sujet] [jouent|verbe] [dans la cour|CC]."
+                  ]
+                },
+                {
+                  "p": "Le mot juste avant le verbe n’est pas toujours le sujet. Ici, « voisine » est au singulier, mais le sujet est « les enfants »."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les terminaisons du présent (verbes en -er)",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Sujet",
+                      "Terminaison"
+                    ],
+                    [
+                      "je",
+                      "-e"
+                    ],
+                    [
+                      "tu",
+                      "-es"
+                    ],
+                    [
+                      "il, elle",
+                      "-e"
+                    ],
+                    [
+                      "nous",
+                      "-ons"
+                    ],
+                    [
+                      "vous",
+                      "-ez"
+                    ],
+                    [
+                      "ils, elles",
+                      "-ent"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux sujets, un verbe au pluriel",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Tom **et** Lina chantent. Mes parents et moi partons : « mes parents et moi » = nous."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Verbe ou nom ?",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Il **élève** un lapin (verbe). Une **élève** arrive (nom). Les élèves **élèvent** des poules."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un mot placé entre le sujet et le verbe ne commande pas l’accord. Cherche toujours le vrai sujet."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase respecte l’accord du verbe ?<span class=\"choix longs\"><span><b>a</b> Les élèves chantez.</span><span><b>b</b> Les élèves chante.</span><span><b>c</b> Les élèves chantes.</span><span><b>d</b> Les élèves chantent.</span></span>",
+            "Quelle est la terminaison d’un verbe en -er au présent avec « ils » ?<span class=\"choix\"><span><b>a</b> -ent</span><span><b>b</b> -e</span><span><b>c</b> -ez</span><span><b>d</b> -es</span></span>",
+            "Ma sœur et sa copine …… un gâteau.<span class=\"choix longs\"><span><b>a</b> préparent</span><span><b>b</b> prépares</span><span><b>c</b> prépare</span><span><b>d</b> préparons</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

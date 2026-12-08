@@ -1,0 +1,116 @@
+{
+  "titre": "Familles de mots",
+  "accroche": "Les mots aussi ont des cousins !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/familles-de-mots.webp",
+    "prompt": "a cartoon pear tree with three smiling pears"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les mots d’une famille se ressemblent et parlent de la même chose."
+            },
+            {
+              "texte": "Dent, dentiste, dentifrice : c’est une famille."
+            },
+            {
+              "texte": "Le poirier donne des poires."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une famille",
+              "contenu": [
+                {
+                  "figures": [
+                    "famille dent : dent ; dentiste ; dentifrice"
+                  ]
+                },
+                {
+                  "p": "On voit **dent** partout. Et ces mots parlent tous des dents."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Fabriquer un cousin",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "image poire"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Je pars de",
+                      "Je fabrique"
+                    ],
+                    [
+                      "une poire",
+                      "un poirier"
+                    ],
+                    [
+                      "un chant",
+                      "un chanteur"
+                    ],
+                    [
+                      "une maison",
+                      "une maisonnette"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Le **poirier** donne des poires. Le **chanteur** chante. La **maisonnette** est toute petite."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Poire et poireau se ressemblent. Mais ils ne sont pas cousins !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est de la famille de dent ?<span class=\"choix longs\"><span><b>a</b> doigt</span><span><b>b</b> dimanche</span><span><b>c</b> danse</span><span><b>d</b> dentiste</span></span>",
+            "« jardin — jardinier — jambe — jardiner » Quel mot n’est pas de la famille ?<span class=\"choix longs\"><span><b>a</b> jardiner</span><span><b>b</b> jambe</span><span><b>c</b> jardinier</span><span><b>d</b> jardin</span></span>",
+            "« terrain — enterrer — terrier » Quel est le papa de tous ces mots ?<span class=\"choix\"><span><b>a</b> train</span><span><b>b</b> tête</span><span><b>c</b> terre</span><span><b>d</b> verre</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

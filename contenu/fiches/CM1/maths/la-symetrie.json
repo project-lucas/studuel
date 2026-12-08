@@ -1,0 +1,113 @@
+{
+  "titre": "La symétrie",
+  "accroche": "Plie, découpe, déplie : un cœur parfait !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/la-symetrie.webp",
+    "prompt": "a red paper heart cut from a folded sheet of paper, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une figure symétrique se replie sur elle-même le long de l’axe."
+            },
+            {
+              "texte": "Un point et son symétrique sont à la même distance de l’axe."
+            },
+            {
+              "texte": "Le carré a 4 axes de symétrie, le triangle équilatéral 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’axe de symétrie",
+              "contenu": [
+                {
+                  "p": "Une figure est **symétrique** si, en la pliant le long d’une ligne, les deux moitiés se superposent. Cette ligne est l’**axe de symétrie**."
+                },
+                {
+                  "figures": [
+                    "grille 8x4 : b1-c3 f1-g3 | v"
+                  ]
+                },
+                {
+                  "p": "L’axe est en pointillés : à gauche et à droite, les carreaux coloriés sont à la même place."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trouver le symétrique",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On compte les carreaux entre la case et l’axe, puis on compte autant de l’autre côté."
+                },
+                {
+                  "figures": [
+                    "grille 8x4 repère : b2 | v"
+                  ]
+                },
+                {
+                  "p": "La case B2 est la 3e à gauche de l’axe. Sa symétrique est la 3e à droite : G2."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Plusieurs axes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Certaines figures ont plusieurs axes : le triangle équilatéral en a 3, le carré en a 4."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un point placé sur l’axe est son propre symétrique : il ne bouge pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que se passe-t-il quand on plie une figure symétrique le long de son axe ?<span class=\"choix longs\"><span><b>a</b> Les moitiés changent de taille</span><span><b>b</b> Les deux moitiés se croisent</span><span><b>c</b> Une moitié disparaît</span><span><b>d</b> Les deux moitiés se superposent</span></span>",
+            "Où se trouve le symétrique d’un point situé sur l’axe ?<span class=\"choix longs\"><span><b>a</b> À droite de l’axe</span><span><b>b</b> Au même endroit</span><span><b>c</b> À gauche de l’axe</span><span><b>d</b> Au centre de la figure</span></span>",
+            "Quelle lettre n’a aucun axe de symétrie ?<span class=\"choix\"><span><b>a</b> H</span><span><b>b</b> A</span><span><b>c</b> O</span><span><b>d</b> F</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

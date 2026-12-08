@@ -1,0 +1,120 @@
+{
+  "titre": "Prendre une fraction d’une quantité",
+  "accroche": "La moitié, le quart, les trois quarts : combien en tout ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/prendre-une-fraction-d-une-quantite.webp",
+    "prompt": "a box of twelve colorful chocolates with three of them taken out, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Prendre {1/4} de 20, c’est partager 20 en 4 : 20 ÷ 4 = 5."
+            },
+            {
+              "texte": "Pour {3/4} de 20 : je cherche {1/4} (5), puis je prends 3 fois : 15."
+            },
+            {
+              "texte": "La moitié, c’est ÷ 2 ; le tiers, ÷ 3 ; le quart, ÷ 4."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le tiers, le quart, la moitié",
+              "contenu": [
+                {
+                  "p": "Prendre **{1/3}** de 24, c’est partager 24 en **3 parts égales** et garder une part."
+                },
+                {
+                  "figures": [
+                    "objets bille 3x8"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/3} de 24 = 24 ÷ 3 = 8"
+                  ]
+                },
+                {
+                  "p": "De même, le quart se trouve avec ÷ 4 et la moitié avec ÷ 2."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Plusieurs parts",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour prendre **{3/4}** de 20, on cherche d’abord {1/4}, puis on prend 3 fois cette part."
+                },
+                {
+                  "figures": [
+                    "schema 20 : 5 ; 5 ; 5 ; 5"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/4} de 20 = 5, donc {3/4} de 20 = 3 × 5 = 15"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les durées",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une heure dure 60 minutes. Un quart d’heure, c’est 60 ÷ 4 = 15 minutes."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "{1/4} de 20 n’est pas 20 − 4 : c’est 20 ÷ 4 = 5 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la moitié de 18 ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 6</span><span><b>c</b> 36</span><span><b>d</b> 16</span></span>",
+            "Combien font les {3/4} de 20 ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 60</span><span><b>c</b> 23</span><span><b>d</b> 15</span></span>",
+            "Dans une classe de 28 élèves, les {3/4} ont un animal. Combien n’en ont pas ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 25</span><span><b>c</b> 21</span><span><b>d</b> 7</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

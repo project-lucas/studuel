@@ -1,0 +1,127 @@
+{
+  "titre": "Les problèmes en une étape",
+  "accroche": "Lis, dessine, calcule, réponds !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-problemes-en-une-etape.webp",
+    "prompt": "a cartoon detective notebook with a magnifying glass"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On réunit ou on gagne : j’ajoute."
+            },
+            {
+              "texte": "On perd, il reste, ou la différence : je soustrais."
+            },
+            {
+              "texte": "Des paquets pareils : je multiplie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Je cherche le tout",
+              "contenu": [
+                {
+                  "p": "Tom a 25 billes rouges et 30 bleues. Combien en tout ?"
+                },
+                {
+                  "figures": [
+                    "schema ? : 25 ; 30"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "25 + 30 = 55 billes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Je cherche une partie",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Awa a 40 perles. 15 sont jaunes. Les autres sont vertes."
+                },
+                {
+                  "figures": [
+                    "schema 40 : 15 ; ?"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "40 − 15 = 25 perles vertes"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Des paquets pareils",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "4 sachets de 6 bonbons."
+                },
+                {
+                  "figures": [
+                    "schema ? : 6 ; 6 ; 6 ; 6"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "4 × 6 = 24 bonbons"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le mot « plus » ne veut pas toujours dire ajouter. Dessine d’abord !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Zoé a 30 images. Elle en donne 12. Il lui en reste combien ?<span class=\"choix\"><span><b>a</b> 42</span><span><b>b</b> 18</span><span><b>c</b> 12</span><span><b>d</b> 28</span></span>",
+            "Sami a 45 billes. Léo en a 32. Sami en a combien de plus ?<span class=\"choix\"><span><b>a</b> 13</span><span><b>b</b> 23</span><span><b>c</b> 77</span><span><b>d</b> 12</span></span>",
+            "Une fleur a 5 pétales. 8 fleurs ont combien de pétales ?<span class=\"choix\"><span><b>a</b> 40</span><span><b>b</b> 13</span><span><b>c</b> 45</span><span><b>d</b> 35</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

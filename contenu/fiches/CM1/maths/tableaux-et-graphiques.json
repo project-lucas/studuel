@@ -1,0 +1,135 @@
+{
+  "titre": "Tableaux et graphiques",
+  "accroche": "Un graphique, c’est un tableau qui se lit d’un coup d’œil.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/tableaux-et-graphiques.webp",
+    "prompt": "a child drawing a colorful bar chart on a paper sheet with felt pens, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un tableau range des données ; on peut en faire le total."
+            },
+            {
+              "texte": "Dans un diagramme en barres, la hauteur donne la valeur."
+            },
+            {
+              "texte": "Je lis toujours l’échelle avant de lire une valeur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le tableau",
+              "contenu": [
+                {
+                  "p": "Un **tableau** range les informations en lignes et en colonnes."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Sport",
+                      "Élèves"
+                    ],
+                    [
+                      "Foot",
+                      "6"
+                    ],
+                    [
+                      "Natation",
+                      "4"
+                    ],
+                    [
+                      "Danse",
+                      "7"
+                    ]
+                  ]
+                },
+                {
+                  "p": "On additionne pour connaître le total."
+                },
+                {
+                  "calculs": [
+                    "6 + 4 + 7 = 17 élèves"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le diagramme en barres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Chaque barre représente une valeur. Plus la barre est haute, plus la valeur est grande."
+                },
+                {
+                  "figures": [
+                    "diagramme Foot=6 ; Natation=4 ; Danse=7"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La courbe",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une **courbe** montre comment une valeur change, par exemple la température au fil de la journée."
+                },
+                {
+                  "figures": [
+                    "courbe 8h=6 ; 11h=12 ; 14h=18"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Lis toujours l’échelle sur le côté : une graduation ne vaut pas toujours 1."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Foot : 6, Natation : 4, Danse : 7, Judo : 2. Combien d’élèves aiment la natation ?<span class=\"choix\"><span><b>a</b> 6</span><span><b>b</b> 4</span><span><b>c</b> 7</span><span><b>d</b> 2</span></span>",
+            "Les élèves ont dessiné 5 chiens, 8 chats et 3 lapins. Combien de chats et de lapins en tout ?<span class=\"choix\"><span><b>a</b> 13</span><span><b>b</b> 16</span><span><b>c</b> 11</span><span><b>d</b> 8</span></span>",
+            "Une graduation vaut 5. Une barre monte jusqu’à la 3e graduation. Quelle est sa valeur ?<span class=\"choix\"><span><b>a</b> 3</span><span><b>b</b> 10</span><span><b>c</b> 8</span><span><b>d</b> 15</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

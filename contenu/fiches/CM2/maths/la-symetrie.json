@@ -1,0 +1,120 @@
+{
+  "titre": "La symétrie",
+  "accroche": "Plie en deux : les deux moitiés se superposent !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/la-symetrie.webp",
+    "prompt": "a butterfly with perfectly matching wings seen from above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Deux points symétriques sont à même distance de l’axe."
+            },
+            {
+              "texte": "La symétrie garde les longueurs et les angles."
+            },
+            {
+              "texte": "Un carré a 4 axes de symétrie, un rectangle 2."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’axe de symétrie",
+              "contenu": [
+                {
+                  "p": "La ligne de pliage s’appelle l’**axe de symétrie**. Deux points symétriques sont à la même distance de l’axe, de chaque côté."
+                },
+                {
+                  "figures": [
+                    "grille 8x4 : b2-c3 | v"
+                  ]
+                },
+                {
+                  "p": "Cette figure, à gauche de l’axe, attend son symétrique à droite."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Construire le symétrique",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On compte les carreaux entre chaque point et l’axe, puis on reporte la même distance de l’autre côté. La colonne C est la deuxième à gauche de l’axe : sa symétrique est la deuxième à droite, la colonne F."
+                },
+                {
+                  "figures": [
+                    "grille 8x4 : b2-c3 f2-g3 | v"
+                  ]
+                },
+                {
+                  "p": "La figure et son symétrique ont les mêmes longueurs et les mêmes angles. Seul le sens est retourné, comme dans un miroir."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les axes d’une figure",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une figure peut avoir plusieurs axes de symétrie."
+                },
+                {
+                  "liste": [
+                    "le carré en a 4 ;",
+                    "le rectangle (qui n’est pas un carré) en a 2 ;",
+                    "le triangle équilatéral en a 3."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne compte pas la distance en partant du bord de la figure : c’est la distance à l’axe qui compte, pour chaque point."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle la ligne de pliage qui sépare deux figures symétriques ?<span class=\"choix longs\"><span><b>a</b> L’axe de symétrie</span><span><b>b</b> Le diamètre</span><span><b>c</b> Le sommet</span><span><b>d</b> Le côté</span></span>",
+            "Combien d’axes de symétrie a un carré ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 8</span><span><b>c</b> 1</span><span><b>d</b> 4</span></span>",
+            "Quelle lettre a un axe de symétrie vertical ?<span class=\"choix\"><span><b>a</b> G</span><span><b>b</b> R</span><span><b>c</b> F</span><span><b>d</b> A</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

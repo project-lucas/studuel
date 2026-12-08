@@ -1,0 +1,120 @@
+{
+  "titre": "Familles de mots",
+  "accroche": "Un bout devant, un bout derrière : un nouveau mot !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/familles-de-mots.webp",
+    "prompt": "colorful building blocks stacked together with one extra block on each side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les mots d’une famille ont un morceau pareil : le radical."
+            },
+            {
+              "texte": "Le préfixe est devant : refaire, défaire."
+            },
+            {
+              "texte": "Le suffixe est derrière : chanteur, maisonnette."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le préfixe : devant",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Préfixe",
+                      "Sens",
+                      "Exemple"
+                    ],
+                    [
+                      "re",
+                      "encore",
+                      "refaire"
+                    ],
+                    [
+                      "dé",
+                      "le contraire",
+                      "défaire"
+                    ],
+                    [
+                      "para",
+                      "contre",
+                      "parapluie"
+                    ],
+                    [
+                      "multi",
+                      "plusieurs",
+                      "multicolore"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image parapluie"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le suffixe : derrière",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "**eur** ou **euse** : la personne qui fait. Une danseuse.",
+                    "**ette** : tout petit. Une fillette."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Attention aux faux cousins ! Le chat et le château ne sont pas de la même famille."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est de la famille de jardin ?<span class=\"choix longs\"><span><b>a</b> jardinier</span><span><b>b</b> matin</span><span><b>c</b> jaune</span><span><b>d</b> jambon</span></span>",
+            "Multicolore, ça veut dire…<span class=\"choix longs\"><span><b>a</b> tout noir</span><span><b>b</b> sans couleur</span><span><b>c</b> de plusieurs couleurs</span><span><b>d</b> d’une seule couleur</span></span>",
+            "Un antivol, ça sert à…<span class=\"choix longs\"><span><b>a</b> voler haut</span><span><b>b</b> empêcher le vol</span><span><b>c</b> faire voler</span><span><b>d</b> aider un voleur</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

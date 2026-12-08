@@ -1,3 +1,4 @@
+import TexteFractions from '@/components/ui/TexteFractions'
 import { segmenterInline } from '@/lib/lesson-markdown'
 
 // Le texte d'un bloc de fiche : `**gras**` sur le terme à retenir, `*italique*`
@@ -18,7 +19,7 @@ export default function TexteRiche({ texte }: { texte: string }) {
           // contraste qui le désigne, pas une couleur de plus.
           return (
             <strong key={i} className="font-bold text-foreground">
-              {fragment.valeur}
+              <TexteFractions texte={fragment.valeur} />
             </strong>
           )
         }
@@ -29,7 +30,11 @@ export default function TexteRiche({ texte }: { texte: string }) {
             </em>
           )
         }
-        return <span key={i}>{fragment.valeur}</span>
+        return (
+          <span key={i}>
+            <TexteFractions texte={fragment.valeur} />
+          </span>
+        )
       })}
     </>
   )

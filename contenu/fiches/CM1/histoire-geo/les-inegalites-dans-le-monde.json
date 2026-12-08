@@ -1,0 +1,133 @@
+{
+  "titre": "Les inégalités dans le monde",
+  "accroche": "Tout le monde n’a pas les mêmes chances de vivre bien.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/histoire-geo/les-inegalites-dans-le-monde.webp",
+    "prompt": "a village water well with a bucket on a rope, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une inégalité est un écart de richesse ou de conditions de vie."
+            },
+            {
+              "texte": "L’eau potable, l’école et les soins ne sont pas accessibles à tous."
+            },
+            {
+              "texte": "Des États et des associations aident à réduire les inégalités."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Qu’est-ce qu’une inégalité ?",
+              "contenu": [
+                {
+                  "p": "Une **inégalité** est un écart de richesse ou de conditions de vie entre des personnes ou des pays. On parle d’**égalité** quand tous ont les mêmes chances."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ce qui peut manquer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Besoin",
+                      "Quand il manque"
+                    ],
+                    [
+                      "l’eau potable",
+                      "on risque de tomber malade"
+                    ],
+                    [
+                      "l’école",
+                      "on apprend plus difficilement à lire"
+                    ],
+                    [
+                      "les soins",
+                      "on est mal soigné"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Une **eau potable** est une eau qu’on peut boire sans danger. Sur 10 habitants de la planète, environ 3 n’ont pas d’eau potable sûre chez eux."
+                },
+                {
+                  "figures": [
+                    "diagramme Eau sûre=7 ; Pas d’eau sûre=3"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dans chaque pays",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il y a des inégalités entre les pays, mais aussi dans un même pays : certains habitants vivent mieux que d’autres. Les ressources du monde ne sont pas réparties de la même façon."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Réduire les inégalités",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Des États et des associations agissent. Ils creusent des puits, construisent des écoles et des hôpitaux, envoient des médecins."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les inégalités ne viennent pas des habitants eux-mêmes : elles dépendent des moyens et des conditions de vie."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Eau sûre : 7, Pas d’eau sûre : 3. Sur 10 personnes, combien n’ont pas d’eau potable sûre chez elles ?<span class=\"choix\"><span><b>a</b> 10</span><span><b>b</b> 3</span><span><b>c</b> 7</span><span><b>d</b> 4</span></span>",
+            "Quelle action peut aider un village à avoir de l’eau propre ?<span class=\"choix longs\"><span><b>a</b> Bâtir une grande usine</span><span><b>b</b> Creuser un puits propre</span><span><b>c</b> Ouvrir un grand magasin</span><span><b>d</b> Tracer une nouvelle route</span></span>",
+            "Lequel de ces services manque dans certaines régions pauvres ?<span class=\"choix longs\"><span><b>a</b> Les parcs de loisirs</span><span><b>b</b> Les hôpitaux et les médecins</span><span><b>c</b> Les grands restaurants</span><span><b>d</b> Les salles de cinéma</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

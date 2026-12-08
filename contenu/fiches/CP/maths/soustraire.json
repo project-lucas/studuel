@@ -1,0 +1,117 @@
+{
+  "titre": "Soustraire",
+  "accroche": "On enlève, on recule : il reste moins !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/soustraire.webp",
+    "prompt": "a plate of chocolate chip cookies with one cookie bitten"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Soustraire, c’est enlever : 9 − 4 = 5."
+            },
+            {
+              "texte": "Je peux reculer sur la ligne des nombres."
+            },
+            {
+              "texte": "Pour 10 − 7, je cherche l’ami de 7 : c’est 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Enlever",
+              "contenu": [
+                {
+                  "figures": [
+                    "objets cookie 9-4"
+                  ]
+                },
+                {
+                  "p": "Il reste **5** cookies. Le petit trait veut dire **moins**."
+                },
+                {
+                  "calculs": [
+                    "9 − 4 = 5"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Reculer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour 12 − 3, on part de 12. On recule de 3 cases : 11, 10, 9."
+                },
+                {
+                  "figures": [
+                    "droite 5 15 1 nombres : 12 9"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "12 − 3 = 9"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Chercher l’ami",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour 10 − 7, je cherche l’ami de 7. C’est **3** !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Quand tu recules, ne compte pas le départ."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "7 − 2 = ……<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 4</span><span><b>c</b> 6</span><span><b>d</b> 5</span></span>",
+            "12 − 3 = ……<span class=\"choix\"><span><b>a</b> 15</span><span><b>b</b> 9</span><span><b>c</b> 10</span><span><b>d</b> 8</span></span>",
+            "Zoé avait 13 bonbons. Il lui en reste 8. Elle en a mangé combien ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 5</span><span><b>c</b> 6</span><span><b>d</b> 21</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

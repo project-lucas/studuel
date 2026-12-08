@@ -1,0 +1,120 @@
+{
+  "titre": "Comparer, encadrer, ranger",
+  "accroche": "Quel village est le plus grand ? On compare !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/comparer-encadrer-ranger.webp",
+    "prompt": "three small wooden houses of different sizes lined up, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Plus de chiffres, plus grand. Sinon, on compare de gauche à droite."
+            },
+            {
+              "texte": "Croissant : du plus petit au plus grand. Décroissant : l’inverse."
+            },
+            {
+              "texte": "Encadrer 2 350 : 2 000 &lt; 2 350 &lt; 3 000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comparer",
+              "contenu": [
+                {
+                  "p": "Le nombre qui a le plus de chiffres est le plus grand : 2 350 > 987. Avec autant de chiffres, on compare de gauche à droite, au premier chiffre différent."
+                },
+                {
+                  "calculs": [
+                    "2 350 &lt; 2 530 (3 centaines &lt; 5 centaines)"
+                  ]
+                },
+                {
+                  "p": "Le signe **&lt;** veut dire « plus petit que ». Le signe **>** veut dire « plus grand que »."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ranger",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Du plus petit au plus grand, c’est l’ordre **croissant**. Du plus grand au plus petit, c’est l’ordre **décroissant**."
+                },
+                {
+                  "figures": [
+                    "droite 0 3000 500 : 987=A 2350=B 2530=C"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Encadrer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "**Encadrer** un nombre, c’est le coincer entre deux nombres ronds qui se suivent."
+                },
+                {
+                  "calculs": [
+                    "2 000 &lt; 2 350 &lt; 3 000"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 2000 3000 100 : 2350=A"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "987 a trois chiffres : il est plus petit que 2 350."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel signe convient : 3 640 … 3 604 ?<span class=\"choix longs\"><span><b>a</b> On ne sait pas</span><span><b>b</b> ></span><span><b>c</b> =</span><span><b>d</b> &lt;</span></span>",
+            "Encadre 6 428 par deux centaines entières qui se suivent.<span class=\"choix longs\"><span><b>a</b> 6 500 et 6 600</span><span><b>b</b> 6 300 et 6 400</span><span><b>c</b> 6 400 et 6 500</span><span><b>d</b> 6 428 et 6 500</span></span>",
+            "Quel est le plus grand nombre de 4 chiffres tous différents ?<span class=\"choix\"><span><b>a</b> 9 987</span><span><b>b</b> 9 678</span><span><b>c</b> 9 999</span><span><b>d</b> 9 876</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

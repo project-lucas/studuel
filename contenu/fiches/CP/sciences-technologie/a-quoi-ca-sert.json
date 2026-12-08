@@ -1,0 +1,123 @@
+{
+  "titre": "À quoi ça sert ?",
+  "accroche": "Chaque objet a été fabriqué pour aider.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/a-quoi-ca-sert.webp",
+    "prompt": "a wooden chair, a metal key and a plastic ball side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un objet sert à quelque chose."
+            },
+            {
+              "texte": "L’arbre est naturel, la chaise est fabriquée."
+            },
+            {
+              "texte": "Bois, métal, plastique, verre : des matières."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un objet, un travail",
+              "contenu": [
+                {
+                  "figures": [
+                    "image parapluie ; cle ; velo"
+                  ]
+                },
+                {
+                  "p": "Le parapluie protège de la pluie. La clé ouvre la porte. Le vélo roule."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Naturel ou fabriqué ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "L’arbre pousse tout seul : il est **naturel**. La chaise vient d’un menuisier : elle est **fabriquée**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "En quoi est-ce fait ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Objet",
+                      "Matière"
+                    ],
+                    [
+                      "la table",
+                      "le bois"
+                    ],
+                    [
+                      "la clé",
+                      "le métal"
+                    ],
+                    [
+                      "la bouteille",
+                      "le plastique"
+                    ],
+                    [
+                      "la vitre",
+                      "le verre"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le verre casse et coupe. On le porte doucement."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "À quoi sert une clé ?<span class=\"choix longs\"><span><b>a</b> à ouvrir</span><span><b>b</b> à dormir</span><span><b>c</b> à écrire</span><span><b>d</b> à manger</span></span>",
+            "Lequel est naturel ?<span class=\"choix longs\"><span><b>a</b> le caillou</span><span><b>b</b> le verre</span><span><b>c</b> le stylo</span><span><b>d</b> la chaise</span></span>",
+            "Avant le stylo, on écrivait avec une…<span class=\"choix longs\"><span><b>a</b> cuillère</span><span><b>b</b> fourchette</span><span><b>c</b> plume</span><span><b>d</b> brosse</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

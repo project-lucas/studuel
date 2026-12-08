@@ -1,0 +1,140 @@
+{
+  "titre": "Prendre une fraction d’une quantité",
+  "accroche": "Les trois quarts de 20 billes : combien ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/prendre-une-fraction-d-une-quantite.webp",
+    "prompt": "a small bag of colorful marbles with three marbles next to it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je partage la quantité avec le dénominateur."
+            },
+            {
+              "texte": "Puis je multiplie par le numérateur."
+            },
+            {
+              "texte": "Les {3/4} de 20 : 20 ÷ 4 = 5, puis 5 × 3 = 15."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "D’abord, on partage",
+              "contenu": [
+                {
+                  "p": "Le dénominateur dit en combien de parts égales on partage. Ici, 4 parts."
+                },
+                {
+                  "figures": [
+                    "schema 20 : ? ; ? ; ? ; ?"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "20 ÷ 4 = 5"
+                  ]
+                },
+                {
+                  "p": "Une part, c’est {1/4} de 20 : **5 billes**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ensuite, on prend les parts",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le numérateur dit combien de parts on prend. Ici, 3 parts."
+                },
+                {
+                  "calculs": [
+                    "3 × 5 = 15"
+                  ]
+                },
+                {
+                  "p": "Inès donne **15 billes**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "En deux étapes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "calculs": [
+                    "partager avec le dénominateur → multiplier par le numérateur"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Autres exemples",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "{1/2} de 18 : on partage en 2, donc 9.",
+                    "{2/3} de 12 € : un tiers, c’est 4 €, donc 8 €.",
+                    "{3/4} de 100 m : un quart, c’est 25 m, donc 75 m."
+                  ]
+                },
+                {
+                  "figures": [
+                    "fraction barre 3/4"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les {3/4} de 20 ne font pas 20 ÷ 3. On partage avec le dénominateur, 4 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien font la moitié de 18 ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 36</span><span><b>c</b> 9</span><span><b>d</b> 16</span></span>",
+            "Inès a 40 €. Elle dépense les {3/8} de son argent. Combien dépense-t-elle ?<span class=\"choix\"><span><b>a</b> 15 €</span><span><b>b</b> 5 €</span><span><b>c</b> 25 €</span><span><b>d</b> 120 €</span></span>",
+            "Une randonnée fait 36 km. Tom en a fait les {5/6}. Combien lui en reste-t-il ?<span class=\"choix\"><span><b>a</b> 6 km</span><span><b>b</b> 31 km</span><span><b>c</b> 30 km</span><span><b>d</b> 5 km</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

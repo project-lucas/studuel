@@ -1,0 +1,118 @@
+{
+  "titre": "Fraternité et empathie",
+  "accroche": "Se mettre à la place de l’autre.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/emc/fraternite-et-empathie.webp",
+    "prompt": "two hands forming a heart shape around a small sprout"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’empathie, c’est comprendre ce que ressent l’autre."
+            },
+            {
+              "texte": "La fraternité, c’est s’entraider, même sans être amis."
+            },
+            {
+              "texte": "On peut ne pas être d’accord et se respecter."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’empathie",
+              "contenu": [
+                {
+                  "p": "L’**empathie**, c’est se mettre à la place de l’autre pour comprendre ce qu’il ressent. On regarde son visage, on écoute sa voix, on lui pose des questions."
+                },
+                {
+                  "calculs": [
+                    "j’observe → je comprends → j’agis"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La fraternité",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **fraternité** est le troisième mot de la devise. C’est **s’entraider**, même quand on n’est pas amis. Donner à une collecte alimentaire, aider un voisin âgé, ce sont des gestes de fraternité."
+                },
+                {
+                  "tableau": [
+                    [
+                      "L’égoïste",
+                      "L’altruiste"
+                    ],
+                    [
+                      "pense d’abord à lui",
+                      "pense aussi aux autres"
+                    ],
+                    [
+                      "garde tout",
+                      "partage"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Ne pas être d’accord",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On a le droit d’avoir un avis différent. On écoute jusqu’au bout, on parle calmement, on critique une **idée**, jamais la **personne**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Avoir de l’empathie ne veut pas dire être d’accord avec tout : on peut comprendre quelqu’un et lui dire non."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce que l’empathie ?<span class=\"choix longs\"><span><b>a</b> Avoir beaucoup d’amis</span><span><b>b</b> Gagner tous les débats</span><span><b>c</b> Être toujours d’accord</span><span><b>d</b> Comprendre ce que l’autre ressent</span></span>",
+            "Lou baisse la tête et ne parle plus. Que fais-tu d’abord ?<span class=\"choix longs\"><span><b>a</b> Je le raconte à toute la classe</span><span><b>b</b> Je l’ignore toute la journée</span><span><b>c</b> Je l’imite pour rire</span><span><b>d</b> Je lui demande ce qui ne va pas</span></span>",
+            "Adam partage son parapluie avec un élève qu’il ne connaît pas. Il est…<span class=\"choix longs\"><span><b>a</b> moqueur</span><span><b>b</b> jaloux</span><span><b>c</b> altruiste</span><span><b>d</b> égoïste</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

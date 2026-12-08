@@ -1,0 +1,135 @@
+{
+  "titre": "Les pronoms personnels",
+  "accroche": "Je, tu, il… : les petits mots qui évitent de se répéter.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/les-pronoms-personnels.webp",
+    "prompt": "two paper cups connected by a string on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le pronom personnel remplace un nom ou un groupe nominal."
+            },
+            {
+              "texte": "Pronoms sujets : je, tu, il, elle, on, nous, vous, ils, elles."
+            },
+            {
+              "texte": "Il reprend le genre et le nombre du groupe remplacé."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quoi il sert",
+              "contenu": [
+                {
+                  "p": "Le pronom personnel **remplace** un nom ou un groupe nominal."
+                },
+                {
+                  "calculs": [
+                    "Noé casse les œufs → **Il** casse les œufs."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Elle|pronom] [mélange|verbe] [la pâte|COD]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les pronoms sujets",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Personne",
+                      "Singulier",
+                      "Pluriel"
+                    ],
+                    [
+                      "1re",
+                      "je",
+                      "nous"
+                    ],
+                    [
+                      "2e",
+                      "tu",
+                      "vous"
+                    ],
+                    [
+                      "3e",
+                      "il, elle, on",
+                      "ils, elles"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Bien choisir",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le pronom reprend le genre et le nombre du groupe qu’il remplace."
+                },
+                {
+                  "liste": [
+                    "Les filles → **elles**",
+                    "Les garçons → **ils**",
+                    "Noé et Lina → **ils** (un garçon et une fille)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "« Il » ne remplace pas seulement un garçon : il remplace aussi un nom masculin. Le ballon roule → **Il** roule."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel pronom remplace « Noé » ?<span class=\"choix\"><span><b>a</b> il</span><span><b>b</b> elle</span><span><b>c</b> ils</span><span><b>d</b> nous</span></span>",
+            "…… sommes en retard.<span class=\"choix\"><span><b>a</b> Tu</span><span><b>b</b> Vous</span><span><b>c</b> Nous</span><span><b>d</b> Ils</span></span>",
+            "Awa et Zoé aiment le chocolat. …… en mangent souvent.<span class=\"choix\"><span><b>a</b> Nous</span><span><b>b</b> Ils</span><span><b>c</b> Elles</span><span><b>d</b> Elle</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

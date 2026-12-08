@@ -1,0 +1,124 @@
+{
+  "titre": "L’imparfait",
+  "accroche": "Quand j’étais petit…",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/l-imparfait.webp",
+    "prompt": "an old teddy bear sitting on a wooden box"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’imparfait raconte le passé : avant, je jouais."
+            },
+            {
+              "texte": "ais, ais, ait, ions, iez, aient, pour tous les verbes."
+            },
+            {
+              "texte": "Être : j’étais. Avoir : j’avais."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quoi il sert",
+              "contenu": [
+                {
+                  "p": "Il raconte le **passé** : ce qui durait, ou ce qu’on faisait souvent."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les terminaisons",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Elles sont les mêmes pour **tous les verbes**."
+                },
+                {
+                  "figures": [
+                    "mot je jou[ais] ; tu jou[ais] ; il jou[ait]",
+                    "mot nous jou[ions] ; vous jou[iez] ; ils jou[aient]"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Être et avoir",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Être",
+                      "Avoir"
+                    ],
+                    [
+                      "j’étais",
+                      "j’avais"
+                    ],
+                    [
+                      "il était",
+                      "il avait"
+                    ],
+                    [
+                      "nous étions",
+                      "nous avions"
+                    ],
+                    [
+                      "ils étaient",
+                      "ils avaient"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Je jouais, il jouait, ils jouaient : on entend pareil, mais on écrit autrement !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase parle du passé ?<span class=\"choix longs\"><span><b>a</b> Je joue.</span><span><b>b</b> Je jouais.</span><span><b>c</b> Je jouerai.</span><span><b>d</b> Joue !</span></span>",
+            "Les enfants …… hier.<span class=\"choix longs\"><span><b>a</b> jouaient</span><span><b>b</b> jouent</span><span><b>c</b> jouait</span><span><b>d</b> jouais</span></span>",
+            "Tu …… content.<span class=\"choix\"><span><b>a</b> étaient</span><span><b>b</b> étais</span><span><b>c</b> était</span><span><b>d</b> étiez</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

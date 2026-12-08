@@ -1,0 +1,122 @@
+{
+  "titre": "Les os et les muscles",
+  "accroche": "Le squelette tient, les muscles bougent.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/les-os-et-les-muscles.webp",
+    "prompt": "a funny cartoon skeleton flexing its arm"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les os forment le squelette."
+            },
+            {
+              "texte": "Les muscles font bouger les os."
+            },
+            {
+              "texte": "L’articulation permet de plier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le squelette",
+              "contenu": [
+                {
+                  "p": "Tous les os forment le **squelette**. Sans lui, tu serais mou comme un bonhomme de pâte. Les côtes protègent le cœur. Le crâne protège le cerveau."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les articulations",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **genou**, le **coude**, l’**épaule** : ce sont les articulations. Le corps se plie là."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Articulation",
+                      "Elle plie"
+                    ],
+                    [
+                      "le coude",
+                      "le bras"
+                    ],
+                    [
+                      "le genou",
+                      "la jambe"
+                    ],
+                    [
+                      "le poignet",
+                      "la main"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les muscles",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "figures": [
+                    "planche bras"
+                  ]
+                },
+                {
+                  "p": "Ta main a 27 petits os. Les muscles tirent dessus : elle bouge !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un os cassé se répare, mais il faut un plâtre et du temps."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment s’appelle l’ensemble des os ?<span class=\"choix longs\"><span><b>a</b> le cœur</span><span><b>b</b> le muscle</span><span><b>c</b> le squelette</span><span><b>d</b> la peau</span></span>",
+            "Que protègent les côtes ?<span class=\"choix longs\"><span><b>a</b> le cœur</span><span><b>b</b> le genou</span><span><b>c</b> le crâne</span><span><b>d</b> la main</span></span>",
+            "Quel aliment aide les os à être solides ?<span class=\"choix longs\"><span><b>a</b> le soda</span><span><b>b</b> le bonbon</span><span><b>c</b> le lait</span><span><b>d</b> la chips</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

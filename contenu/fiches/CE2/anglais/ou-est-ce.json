@@ -1,0 +1,137 @@
+{
+  "titre": "Où est-ce ?",
+  "accroche": "Where is the cat?",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/anglais/ou-est-ce.webp",
+    "prompt": "a cat on top of a box and another cat inside a box"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“in” : dans. “on” : sur. “under” : sous."
+            },
+            {
+              "texte": "“next to” : à côté de. “behind” : derrière."
+            },
+            {
+              "texte": "“Where is…?” : Où est… ?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les petits mots de lieu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“in”",
+                      "dans"
+                    ],
+                    [
+                      "“on”",
+                      "sur"
+                    ],
+                    [
+                      "“under”",
+                      "sous"
+                    ],
+                    [
+                      "“next to”",
+                      "à côté de"
+                    ],
+                    [
+                      "“behind”",
+                      "derrière"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "scene 1x2 : maison a1 ; chaton a2"
+                  ]
+                },
+                {
+                  "liste": [
+                    "“The cat is on the house.” Le chat est sur la maison."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La question et la réponse",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Where is the cat?” Où est le chat ?",
+                    "“It’s under the table.” Il est sous la table."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Petite astuce",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“On” touche par-dessus : le livre est sur la table. “In” est dedans : la clé est dans le sac."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas “on”, sur, et “in”, dans."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “under” ?<span class=\"choix longs\"><span><b>a</b> sur</span><span><b>b</b> sous</span><span><b>c</b> derrière</span><span><b>d</b> dans</span></span>",
+            "Le livre est sur la chaise. Comment dit-on en anglais ?<span class=\"choix longs\"><span><b>a</b> The book is in the chair.</span><span><b>b</b> The book is under the chair.</span><span><b>c</b> The chair is on the book.</span><span><b>d</b> The book is on the chair.</span></span>",
+            "“Is the cat in the box?” Le chat est sur la boîte. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> No, it’s under it.</span><span><b>b</b> Yes, it’s in the box.</span><span><b>c</b> No, it’s on the box.</span><span><b>d</b> Yes, it is.</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

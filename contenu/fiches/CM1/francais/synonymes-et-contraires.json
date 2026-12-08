@@ -1,0 +1,142 @@
+{
+  "titre": "Synonymes et contraires",
+  "accroche": "Dire pareil, ou dire l’inverse, avec d’autres mots.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/synonymes-et-contraires.webp",
+    "prompt": "two small wooden arrows lying on a table, one pointing left and one pointing right, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un synonyme a un sens proche : minuscule, tout petit."
+            },
+            {
+              "texte": "Un contraire a un sens opposé : lourd, léger."
+            },
+            {
+              "texte": "Un préfixe peut donner un contraire : possible, impossible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les synonymes",
+              "contenu": [
+                {
+                  "p": "Des **synonymes** sont des mots de sens proche. On les échange pour éviter de répéter le même mot."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mot",
+                      "Synonyme"
+                    ],
+                    [
+                      "rapide",
+                      "vif"
+                    ],
+                    [
+                      "se dépêcher",
+                      "se presser"
+                    ],
+                    [
+                      "minuscule",
+                      "tout petit"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Tom|sujet] [trouve|verbe] [ce gâteau délicieux|COD]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les contraires",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Des **contraires** ont des sens opposés."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mot",
+                      "Contraire"
+                    ],
+                    [
+                      "lourd",
+                      "léger"
+                    ],
+                    [
+                      "large",
+                      "étroit"
+                    ],
+                    [
+                      "accepter",
+                      "refuser"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un préfixe qui change le sens",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un préfixe peut fabriquer un contraire : possible, **im**possible ; faire, **dé**faire."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un synonyme garde le sens, pas toujours la force : « grand » et « immense » ne disent pas la même chose."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le contraire de « rapide » ?<span class=\"choix\"><span><b>a</b> lent</span><span><b>b</b> vite</span><span><b>c</b> léger</span><span><b>d</b> pressé</span></span>",
+            "Quel mot a un sens proche de « dangereux » ?<span class=\"choix\"><span><b>a</b> risqué</span><span><b>b</b> rare</span><span><b>c</b> lourd</span><span><b>d</b> sûr</span></span>",
+            "Quel couple n’est PAS formé de contraires ?<span class=\"choix longs\"><span><b>a</b> plein / vide</span><span><b>b</b> gentil / aimable</span><span><b>c</b> joyeux / triste</span><span><b>d</b> lourd / léger</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

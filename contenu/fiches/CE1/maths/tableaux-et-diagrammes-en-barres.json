@@ -1,0 +1,132 @@
+{
+  "titre": "Tableaux et diagrammes en barres",
+  "accroche": "Plus la barre est haute, plus il y en a !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/tableaux-et-diagrammes-en-barres.webp",
+    "prompt": "a colorful bar chart made of stacked toy blocks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un tableau range des informations en lignes et en colonnes."
+            },
+            {
+              "texte": "Dans un diagramme, chaque barre montre un nombre."
+            },
+            {
+              "texte": "La plus haute barre, c’est le plus grand nombre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le tableau",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Animal",
+                      "Votes"
+                    ],
+                    [
+                      "Chat",
+                      "8"
+                    ],
+                    [
+                      "Chien",
+                      "6"
+                    ],
+                    [
+                      "Lapin",
+                      "3"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Pour trouver les votes du chien, je cherche sa **ligne**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le diagramme en barres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "diagramme Chat=8 ; Chien=6 ; Lapin=3"
+                  ]
+                },
+                {
+                  "p": "La barre la plus **haute**, c’est le chat. C’est l’animal préféré !"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Je calcule",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le chat a combien de votes de plus que le lapin ?"
+                },
+                {
+                  "calculs": [
+                    "8 − 3 = 5 votes"
+                  ]
+                },
+                {
+                  "figures": [
+                    "diagramme Rouge=2 ; Bleu=5"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne lis pas trop vite : suis bien la ligne avec ton doigt."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Pomme : 4, Fraise : 9, Poire : 2. Quel fruit est le préféré ?<span class=\"choix longs\"><span><b>a</b> on ne sait pas</span><span><b>b</b> la pomme</span><span><b>c</b> la poire</span><span><b>d</b> la fraise</span></span>",
+            "Filles : 12, Garçons : 10. Combien d’enfants en tout ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 10</span><span><b>c</b> 22</span><span><b>d</b> 12</span></span>",
+            "Bleu : 3, Vert : 10. Il manque combien de votes au bleu pour rattraper le vert ?<span class=\"choix\"><span><b>a</b> 10</span><span><b>b</b> 13</span><span><b>c</b> 3</span><span><b>d</b> 7</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

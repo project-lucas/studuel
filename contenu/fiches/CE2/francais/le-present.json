@@ -1,0 +1,145 @@
+{
+  "titre": "Le présent",
+  "accroche": "Le présent dit ce qui se passe maintenant.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/le-present.webp",
+    "prompt": "a wooden alarm clock with two small bells on top"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Verbes en -er : je joue, tu joues, nous jouons, ils jouent."
+            },
+            {
+              "texte": "Être : je suis, ils sont. Avoir : j’ai, ils ont."
+            },
+            {
+              "texte": "Faire, aller, dire, venir : à connaître par cœur."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les verbes du 1er groupe",
+              "contenu": [
+                {
+                  "p": "Les verbes en -er ont les terminaisons **-e, -es, -e, -ons, -ez, -ent**."
+                },
+                {
+                  "calculs": [
+                    "je joue, tu joues, nous jouons, ils jouent"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les verbes à connaître",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Verbe",
+                      "je",
+                      "nous",
+                      "ils"
+                    ],
+                    [
+                      "être",
+                      "suis",
+                      "sommes",
+                      "sont"
+                    ],
+                    [
+                      "avoir",
+                      "ai",
+                      "avons",
+                      "ont"
+                    ],
+                    [
+                      "aller",
+                      "vais",
+                      "allons",
+                      "vont"
+                    ],
+                    [
+                      "faire",
+                      "fais",
+                      "faisons",
+                      "font"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Lina|sujet] [prend|verbe] [du riz|complément]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "D’autres verbes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "dire : je dis, nous disons, vous dites",
+                    "venir : je viens, ils viennent",
+                    "pouvoir : je peux, ils peuvent",
+                    "voir : je vois, nous voyons",
+                    "vouloir : je veux, ils veulent",
+                    "prendre : je prends, ils prennent"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas « ont » (avoir) et « sont » (être) : ils ont faim, ils sont là."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Awa …… au parc avec son frère.<span class=\"choix\"><span><b>a</b> vont</span><span><b>b</b> va</span><span><b>c</b> vais</span><span><b>d</b> vas</span></span>",
+            "Les enfants …… du pain.<span class=\"choix longs\"><span><b>a</b> prend</span><span><b>b</b> prenent</span><span><b>c</b> prendent</span><span><b>d</b> prennent</span></span>",
+            "Avec « ils », quelle est la forme de venir ?<span class=\"choix longs\"><span><b>a</b> venent</span><span><b>b</b> viennent</span><span><b>c</b> vienent</span><span><b>d</b> viens</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

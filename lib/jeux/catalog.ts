@@ -2,6 +2,7 @@
 // Deux ailes : les SALONS (1v1 par matière, réservés à ceux qui ont fait
 // leurs preuves dans la matière) et les ÉQUIPES (2v2 entre amis, ouverts à
 // tous — on gagne ou on perd ensemble). Les composants ne font qu'afficher.
+import { estPrimaire } from '@/lib/primaire'
 import { MASTERY_THRESHOLDS, type ChapterMastery } from '@/lib/mastery'
 import { MATIERES_SUP, matieresDeClasse } from '@/lib/superieur/cursus'
 
@@ -350,8 +351,24 @@ export const SALONS: Salon[] = [
 // classe connue (visiteur), il reste caché.
 const SLUG_SUP_PAR_NOM = new Map(MATIERES_SUP.map((m) => [m.nom, m.slug] as const))
 
+/**
+ * LE PRIMAIRE (08/12/2026) : les matières qui ont un salon, et les seuls jeux à
+ * la portée d'un enfant, classe par classe (la « Conjugaison éclair » commence au subjonctif). Le duel
+ * de la matière, lui, se joue à son programme (lib/duel/pool) ;
+ * celles sans salon (sciences, EMC, anglais) viennent de lib/defi/duel-matieres.
+ */
+const CM = ['CM1', 'CM2']
+const SALONS_DU_PRIMAIRE: Record<string, Readonly<Record<string, readonly string[]>>> = {
+  Maths: { 'calcul-mental': ['CE1', 'CE2', ...CM] },
+  Français: {},
+  'Histoire-Géo': { capitales: CM },
+  Musique: { 'classe-instrument': ['CE2', ...CM] },
+  'Arts plastiques': { 'le-musee': CM },
+}
+
 /** Vrai si ce salon se montre à un élève de cette classe. */
 export function salonVisiblePour(subject: string, classe?: string | null): boolean {
+  if (estPrimaire(classe)) return Object.hasOwn(SALONS_DU_PRIMAIRE, subject)
   const slug = SLUG_SUP_PAR_NOM.get(subject)
   if (!slug) return true
   return typeof classe === 'string' && matieresDeClasse(classe).includes(slug)
@@ -359,7 +376,12 @@ export function salonVisiblePour(subject: string, classe?: string | null): boole
 
 /** Les salons que cette classe voit, dans l'ordre du catalogue. */
 export function salonsPour(classe?: string | null): Salon[] {
-  return SALONS.filter((s) => salonVisiblePour(s.subject, classe))
+  const visibles = SALONS.filter((s) => salonVisiblePour(s.subject, classe))
+  if (!estPrimaire(classe)) return visibles
+  return visibles.map((s) => ({
+    ...s,
+    games: s.games.filter((g) => SALONS_DU_PRIMAIRE[s.subject]?.[g.id]?.includes(classe ?? '')),
+  }))
 }
 
 // LES JEUX RETIRÉS (Lucas, 19/09/2026 : « trop de modes de jeu ») : Duel

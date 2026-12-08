@@ -1,0 +1,113 @@
+{
+  "titre": "La Lune et ses phases",
+  "accroche": "La Lune change de forme… en apparence seulement.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/la-lune-et-ses-phases.webp",
+    "prompt": "a bright full moon on a plain dark blue background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La Lune ne produit pas de lumière : elle renvoie celle du Soleil."
+            },
+            {
+              "texte": "Les phases viennent de ce qu’on voit de sa moitié éclairée."
+            },
+            {
+              "texte": "Un cycle complet dure environ 29 jours et demi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une boule qui renvoie la lumière",
+              "contenu": [
+                {
+                  "p": "La **Lune** tourne autour de la Terre : c’est son satellite naturel. Elle est à environ 384 000 km de nous. Elle ne produit pas de lumière. Elle renvoie celle du Soleil, comme un miroir. Sa moitié tournée vers le Soleil est toujours éclairée."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les phases",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Selon sa place autour de la Terre, nous voyons plus ou moins sa moitié éclairée. Ces aspects s’appellent les **phases de la Lune**."
+                },
+                {
+                  "figures": [
+                    "planche lune"
+                  ]
+                },
+                {
+                  "p": "À la **nouvelle Lune**, on ne la voit pas. À la **pleine Lune**, on voit un disque entier. Aux **quartiers**, on voit un demi-disque."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un cycle d’environ un mois",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "La Lune repasse par toutes ses phases en environ 29 jours et demi."
+                },
+                {
+                  "figures": [
+                    "frise Jour 0 = nouvelle Lune ; Jour 7 environ = premier quartier ; Jour 15 environ = pleine Lune ; Jour 22 environ = dernier quartier"
+                  ]
+                },
+                {
+                  "p": "Elle nous montre toujours la même face."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les phases ne viennent pas de l’ombre de la Terre. On voit seulement une partie différente de la moitié éclairée."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce que la Lune pour la Terre ?<span class=\"choix longs\"><span><b>a</b> Son satellite naturel</span><span><b>b</b> Une source de lumière</span><span><b>c</b> Une planète</span><span><b>d</b> Une étoile</span></span>",
+            "Zoé voit la Lune sous la forme d’un demi-disque. Quelle phase observe-t-elle ?<span class=\"choix longs\"><span><b>a</b> Une éclipse</span><span><b>b</b> Un quartier</span><span><b>c</b> La nouvelle Lune</span><span><b>d</b> La pleine Lune</span></span>",
+            "Combien de temps dure environ un cycle complet des phases ?<span class=\"choix longs\"><span><b>a</b> Un mois</span><span><b>b</b> Un an</span><span><b>c</b> Un jour</span><span><b>d</b> Une semaine</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "titre": "Le bien commun",
+  "accroche": "Ce qui est à tous, on en prend soin.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/emc/le-bien-commun.webp",
+    "prompt": "a green park bench with a tree and a recycling bin"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le bien commun appartient à tout le monde."
+            },
+            {
+              "texte": "L’intérêt général passe avant mon intérêt."
+            },
+            {
+              "texte": "Des services publics aident chacun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Qu’est-ce que le bien commun ?",
+              "contenu": [
+                {
+                  "p": "Le parc, l’école, la rivière, l’air : on les partage. C’est le **bien commun**. On en prend soin."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Mon intérêt ou celui de tous ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Sami voudrait le ballon pour lui seul. Mais si tout le monde joue, c’est mieux. L’**intérêt général**, c’est ce qui est bon pour le groupe."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les services publics",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "L’État et les communes paient des **services** pour tous."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Service public",
+                      "Il sert à"
+                    ],
+                    [
+                      "l’école",
+                      "apprendre"
+                    ],
+                    [
+                      "l’hôpital",
+                      "soigner"
+                    ],
+                    [
+                      "les pompiers",
+                      "secourir"
+                    ],
+                    [
+                      "la police",
+                      "protéger"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Jeter un papier par terre gêne tout le monde, même si c’est « petit »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce qui est un bien commun ?<span class=\"choix longs\"><span><b>a</b> mon doudou</span><span><b>b</b> mon vélo</span><span><b>c</b> mon goûter</span><span><b>d</b> le parc</span></span>",
+            "Pour choisir le jeu de la récré, la classe peut…<span class=\"choix longs\"><span><b>a</b> voter</span><span><b>b</b> crier</span><span><b>c</b> se battre</span><span><b>d</b> partir</span></span>",
+            "Si chacun prend le ballon pour soi, que se passe-t-il ?<span class=\"choix longs\"><span><b>a</b> il y a plus de ballons</span><span><b>b</b> personne ne joue bien</span><span><b>c</b> tout le monde gagne</span><span><b>d</b> le jeu est plus beau</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

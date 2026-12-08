@@ -1,0 +1,96 @@
+{
+  "titre": "Les masses",
+  "accroche": "Lourd ou léger ? La balance le dit !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-masses.webp",
+    "prompt": "a cartoon balance scale with a watermelon on one side and a strawberry on the other"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le plateau qui descend porte l’objet le plus lourd."
+            },
+            {
+              "texte": "Si la balance est droite, c’est pareil."
+            },
+            {
+              "texte": "Un gros objet peut être léger !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La balance penche",
+              "contenu": [
+                {
+                  "figures": [
+                    "balance cadeau > fraise"
+                  ]
+                },
+                {
+                  "p": "Le cadeau descend. Il est **plus lourd**. La fraise monte. Elle est **plus légère**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La balance est droite",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "balance livre : pomme ; pomme ; pomme"
+                  ]
+                },
+                {
+                  "p": "Le livre pèse **autant** que les 3 pommes. C’est pareil !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un gros ballon de plage est plus léger qu’un petit caillou. Gros ne veut pas dire lourd !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel animal est le plus lourd ?<span class=\"choix longs\"><span><b>a</b> La souris</span><span><b>b</b> Le lapin</span><span><b>c</b> L’éléphant</span><span><b>d</b> Le chat</span></span>",
+            "La balance est bien droite. Les deux objets sont…<span class=\"choix longs\"><span><b>a</b> très grands</span><span><b>b</b> tout ronds</span><span><b>c</b> très légers</span><span><b>d</b> aussi lourds</span></span>",
+            "Un livre pèse autant que 5 billes. 2 livres pèsent comme…<span class=\"choix longs\"><span><b>a</b> 10 billes</span><span><b>b</b> 5 billes</span><span><b>c</b> 7 billes</span><span><b>d</b> 15 billes</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

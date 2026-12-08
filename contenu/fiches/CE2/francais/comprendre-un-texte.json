@@ -1,0 +1,106 @@
+{
+  "titre": "Comprendre un texte",
+  "accroche": "Deviens un détective de la lecture !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/comprendre-un-texte.webp",
+    "prompt": "a magnifying glass resting on an open storybook with little footprints"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je cherche : qui, où, quand, quoi, pourquoi."
+            },
+            {
+              "texte": "Je cherche des indices pour deviner ce qui n’est pas écrit."
+            },
+            {
+              "texte": "Je vérifie dans le texte avant de répondre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les réponses écrites",
+              "contenu": [
+                {
+                  "liste": [
+                    "**Qui ?** Sami.",
+                    "**Où ?** Dans la cave.",
+                    "**Quand ?** Mercredi."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les réponses cachées",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Qui est derrière la caisse ? Le texte ne le dit pas. Cherche les **indices** : les yeux qui brillent, le « miaou »."
+                },
+                {
+                  "calculs": [
+                    "deux yeux → miaou → un chat"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "L’ordre et la cause",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour l’ordre, cherche d’abord, puis, enfin. Pour la cause, cherche « parce que »."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne devine pas au hasard. Montre du doigt le mot qui t’aide."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Lou et Tom marchent dans la forêt. Il fait nuit. Tom allume sa lampe. Lou tient la main de Tom très fort. » Où marchent Lou et Tom ?<span class=\"choix longs\"><span><b>a</b> sur la plage</span><span><b>b</b> dans la forêt</span><span><b>c</b> dans un parc</span><span><b>d</b> en ville</span></span>",
+            "« Lou et Tom marchent dans la forêt. Il fait nuit. Tom allume sa lampe. Lou tient la main de Tom très fort. » Pourquoi Lou tient-elle la main de Tom ?<span class=\"choix longs\"><span><b>a</b> Elle a un peu peur</span><span><b>b</b> Elle veut jouer</span><span><b>c</b> Elle est fatiguée</span><span><b>d</b> Elle a très faim</span></span>",
+            "« À la récré, Awa est seule près du mur. Personne ne joue avec elle. Soudain, Inès lui lance un ballon : « Viens ! » Awa sourit. » Pourquoi Awa sourit-elle à la fin ?<span class=\"choix longs\"><span><b>a</b> Elle a un cadeau</span><span><b>b</b> Elle n’est plus seule</span><span><b>c</b> Elle a faim</span><span><b>d</b> Elle a gagné</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

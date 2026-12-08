@@ -1,0 +1,146 @@
+{
+  "titre": "Le présent",
+  "accroche": "Le présent dit ce qui se passe maintenant.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/le-present.webp",
+    "prompt": "a wooden alarm clock with two small bells on top, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Verbes en -er : je joue, nous jouons, ils jouent."
+            },
+            {
+              "texte": "Verbes comme finir : je finis, nous finissons."
+            },
+            {
+              "texte": "Avec vous : vous faites, vous dites, vous êtes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les verbes en -er",
+              "contenu": [
+                {
+                  "p": "Les verbes comme jouer ont les terminaisons **-e, -es, -e, -ons, -ez, -ent**."
+                },
+                {
+                  "calculs": [
+                    "je joue, tu joues, nous jouons, ils jouent"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les verbes comme finir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Ils ont **-is, -is, -it, -issons, -issez, -issent**."
+                },
+                {
+                  "calculs": [
+                    "je finis, nous finissons, ils finissent"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les verbes à connaître",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Verbe",
+                      "je",
+                      "nous",
+                      "ils"
+                    ],
+                    [
+                      "être",
+                      "suis",
+                      "sommes",
+                      "sont"
+                    ],
+                    [
+                      "avoir",
+                      "ai",
+                      "avons",
+                      "ont"
+                    ],
+                    [
+                      "aller",
+                      "vais",
+                      "allons",
+                      "vont"
+                    ],
+                    [
+                      "faire",
+                      "fais",
+                      "faisons",
+                      "font"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Inès|sujet] [fait|verbe] [son lit|COD]."
+                  ]
+                },
+                {
+                  "p": "D’autres verbes courants : **dire** (je dis), **venir** (je viens), **pouvoir** (je peux), **voir** (je vois), **vouloir** (je veux), **prendre** (je prends)."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Avec « vous », faire, dire et être finissent par -tes : vous faites, vous dites, vous êtes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Tom …… un gâteau.<span class=\"choix\"><span><b>a</b> faire</span><span><b>b</b> fait</span><span><b>c</b> fais</span><span><b>d</b> faites</span></span>",
+            "Les élèves …… leur cartable.<span class=\"choix longs\"><span><b>a</b> prend</span><span><b>b</b> prenent</span><span><b>c</b> prennent</span><span><b>d</b> prendent</span></span>",
+            "Dans quelle phrase le verbe est-il bien écrit ?<span class=\"choix longs\"><span><b>a</b> Mes amis viennent à la maison.</span><span><b>b</b> Mes amis vient à la maison.</span><span><b>c</b> Mes amis viens à la maison.</span><span><b>d</b> Mes amis vienent à la maison.</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

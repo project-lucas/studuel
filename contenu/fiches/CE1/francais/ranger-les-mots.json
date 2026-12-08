@@ -1,0 +1,116 @@
+{
+  "titre": "Ranger les mots",
+  "accroche": "Par famille d’idées, ou par ordre alphabétique !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/ranger-les-mots.webp",
+    "prompt": "a neat bookshelf with colorful books and a small label on each shelf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un mot étiquette range plein de mots : fruit."
+            },
+            {
+              "texte": "L’ordre alphabétique : je regarde la première lettre."
+            },
+            {
+              "texte": "Si elle est pareille, je regarde la deuxième."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le mot étiquette",
+              "contenu": [
+                {
+                  "p": "Pomme, poire, fraise : ce sont tous des **fruits**. Fruit est le **mot étiquette**."
+                },
+                {
+                  "figures": [
+                    "image pomme ; poire ; fraise ; citron"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mot étiquette",
+                      "Mots rangés dedans"
+                    ],
+                    [
+                      "animal",
+                      "lapin, souris"
+                    ],
+                    [
+                      "véhicule",
+                      "vélo, avion"
+                    ],
+                    [
+                      "vêtement",
+                      "robe, chapeau"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’ordre alphabétique",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "C’est l’ordre du **dictionnaire**. Je regarde la première lettre. Si c’est la même, je regarde la **deuxième**."
+                },
+                {
+                  "figures": [
+                    "mot b[a]teau ; b[i]lle ; b[o]nbon"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne range pas du plus court au plus long !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Pomme, poire, fraise : ce sont des…<span class=\"choix\"><span><b>a</b> jouets</span><span><b>b</b> animaux</span><span><b>c</b> fruits</span><span><b>d</b> légumes</span></span>",
+            "« vélo — bateau — citron — voiture » Quel mot est un intrus ?<span class=\"choix\"><span><b>a</b> vélo</span><span><b>b</b> bateau</span><span><b>c</b> citron</span><span><b>d</b> voiture</span></span>",
+            "« marteau — scie — tournevis » Quelle est l’étiquette ?<span class=\"choix\"><span><b>a</b> fruits</span><span><b>b</b> meubles</span><span><b>c</b> outils</span><span><b>d</b> jouets</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

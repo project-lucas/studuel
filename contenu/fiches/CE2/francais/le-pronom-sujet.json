@@ -1,0 +1,111 @@
+{
+  "titre": "Le pronom sujet",
+  "accroche": "Il, elle, ils, elles : les remplaçants du sujet.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/le-pronom-sujet.webp",
+    "prompt": "a row of colorful sports jerseys hanging on hooks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le pronom sujet remplace le groupe sujet : Léa → elle."
+            },
+            {
+              "texte": "Je, tu, nous, vous : ceux qui parlent ou à qui on parle."
+            },
+            {
+              "texte": "Il, elle, ils, elles : ceux dont on parle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Pour ne pas répéter",
+              "contenu": [
+                {
+                  "liste": [
+                    "Léo : **il**",
+                    "Lina : **elle**",
+                    "Léo et Tom : **ils**",
+                    "Lina et Awa : **elles**"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Pour parler",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Un seul",
+                      "Plusieurs"
+                    ],
+                    [
+                      "je",
+                      "nous"
+                    ],
+                    [
+                      "tu",
+                      "vous"
+                    ],
+                    [
+                      "il, elle, on",
+                      "ils, elles"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Je parle de moi. Tu parles à un ami. Nous, c’est moi et d’autres."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Tom et Lina, c’est ils. Dès qu’il y a un garçon dans le groupe, on dit ils."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Par quel pronom remplace-t-on « Lina » ?<span class=\"choix\"><span><b>a</b> Ils</span><span><b>b</b> Il</span><span><b>c</b> Elle</span><span><b>d</b> Elles</span></span>",
+            "Quel pronom remplace « Tom et Awa » ?<span class=\"choix\"><span><b>a</b> Elles</span><span><b>b</b> Ils</span><span><b>c</b> Nous</span><span><b>d</b> Elle</span></span>",
+            "Quelle phrase évite bien la répétition ?<span class=\"choix longs\"><span><b>a</b> Léo a faim. Nous mangeons.</span><span><b>b</b> Léo a faim. Elle mange.</span><span><b>c</b> Léo a faim. Il mange.</span><span><b>d</b> Léo a faim. Ils mangent.</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

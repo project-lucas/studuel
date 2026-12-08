@@ -1,0 +1,129 @@
+{
+  "titre": "Les pronoms",
+  "accroche": "Un petit mot qui remplace un grand groupe de mots.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/les-pronoms.webp",
+    "prompt": "a small cardboard stand-in cutout of a smiley figure standing next to a wooden chair"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un pronom remplace un nom ou un groupe nominal."
+            },
+            {
+              "texte": "Pronoms sujets : je, tu, il, elle, nous, vous, ils, elles."
+            },
+            {
+              "texte": "Pronoms compléments : le, la, les (COD) ; lui, leur (COI)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le pronom remplace",
+              "contenu": [
+                {
+                  "p": "Un **pronom** est un petit mot qui **remplace** un nom ou un groupe nominal. Il évite les répétitions."
+                },
+                {
+                  "calculs": [
+                    "Lina a un chien. **Elle** le promène."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les pronoms sujets",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Ils remplacent le sujet : **je, tu, il, elle, nous, vous, ils, elles**."
+                },
+                {
+                  "figures": [
+                    "phrase [Noé et Adam|sujet → ils] [jouent|verbe] [au foot|COI]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les pronoms compléments",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Ils remplacent un complément et se placent **avant le verbe**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Ils remplacent",
+                      "Pronoms"
+                    ],
+                    [
+                      "un COD",
+                      "le, la, l’, les"
+                    ],
+                    [
+                      "un COI",
+                      "lui, leur"
+                    ]
+                  ]
+                },
+                {
+                  "calculs": [
+                    "Awa mange les gâteaux → Awa **les** mange.",
+                    "Lou écrit à ses parents → Lou **leur** écrit."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas « les », pronom (Je les vois) et « les », déterminant (les chats). Le pronom remplace un groupe de mots."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel pronom remplace « Tom et Noé » ?<span class=\"choix\"><span><b>a</b> Elle</span><span><b>b</b> Elles</span><span><b>c</b> Ils</span><span><b>d</b> Il</span></span>",
+            "Par quel pronom remplace-t-on « les gâteaux » dans « Awa mange les gâteaux. » ?<span class=\"choix\"><span><b>a</b> les</span><span><b>b</b> leur</span><span><b>c</b> lui</span><span><b>d</b> ils</span></span>",
+            "Dans « Malo téléphone à Zoé et il lui parle. », « lui » remplace…<span class=\"choix longs\"><span><b>a</b> Malo et Zoé</span><span><b>b</b> Malo</span><span><b>c</b> à Zoé</span><span><b>d</b> le téléphone</span></span>"
+          ],
+          "reponses": "1) c · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

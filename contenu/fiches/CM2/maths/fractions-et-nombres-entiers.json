@@ -1,0 +1,134 @@
+{
+  "titre": "Fractions et nombres entiers",
+  "accroche": "Une tarte et trois quarts : comment l’écrire ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/fractions-et-nombres-entiers.webp",
+    "prompt": "a round fruit tart with one whole tart and a three quarter tart next to it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une fraction plus grande que 1 vaut un entier plus une fraction."
+            },
+            {
+              "texte": "{7/4} = {4/4} + {3/4} = 1 + {3/4}."
+            },
+            {
+              "texte": "Je peux placer {7/4} sur une droite graduée en quarts."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une fraction plus grande que 1",
+              "contenu": [
+                {
+                  "p": "Quand le numérateur (en haut) est plus grand que le dénominateur (en bas), la fraction dépasse 1."
+                },
+                {
+                  "figures": [
+                    "fraction disque 7/4 légende"
+                  ]
+                },
+                {
+                  "p": "Une tarte entière, c’est **{4/4}**. Il reste 3 quarts d’une seconde tarte."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Entier plus fraction",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On peut écrire cette fraction en deux morceaux."
+                },
+                {
+                  "calculs": [
+                    "{7/4} = {4/4} + {3/4} = 1 + {3/4}"
+                  ]
+                },
+                {
+                  "p": "À l’envers : 1 + {3/4}, c’est 4 quarts et 3 quarts, donc **{7/4}**."
+                },
+                {
+                  "calculs": [
+                    "2 + {1/3} = {6/3} + {1/3} = {7/3}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Sur la droite graduée",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Chaque pas vaut un quart. Après 4 quarts, on retrouve 1. Puis on continue."
+                },
+                {
+                  "figures": [
+                    "droite 0 3 1/4 : 7/4=A"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Encadrer",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "{7/4} est entre **1** et **2**, car 1 = {4/4} et 2 = {8/4}. On dit qu’on **encadre** la fraction par deux entiers qui se suivent."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "2 + {1/3} ne fait pas {3/3}. L’entier 2 vaut 6 tiers !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "1 + {3/4} s’écrit en une seule fraction :<span class=\"choix\"><span><b>a</b> {4/4}</span><span><b>b</b> {7/4}</span><span><b>c</b> {4/3}</span><span><b>d</b> {3/5}</span></span>",
+            "Lou verse 9 quarts de litre de jus. Cela fait :<span class=\"choix longs\"><span><b>a</b> 9 L + {1/4} L</span><span><b>b</b> 2 L + {1/9} L</span><span><b>c</b> 2 L + {1/4} L</span><span><b>d</b> 4 L + {1/2} L</span></span>",
+            "Entre quels entiers se trouve {17/5} ?<span class=\"choix longs\"><span><b>a</b> 4 et 5</span><span><b>b</b> 2 et 3</span><span><b>c</b> 3 et 4</span><span><b>d</b> 17 et 18</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

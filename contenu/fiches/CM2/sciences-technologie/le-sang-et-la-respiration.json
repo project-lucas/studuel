@@ -1,0 +1,124 @@
+{
+  "titre": "Le sang et la respiration",
+  "accroche": "Boum boum : ton cœur bat 100 000 fois par jour !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/le-sang-et-la-respiration.webp",
+    "prompt": "a red heart-shaped stopwatch with a little pulse line"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les poumons prennent l’oxygène de l’air et rejettent du CO₂."
+            },
+            {
+              "texte": "Le cœur est une pompe : il fait circuler le sang."
+            },
+            {
+              "texte": "Pendant l’effort, on respire plus et le cœur bat plus vite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Respirer",
+              "contenu": [
+                {
+                  "p": "On **inspire** : l’air entre dans les **poumons**, qui se gonflent. On **expire** : l’air ressort. Dans les poumons, l’**oxygène** passe dans le sang, et un déchet, le **dioxyde de carbone** (CO₂), en sort."
+                },
+                {
+                  "calculs": [
+                    "nez → trachée → bronches → poumons"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le sang circule",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **cœur** est un muscle creux, une pompe. Il envoie le sang dans des tuyaux, les **vaisseaux** :"
+                },
+                {
+                  "liste": [
+                    "les **artères** partent du cœur ;",
+                    "les **veines** y reviennent."
+                  ]
+                },
+                {
+                  "p": "Le sang apporte l’oxygène et les nutriments, et il remporte les déchets. Il tourne en rond, sans jamais s’arrêter."
+                },
+                {
+                  "figures": [
+                    "planche circulation"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Pendant l’effort",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les muscles travaillent : ils veulent plus d’oxygène. On respire plus vite, le cœur bat plus vite."
+                },
+                {
+                  "figures": [
+                    "diagramme Assis=80 ; Marche=110 ; Course=170"
+                  ]
+                },
+                {
+                  "p": "Les battements de Tom en une minute : c’est son **pouls**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le CO₂ n’est pas inspiré pour nourrir le corps : c’est un déchet que l’on rejette."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel organe fait circuler le sang ?<span class=\"choix longs\"><span><b>a</b> le cœur</span><span><b>b</b> le cerveau</span><span><b>c</b> l’estomac</span><span><b>d</b> le foie</span></span>",
+            "A : 75, B : 165, C : 110, D : 90. Voici le pouls de Jade. Pendant quelle activité bouge-t-elle le plus ?<span class=\"choix\"><span><b>a</b> C</span><span><b>b</b> A</span><span><b>c</b> B</span><span><b>d</b> D</span></span>",
+            "Dans quel ordre l’air entre-t-il ?<span class=\"choix longs\"><span><b>a</b> nez, trachée, poumons</span><span><b>b</b> poumons, trachée, nez</span><span><b>c</b> nez, poumons, trachée</span><span><b>d</b> trachée, nez, poumons</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

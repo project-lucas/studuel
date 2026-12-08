@@ -1,0 +1,130 @@
+{
+  "titre": "Les contenances",
+  "accroche": "Un verre doseur pour la recette de crêpes.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/les-contenances.webp",
+    "prompt": "a glass measuring jug filled with milk, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 L = 10 dL = 100 cL."
+            },
+            {
+              "texte": "Un demi-litre fait 50 cL."
+            },
+            {
+              "texte": "J’écris tout dans la même unité avant de calculer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les unités de contenance",
+              "contenu": [
+                {
+                  "p": "La **contenance** est la quantité de liquide qu’un récipient peut contenir. L’unité est le **litre** (L)."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Unité",
+                      "Valeur"
+                    ],
+                    [
+                      "1 L",
+                      "10 dL"
+                    ],
+                    [
+                      "1 L",
+                      "100 cL"
+                    ],
+                    [
+                      "1 dL",
+                      "10 cL"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lire un verre doseur",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Ce verre peut contenir 1 L. Il est rempli aux trois quarts."
+                },
+                {
+                  "figures": [
+                    "verre 3/4 : 1 L"
+                  ]
+                },
+                {
+                  "p": "Il y a 75 cL de lait."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les demi-litres",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une bouteille de 50 cL contient un demi-litre. Deux bouteilles de 50 cL font 1 L."
+                },
+                {
+                  "figures": [
+                    "verre 1/2 : 1 L"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "1 L ne fait pas 10 cL : 1 L = 100 cL."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de centilitres y a-t-il dans 1 litre ?<span class=\"choix longs\"><span><b>a</b> 1 000 cL</span><span><b>b</b> 100 cL</span><span><b>c</b> 50 cL</span><span><b>d</b> 10 cL</span></span>",
+            "Un seau de 10 L est rempli avec des bouteilles de 2 L. Combien de bouteilles ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 20</span><span><b>c</b> 12</span><span><b>d</b> 5</span></span>",
+            "Une bouteille de 1 L remplit des verres de 25 cL. Combien de verres ?<span class=\"choix\"><span><b>a</b> 40</span><span><b>b</b> 4</span><span><b>c</b> 2</span><span><b>d</b> 25</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

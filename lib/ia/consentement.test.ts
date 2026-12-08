@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { PRESTATAIRES } from '@/lib/legal/editeur'
-import { AGE_ACCORD_SEUL, REFUS_IA, cookieIaVautPour, prestatairesIaEleve, resumePrestatairesIa } from './consentement'
+import { AGE_ACCORD_SEUL, REFUS_IA, cookieIaVautPour, iaFermeeA, prestatairesIaEleve, resumePrestatairesIa } from './consentement'
 import { migrationSql } from '@/lib/migrations-lecture'
 
 describe('prestatairesIaEleve', () => {
@@ -64,5 +64,12 @@ describe('la migration 620', () => {
     const sql = migrationSql('620_consentement_ia.sql')
     expect(sql).toContain('ADD COLUMN IF NOT EXISTS ia_consentement_le TIMESTAMPTZ')
     expect(sql).toContain('GRANT UPDATE (ia_consentement_le) ON public.profiles TO authenticated')
+  })
+})
+
+describe('iaFermeeA', () => {
+  it('ferme l’IA du CP au CM2, et nulle part ailleurs', () => {
+    for (const g of ['CP', 'CE1', 'CE2', 'CM1', 'CM2']) expect(iaFermeeA(g)).toBe(true)
+    for (const g of ['6e', 'Tle', null, undefined]) expect(iaFermeeA(g)).toBe(false)
   })
 })

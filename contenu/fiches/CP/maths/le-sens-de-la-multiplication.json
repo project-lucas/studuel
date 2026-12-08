@@ -1,0 +1,107 @@
+{
+  "titre": "Le sens de la multiplication",
+  "accroche": "Des paquets tous pareils : 3 fois 4 !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/le-sens-de-la-multiplication.webp",
+    "prompt": "three identical vases with flowers in a row"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "3 fois 4, c’est 4 + 4 + 4."
+            },
+            {
+              "texte": "Les paquets doivent être tous pareils."
+            },
+            {
+              "texte": "Partager, c’est donner autant à chacun."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Tant de fois",
+              "contenu": [
+                {
+                  "figures": [
+                    "objets fleur 3x4"
+                  ]
+                },
+                {
+                  "p": "Il y a **3 fois 4** fleurs."
+                },
+                {
+                  "calculs": [
+                    "4 + 4 + 4 = 12"
+                  ]
+                },
+                {
+                  "p": "Ça fait 12 fleurs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Partager",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On a 12 billes pour 3 enfants. On donne **autant** à chacun."
+                },
+                {
+                  "figures": [
+                    "schema 12 : 4 ; 4 ; 4"
+                  ]
+                },
+                {
+                  "p": "Chaque enfant reçoit **4** billes."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3 fois 4, ce n’est pas 3 + 4. C’est 4 + 4 + 4 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "5 + 5 + 5, ça fait combien ?<span class=\"choix\"><span><b>a</b> 10</span><span><b>b</b> 15</span><span><b>c</b> 53</span><span><b>d</b> 20</span></span>",
+            "Une main a 5 doigts. 4 mains ont combien de doigts ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 20</span><span><b>c</b> 45</span><span><b>d</b> 15</span></span>",
+            "20 élèves font des équipes de 5. Il y a combien d’équipes ?<span class=\"choix\"><span><b>a</b> 15</span><span><b>b</b> 5</span><span><b>c</b> 4</span><span><b>d</b> 25</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

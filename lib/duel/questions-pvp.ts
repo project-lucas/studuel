@@ -20,6 +20,7 @@
 // -----------------------------------------------------------------------------
 
 import { seededRng, type ModeQuestion } from '@/lib/defi-modes'
+import { calculsDuDuel } from '@/lib/duel/calculs'
 import { cycleOf } from '@/lib/grades'
 import { shuffleWith } from '@/lib/jeux/shuffle'
 import { infoClasseSup } from '@/lib/superieur/cursus'
@@ -99,11 +100,15 @@ export function niveauPvpDe(grade: string | null | undefined): NiveauPvp {
   return '3e'
 }
 
-/** Résout la famille de matière PvP depuis un nom ou un slug de matière. */
+/**
+ * La famille de matière PvP d'un nom ou d'un slug de matière. `null` quand la banque
+ * ne la connaît pas (arts plastiques, sport, musique…) : elle retombait sur
+ * « Français », et l'élève jouait une autre matière que la sienne (08/12/2026).
+ */
 export function familleMatierePvp(
   subject: string | null | undefined,
   grade?: string | null,
-): FamilleMatierePvp {
+): FamilleMatierePvp | null {
   const s = (subject ?? '')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
@@ -145,19 +150,21 @@ export function familleMatierePvp(
   if (/phys|chim|scientifique|techno|nsi|snt|\bsi\b/.test(s)) return 'Physique-Chimie'
   if (/philo/.test(s)) return 'Philosophie'
   if (/\bses\b|econom|social/.test(s)) return 'SES'
-  return 'Français'
+  return null
 }
 
 /** Ordre de proximité des niveaux scolaires pour compléter un pool sans saut brutal. */
 const VOISINS_NIVEAU: Record<NiveauPvp, readonly NiveauPvp[]> = {
-  '6e': ['6e', '5e', '4e', '3e', '2de', '1re', 'Tle', 'sup'],
-  '5e': ['5e', '6e', '4e', '3e', '2de', '1re', 'Tle', 'sup'],
-  '4e': ['4e', '5e', '3e', '6e', '2de', '1re', 'Tle', 'sup'],
-  '3e': ['3e', '4e', '2de', '5e', '1re', '6e', 'Tle', 'sup'],
-  '2de': ['2de', '3e', '1re', '4e', 'Tle', '5e', 'sup', '6e'],
-  '1re': ['1re', '2de', 'Tle', '3e', 'sup', '4e', '5e', '6e'],
-  Tle: ['Tle', '1re', '2de', 'sup', '3e', '4e', '5e', '6e'],
-  sup: ['sup', 'Tle', '1re', '2de', '3e', '4e', '5e', '6e'],
+  // En dessous d'abord (déjà vu en cours), une classe au-dessus en dernier : un
+  // élève de 6e ne reçoit plus une question de Terminale.
+  '6e': ['6e', '5e'],
+  '5e': ['5e', '6e', '4e'],
+  '4e': ['4e', '5e', '6e', '3e'],
+  '3e': ['3e', '4e', '5e', '6e', '2de'],
+  '2de': ['2de', '3e', '4e', '5e', '1re'],
+  '1re': ['1re', '2de', '3e', '4e', 'Tle'],
+  Tle: ['Tle', '1re', '2de', '3e', '4e'],
+  sup: ['sup', 'Tle', '1re', '2de', '3e'],
 }
 
 // -----------------------------------------------------------------------------
@@ -1525,9 +1532,16 @@ export function questionsPvpPour({
   const niveau = niveauPvpDe(grade)
   const famille = familleMatierePvp(subject, grade)
   const ordreNiveaux = VOISINS_NIVEAU[niveau]
-  const label = subject?.trim() || famille
+  const label = subject?.trim() || famille || 'Duel'
+  // Une matière que la banque ne connaît pas se joue en mélange.
   const estDuelGeneral =
-    !subject?.trim() || subject.trim().toLowerCase() === 'duel en direct'
+    !famille || !subject?.trim() || subject.trim().toLowerCase() === 'duel en direct'
+
+  // Les maths se fabriquent (lib/duel/calculs). Le primaire n'a rien d'autre ici :
+  // la banque commence en 6e.
+  if (famille === 'Maths' || cycleOf(grade) === 'primaire') {
+    return calculsDuDuel(`${seed}:${subject ?? ''}`, grade, count)
+  }
 
   // 1. Questions de la famille de matière de l'élève, triées par proximité de niveau.
   const deLaFamille = ordreNiveaux.flatMap((niv) =>

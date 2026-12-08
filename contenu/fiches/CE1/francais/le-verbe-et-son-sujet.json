@@ -1,0 +1,101 @@
+{
+  "titre": "Le verbe et son sujet",
+  "accroche": "Le sujet commande, le verbe obéit.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/le-verbe-et-son-sujet.webp",
+    "prompt": "a cartoon orchestra conductor baton and music stand"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe s’accorde avec son sujet."
+            },
+            {
+              "texte": "Un seul : le chat joue. Plusieurs : les chats jouent."
+            },
+            {
+              "texte": "Pour trouver le sujet : qui est-ce qui ?"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un seul, ou plusieurs",
+              "contenu": [
+                {
+                  "figures": [
+                    "phrase [Le chat|sujet] [joue|verbe].",
+                    "phrase [Les chats|sujet] [jouent|verbe]."
+                  ]
+                },
+                {
+                  "p": "On n’entend pas la différence. Mais on l’écrit : **nt** quand il y en a plusieurs."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La méthode",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Je trouve le verbe.",
+                    "Je demande : qui est-ce qui ?",
+                    "Je remplace par il ou ils."
+                  ]
+                },
+                {
+                  "calculs": [
+                    "Mes amis chantent : ils chantent"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Au pluriel, le nom prend s, mais le verbe prend nt. Les chiens, ils aboient !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Les enfants …….<span class=\"choix\"><span><b>a</b> jouents</span><span><b>b</b> joues</span><span><b>c</b> joue</span><span><b>d</b> jouent</span></span>",
+            "Tom et Awa …… un gâteau.<span class=\"choix longs\"><span><b>a</b> prépare</span><span><b>b</b> préparent</span><span><b>c</b> prépares</span><span><b>d</b> préparons</span></span>",
+            "Le chat de mes voisins …….<span class=\"choix longs\"><span><b>a</b> miaule</span><span><b>b</b> miaulent</span><span><b>c</b> miaules</span><span><b>d</b> miaulons</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

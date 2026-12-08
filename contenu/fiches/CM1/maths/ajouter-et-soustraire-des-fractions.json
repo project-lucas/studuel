@@ -1,0 +1,122 @@
+{
+  "titre": "Ajouter et soustraire des fractions",
+  "accroche": "Des parts de pizza qui s’ajoutent : on garde le bas.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/ajouter-et-soustraire-des-fractions.webp",
+    "prompt": "two slices of pizza next to a pizza with two missing slices, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Même dénominateur : j’additionne les numérateurs, le dénominateur reste."
+            },
+            {
+              "texte": "{2/8} + {3/8} = {5/8} et {7/5} − {3/5} = {4/5}."
+            },
+            {
+              "texte": "Si l’un est multiple de l’autre : {1/2} + {1/4} = {2/4} + {1/4} = {3/4}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Même dénominateur",
+              "contenu": [
+                {
+                  "p": "Les parts ont la même taille : on les compte ensemble. Le **dénominateur** (en bas) ne change pas. On additionne seulement les **numérateurs** (en haut)."
+                },
+                {
+                  "figures": [
+                    "fraction barre 2/8 ; 3/8 ; 5/8"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{2/8} + {3/8} = {5/8}"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Soustraire",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "C’est pareil : on enlève des parts. S’il y a {7/5} de tarte et qu’on en mange {3/5}, il reste {4/5}."
+                },
+                {
+                  "calculs": [
+                    "{7/5} − {3/5} = {4/5}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un dénominateur multiple de l’autre",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour ajouter {1/2} et {1/4}, les parts n’ont pas la même taille. On coupe chaque moitié en quarts : {1/2} = {2/4}."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/2 ; 2/4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/2} + {1/4} = {2/4} + {1/4} = {3/4}"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "{2/8} + {3/8} ne fait pas {5/16} : on n’additionne jamais les dénominateurs !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "{3/7} + {2/7} = ?<span class=\"choix\"><span><b>a</b> {5/7}</span><span><b>b</b> {5/14}</span><span><b>c</b> {1/7}</span><span><b>d</b> {6/7}</span></span>",
+            "{1/2} + {1/4} = ?<span class=\"choix\"><span><b>a</b> {2/4}</span><span><b>b</b> {1/6}</span><span><b>c</b> {3/4}</span><span><b>d</b> {2/6}</span></span>",
+            "Tom mange {1/4} d’une tarte et Noé {3/8} de la même tarte. En tout ?<span class=\"choix\"><span><b>a</b> {4/12}</span><span><b>b</b> {4/8}</span><span><b>c</b> {5/12}</span><span><b>d</b> {5/8}</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

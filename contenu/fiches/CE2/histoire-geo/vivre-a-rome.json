@@ -1,0 +1,102 @@
+{
+  "titre": "Vivre à Rome",
+  "accroche": "Forum, thermes et gladiateurs.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/histoire-geo/vivre-a-rome.webp",
+    "prompt": "a Roman helmet with a red crest and a laurel wreath"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Rome était la capitale d’un immense empire."
+            },
+            {
+              "texte": "Riches et pauvres ne vivaient pas pareil."
+            },
+            {
+              "texte": "Les Romains allaient aux thermes et à l’arène."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Se loger",
+              "contenu": [
+                {
+                  "p": "Livia habite une belle **domus**, une maison avec un jardin. Les pauvres vivent dans des **insulae**, des immeubles de plusieurs étages."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Manger, se laver, se divertir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On mange du pain, des olives, du fromage. On va aux **thermes**, de grands bains publics. Au **Colisée**, on regarde les **gladiateurs**. L’eau arrive par des **aqueducs**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Une société inégale",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Tout en haut, les **riches**. En bas, les **esclaves**, qui ne sont pas libres et travaillent pour les autres."
+                },
+                {
+                  "figures": [
+                    "frise 753 av. J.-C. = naissance légendaire de Rome ; 52 av. J.-C. = César en Gaule ; IIe siècle = l’Empire est immense"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "« Avant J.-C. » se compte à l’envers : 753 est avant 52."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où les Romains allaient-ils se laver ?<span class=\"choix longs\"><span><b>a</b> au Colisée</span><span><b>b</b> aux thermes</span><span><b>c</b> à l’aqueduc</span><span><b>d</b> au marché</span></span>",
+            "Comment s’appelle une maison riche à Rome ?<span class=\"choix longs\"><span><b>a</b> une domus</span><span><b>b</b> une insula</span><span><b>c</b> une hutte</span><span><b>d</b> un château</span></span>",
+            "Que mangeait-on souvent à Rome ?<span class=\"choix longs\"><span><b>a</b> des pommes de terre</span><span><b>b</b> du chocolat</span><span><b>c</b> du pain et des olives</span><span><b>d</b> des pâtes à la tomate</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

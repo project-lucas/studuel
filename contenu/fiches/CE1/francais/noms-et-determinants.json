@@ -1,0 +1,131 @@
+{
+  "titre": "Noms et déterminants",
+  "accroche": "Le nom ne se promène jamais tout seul !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/noms-et-determinants.webp",
+    "prompt": "a small cartoon duck leading a bigger duck by a ribbon"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le nom commun : une personne, un animal, une chose."
+            },
+            {
+              "texte": "Le nom propre prend une majuscule : Zoé, Paris."
+            },
+            {
+              "texte": "Le déterminant est devant le nom : le, une, mes, cette."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le nom commun",
+              "contenu": [
+                {
+                  "p": "Il nomme une **personne**, un **animal**, une **chose**, et même une émotion : la joie, la peur."
+                },
+                {
+                  "figures": [
+                    "image canard ; voiture ; couronne"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le nom propre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il nomme quelqu’un ou un lieu unique. Il prend toujours une **majuscule**."
+                },
+                {
+                  "calculs": [
+                    "Awa, Marseille, la France"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le déterminant",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "C’est le **petit guide** du nom. Il marche devant."
+                },
+                {
+                  "figures": [
+                    "phrase [une|déterminant] [tortue|nom]   [mes|déterminant] [billes|nom]"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "Les déterminants"
+                    ],
+                    [
+                      "un, une, des"
+                    ],
+                    [
+                      "le, la, les, l’"
+                    ],
+                    [
+                      "mon, ta, ses, notre"
+                    ],
+                    [
+                      "ce, cette, ces"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Paris prend une majuscule, mais la ville n’en prend pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est un nom ?<span class=\"choix\"><span><b>a</b> bateau</span><span><b>b</b> courir</span><span><b>c</b> vite</span><span><b>d</b> petit</span></span>",
+            "« Le chat et la souris jouent. » Il y a combien de noms ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 4</span><span><b>c</b> 3</span><span><b>d</b> 1</span></span>",
+            "Quel mot peut aller devant le mot école ?<span class=\"choix\"><span><b>a</b> ce</span><span><b>b</b> le</span><span><b>c</b> l’</span><span><b>d</b> un</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

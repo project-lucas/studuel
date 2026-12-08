@@ -1,0 +1,122 @@
+{
+  "titre": "Ma famille",
+  "accroche": "Mum, dad, sister, brother.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/anglais/ma-famille.webp",
+    "prompt": "a cosy little house with four colourful pairs of shoes in front"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Mum” maman, “dad” papa."
+            },
+            {
+              "texte": "“Sister” sœur, “brother” frère."
+            },
+            {
+              "texte": "“This is my mum.” : Voici ma maman."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les gens de la famille",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“mum”",
+                      "maman"
+                    ],
+                    [
+                      "“dad”",
+                      "papa"
+                    ],
+                    [
+                      "“sister”",
+                      "sœur"
+                    ],
+                    [
+                      "“brother”",
+                      "frère"
+                    ],
+                    [
+                      "“baby”",
+                      "bébé"
+                    ],
+                    [
+                      "“grandma”",
+                      "mamie"
+                    ],
+                    [
+                      "“grandpa”",
+                      "papi"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Présenter quelqu’un",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“This is my sister.” Voici ma sœur.",
+                    "“I have a brother.” J’ai un frère."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "En anglais, “my” veut dire mon et ma. Un seul mot !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “mum” ?<span class=\"choix\"><span><b>a</b> papa</span><span><b>b</b> papi</span><span><b>c</b> bébé</span><span><b>d</b> maman</span></span>",
+            "La maman de ma maman se dit comment en anglais ?<span class=\"choix\"><span><b>a</b> sister</span><span><b>b</b> baby</span><span><b>c</b> mum</span><span><b>d</b> grandma</span></span>",
+            "Complète “This is …… sister.”<span class=\"choix\"><span><b>a</b> hello</span><span><b>b</b> yes</span><span><b>c</b> two</span><span><b>d</b> my</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

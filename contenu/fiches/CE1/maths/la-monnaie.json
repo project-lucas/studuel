@@ -1,0 +1,104 @@
+{
+  "titre": "La monnaie",
+  "accroche": "Au magasin : je compte, je paie, on me rend !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/la-monnaie.webp",
+    "prompt": "a small open coin purse with shiny golden coins"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 euro, c’est 100 centimes."
+            },
+            {
+              "texte": "3,50 € : 3 euros et 50 centimes."
+            },
+            {
+              "texte": "On me rend : ce que je donne moins ce que ça coûte."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les centimes",
+              "contenu": [
+                {
+                  "calculs": [
+                    "1 euro = 100 centimes"
+                  ]
+                },
+                {
+                  "figures": [
+                    "monnaie 50c 20c 20c 10c"
+                  ]
+                },
+                {
+                  "p": "Avec ces pièces, j’ai 100 centimes : **1 euro** !"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Rendre la monnaie",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le gâteau coûte **3 euros**. Lina donne **5 euros**."
+                },
+                {
+                  "calculs": [
+                    "5 − 3 = 2 euros"
+                  ]
+                },
+                {
+                  "p": "On lui rend 2 euros."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Beaucoup de pièces, ce n’est pas toujours beaucoup d’argent !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "1 euro, c’est combien de centimes ?<span class=\"choix\"><span><b>a</b> 1 000</span><span><b>b</b> 50</span><span><b>c</b> 100</span><span><b>d</b> 10</span></span>",
+            "Avec quoi je peux payer juste 15 euros ?<span class=\"choix longs\"><span><b>a</b> 20 € et 5 €</span><span><b>b</b> 10 € et 5 €</span><span><b>c</b> 10 € et 10 €</span><span><b>d</b> 5 € et 5 €</span></span>",
+            "Awa a 2 euros. Elle achète un bonbon à 50 centimes. Il lui reste…<span class=\"choix longs\"><span><b>a</b> 1,50 €</span><span><b>b</b> 2,50 €</span><span><b>c</b> 1 €</span><span><b>d</b> 50 centimes</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

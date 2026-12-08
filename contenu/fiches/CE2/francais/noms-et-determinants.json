@@ -1,0 +1,102 @@
+{
+  "titre": "Noms et déterminants",
+  "accroche": "Le nom marche rarement tout seul : il a un guide.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/noms-et-determinants.webp",
+    "prompt": "a small cartoon duck leading a bigger duck by a ribbon"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le nom commun nomme une personne, un animal, une chose."
+            },
+            {
+              "texte": "Le nom propre prend une majuscule : Léa, Paris."
+            },
+            {
+              "texte": "Le déterminant se place devant le nom : le, une, mes, ces."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le nom commun",
+              "contenu": [
+                {
+                  "p": "Il nomme une **personne**, un **animal**, une **chose** ou une idée : un maître, une souris, la joie."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le nom propre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il nomme une personne ou un lieu **unique**. Il commence par une **majuscule** : Awa, Marseille."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le déterminant",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il se place **devant le nom** : le, la, les, un, une, des, mon, ma, mes, ce, cette, ces. Il indique si le nom est masculin, féminin, singulier ou pluriel."
+                },
+                {
+                  "figures": [
+                    "phrase [Ces|déterminant] [billes|nom commun] sont à [Noé|nom propre]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une ville a un nom propre : Lyon. Mais le mot ville est un nom commun, sans majuscule."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est un nom propre ?<span class=\"choix longs\"><span><b>a</b> ville</span><span><b>b</b> rue</span><span><b>c</b> Marseille</span><span><b>d</b> plage</span></span>",
+            "« Mon frère mange une pomme. » Combien y a-t-il de noms ?<span class=\"choix\"><span><b>a</b> 1</span><span><b>b</b> 4</span><span><b>c</b> 3</span><span><b>d</b> 2</span></span>",
+            "Quelle phrase a les bonnes majuscules ?<span class=\"choix longs\"><span><b>a</b> léa habite à Nantes.</span><span><b>b</b> Léa Habite à Nantes.</span><span><b>c</b> Léa habite à Nantes.</span><span><b>d</b> Léa habite à nantes.</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

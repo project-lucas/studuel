@@ -1,0 +1,133 @@
+{
+  "titre": "L’eau douce en France",
+  "accroche": "Du robinet à la rivière : le voyage de l’eau.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/histoire-geo/l-eau-douce-en-france.webp",
+    "prompt": "a clear water drop falling from a tap on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’eau est captée, rendue potable, puis distribuée jusqu’au robinet."
+            },
+            {
+              "texte": "Après usage, l’eau sale est nettoyée dans une station d’épuration."
+            },
+            {
+              "texte": "L’eau douce est précieuse : on doit l’économiser et ne pas la polluer."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "D’où vient l’eau du robinet ?",
+              "contenu": [
+                {
+                  "p": "La pluie remplit les rivières et les **nappes phréatiques**, de l’eau cachée sous la terre. On **capte** l’eau dans une rivière ou une nappe. À la station de traitement, on la rend **potable** : on peut la boire sans danger. Elle attend dans un **château d’eau**, puis des tuyaux l’amènent chez nous."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le cycle domestique de l’eau",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "cycle captage ; potabilisation ; distribution ; usage ; épuration"
+                  ]
+                },
+                {
+                  "p": "Après usage, l’eau sale part dans les égouts. Elle arrive à la **station d’épuration**, qui la nettoie avant de la rendre à la rivière."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À quoi sert l’eau ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On l’utilise à la maison pour boire, cuisiner et se laver : ce sont les usages **domestiques**. Les agriculteurs arrosent leurs champs, et les usines en ont besoin pour fabriquer des objets."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Préserver l’eau",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "L’eau douce est précieuse, et parfois elle manque. Quelques gestes aident."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Geste",
+                      "Pourquoi"
+                    ],
+                    [
+                      "fermer le robinet en se brossant les dents",
+                      "on évite de gaspiller"
+                    ],
+                    [
+                      "prendre une douche courte",
+                      "un bain demande beaucoup plus d’eau"
+                    ],
+                    [
+                      "ne rien verser de toxique dans l’évier",
+                      "on protège les rivières"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une eau claire n’est pas toujours potable : seule l’eau traitée est sûre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "D’où vient l’eau que l’on capte ?<span class=\"choix longs\"><span><b>a</b> D’une rivière ou d’une nappe</span><span><b>b</b> De la mer, après traitement</span><span><b>c</b> Des égouts de la ville</span><span><b>d</b> Du château d’eau</span></span>",
+            "Quel geste économise de l’eau ?<span class=\"choix longs\"><span><b>a</b> Arroser en plein midi</span><span><b>b</b> Prendre un long bain</span><span><b>c</b> Prendre une douche courte</span><span><b>d</b> Laisser couler le robinet</span></span>",
+            "Parmi ces usages, lequel est un usage domestique ?<span class=\"choix longs\"><span><b>a</b> Faire tourner un moulin</span><span><b>b</b> Arroser un grand champ</span><span><b>c</b> Refroidir une machine d’usine</span><span><b>d</b> Cuisiner et se laver</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

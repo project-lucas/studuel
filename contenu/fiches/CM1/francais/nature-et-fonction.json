@@ -1,0 +1,124 @@
+{
+  "titre": "Nature et fonction",
+  "accroche": "Ce que je suis, et le rôle que je joue : deux choses.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/nature-et-fonction.webp",
+    "prompt": "a basketball resting on a wooden gym floor"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La nature dit quelle sorte de mot c’est : nom, verbe, adjectif…"
+            },
+            {
+              "texte": "La fonction dit son rôle dans la phrase : sujet, COD…"
+            },
+            {
+              "texte": "Un même groupe peut avoir deux fonctions dans deux phrases."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La nature",
+              "contenu": [
+                {
+                  "p": "La **nature** d’un mot dit quelle sorte de mot c’est : nom, verbe, adjectif, déterminant, pronom, adverbe. Elle ne change pas d’une phrase à l’autre."
+                },
+                {
+                  "p": "Le mot « ballon » est toujours un nom."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La fonction",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **fonction** dit le rôle d’un mot ou d’un groupe dans la phrase : sujet, COD, complément circonstanciel…"
+                },
+                {
+                  "calculs": [
+                    "Le ballon roule. → « Le ballon » est sujet.",
+                    "Tom pousse le ballon. → « le ballon » est COD."
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Tom|sujet] [pousse|verbe] [le ballon|COD]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux questions différentes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Question",
+                      "Réponse"
+                    ],
+                    [
+                      "C’est quelle sorte de mot ?",
+                      "la nature"
+                    ],
+                    [
+                      "Il sert à quoi dans la phrase ?",
+                      "la fonction"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un même groupe garde sa nature mais change de fonction : « le ballon » est sujet dans une phrase, COD dans une autre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que dit la nature d’un mot ?<span class=\"choix longs\"><span><b>a</b> Son nombre de lettres</span><span><b>b</b> Sa place dans la phrase</span><span><b>c</b> Quelle sorte de mot c’est</span><span><b>d</b> Son rôle dans la phrase</span></span>",
+            "Dans « Les chiens aboient. », quelle est la nature de « Les » ?<span class=\"choix longs\"><span><b>a</b> adjectif</span><span><b>b</b> nom</span><span><b>c</b> pronom</span><span><b>d</b> déterminant</span></span>",
+            "Dans « Tom lit un livre. » puis « Un livre tombe. », que change pour « un livre » ?<span class=\"choix longs\"><span><b>a</b> son sens</span><span><b>b</b> sa fonction</span><span><b>c</b> son genre</span><span><b>d</b> sa nature</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

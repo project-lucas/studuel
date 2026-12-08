@@ -1,0 +1,143 @@
+{
+  "titre": "Les nombres jusqu’à 999 999 999",
+  "accroche": "Des millions d’habitants : lis-les sans te perdre !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-nombres-jusqu-a-999-999-999.webp",
+    "prompt": "a big stadium full of small colorful flags seen from above"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je coupe le nombre par paquets de trois chiffres : les classes."
+            },
+            {
+              "texte": "Plus un nombre a de chiffres, plus il est grand."
+            },
+            {
+              "texte": "Même nombre de chiffres : je compare de gauche à droite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trois classes",
+              "contenu": [
+                {
+                  "p": "On groupe les chiffres **par trois**, en partant de la droite. Chaque groupe s’appelle une **classe**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Classe des millions",
+                      "Classe des milliers",
+                      "Classe des unités"
+                    ],
+                    [
+                      "345",
+                      "678",
+                      "912"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Ce nombre se lit : trois cent quarante-cinq **millions** six cent soixante-dix-huit **mille** neuf cent douze."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La valeur d’un chiffre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un chiffre vaut plus ou moins selon sa place. Dans 345 678 912, le 4 est au rang des dizaines de millions."
+                },
+                {
+                  "calculs": [
+                    "4 × 10 000 000 = 40 000 000"
+                  ]
+                },
+                {
+                  "p": "Le 5, lui, est au rang des unités de millions : il vaut 5 000 000."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Comparer deux nombres",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le nombre qui a le plus de chiffres est le plus grand. S’ils en ont autant, on compare de gauche à droite, jusqu’au premier chiffre différent."
+                },
+                {
+                  "figures": [
+                    "droite 0 1000000 100000 : 250000=A 700000"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Aller jusqu’à 999 999 999",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Avec neuf chiffres, le plus grand nombre est 999 999 999. Si on ajoute 1, on passe à **un milliard**."
+                },
+                {
+                  "figures": [
+                    "droite 400000 500000 10000 : 470000=B"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les zéros comptent ! 60 070 000 se lit soixante millions soixante-dix mille."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Avec combien de chiffres s’écrit « deux cent cinquante millions » ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 10</span><span><b>c</b> 6</span><span><b>d</b> 8</span></span>",
+            "Quel est le plus grand nombre ?<span class=\"choix longs\"><span><b>a</b> 99 000 000</span><span><b>b</b> 98 999 999</span><span><b>c</b> 108 450 000</span><span><b>d</b> 100 450 000</span></span>",
+            "Quel est le nombre qui suit 399 999 999 ?<span class=\"choix longs\"><span><b>a</b> 399 999 990</span><span><b>b</b> 4 000 000 000</span><span><b>c</b> 400 000 000</span><span><b>d</b> 300 000 000</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

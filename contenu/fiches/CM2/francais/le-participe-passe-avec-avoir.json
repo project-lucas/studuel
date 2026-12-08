@@ -1,0 +1,152 @@
+{
+  "titre": "Le participe passé avec avoir",
+  "accroche": "Avec « avoir », le sujet ne commande plus.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/le-participe-passe-avec-avoir.webp",
+    "prompt": "a cardboard train ticket and a small wooden stamp on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Avec avoir, le participe passé ne s’accorde pas avec le sujet."
+            },
+            {
+              "texte": "Je trouve -é ou -er en essayant de remplacer par vendu ou vendre."
+            },
+            {
+              "texte": "Quelques participes : pris, mis, fait, vu, fini."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le passé composé avec « avoir »",
+              "contenu": [
+                {
+                  "p": "Le passé composé est formé de **deux parties** : un auxiliaire (avoir) et un **participe passé**."
+                },
+                {
+                  "calculs": [
+                    "Elles ont dansé. Nous avons gagné. Tu as fini."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Pas d’accord avec le sujet",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Avec **avoir**, le participe passé **ne s’accorde pas** avec le sujet. Il reste tel quel, au masculin singulier."
+                },
+                {
+                  "figures": [
+                    "phrase [Les filles|sujet] [ont|auxiliaire avoir] [mangé|participe passé] [une pizza|COD]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "-é ou -er ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Remplace le verbe par « **vendre** » ou « **vendu** »."
+                },
+                {
+                  "liste": [
+                    "Il a …… le match (vendu) → gagné ;",
+                    "Il faut …… le match (vendre) → gagner."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "D’autres terminaisons",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Tous les participes ne finissent pas en -é :"
+                },
+                {
+                  "tableau": [
+                    [
+                      "Infinitif",
+                      "Participe passé"
+                    ],
+                    [
+                      "finir",
+                      "fini"
+                    ],
+                    [
+                      "prendre",
+                      "pris"
+                    ],
+                    [
+                      "mettre",
+                      "mis"
+                    ],
+                    [
+                      "faire",
+                      "fait"
+                    ],
+                    [
+                      "voir",
+                      "vu"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le s de « Elles ont dansé » n’existe pas : on n’accorde pas avec le sujet quand l’auxiliaire est « avoir »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase est correcte ?<span class=\"choix longs\"><span><b>a</b> Les filles ont mangeé.</span><span><b>b</b> Les filles ont mangé.</span><span><b>c</b> Les filles ont mangés.</span><span><b>d</b> Les filles ont mangées.</span></span>",
+            "Quelle phrase écrit bien le verbe gagner ?<span class=\"choix longs\"><span><b>a</b> Nous avons gagner le match.</span><span><b>b</b> Nous avons gagné le match.</span><span><b>c</b> Nous avons gagnés le match.</span><span><b>d</b> Nous avons gagnez le match.</span></span>",
+            "Quelle phrase écrit bien le verbe faire ?<span class=\"choix longs\"><span><b>a</b> Hier, j’ai fait un gâteau.</span><span><b>b</b> Hier, j’ai faite un gâteau.</span><span><b>c</b> Hier, j’ai fais un gâteau.</span><span><b>d</b> Hier, j’ai faire un gâteau.</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

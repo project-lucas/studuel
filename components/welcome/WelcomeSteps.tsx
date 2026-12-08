@@ -652,10 +652,8 @@ export function GradeStep({
             blocs : il retrouve ses radios en profondeur, la navigation au
             clavier continue donc de traverser les cycles d'une traite. */}
         <OptionGroup label="Tu es en quelle classe" className="flex flex-col gap-5">
-          {/* L'app va de la 6e à la Terminale (13/10/2026, Lucas) : le primaire
-              n'est plus proposé à l'inscription — treize cases dont cinq sans
-              programme faisaient chercher un 3e dans une grille de CE1. */}
-          {GRADE_CYCLES.filter((cycle) => cycle.id !== 'primaire').map((cycle) =>
+          {/* Le primaire est revenu à l'inscription le 08/12/2026, avec son contenu. */}
+          {GRADE_CYCLES.map((cycle) =>
             cycle.id === 'superieur' ? (
               <ClassesSuperieur
                 key={cycle.id}

@@ -1,0 +1,117 @@
+{
+  "titre": "Ajouter, retirer, comparer",
+  "accroche": "Des billes à réunir, à retirer, à comparer.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/ajouter-retirer-comparer.webp",
+    "prompt": "a small pile of colorful glass marbles on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour réunir, j’ajoute : 45 + 28 = 73."
+            },
+            {
+              "texte": "Pour retirer ou chercher ce qui manque, je soustrais."
+            },
+            {
+              "texte": "Pour comparer deux nombres, je cherche l’écart entre eux."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Réunir : j’ajoute",
+              "contenu": [
+                {
+                  "p": "Inès et Tom mettent leurs billes ensemble. Combien en ont-ils ?"
+                },
+                {
+                  "figures": [
+                    "schema ? : 45 ; 28"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "45 + 28 = 73 billes"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Retirer : je soustrais",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Inès donne 18 billes à Zoé. Il lui en reste 45 − 18 = 27."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Comparer : je cherche l’écart",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Qui en a le plus, et de combien ? Je soustrais le petit nombre du grand."
+                },
+                {
+                  "figures": [
+                    "schema 45 : 28 ; ?"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "45 − 28 = 17 billes de plus"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les mots « de plus » ne veulent pas toujours dire « j’ajoute » : ici, je soustrais."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Tom a 36 billes et en gagne 25. Combien en a-t-il maintenant ?<span class=\"choix\"><span><b>a</b> 61</span><span><b>b</b> 51</span><span><b>c</b> 11</span><span><b>d</b> 71</span></span>",
+            "Dans un car, il y a 48 élèves. 19 descendent, puis 6 montent. Combien y en a-t-il ?<span class=\"choix\"><span><b>a</b> 73</span><span><b>b</b> 23</span><span><b>c</b> 35</span><span><b>d</b> 29</span></span>",
+            "Le cahier coûte 5 €. Le livre coûte 8 € de plus. Quel est le prix du livre ?<span class=\"choix\"><span><b>a</b> 8 €</span><span><b>b</b> 14 €</span><span><b>c</b> 13 €</span><span><b>d</b> 3 €</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

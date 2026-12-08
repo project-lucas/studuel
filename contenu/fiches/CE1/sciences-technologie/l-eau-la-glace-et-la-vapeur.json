@@ -1,0 +1,96 @@
+{
+  "titre": "L’eau, la glace et la vapeur",
+  "accroche": "L’eau change de forme avec la chaleur.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/l-eau-la-glace-et-la-vapeur.webp",
+    "prompt": "an ice cube, a water drop and a steaming pot side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’eau existe en trois états : solide, liquide, gaz."
+            },
+            {
+              "texte": "La glace est de l’eau solide."
+            },
+            {
+              "texte": "La vapeur d’eau est un gaz : on ne la voit pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trois états",
+              "contenu": [
+                {
+                  "p": "La **glace** est dure : c’est de l’eau **solide**. L’eau du verre coule : elle est **liquide**. La **vapeur** est dans l’air : c’est un **gaz**."
+                },
+                {
+                  "figures": [
+                    "image glacon ; goutte"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’eau se transforme",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand il fait chaud, la glace **fond**. L’eau, elle, **s’évapore** : elle part dans l’air. C’est ce qui est arrivé à la flaque."
+                },
+                {
+                  "calculs": [
+                    "la glace → l’eau → la vapeur"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La vapeur d’eau est invisible. Le nuage au-dessus de la casserole, ce sont des gouttelettes."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "La glace, c’est de l’eau…<span class=\"choix\"><span><b>a</b> solide</span><span><b>b</b> en gaz</span><span><b>c</b> liquide</span><span><b>d</b> salée</span></span>",
+            "Tu oublies un verre d’eau au congélateur. Tu trouves…<span class=\"choix longs\"><span><b>a</b> de la vapeur</span><span><b>b</b> du lait</span><span><b>c</b> rien du tout</span><span><b>d</b> de la glace</span></span>",
+            "Une flaque disparaît sans couler. Où est l’eau ?<span class=\"choix longs\"><span><b>a</b> dans les murs</span><span><b>b</b> dans l’air</span><span><b>c</b> dans le soleil</span><span><b>d</b> dans le frigo</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

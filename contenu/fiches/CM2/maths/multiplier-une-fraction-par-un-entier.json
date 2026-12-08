@@ -1,0 +1,136 @@
+{
+  "titre": "Multiplier une fraction par un entier",
+  "accroche": "Trois pots de peinture, chacun avec {2/5} de litre.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/multiplier-une-fraction-par-un-entier.webp",
+    "prompt": "three small paint pots with different colors in a row"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Multiplier par 3, c’est ajouter trois fois la même fraction."
+            },
+            {
+              "texte": "Je multiplie le numérateur : 3 × {2/5} = {6/5}."
+            },
+            {
+              "texte": "Le dénominateur ne change pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une addition répétée",
+              "contenu": [
+                {
+                  "p": "Trois pots, c’est trois fois la même quantité."
+                },
+                {
+                  "calculs": [
+                    "3 × {2/5} = {2/5} + {2/5} + {2/5}"
+                  ]
+                },
+                {
+                  "figures": [
+                    "fraction disque 2/5 ; 4/5 ; 6/5"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "On multiplie le numérateur",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Deux cinquièmes, quatre cinquièmes, six cinquièmes. Le dénominateur ne change pas : ce sont toujours des cinquièmes !"
+                },
+                {
+                  "calculs": [
+                    "3 × {2/5} = {6/5}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Écrire en entier et fraction",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "{6/5} dépasse 1 : {6/5} = {5/5} + {1/5} = 1 + {1/5}. Lou a donc **1 L et {1/5} L** de peinture."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Un autre exemple",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Une bouteille contient {1/4} de litre. Avec 4 bouteilles :"
+                },
+                {
+                  "calculs": [
+                    "4 × {1/4} = {4/4} = 1"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 0 2 1/4 : 1/4=A 4/4=B"
+                  ]
+                },
+                {
+                  "p": "Quatre quarts, c’est 1 litre."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne multiplie pas le dénominateur. 3 × {2/5} n’est pas {6/15} !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "3 × {1/5} = ?<span class=\"choix\"><span><b>a</b> {1/15}</span><span><b>b</b> {4/5}</span><span><b>c</b> {3/5}</span><span><b>d</b> {3/15}</span></span>",
+            "Un pot contient {3/4} L de jus. Combien y a-t-il dans 2 pots ?<span class=\"choix\"><span><b>a</b> {6/8} L</span><span><b>b</b> {5/4} L</span><span><b>c</b> {3/8} L</span><span><b>d</b> {6/4} L</span></span>",
+            "Comment écrire 4 × {3/5} avec un entier et une fraction ?<span class=\"choix longs\"><span><b>a</b> 3 + {2/5}</span><span><b>b</b> 2 + {2/5}</span><span><b>c</b> 2 + {1/5}</span><span><b>d</b> 12 + {1/5}</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

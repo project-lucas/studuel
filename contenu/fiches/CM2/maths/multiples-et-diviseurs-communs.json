@@ -1,0 +1,133 @@
+{
+  "titre": "Multiples et diviseurs communs",
+  "accroche": "Quand deux bus se retrouvent-ils à l’arrêt ?",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/multiples-et-diviseurs-communs.webp",
+    "prompt": "two small toy buses side by side at a bus stop"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un multiple de 6 se trouve dans la table de 6."
+            },
+            {
+              "texte": "Si 4 × 3 = 12, alors 4 et 3 sont des diviseurs de 12."
+            },
+            {
+              "texte": "Un multiple commun est dans les deux tables à la fois."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les multiples",
+              "contenu": [
+                {
+                  "p": "Un **multiple** de 6 est un nombre de la table de 6 : 6, 12, 18, 24, 30…"
+                },
+                {
+                  "figures": [
+                    "droite 0 24 6 : 6 12 18 24=A"
+                  ]
+                },
+                {
+                  "p": "Les multiples de 8 : 8, 16, 24, 32…"
+                },
+                {
+                  "figures": [
+                    "droite 0 24 8 : 8 16 24=B"
+                  ]
+                },
+                {
+                  "p": "Le premier nombre dans les deux listes est **24**. C’est un **multiple commun** de 6 et de 8. Les bus se retrouvent après 24 minutes."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les diviseurs",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Si 3 × 4 = 12, alors 3 et 4 sont des **diviseurs** de 12. On peut ranger 12 œufs en rangées égales de 3, de 4, de 2 ou de 6."
+                },
+                {
+                  "calculs": [
+                    "diviseurs de 12 : 1, 2, 3, 4, 6, 12"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les diviseurs communs",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Diviseurs de 12 : 1, 2, 3, 4, 6, 12. Diviseurs de 18 : 1, 2, 3, 6, 9, 18. Ceux qui sont dans les deux listes sont les **diviseurs communs** : 1, 2, 3 et 6."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Trois raccourcis",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "Un nombre qui finit par 0, 2, 4, 6 ou 8 est multiple de 2.",
+                    "Un nombre qui finit par 0 ou 5 est multiple de 5.",
+                    "Un nombre qui finit par 0 est multiple de 10."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne mélange pas : 36 est un multiple de 12, pas un diviseur de 12."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel nombre est un multiple de 7 ?<span class=\"choix\"><span><b>a</b> 27</span><span><b>b</b> 36</span><span><b>c</b> 17</span><span><b>d</b> 35</span></span>",
+            "Un bus passe toutes les 6 min, un autre toutes les 8 min. Partis ensemble à 8 h 00, ils se retrouvent à :<span class=\"choix\"><span><b>a</b> 8 h 12</span><span><b>b</b> 8 h 14</span><span><b>c</b> 8 h 48</span><span><b>d</b> 8 h 24</span></span>",
+            "Zoé partage 18 bonbons en parts égales, sans reste. Entre combien d’amis ne peut-elle PAS les partager ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 3</span><span><b>c</b> 9</span><span><b>d</b> 6</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "titre": "Voter : la démocratie",
+  "accroche": "Une personne, une voix : le peuple décide.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/emc/voter-la-democratie.webp",
+    "prompt": "a transparent ballot box with a white envelope going in"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "En démocratie, le pouvoir appartient au peuple."
+            },
+            {
+              "texte": "En France, on vote à partir de 18 ans. Le vote est secret."
+            },
+            {
+              "texte": "Celui qui a le plus de voix est élu."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le pouvoir au peuple",
+              "contenu": [
+                {
+                  "p": "Le mot **démocratie** vient du grec : « demos », le peuple, et « kratos », le pouvoir. Dans une démocratie, ce sont les **citoyens** qui décident, en votant."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les règles du vote",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "En France, on vote à partir de **18 ans**."
+                },
+                {
+                  "liste": [
+                    "Le vote est **libre** : personne ne peut t’obliger à choisir quelqu’un.",
+                    "Le vote est **secret** : on passe dans l’**isoloir**.",
+                    "Le vote est **égal** : une personne, une voix."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Compter les voix",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "figures": [
+                    "diagramme Awa=14 ; Malo=9 ; Blanc=2"
+                  ]
+                },
+                {
+                  "p": "Awa a 14 voix sur 25 : c’est plus de la moitié. Elle a la **majorité absolue**, elle est élue. Un bulletin **blanc** ne choisit aucun candidat."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Une longue histoire",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "figures": [
+                    "frise 1789 = le peuple devient souverain ; 1848 = tous les hommes peuvent voter ; 1944 = les femmes obtiennent le droit de vote ; 1974 = on vote dès 18 ans"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La majorité décide, mais elle doit respecter les droits de ceux qui ont perdu."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "À partir de quel âge vote-t-on en France ?<span class=\"choix\"><span><b>a</b> 18 ans</span><span><b>b</b> 16 ans</span><span><b>c</b> 10 ans</span><span><b>d</b> 21 ans</span></span>",
+            "Inès : 11, Tom : 8, Lou : 6. Combien d’élèves ont voté ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 24</span><span><b>c</b> 19</span><span><b>d</b> 25</span></span>",
+            "Un bulletin blanc est un vote qui…<span class=\"choix longs\"><span><b>a</b> va au gagnant</span><span><b>b</b> choisit tous les candidats</span><span><b>c</b> compte deux fois</span><span><b>d</b> ne choisit aucun candidat</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

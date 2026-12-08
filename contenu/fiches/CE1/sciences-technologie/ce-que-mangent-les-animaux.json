@@ -1,0 +1,106 @@
+{
+  "titre": "Ce que mangent les animaux",
+  "accroche": "Herbe, viande, ou les deux ?",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/ce-que-mangent-les-animaux.webp",
+    "prompt": "a rabbit with a carrot and a fox side by side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le végétarien mange des plantes."
+            },
+            {
+              "texte": "Le carnivore mange d’autres animaux."
+            },
+            {
+              "texte": "L’omnivore mange de tout."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois familles",
+              "contenu": [
+                {
+                  "liste": [
+                    "Le **végétarien** mange des plantes : la vache, le lapin.",
+                    "Le **carnivore** mange des animaux : le lion, le requin.",
+                    "L’**omnivore** mange de tout : le cochon, l’ours, l’être humain."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Qui mange qui ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "L’herbe est mangée par le lapin. Le lapin est mangé par le renard."
+                },
+                {
+                  "figures": [
+                    "chaine herbe → lapin → renard"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Regarde les dents",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le lion a des dents pointues pour la viande. La vache a des dents plates pour l’herbe."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La flèche veut dire « est mangé par »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que mange la vache ?<span class=\"choix longs\"><span><b>a</b> de la viande</span><span><b>b</b> de l’herbe</span><span><b>c</b> des œufs</span><span><b>d</b> du poisson</span></span>",
+            "Des dents très pointues servent à…<span class=\"choix longs\"><span><b>a</b> écraser l’herbe</span><span><b>b</b> couper la viande</span><span><b>c</b> boire l’eau</span><span><b>d</b> sentir</span></span>",
+            "Dans « herbe, lapin, renard », le lapin est mangé par…<span class=\"choix longs\"><span><b>a</b> la vache</span><span><b>b</b> le chat</span><span><b>c</b> l’herbe</span><span><b>d</b> le renard</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

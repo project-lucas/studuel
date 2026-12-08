@@ -1,0 +1,119 @@
+{
+  "titre": "Ajouter 10, ajouter 9",
+  "accroche": "Le tour de magie du 10 : facile !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/ajouter-10-ajouter-9.webp",
+    "prompt": "a magician top hat with a magic wand and golden sparkles"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Ajouter 10, c’est une dizaine de plus : 34 + 10 = 44."
+            },
+            {
+              "texte": "Enlever 10, c’est une dizaine de moins : 34 − 10 = 24."
+            },
+            {
+              "texte": "Ajouter 9 : j’ajoute 10, puis j’enlève 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter 10",
+              "contenu": [
+                {
+                  "p": "Ajouter 10, c’est mettre **une dizaine de plus**. Les unités ne bougent pas."
+                },
+                {
+                  "figures": [
+                    "blocs 34"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "34 + 10 = 44"
+                  ]
+                },
+                {
+                  "p": "Enlever 10, c’est une dizaine **de moins**."
+                },
+                {
+                  "calculs": [
+                    "34 − 10 = 24"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ajouter 9",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "9, c’est presque 10. J’ajoute 10, puis j’enlève 1."
+                },
+                {
+                  "calculs": [
+                    "34 + 10 = 44 → 44 − 1 = 43"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 34 44 1 nombres : 43"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "34 + 9 = 43"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "34 + 10, ce n’est pas 35 ! On ajoute une dizaine entière."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "25 + 10 = ……<span class=\"choix\"><span><b>a</b> 35</span><span><b>b</b> 15</span><span><b>c</b> 26</span><span><b>d</b> 125</span></span>",
+            "15 + 9 = ……<span class=\"choix\"><span><b>a</b> 14</span><span><b>b</b> 25</span><span><b>c</b> 24</span><span><b>d</b> 26</span></span>",
+            "Tom a 42 images. Il en gagne 20. Il a combien d’images ?<span class=\"choix\"><span><b>a</b> 44</span><span><b>b</b> 62</span><span><b>c</b> 52</span><span><b>d</b> 22</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

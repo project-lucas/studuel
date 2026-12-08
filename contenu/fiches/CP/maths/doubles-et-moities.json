@@ -1,0 +1,143 @@
+{
+  "titre": "Doubles et moitiés",
+  "accroche": "Deux mains, deux pieds : tout va par deux !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/doubles-et-moities.webp",
+    "prompt": "a pair of striped socks in bright colors"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le double, c’est deux fois le même nombre."
+            },
+            {
+              "texte": "La moitié, c’est partager en deux parts pareilles."
+            },
+            {
+              "texte": "Le double de 5, c’est 10. La moitié de 10, c’est 5."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le double",
+              "contenu": [
+                {
+                  "p": "Le **double**, c’est deux fois le même nombre."
+                },
+                {
+                  "figures": [
+                    "objets fleur 4+4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "4 + 4 = 8"
+                  ]
+                },
+                {
+                  "p": "Le double de 4, c’est **8**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La moitié",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour trouver la **moitié**, on fait deux parts pareilles."
+                },
+                {
+                  "figures": [
+                    "objets cookie 2x3"
+                  ]
+                },
+                {
+                  "p": "Voici 6 cookies en deux parts. La moitié de 6, c’est **3**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À savoir par cœur",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Nombre",
+                      "Son double"
+                    ],
+                    [
+                      "5",
+                      "10"
+                    ],
+                    [
+                      "6",
+                      "12"
+                    ],
+                    [
+                      "7",
+                      "14"
+                    ],
+                    [
+                      "8",
+                      "16"
+                    ],
+                    [
+                      "9",
+                      "18"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le double de 5, ce n’est pas 5 + 2. C’est 5 + 5 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Le double de 3, c’est combien ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 33</span><span><b>c</b> 6</span><span><b>d</b> 5</span></span>",
+            "Le double d’un nombre, c’est 12. Quel est ce nombre ?<span class=\"choix\"><span><b>a</b> 24</span><span><b>b</b> 10</span><span><b>c</b> 5</span><span><b>d</b> 6</span></span>",
+            "Zoé a 14 bonbons. Elle en donne la moitié. Il lui en reste combien ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 8</span><span><b>c</b> 12</span><span><b>d</b> 28</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

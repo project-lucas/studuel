@@ -1,0 +1,120 @@
+{
+  "titre": "Les angles",
+  "accroche": "Droit, aigu, obtus : un livre plus ou moins ouvert.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-angles.webp",
+    "prompt": "an open book standing on a table with its two covers forming a wide angle, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un angle droit est comme le coin d’une feuille."
+            },
+            {
+              "texte": "Un angle aigu est plus petit qu’un angle droit."
+            },
+            {
+              "texte": "Un angle obtus est plus grand qu’un angle droit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les parties d’un angle",
+              "contenu": [
+                {
+                  "p": "Un **angle** est formé par deux côtés qui partent du même point, le **sommet**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trois sortes d’angles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour comparer, on utilise le coin d’une feuille ou une **équerre** : c’est un angle droit."
+                },
+                {
+                  "liste": [
+                    "l’angle **droit** est exactement comme le coin d’une feuille ;",
+                    "l’angle **aigu** est plus petit qu’un angle droit ;",
+                    "l’angle **obtus** est plus grand qu’un angle droit."
+                  ]
+                },
+                {
+                  "figures": [
+                    "angle 40 ; 90 ; 130"
+                  ]
+                },
+                {
+                  "p": "Ici, A est aigu, B est droit et C est obtus."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Vérifier avec l’équerre",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On pose le coin de l’équerre dans l’angle. S’il rentre pile, l’angle est droit. S’il reste de la place, l’angle est obtus. S’il dépasse, l’angle est aigu."
+                },
+                {
+                  "figures": [
+                    "forme triangle rectangle"
+                  ]
+                },
+                {
+                  "p": "Ce triangle a un angle droit, marqué par un petit carré."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un angle ne devient pas plus grand parce que ses côtés sont plus longs : seule l’ouverture compte."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel angle ressemble au coin d’une feuille de papier ?<span class=\"choix longs\"><span><b>a</b> L’angle aigu</span><span><b>b</b> L’angle obtus</span><span><b>c</b> L’angle droit</span><span><b>d</b> Le sommet</span></span>",
+            "Un angle plus petit qu’un angle droit est un angle …….<span class=\"choix longs\"><span><b>a</b> rectangle</span><span><b>b</b> obtus</span><span><b>c</b> aigu</span><span><b>d</b> droit</span></span>",
+            "À 3 heures pile, les aiguilles d’une horloge forment un angle…<span class=\"choix longs\"><span><b>a</b> obtus</span><span><b>b</b> droit</span><span><b>c</b> aigu</span><span><b>d</b> rectangle</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

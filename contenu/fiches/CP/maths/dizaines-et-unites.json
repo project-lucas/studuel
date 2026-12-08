@@ -1,0 +1,105 @@
+{
+  "titre": "Dizaines et unités",
+  "accroche": "Des paquets de 10 pour compter très vite !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/dizaines-et-unites.webp",
+    "prompt": "a bundle of ten colorful sticks tied with a ribbon next to three loose sticks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une dizaine, c’est un paquet de 10."
+            },
+            {
+              "texte": "Dans 23, il y a 2 dizaines et 3 unités."
+            },
+            {
+              "texte": "23 et 32, ce n’est pas pareil !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dizaines et unités",
+              "contenu": [
+                {
+                  "p": "Un paquet de 10, c’est une **dizaine**. Les cubes tout seuls, ce sont les **unités**."
+                },
+                {
+                  "figures": [
+                    "blocs 23"
+                  ]
+                },
+                {
+                  "p": "Ici, il y a **2 dizaines** et **3 unités**."
+                },
+                {
+                  "calculs": [
+                    "10 + 10 + 3 = 23"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dans un nombre",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "À gauche, on écrit les dizaines. À droite, on écrit les unités."
+                },
+                {
+                  "figures": [
+                    "numeration 23",
+                    "blocs 32"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "23 et 32, ce n’est pas pareil ! 32, c’est 3 dizaines et 2 unités."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Une dizaine, c’est combien ?<span class=\"choix\"><span><b>a</b> 100</span><span><b>b</b> 1</span><span><b>c</b> 10</span><span><b>d</b> 20</span></span>",
+            "Lina a 2 paquets de 10 images et 6 images. Ça fait combien ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 26</span><span><b>c</b> 62</span><span><b>d</b> 18</span></span>",
+            "Avec 30 bonbons, on fait combien de paquets de 10 ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 30</span><span><b>c</b> 10</span><span><b>d</b> 3</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

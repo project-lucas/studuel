@@ -1,0 +1,143 @@
+{
+  "titre": "Le territoire français",
+  "accroche": "L’Hexagone, ses montagnes, ses fleuves et l’outre-mer.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/histoire-geo/le-territoire-francais.webp",
+    "prompt": "a small hexagon-shaped map of France in blue and white on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La métropole est en Europe ; l’outre-mer est loin, sur d’autres océans."
+            },
+            {
+              "texte": "La France a 18 régions : 13 en métropole et 5 outre-mer."
+            },
+            {
+              "texte": "Alpes, Pyrénées, Loire, Seine, Rhône : des repères à connaître."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La France métropolitaine",
+              "contenu": [
+                {
+                  "p": "La **métropole** est la partie de la France située en Europe. On l’appelle l’**Hexagone**, car elle a six côtés. Elle est bordée par la Manche, l’océan Atlantique et la mer Méditerranée. Elle est découpée en 13 régions."
+                },
+                {
+                  "figures": [
+                    "carte france-regions"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les montagnes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les grandes montagnes sont les **Alpes**, les **Pyrénées**, le **Jura**, les **Vosges** et le **Massif central**. Le mont Blanc, dans les Alpes, est le plus haut sommet de France."
+                },
+                {
+                  "figures": [
+                    "carte france-reliefs"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les fleuves",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Les grands **fleuves** sont la Seine, la Loire, la Garonne et le Rhône. La Loire est le plus long."
+                },
+                {
+                  "figures": [
+                    "carte france-fleuves"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "L’outre-mer",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "La France possède aussi des territoires loin de l’Europe : c’est l’**outre-mer**. Cinq sont des régions : la Guadeloupe, la Martinique, la Guyane, La Réunion et Mayotte. Avec elles, la France a 18 régions."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Territoire",
+                      "Où ?"
+                    ],
+                    [
+                      "Guadeloupe",
+                      "mer des Caraïbes"
+                    ],
+                    [
+                      "La Réunion",
+                      "océan Indien"
+                    ],
+                    [
+                      "Polynésie française",
+                      "océan Pacifique"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas métropole et outre-mer : la Guyane est en Amérique du Sud, pas en Europe."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment appelle-t-on la France métropolitaine à cause de sa forme ?<span class=\"choix longs\"><span><b>a</b> Le Losange</span><span><b>b</b> L’Hexagone</span><span><b>c</b> Le Pentagone</span><span><b>d</b> Le Triangle</span></span>",
+            "Quelle chaîne de montagnes sépare la France de l’Espagne ?<span class=\"choix longs\"><span><b>a</b> Les Alpes</span><span><b>b</b> Les Vosges</span><span><b>c</b> Les Pyrénées</span><span><b>d</b> Le Jura</span></span>",
+            "Quel océan borde l’ouest de la métropole ?<span class=\"choix longs\"><span><b>a</b> L’océan Indien</span><span><b>b</b> L’océan Arctique</span><span><b>c</b> L’océan Pacifique</span><span><b>d</b> L’océan Atlantique</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

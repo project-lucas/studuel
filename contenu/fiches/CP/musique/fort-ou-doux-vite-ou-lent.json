@@ -1,0 +1,110 @@
+{
+  "titre": "Fort ou doux, vite ou lent",
+  "accroche": "La musique peut chuchoter ou crier !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/musique/fort-ou-doux-vite-ou-lent.webp",
+    "prompt": "a small drum and a pair of drumsticks on a soft cushion"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une musique peut être forte ou douce."
+            },
+            {
+              "texte": "Elle peut aller vite ou lentement."
+            },
+            {
+              "texte": "Fort et vite, ce n’est pas pareil."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Fort ou doux",
+              "contenu": [
+                {
+                  "p": "Une musique peut être forte ou douce."
+                },
+                {
+                  "figures": [
+                    "traits 2 ; 5 ; 9"
+                  ]
+                },
+                {
+                  "p": "Plus la bande est grande, plus c’est fort."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Vite ou lent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La tortue marche **lentement**. Le lapin court **vite**. La musique aussi peut aller vite ou lentement."
+                },
+                {
+                  "figures": [
+                    "image tortue ; lapin"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À toi de jouer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Chante une chanson très fort, puis tout doux. Puis très vite, puis très lentement."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Fort ne veut pas dire vite. On peut chanter fort et lentement."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lou endort son frère. Elle chante…<span class=\"choix longs\"><span><b>a</b> tout doux</span><span><b>b</b> très fort</span><span><b>c</b> à tue-tête</span><span><b>d</b> en criant</span></span>",
+            "Pour une course de lapins, la musique va…<span class=\"choix longs\"><span><b>a</b> sans bruit</span><span><b>b</b> doucement</span><span><b>c</b> vite</span><span><b>d</b> lentement</span></span>",
+            "Pour réveiller tout le monde, Adam joue…<span class=\"choix longs\"><span><b>a</b> très fort</span><span><b>b</b> tout doux</span><span><b>c</b> tout bas</span><span><b>d</b> sans bruit</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

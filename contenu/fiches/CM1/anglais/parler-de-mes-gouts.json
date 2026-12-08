@@ -1,0 +1,139 @@
+{
+  "titre": "Parler de mes goûts",
+  "accroche": "I love chocolate, but I hate spiders!",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/anglais/parler-de-mes-gouts.webp",
+    "prompt": "a big red heart with headphones and a football"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“I love” : j’adore. “I like” : j’aime. “I hate” : je déteste."
+            },
+            {
+              "texte": "“My favourite colour is blue.” : Ma couleur préférée est le bleu."
+            },
+            {
+              "texte": "“He likes” : avec “he” et “she”, on ajoute un “s”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Du pire au meilleur",
+              "contenu": [
+                {
+                  "calculs": [
+                    "“I hate” → “I don’t like” → “I like” → “I love”"
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“I love music.”",
+                      "J’adore la musique."
+                    ],
+                    [
+                      "“I like dogs.”",
+                      "J’aime les chiens."
+                    ],
+                    [
+                      "“I don’t like spiders.”",
+                      "Je n’aime pas les araignées."
+                    ],
+                    [
+                      "“I hate rain.”",
+                      "Je déteste la pluie."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Mon préféré",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“My favourite colour is green.” Ma couleur préférée est le vert.",
+                    "“What’s your favourite animal?” Quel est ton animal préféré ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Parler d’un ami",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Avec “he” et “she”, le verbe prend un **“s”** : “I like” mais “she like**s**”."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Dire pourquoi",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "“I like maths because it’s fun.” J’aime les maths parce que c’est amusant."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le “s” de “she likes” s’oublie souvent. Écoute-le bien !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “I hate rain” ?<span class=\"choix longs\"><span><b>a</b> Je déteste la pluie</span><span><b>b</b> J’adore la pluie</span><span><b>c</b> J’aime la pluie</span><span><b>d</b> Il pleut</span></span>",
+            "Complète “She …… chocolate.”<span class=\"choix longs\"><span><b>a</b> loving</span><span><b>b</b> love</span><span><b>c</b> loves</span><span><b>d</b> are love</span></span>",
+            "Quelle phrase anglaise est correcte ?<span class=\"choix longs\"><span><b>a</b> He is like music.</span><span><b>b</b> He likes music.</span><span><b>c</b> He like music.</span><span><b>d</b> He liking music.</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

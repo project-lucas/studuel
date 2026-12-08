@@ -1,0 +1,144 @@
+{
+  "titre": "Poser des questions",
+  "accroche": "Who? What? Where? When? Why? How?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/anglais/poser-des-questions.webp",
+    "prompt": "a big question mark with a microphone"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Who” qui, “what” quoi, “where” où, “when” quand, “why” pourquoi."
+            },
+            {
+              "texte": "“Do you like…?” : on ajoute “do” pour questionner."
+            },
+            {
+              "texte": "“Does he like…?” : avec “he” et “she”, c’est “does”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les mots de question",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français",
+                      "Exemple"
+                    ],
+                    [
+                      "“who”",
+                      "qui",
+                      "“Who is it?”"
+                    ],
+                    [
+                      "“what”",
+                      "quoi, quel",
+                      "“What is this?”"
+                    ],
+                    [
+                      "“where”",
+                      "où",
+                      "“Where do you live?”"
+                    ],
+                    [
+                      "“when”",
+                      "quand",
+                      "“When is your birthday?”"
+                    ],
+                    [
+                      "“why”",
+                      "pourquoi",
+                      "“Why are you happy?”"
+                    ],
+                    [
+                      "“how”",
+                      "comment",
+                      "“How are you?”"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le petit mot “do”",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour poser une question, on ajoute **“do”** au début."
+                },
+                {
+                  "liste": [
+                    "“You like football.” devient “**Do** you like football?”"
+                  ]
+                },
+                {
+                  "p": "Avec “he” et “she”, c’est **“does”** : “**Does** he like football?”"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Répondre",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Do you like tea?” “Yes, I do.” ou “No, I don’t.”",
+                    "“Why?” appelle “because” : “Because it’s good!”"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Après “does”, le verbe perd son “s” : “Does she like…?”, jamais “Does she likes…?”"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “where” ?<span class=\"choix longs\"><span><b>a</b> quand</span><span><b>b</b> où</span><span><b>c</b> qui</span><span><b>d</b> pourquoi</span></span>",
+            "“Why are you happy?” Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> Because it’s my birthday.</span><span><b>b</b> At half past three.</span><span><b>c</b> My friend Tom.</span><span><b>d</b> In London.</span></span>",
+            "“Do you like fish?” Non. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> No, I can’t.</span><span><b>b</b> No, I don’t.</span><span><b>c</b> No, I’m not.</span><span><b>d</b> No, I haven’t.</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

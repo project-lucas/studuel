@@ -1,0 +1,118 @@
+{
+  "titre": "Naître et grandir",
+  "accroche": "Chenille ou papillon : le même animal !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/naitre-et-grandir.webp",
+    "prompt": "a caterpillar, a chrysalis and a colourful butterfly"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Tous les animaux naissent, grandissent et meurent."
+            },
+            {
+              "texte": "Certains changent beaucoup : c’est la métamorphose."
+            },
+            {
+              "texte": "D’autres ressemblent vite à leurs parents."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le cycle de vie",
+              "contenu": [
+                {
+                  "p": "Un animal **naît**, **grandit**, devient **adulte**, fait des petits, puis meurt. On appelle cela le **cycle de vie**."
+                },
+                {
+                  "figures": [
+                    "cycle œuf ; chenille ; chrysalide ; papillon"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Deux façons de grandir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Il grandit sans beaucoup changer",
+                      "Il se transforme"
+                    ],
+                    [
+                      "le chaton",
+                      "la chenille devient papillon"
+                    ],
+                    [
+                      "le poulain",
+                      "le têtard devient grenouille"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Ce grand changement s’appelle la **métamorphose**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Et nous ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Toi aussi tu as un cycle de vie : bébé, enfant, adulte, personne âgée."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le têtard vit dans l’eau, la grenouille adulte peut vivre aussi hors de l’eau."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que devient une chenille ?<span class=\"choix longs\"><span><b>a</b> un escargot</span><span><b>b</b> un papillon</span><span><b>c</b> un ver</span><span><b>d</b> un oiseau</span></span>",
+            "Le poulain ressemble au cheval. Il…<span class=\"choix longs\"><span><b>a</b> grandit sans se transformer</span><span><b>b</b> naît d’un œuf</span><span><b>c</b> reste petit toute sa vie</span><span><b>d</b> se métamorphose comme un papillon</span></span>",
+            "Sans adultes pour faire des petits, une espèce…<span class=\"choix longs\"><span><b>a</b> disparaît</span><span><b>b</b> se transforme</span><span><b>c</b> grandit</span><span><b>d</b> se multiplie</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

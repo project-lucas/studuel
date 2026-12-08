@@ -1,0 +1,115 @@
+{
+  "titre": "Les trois types de phrases",
+  "accroche": "Raconter, demander ou donner un ordre ?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/les-trois-types-de-phrases.webp",
+    "prompt": "three speech bubbles floating, with a dot, a question mark and an exclamation mark"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La phrase déclarative raconte : Il pleut."
+            },
+            {
+              "texte": "La phrase interrogative pose une question : Il pleut ?"
+            },
+            {
+              "texte": "La phrase impérative donne un ordre : Prends ton manteau !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Raconter",
+              "contenu": [
+                {
+                  "p": "La phrase **déclarative** raconte ou explique. Elle finit par un point."
+                },
+                {
+                  "calculs": [
+                    "Tom range sa chambre."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Demander",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La phrase **interrogative** pose une question. Elle finit par un point d’interrogation."
+                },
+                {
+                  "calculs": [
+                    "Est-ce que Tom range sa chambre ?"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Donner un ordre",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "La phrase **impérative** donne un ordre ou un conseil. Elle finit par un point ou un point d’exclamation."
+                },
+                {
+                  "calculs": [
+                    "Range ta chambre !"
+                  ]
+                },
+                {
+                  "p": "Tu as vu ? Dans un ordre, **on ne dit pas tu**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une question peut commencer par où, quand, qui, comment ou pourquoi."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Quel âge as-tu ? » Cette phrase sert à quoi ?<span class=\"choix longs\"><span><b>a</b> dire non</span><span><b>b</b> raconter</span><span><b>c</b> donner un ordre</span><span><b>d</b> poser une question</span></span>",
+            "Quelle phrase est impérative ?<span class=\"choix longs\"><span><b>a</b> Mets-tu ton manteau ?</span><span><b>b</b> Il met son manteau.</span><span><b>c</b> Tu mets ton manteau.</span><span><b>d</b> Mets ton manteau.</span></span>",
+            "La réponse est : Je m’appelle Jade. Quelle est la question ?<span class=\"choix longs\"><span><b>a</b> Qui est là-bas ?</span><span><b>b</b> Comment t’appelles-tu ?</span><span><b>c</b> Quel âge as-tu ?</span><span><b>d</b> Où habites-tu ?</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

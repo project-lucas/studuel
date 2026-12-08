@@ -43,6 +43,7 @@ import type {
 } from '@/lib/duel/fin-course'
 import { envoyerAvecRelances, posterJson } from '@/lib/duel/envoi'
 import { marquerCoursePassee } from '@/lib/apres-course'
+import { noterVues } from '@/lib/duel/vues'
 
 /** La route qui enregistre la fin d'une course (cf. app/api/duel/fin). */
 const ROUTE_FIN = '/api/duel/fin'
@@ -521,6 +522,8 @@ export function useCourse(input: {
       setMe(next)
       eventsRef.current.push({ atMs: elapsed, good, answerMs, total: next.score })
       answersRef.current.push({ kind: 'question', id: question.id, subject: subjectSlug, good })
+      // La prochaine course posera d'abord ce que celle-ci n'a pas posé.
+      noterVues([question.prompt])
 
       if (good) {
         audio.correct(combo)

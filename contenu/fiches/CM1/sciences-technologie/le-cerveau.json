@@ -1,0 +1,118 @@
+{
+  "titre": "Le cerveau",
+  "accroche": "Il commande tout, même quand tu dors.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/le-cerveau.webp",
+    "prompt": "a simple model of a human brain made of pink modeling clay on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le cerveau reçoit les informations des sens et décide."
+            },
+            {
+              "texte": "Les nerfs et la moelle épinière portent les messages."
+            },
+            {
+              "texte": "On protège son cerveau avec un casque et du sommeil."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le chef du corps",
+              "contenu": [
+                {
+                  "p": "Le **cerveau** est dans la tête, protégé par le crâne. Il reçoit les informations des yeux, des oreilles, du nez, de la langue et de la peau. Il décide, puis il envoie des ordres aux muscles."
+                },
+                {
+                  "figures": [
+                    "cycle mes yeux voient ; mon cerveau décide ; je freine"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les messagers",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les ordres voyagent dans les **nerfs**, de longs fils qui parcourent tout le corps. Ils passent par la **moelle épinière**, cachée dans la colonne vertébrale. Un **réflexe** est un geste très rapide, qui se fait sans réfléchir : retirer sa main d’une casserole brûlante."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Tout ce qu’il fait",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "bouger, parler, marcher ;",
+                    "comprendre, apprendre et se souvenir ;",
+                    "ressentir des émotions ;",
+                    "régler la respiration, sans qu’on y pense."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Le protéger",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "À vélo, un casque protège la tête. Un enfant a besoin de 9 à 11 heures de sommeil : la nuit, le cerveau range ses souvenirs."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’utilise pas seulement 10 % de son cerveau : on s’en sert tout entier."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où se trouve le cerveau ?<span class=\"choix longs\"><span><b>a</b> Dans le crâne</span><span><b>b</b> Dans le cou</span><span><b>c</b> Dans la colonne vertébrale</span><span><b>d</b> Dans la poitrine</span></span>",
+            "Zoé touche une casserole brûlante et retire sa main très vite. Ce geste s’appelle…<span class=\"choix longs\"><span><b>a</b> une habitude</span><span><b>b</b> un souvenir</span><span><b>c</b> un rêve</span><span><b>d</b> un réflexe</span></span>",
+            "Yanis ferme les yeux. Quelle information le cerveau ne reçoit-il plus ?<span class=\"choix longs\"><span><b>a</b> Celle du nez</span><span><b>b</b> Celle des yeux</span><span><b>c</b> Celle de la peau</span><span><b>d</b> Celle des oreilles</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

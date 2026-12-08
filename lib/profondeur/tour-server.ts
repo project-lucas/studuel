@@ -1,3 +1,4 @@
+import { aUneFigure } from '@/lib/figures/question'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getGradeChaptersCached, getGradeQuizzesCached, getLessonChapterPairsCached, getSubjectsCached } from '@/lib/catalog'
 import type { ModeQuestion } from '@/lib/defi-modes'
@@ -78,7 +79,7 @@ export async function vivierDeLEtage(
     .order('id')
     .returns<QuizQuestion[]>()
   const valides = (data ?? []).filter(
-    (q) => Array.isArray(q.options) && q.options.length >= 2 && q.correct_index >= 0 && q.correct_index < q.options.length,
+    (q) => !aUneFigure(q.question) && Array.isArray(q.options) && q.options.length >= 2 && q.correct_index >= 0 && q.correct_index < q.options.length,
   )
   return melange(valides)
     .slice(0, QUESTIONS)

@@ -1,0 +1,105 @@
+{
+  "titre": "Se repérer dans l’école",
+  "accroche": "Le plan montre l’école vue d’en haut.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/histoire-geo/se-reperer-dans-l-ecole.webp",
+    "prompt": "a little school building seen from above with a playground"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le plan, c’est l’école vue de dessus."
+            },
+            {
+              "texte": "Je dis : devant, derrière, à gauche, à droite."
+            },
+            {
+              "texte": "Je connais les lieux de mon école."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le plan",
+              "contenu": [
+                {
+                  "p": "Un **plan**, c’est un dessin vu d’en haut. Il aide à trouver son chemin."
+                },
+                {
+                  "figures": [
+                    "grille 6x4 repère : a1-c2 / d1-f4"
+                  ]
+                },
+                {
+                  "p": "Ici, la classe est d’une couleur. La cour est de l’autre."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les lieux de l’école",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **classe** pour apprendre. La **cour** pour jouer. La **cantine** pour manger. La **bibliothèque** pour lire."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les mots pour se repérer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Devant, derrière, à gauche, à droite, à côté, entre."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Sur un plan, on voit le dessus de la table, pas ses pieds."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où manges-tu à l’école ?<span class=\"choix longs\"><span><b>a</b> au gymnase</span><span><b>b</b> dans la classe</span><span><b>c</b> dans la cour</span><span><b>d</b> à la cantine</span></span>",
+            "Qui dirige l’école ?<span class=\"choix longs\"><span><b>a</b> le docteur</span><span><b>b</b> la directrice</span><span><b>c</b> le maire</span><span><b>d</b> le boulanger</span></span>",
+            "J’entre : la cour est à gauche. Je ressors : elle est…<span class=\"choix longs\"><span><b>a</b> à droite</span><span><b>b</b> en bas</span><span><b>c</b> à gauche</span><span><b>d</b> en haut</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

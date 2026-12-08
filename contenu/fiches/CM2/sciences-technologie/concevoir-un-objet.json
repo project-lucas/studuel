@@ -1,0 +1,142 @@
+{
+  "titre": "Concevoir un objet",
+  "accroche": "Un besoin, une idée, un prototype… à toi d’inventer !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/concevoir-un-objet.webp",
+    "prompt": "a cardboard prototype of a small box with a pencil and a ruler"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On part d’un besoin, puis on écrit le cahier des charges."
+            },
+            {
+              "texte": "Le prototype est le premier exemplaire, pour tester."
+            },
+            {
+              "texte": "On teste, on corrige, on recommence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les étapes",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Trouver le **besoin** : ranger les crayons.",
+                    "Écrire le **cahier des charges** : la liste de ce que l’objet doit respecter.",
+                    "Chercher des idées et les **dessiner**, avec les mesures.",
+                    "Fabriquer un **prototype**, le premier exemplaire.",
+                    "**Tester** et améliorer."
+                  ]
+                },
+                {
+                  "figures": [
+                    "cycle idée ; dessin ; prototype ; test"
+                  ]
+                },
+                {
+                  "p": "Si le test échoue, on retourne à l’idée."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le cahier des charges",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Le pot doit…",
+                      "Comment le vérifier ?"
+                    ],
+                    [
+                      "contenir 12 crayons",
+                      "on compte"
+                    ],
+                    [
+                      "ne pas se renverser",
+                      "on le pousse"
+                    ],
+                    [
+                      "mesurer moins de 12 cm",
+                      "on prend une règle"
+                    ],
+                    [
+                      "coûter moins de 2 €",
+                      "on additionne les prix"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "regle 10"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Choisir le matériau",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le carton est léger et se recycle, mais il craint l’eau. Le plastique résiste à l’eau, mais il pollue. Le bois est solide, mais plus long à travailler."
+                },
+                {
+                  "figures": [
+                    "solide cylindre ; pavé"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un prototype raté n’est pas un échec : il montre ce qu’il faut changer."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Par quoi commence-t-on quand on conçoit un objet ?<span class=\"choix longs\"><span><b>a</b> par le besoin</span><span><b>b</b> par la peinture</span><span><b>c</b> par le prototype</span><span><b>d</b> par la vente</span></span>",
+            "Pour vérifier que l’objet marche, on le …….<span class=\"choix\"><span><b>a</b> jette</span><span><b>b</b> teste</span><span><b>c</b> vend</span><span><b>d</b> range</span></span>",
+            "Le pot coûte 0,80 € de carton et 0,90 € de colle. Le budget est de 2 €. Est-il respecté ?<span class=\"choix longs\"><span><b>a</b> Non, il coûte 2,10 €</span><span><b>b</b> Oui, il coûte 1,10 €</span><span><b>c</b> Oui, il coûte 1,70 €</span><span><b>d</b> Non, il coûte 2,70 €</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

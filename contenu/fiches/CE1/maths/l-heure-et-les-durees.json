@@ -1,0 +1,115 @@
+{
+  "titre": "L’heure et les durées",
+  "accroche": "La petite dit l’heure, la grande dit les minutes.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/l-heure-et-les-durees.webp",
+    "prompt": "a round alarm clock with two bells and a smiling face"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La petite aiguille montre les heures, la grande montre les minutes."
+            },
+            {
+              "texte": "En haut : heure juste. En bas : et demie. À droite : et quart."
+            },
+            {
+              "texte": "1 heure, c’est 60 minutes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les quarts d’heure",
+              "contenu": [
+                {
+                  "figures": [
+                    "horloge 4:15 ; 4:45"
+                  ]
+                },
+                {
+                  "liste": [
+                    "La grande à droite : **4 heures et quart**.",
+                    "La grande à gauche : **5 heures moins le quart**."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’après-midi",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Après midi, on continue de compter : 13, 14, 15…"
+                },
+                {
+                  "calculs": [
+                    "3 heures de l’après-midi, c’est 15 heures"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les durées",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "calculs": [
+                    "1 heure = 60 minutes"
+                  ]
+                },
+                {
+                  "p": "Une demi-heure, c’est 30 minutes. Un quart d’heure, c’est 15 minutes."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "À 3 h 30, la petite aiguille est entre 3 et 4."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "La petite aiguille montre…<span class=\"choix longs\"><span><b>a</b> les secondes</span><span><b>b</b> les heures</span><span><b>c</b> les jours</span><span><b>d</b> les minutes</span></span>",
+            "Le film commence à 14 h et finit à 16 h. Il dure…<span class=\"choix longs\"><span><b>a</b> 2 heures</span><span><b>b</b> 1 heure</span><span><b>c</b> 16 heures</span><span><b>d</b> 30 heures</span></span>",
+            "Il est 17 heures. Dans 1 heure, il sera…<span class=\"choix longs\"><span><b>a</b> 18 heures</span><span><b>b</b> 19 heures</span><span><b>c</b> 16 heures</span><span><b>d</b> 17 h 10</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

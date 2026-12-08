@@ -1,5 +1,6 @@
 'use server'
 
+import { aUneFigure } from '@/lib/figures/question'
 import { canoniserPrenom, messageRefusPrenom, refusPrenom } from '@/lib/moderation/prenom'
 import { revalidatePath } from 'next/cache'
 import { contentLevelFor } from '@/lib/grades'
@@ -60,7 +61,7 @@ export async function fetchPlacementQuestions(
           correctIndex: Number(q.correct_index ?? 0),
         })),
       )
-      .filter((q) => q.options.length >= 2)
+      .filter((q) => q.options.length >= 2 && !aUneFigure(q.question))
       .slice(0, PLACEMENT_SIZE)
   }
 

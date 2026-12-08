@@ -1,0 +1,132 @@
+{
+  "titre": "Familles de mots, préfixes, suffixes",
+  "accroche": "Un mot en cache toujours d’autres : dent, dentiste…",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/familles-de-mots-prefixes-suffixes.webp",
+    "prompt": "a small wooden family tree with colorful leaves on its branches, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les mots d’une même famille partagent le même radical."
+            },
+            {
+              "texte": "Le préfixe se place avant le radical : re-fait, dé-faire."
+            },
+            {
+              "texte": "Le suffixe se place après : chant-eur, mange-able."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La famille de mots",
+              "contenu": [
+                {
+                  "p": "Les mots d’une même **famille** partagent le même **radical** et le même sens de base."
+                },
+                {
+                  "figures": [
+                    "famille dent : dentiste ; dentaire ; dentifrice"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le préfixe, devant",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **préfixe** se place **avant** le radical et change le sens."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Préfixe",
+                      "Sens",
+                      "Exemple"
+                    ],
+                    [
+                      "re-",
+                      "de nouveau",
+                      "refaire"
+                    ],
+                    [
+                      "dé-",
+                      "le contraire",
+                      "défaire"
+                    ],
+                    [
+                      "in-, im-",
+                      "le contraire",
+                      "impossible"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le suffixe, derrière",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le **suffixe** se place **après** le radical."
+                },
+                {
+                  "calculs": [
+                    "chant + eur = chanteur",
+                    "mange + able = mangeable (qu’on peut manger)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un début identique ne veut pas dire même famille : « marteau » et « marché » ne sont pas parents."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est de la famille de « dent » ?<span class=\"choix longs\"><span><b>a</b> dindon</span><span><b>b</b> dedans</span><span><b>c</b> danse</span><span><b>d</b> dentiste</span></span>",
+            "Que veut dire le préfixe « re- » ?<span class=\"choix longs\"><span><b>a</b> de nouveau</span><span><b>b</b> le contraire</span><span><b>c</b> très petit</span><span><b>d</b> sans</span></span>",
+            "Le contraire de « lisible » est …….<span class=\"choix longs\"><span><b>a</b> illisible</span><span><b>b</b> inlisible</span><span><b>c</b> délisible</span><span><b>d</b> relisible</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

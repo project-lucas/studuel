@@ -1,0 +1,102 @@
+{
+  "titre": "La ponctuation et le dialogue",
+  "accroche": "Un point, deux guillemets : on entend les personnages.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/la-ponctuation-et-le-dialogue.webp",
+    "prompt": "two round speech bubbles facing each other, one blue and one yellow"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une phrase commence par une majuscule et finit par . ? ou !"
+            },
+            {
+              "texte": "Les guillemets « » entourent les paroles prononcées."
+            },
+            {
+              "texte": "Le deux-points : annonce les paroles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Finir la phrase",
+              "contenu": [
+                {
+                  "p": "Une phrase commence par une **majuscule**. Elle finit par un point, un point d’interrogation ou un point d’exclamation."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Écrire les paroles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les **guillemets** entourent ce que dit la personne. Avant les paroles, on met deux points. On appelle cela le discours direct."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le verbe de parole",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il dit comment on parle : dit, demande, répond, crie."
+                },
+                {
+                  "calculs": [
+                    "Lou demande : « Tu viens ? »"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les guillemets entourent seulement les paroles prononcées. Dans « Lou dit qu’il pleut », il n’y en a pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Où habites-tu » Quel signe finit cette phrase ?<span class=\"choix\"><span><b>a</b> ,</span><span><b>b</b> !</span><span><b>c</b> .</span><span><b>d</b> ?</span></span>",
+            "Quelle phrase est bien écrite ?<span class=\"choix longs\"><span><b>a</b> Tom dit : Viens !</span><span><b>b</b> « Tom dit : Viens ! »</span><span><b>c</b> Tom dit : « Viens ! »</span><span><b>d</b> Tom : dit « Viens ! »</span></span>",
+            "Quelle phrase a les guillemets au bon endroit ?<span class=\"choix longs\"><span><b>a</b> Sami « dit : Je cours. »</span><span><b>b</b> « Sami dit » : Je cours.</span><span><b>c</b> Sami dit : Je « cours. »</span><span><b>d</b> Sami dit : « Je cours. »</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

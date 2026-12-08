@@ -1,6 +1,7 @@
 'use client'
 
 import { Check, X } from 'lucide-react'
+import TexteFractions from '@/components/ui/TexteFractions'
 import { cn } from '@/lib/utils'
 import type { GameLayout } from '@/lib/jeux/formats'
 
@@ -93,12 +94,14 @@ export default function AnswerBoard({
                   'min-h-16 justify-center px-3 py-3 text-center leading-snug',
                   // 02/12/2026 : un mot seul dans une grande plaque se perdait
                   // en 14 px ; la grille ne garde plus que des réponses courtes.
-                  texteLongEnGrille ? 'text-sm sm:text-base' : 'font-heading text-lg font-extrabold',
+                  texteLongEnGrille ? 'text-sm sm:text-base in-data-primaire:text-base' : 'font-heading text-lg font-extrabold in-data-primaire:text-2xl',
+                  // Le primaire : de gros boutons pour de petits doigts.
+                  'in-data-primaire:min-h-24',
                 ),
               duo &&
                 'min-h-24 justify-center px-4 py-5 text-center text-lg sm:min-h-28 sm:text-xl',
               layout === 'liste' &&
-                'min-h-14 justify-between px-4 py-3 text-left text-base',
+                'min-h-14 justify-between px-4 py-3 text-left text-base in-data-primaire:min-h-16 in-data-primaire:text-lg',
               // REPOS : la plaque a une ÉPAISSEUR.
               !revealed &&
                 selected === null && [
@@ -133,7 +136,7 @@ export default function AnswerBoard({
                 {i + 1}
               </span>
             ) : null}
-            <span className={cn('min-w-0', numerote && layout === 'liste' ? 'flex-1 text-pretty' : 'text-balance')}>{option}</span>
+            <span className={cn('min-w-0', numerote && layout === 'liste' ? 'flex-1 text-pretty' : 'text-balance')}><TexteFractions texte={option} /></span>
             {showGood ? (
               <Check className="size-5 shrink-0" strokeWidth={3} aria-hidden="true" />
             ) : null}

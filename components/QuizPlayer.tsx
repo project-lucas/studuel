@@ -7,7 +7,7 @@ import Image from 'next/image'
 import { recordTestSession } from '@/app/test/actions'
 import { recordReviewAnswers } from '@/app/reviser/actions'
 import type { ReviewAnswer } from '@/lib/srs'
-import { sfx, buzz } from '@/lib/sounds'
+import { sfx, buzz, isSoundOn } from '@/lib/sounds'
 import { bestStreak } from '@/lib/juice'
 import { missedQuestions, canRetryMissed } from '@/lib/quiz-retry'
 import { verdictFor, verdictSrc } from '@/lib/verdict'
@@ -55,7 +55,9 @@ import {
 } from '@/lib/serie-celebration'
 import SerieCelebration from '@/components/quiz/SerieCelebration'
 import EnonceATrou from '@/components/quiz/EnonceATrou'
-import { estTexteATrou } from '@/lib/quiz-trous'
+import { consigneTrou, estTexteATrou } from '@/lib/quiz-trous'
+import { separerFigure } from '@/lib/figures/question'
+import FigureDeQuestion from '@/components/figures/FigureDeQuestion'
 import IconeUnite from '@/components/recompenses/IconeUnite'
 import {
   origineUnique,
@@ -83,11 +85,14 @@ import {
   TimerOff,
   ArrowLeft,
   X,
+  Volume2,
 } from 'lucide-react'
 import XpIcon from '@/components/ui/XpIcon'
 import SheetShell from '@/components/defi/SheetShell'
 import { Button } from '@/components/ui/button'
 import TeteParlante from '@/components/marcel/TeteParlante'
+import { useVoixHaute } from '@/components/voix/useVoixHaute'
+import { estPrimaire, lectureVoix, phrasesDeCorrection, phrasesDeQuestion } from '@/lib/primaire'
 import TexteRiche from '@/components/encyclopedie/TexteRiche'
 import { cn } from '@/lib/utils'
 import type { QuizQuestion } from '@/lib/types'
@@ -331,7 +336,7 @@ export default function QuizPlayer({
   const marcelParle = pret && texteQuestion.length > 0 && ditJusquA !== cleParole
   useEffect(() => {
     if (!pret || !texteQuestion) return
-    const mots = texteQuestion.split(/s+/).filter(Boolean).length
+    const mots = texteQuestion.split(/\s+/).filter(Boolean).length
     const duree = Math.min(4000, Math.max(1200, mots * 280))
     const t = setTimeout(() => setDitJusquA(cleParole), duree)
     return () => clearTimeout(t)
@@ -462,6 +467,23 @@ export default function QuizPlayer({
     }, 1000)
     return () => clearInterval(id)
   }, [chrono, pret, finished, valide, horsDelai, propositionOuverte, marcelOuvert, record, quizId])
+
+  // LE PRIMAIRE (08/12/2026, lib/primaire) : Marcel LIT la question et ses
+  // réponses, puis la correction. Seul au CP et au CE1 (son coupé : il se tait),
+  // au bouton de la bulle au CE2 (et en anglais jusqu'au CM2).
+  const lecture = lectureVoix(gradeLevel, subjectSlug)
+  const { possible: voixPossible, parle: voixParle, dire, couper } = useVoixHaute()
+  useEffect(() => {
+    if (lecture !== 'auto' || !voixPossible || !question) return
+    if (!pret || finished || horsDelai || propositionOuverte || marcelOuvert) return
+    if (!isSoundOn()) return
+    dire(
+      valide
+        ? phrasesDeCorrection(selected === question.correct_index, question)
+        : phrasesDeQuestion(question),
+    )
+    return couper
+  }, [lecture, voixPossible, question, pret, finished, horsDelai, propositionOuverte, marcelOuvert, valide, selected, dire, couper])
 
   // Verrou synchrone anti double-tap sur une option : `selected` (state) ne se
   // met à jour qu'au prochain rendu ; sans ce ref, deux taps rapprochés
@@ -1175,7 +1197,7 @@ export default function QuizPlayer({
                           >
                             {i + 1}
                           </span>
-                          <span className="min-w-0">{q.question}</span>
+                          <span className="min-w-0">{separerFigure(q.question).enonce}</span>
                         </p>
 
                         <div className="mt-3 flex flex-col gap-2">
@@ -1236,10 +1258,13 @@ export default function QuizPlayer({
   // La question se lit-elle comme un texte à trous ? Décidé à la FORME de
   // l'énoncé (« ___ »), jamais à la matière — même doctrine que
   // `lib/quiz-layout` pour la disposition des réponses.
-  const trou = estTexteATrou(question.question)
+  const { enonce } = separerFigure(question.question)
+  const trou = estTexteATrou(enonce)
   return (
     <div
       key="quiz-session"
+      // Au primaire, « 3/4 » s'écrit à l'étage (components/ui/TexteFractions).
+      data-primaire={estPrimaire(gradeLevel) ? '' : undefined}
       className={cn(
         // Le mur crème de l'app (`.tab-bg`, posé par le layout) : plus de
         // table ni de lavis de matière — la vignette dans l'angle suffit à
@@ -1354,7 +1379,7 @@ export default function QuizPlayer({
               {formatChrono(secondesRestantes)}
             </span>
           </div>
-        ) : (
+        ) : estPrimaire(gradeLevel) ? null : (
           <p
             className="font-heading mt-2 inline-flex items-center gap-1 self-end text-sm font-extrabold text-foreground/70 tabular-nums"
             title="Ton temps de révision total"
@@ -1428,7 +1453,7 @@ export default function QuizPlayer({
           {/* LA CONSIGNE DIT LA FORME (trois formes, trois consignes). */}
           <h2 className="font-heading text-xl leading-tight font-extrabold text-foreground">
             {trou
-              ? 'Complète la phrase'
+              ? consigneTrou(enonce)
               : question.kind === 'true_false'
                 ? 'Vrai ou faux ?'
                 : 'Choisis la bonne réponse'}
@@ -1459,7 +1484,7 @@ export default function QuizPlayer({
                 <TeteParlante
                   key={question.id}
                   taille={88}
-                  parle={marcelParle}
+                  parle={marcelParle || voixParle}
                   vivant
                   // Sans médaillon blanc : Marcel en autocollant, tête entière.
                   detoure
@@ -1470,28 +1495,38 @@ export default function QuizPlayer({
             <div className="relative z-10 min-w-0 flex-1 rounded-2xl border-2 border-black/10 bg-card px-4 py-3.5 shadow-[0_3px_0_0_rgba(0,0,0,0.06)]">
               {trou ? (
                 <EnonceATrou
-                  enonce={question.question}
+                  enonce={enonce}
                   options={question.options}
                   choisi={selected}
                   correctIndex={question.correct_index}
                   revele={answered}
                   className={cn(
                     'font-heading leading-snug font-extrabold text-pretty text-foreground',
-                    question.question.length > 70 ? 'text-lg' : 'text-xl',
+                    enonce.length > 70 ? 'text-lg' : 'text-xl',
                   )}
                 />
               ) : (
                 <p
                   className={cn(
                     'font-heading leading-snug font-extrabold text-pretty text-foreground',
-                    question.question.length > 90 ? 'text-base' : question.question.length > 50 ? 'text-lg' : 'text-xl',
+                    enonce.length > 90 ? 'text-base' : enonce.length > 50 ? 'text-lg' : 'text-xl',
                   )}
                 >
                   {/* L'italique du catalogue (« *however* ») rendu, pas ses
                       astérisques. */}
-                  <TexteRiche texte={question.question} />
+                  <TexteRiche texte={enonce} />
                 </p>
               )}
+              {lecture && voixPossible && !answered ? (
+                <button
+                  type="button"
+                  aria-label="Écouter la question"
+                  onClick={() => dire(phrasesDeQuestion(question))}
+                  className="absolute -top-5 -right-2 grid size-11 cursor-pointer place-items-center rounded-full border-2 border-card bg-primary text-primary-foreground transition active:scale-95"
+                >
+                  <Volume2 className="size-5" strokeWidth={2.4} aria-hidden="true" />
+                </button>
+              ) : null}
               {/* La pointe, tournée vers Marcel, en bas à gauche de la bulle. */}
               <span
                 aria-hidden="true"
@@ -1500,6 +1535,9 @@ export default function QuizPlayer({
             </div>
           </div>
         </div>
+
+        {/* La figure de la question (primaire) : fraction, horloge, phrase… */}
+        <FigureDeQuestion texte={question.question} className="mt-4 shrink-0" />
 
         <div className="h-6 shrink-0" aria-hidden="true" />
 
@@ -1529,7 +1567,7 @@ export default function QuizPlayer({
             ⚠️ « JE NE SAIS PAS » A ÉTÉ RETIRÉ (01/09, à la demande). Ce qu'on
             perd : l'élève qui ne sait pas doit tenter au hasard, et un coup de
             chance apprend à la répétition espacée que la carte est SUE. */}
-        {!answered ? (
+        {!answered && !estPrimaire(gradeLevel) ? (
           <div className="mt-3 mb-4 flex shrink-0 items-center justify-end">
             <BoutonMarcelQuestion
               onClick={() => {
@@ -1553,10 +1591,14 @@ export default function QuizPlayer({
           ctaLabel={isLast ? 'Voir mon score' : 'Continuer'}
           onContinue={advance}
           signaler={record ? <SignalerQuestion key={question.id} questionId={question.id} /> : null}
-          onMarcel={() => {
-            sfx.open()
-            setMarcelOuvert(true)
-          }}
+          onMarcel={
+            estPrimaire(gradeLevel)
+              ? undefined
+              : () => {
+                  sfx.open()
+                  setMarcelOuvert(true)
+                }
+          }
         />
         <MarcelSurQuestion
           key={question.id}
@@ -1567,7 +1609,8 @@ export default function QuizPlayer({
           matiereSlug={subjectSlug}
           question={{
             matiere: subject,
-            enonce: question.question,
+            // Sans la ligne « % … » d'une figure : Marcel lit des mots, pas un dessin.
+            enonce,
             options: question.options,
             bonne: question.correct_index,
             choisie: selected,

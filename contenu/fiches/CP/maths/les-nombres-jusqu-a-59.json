@@ -1,0 +1,123 @@
+{
+  "titre": "Les nombres jusqu’à 59",
+  "accroche": "Vingt, trente, quarante, cinquante : quatre familles !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-nombres-jusqu-a-59.webp",
+    "prompt": "four colorful cartoon train cars in a row on a toy railway"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "20, 30, 40, 50 : vingt, trente, quarante, cinquante."
+            },
+            {
+              "texte": "Après 29, on dit 30. Après 39, on dit 40."
+            },
+            {
+              "texte": "36, c’est 3 dizaines et 6 unités."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les familles",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Famille",
+                      "C’est"
+                    ],
+                    [
+                      "20",
+                      "2 dizaines"
+                    ],
+                    [
+                      "30",
+                      "3 dizaines"
+                    ],
+                    [
+                      "40",
+                      "4 dizaines"
+                    ],
+                    [
+                      "50",
+                      "5 dizaines"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Dans la famille de 30, il y a 31, 32, 33… jusqu’à 39."
+                },
+                {
+                  "figures": [
+                    "blocs 36"
+                  ]
+                },
+                {
+                  "p": "3 dizaines et 6 unités, c’est **36**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "On change de famille",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Après 39, vient **40**. On a une dizaine de plus !"
+                },
+                {
+                  "figures": [
+                    "droite 35 45 1 nombres"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Après 29, on ne dit pas « vingt-dix ». On dit trente !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel nombre vient juste après 29 ?<span class=\"choix\"><span><b>a</b> 30</span><span><b>b</b> 20</span><span><b>c</b> 28</span><span><b>d</b> 39</span></span>",
+            "On compte : 52, 53, ……, 55.<span class=\"choix\"><span><b>a</b> 45</span><span><b>b</b> 50</span><span><b>c</b> 54</span><span><b>d</b> 56</span></span>",
+            "Tom a 5 billets de 10 euros et 4 euros. Il a combien d’euros ?<span class=\"choix\"><span><b>a</b> 54</span><span><b>b</b> 9</span><span><b>c</b> 504</span><span><b>d</b> 45</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,124 @@
+{
+  "titre": "Synonymes et contraires",
+  "accroche": "Ne répète pas : trouve un autre mot !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/synonymes-et-contraires.webp",
+    "prompt": "two cartoon twins holding hands, one pink and one blue teddy bear"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Deux synonymes veulent dire presque pareil : auto, voiture."
+            },
+            {
+              "texte": "Deux contraires disent l’inverse : chaud, froid."
+            },
+            {
+              "texte": "in, im, dé fabriquent des contraires : invisible."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les synonymes",
+              "contenu": [
+                {
+                  "p": "Pour ne pas répéter, on prend un **synonyme**. Il veut dire presque pareil."
+                },
+                {
+                  "figures": [
+                    "image voiture"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "la voiture, l’auto, l’automobile"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les contraires",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Ils disent **l’inverse**."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Un mot",
+                      "Son contraire"
+                    ],
+                    [
+                      "propre",
+                      "sale"
+                    ],
+                    [
+                      "facile",
+                      "difficile"
+                    ],
+                    [
+                      "monter",
+                      "descendre"
+                    ]
+                  ]
+                },
+                {
+                  "p": "On en fabrique avec **in**, **im** ou **dé**."
+                },
+                {
+                  "figures": [
+                    "mot [in]visible ; [im]poli ; [dé]monter"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un synonyme doit aller dans la phrase. Relis-la toujours !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot veut dire presque pareil que joli ?<span class=\"choix\"><span><b>a</b> laid</span><span><b>b</b> grand</span><span><b>c</b> vieux</span><span><b>d</b> beau</span></span>",
+            "Quel mot est le plus fort que content ?<span class=\"choix\"><span><b>a</b> sage</span><span><b>b</b> ravi</span><span><b>c</b> calme</span><span><b>d</b> triste</span></span>",
+            "Quel couple dit presque pareil ?<span class=\"choix longs\"><span><b>a</b> finir et terminer</span><span><b>b</b> rire et pleurer</span><span><b>c</b> ouvrir et fermer</span><span><b>d</b> plein et vide</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

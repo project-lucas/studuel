@@ -1,0 +1,134 @@
+{
+  "titre": "Comparer des fractions",
+  "accroche": "Quelle part de pizza est la plus grosse ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/comparer-des-fractions.webp",
+    "prompt": "a pizza cut into eight slices with three slices pulled apart"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Même dénominateur : la plus grande fraction a le plus grand numérateur."
+            },
+            {
+              "texte": "Même numérateur : plus il y a de parts, plus elles sont petites."
+            },
+            {
+              "texte": "Je peux aussi comparer à 1 ou chercher une fraction égale."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Même dénominateur",
+              "contenu": [
+                {
+                  "p": "Les parts ont la même taille : on compare le nombre de parts."
+                },
+                {
+                  "calculs": [
+                    "{5/8} > {3/8}"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Même numérateur",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Attention, c’est l’inverse ! Plus on coupe en de nombreuses parts, plus chaque part est petite."
+                },
+                {
+                  "figures": [
+                    "fraction disque 1/3 ; 1/4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/3} > {1/4}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Trouver une fraction égale",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour comparer {3/8} et {1/2}, on cherche la même taille de parts. {1/2} = {4/8} : on multiplie le haut et le bas par le même nombre."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/2 ; 2/4 ; 4/8"
+                  ]
+                },
+                {
+                  "p": "{3/8} contre {4/8} : **Zoé a le plus mangé**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Comparer à 1",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "Si le numérateur est plus petit que le dénominateur, la fraction est plus petite que 1 : {5/6} &lt; 1.",
+                    "S’il est plus grand, elle est plus grande que 1 : {9/8} > 1."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Plus le dénominateur est grand, plus la part est petite. {1/10} est plus petit que {1/5}."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle fraction est la plus grande ?<span class=\"choix\"><span><b>a</b> {7/9}</span><span><b>b</b> {4/9}</span><span><b>c</b> {5/9}</span><span><b>d</b> {2/9}</span></span>",
+            "Quelle liste va du plus petit au plus grand ?<span class=\"choix longs\"><span><b>a</b> {5/6} ; {2/3} ; {1/2}</span><span><b>b</b> {2/3} ; {1/2} ; {5/6}</span><span><b>c</b> {1/2} ; {5/6} ; {2/3}</span><span><b>d</b> {1/2} ; {2/3} ; {5/6}</span></span>",
+            "Quelle fraction est égale à {2/3} ?<span class=\"choix\"><span><b>a</b> {4/9}</span><span><b>b</b> {6/9}</span><span><b>c</b> {6/8}</span><span><b>d</b> {2/6}</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

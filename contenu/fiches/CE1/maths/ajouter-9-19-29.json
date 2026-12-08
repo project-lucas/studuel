@@ -1,0 +1,107 @@
+{
+  "titre": "Ajouter 9, 19, 29",
+  "accroche": "L’astuce : un bond trop grand, un pas en arrière.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/ajouter-9-19-29.webp",
+    "prompt": "a cartoon kangaroo jumping over a small fence"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "+ 9 : j’ajoute 10, puis j’enlève 1."
+            },
+            {
+              "texte": "+ 19 : j’ajoute 20, puis j’enlève 1."
+            },
+            {
+              "texte": "− 9 : j’enlève 10, puis j’ajoute 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter 19 ou 29",
+              "contenu": [
+                {
+                  "p": "C’est la même astuce."
+                },
+                {
+                  "liste": [
+                    "**+ 19** : j’ajoute 20, j’enlève 1.",
+                    "**+ 29** : j’ajoute 30, j’enlève 1."
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 45 65 1 : 45 64 65"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "45 + 19 = 65 − 1 = 64"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Enlever 9",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "J’enlève 10. J’ai trop enlevé ! Alors je **rends 1**."
+                },
+                {
+                  "calculs": [
+                    "52 − 9 = 42 + 1 = 43"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour enlever 9, à la fin, on ajoute 1. On ne l’enlève pas !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "25 + 9 = ?<span class=\"choix\"><span><b>a</b> 34</span><span><b>b</b> 33</span><span><b>c</b> 36</span><span><b>d</b> 35</span></span>",
+            "Zoé a 47 billes. Elle en gagne 19. Elle en a combien ?<span class=\"choix\"><span><b>a</b> 68</span><span><b>b</b> 56</span><span><b>c</b> 66</span><span><b>d</b> 67</span></span>",
+            "125 + 19 = ?<span class=\"choix\"><span><b>a</b> 145</span><span><b>b</b> 134</span><span><b>c</b> 144</span><span><b>d</b> 146</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

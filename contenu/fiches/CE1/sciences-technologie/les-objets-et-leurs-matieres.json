@@ -1,0 +1,127 @@
+{
+  "titre": "Les objets et leurs matières",
+  "accroche": "Bois, métal, verre : chacun son métier.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/les-objets-et-leurs-matieres.webp",
+    "prompt": "a wooden spoon, a glass bottle and a metal key"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Chaque matière a ses qualités."
+            },
+            {
+              "texte": "On choisit la matière selon l’usage."
+            },
+            {
+              "texte": "Certaines matières sont naturelles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Des qualités différentes",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Matière",
+                      "Sa qualité"
+                    ],
+                    [
+                      "le verre",
+                      "transparent, il casse"
+                    ],
+                    [
+                      "le métal",
+                      "solide, il brille"
+                    ],
+                    [
+                      "le bois",
+                      "solide, il flotte"
+                    ],
+                    [
+                      "le plastique",
+                      "léger, imperméable"
+                    ],
+                    [
+                      "la laine",
+                      "chaude"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image livre ; cle ; pull"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Elles viennent d’où ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le bois vient des arbres. La laine vient du mouton. Le plastique est fabriqué avec du pétrole."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Flotte ou coule ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le bois **flotte**. La pièce en métal **coule**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un bateau en métal peut flotter : sa forme creuse l’aide."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle matière laisse passer la lumière ?<span class=\"choix longs\"><span><b>a</b> le verre</span><span><b>b</b> le bois</span><span><b>c</b> le métal</span><span><b>d</b> la laine</span></span>",
+            "Pourquoi les bottes de pluie sont-elles en caoutchouc ?<span class=\"choix longs\"><span><b>a</b> ça casse</span><span><b>b</b> c’est transparent</span><span><b>c</b> c’est chaud</span><span><b>d</b> l’eau ne passe pas</span></span>",
+            "Quelle matière n’est pas naturelle ?<span class=\"choix longs\"><span><b>a</b> le bois</span><span><b>b</b> le coton</span><span><b>c</b> la laine</span><span><b>d</b> le plastique</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "titre": "Ajouter et soustraire 8, 9, 18, 19",
+  "accroche": "Un nombre tout proche de 10 ou 20 : l’astuce du détour.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/ajouter-et-soustraire-8-9-18-19.webp",
+    "prompt": "a small wooden bridge over a stream with a few stepping stones, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Ajouter 9, c’est ajouter 10 puis enlever 1. Pour 8 : enlever 2."
+            },
+            {
+              "texte": "Ajouter 19, c’est ajouter 20 puis enlever 1. Pour 18 : enlever 2."
+            },
+            {
+              "texte": "Soustraire 9, c’est enlever 10 puis rajouter 1."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter 9 ou 8",
+              "contenu": [
+                {
+                  "p": "9 est tout proche de 10. On ajoute 10, puis on enlève 1."
+                },
+                {
+                  "calculs": [
+                    "46 + 9 = 46 + 10 − 1 = 55"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 44 56 1 nombres : 46=A 55=B"
+                  ]
+                },
+                {
+                  "p": "Pour 8, on ajoute 10 puis on enlève 2."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ajouter 19 ou 18",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "calculs": [
+                    "27 + 18 = 27 + 20 − 2 = 45"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Soustraire",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On enlève un nombre rond, puis on rend ce qu’on a pris en trop."
+                },
+                {
+                  "calculs": [
+                    "52 − 9 = 52 − 10 + 1 = 43"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 52 : 9 ; 43"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour ajouter 9, on enlève 1 après avoir ajouté 10. Ajouter 1, c’est faux !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "35 + 9 = ?<span class=\"choix\"><span><b>a</b> 45</span><span><b>b</b> 34</span><span><b>c</b> 43</span><span><b>d</b> 44</span></span>",
+            "Lou a 73 cartes. Il en donne 19. Combien lui en reste-t-il ?<span class=\"choix\"><span><b>a</b> 53</span><span><b>b</b> 54</span><span><b>c</b> 55</span><span><b>d</b> 92</span></span>",
+            "Un bus a 47 passagers. 9 montent, puis 18 descendent. Combien en reste-t-il ?<span class=\"choix\"><span><b>a</b> 56</span><span><b>b</b> 74</span><span><b>c</b> 37</span><span><b>d</b> 38</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

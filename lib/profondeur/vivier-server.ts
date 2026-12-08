@@ -1,3 +1,4 @@
+import { aUneFigure } from '@/lib/figures/question'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { getGradeQuizzesCached } from '@/lib/catalog'
 import type { ModeQuestion } from '@/lib/defi-modes'
@@ -33,7 +34,7 @@ export async function vivierToutProgramme(supabase: SupabaseClient, grade: strin
     .in('quiz_id', tires.map((q) => q.id))
     .returns<QuizQuestion[]>()
   const valides = (data ?? []).filter(
-    (q) => Array.isArray(q.options) && q.options.length >= 2 && q.correct_index >= 0 && q.correct_index < q.options.length,
+    (q) => !aUneFigure(q.question) && Array.isArray(q.options) && q.options.length >= 2 && q.correct_index >= 0 && q.correct_index < q.options.length,
   )
   return melange(valides)
     .slice(0, QUESTIONS)
@@ -68,7 +69,7 @@ export async function vivierDuJour(supabase: SupabaseClient, grade: string, jour
     .order('id')
     .returns<QuizQuestion[]>()
   const valides = (data ?? []).filter(
-    (q) => Array.isArray(q.options) && q.options.length >= 2 && q.correct_index >= 0 && q.correct_index < q.options.length,
+    (q) => !aUneFigure(q.question) && Array.isArray(q.options) && q.options.length >= 2 && q.correct_index >= 0 && q.correct_index < q.options.length,
   )
   return tirerEnCommun(valides, QUESTIONS_DU_DEFI, (q) => q.id, g ^ 0x9e3779b9).map((q) => {
     const m = permuteQuizOptions(q.kind, q.options, q.correct_index, q.id)

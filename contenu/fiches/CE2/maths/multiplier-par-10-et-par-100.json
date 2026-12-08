@@ -1,0 +1,109 @@
+{
+  "titre": "Multiplier par 10 et par 100",
+  "accroche": "Des paquets de dix : multiplier par 10, c’est facile !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/multiplier-par-10-et-par-100.webp",
+    "prompt": "ten small wrapped gifts in a row with ribbons, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Multiplier par 10, c’est faire des paquets de 10 : chaque chiffre monte d’un rang."
+            },
+            {
+              "texte": "× 10 : j’écris un zéro à droite. × 100 : j’écris deux zéros à droite."
+            },
+            {
+              "texte": "35 × 10 = 350 et 6 × 100 = 600."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Par 10",
+              "contenu": [
+                {
+                  "p": "Multiplier par 10, c’est faire des paquets de 10. Chaque chiffre monte d’un rang."
+                },
+                {
+                  "figures": [
+                    "objets cadeau 3x10"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "3 × 10 = 30"
+                  ]
+                },
+                {
+                  "p": "Avec 35 × 10, les 35 unités deviennent 35 dizaines : 350."
+                },
+                {
+                  "figures": [
+                    "numeration 350"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Par 100",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "100 est dix fois plus grand que 10. Chaque chiffre monte de deux rangs. On écrit **deux zéros** à droite."
+                },
+                {
+                  "calculs": [
+                    "6 × 100 = 600"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "40 × 10 = 400, pas 410 ! On ne rajoute pas 10."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "8 × 10 = ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 18</span><span><b>c</b> 80</span><span><b>d</b> 800</span></span>",
+            "Awa achète 5 paquets de 100 feuilles. Combien de feuilles ?<span class=\"choix\"><span><b>a</b> 5 000</span><span><b>b</b> 500</span><span><b>c</b> 50</span><span><b>d</b> 105</span></span>",
+            "Léa a 6 paquets de 100 feuilles et 4 paquets de 10 feuilles. Combien de feuilles ?<span class=\"choix\"><span><b>a</b> 604</span><span><b>b</b> 6 400</span><span><b>c</b> 460</span><span><b>d</b> 640</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

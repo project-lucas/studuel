@@ -1,0 +1,123 @@
+{
+  "titre": "Dizaines et centaines entières",
+  "accroche": "Ajouter 30 ou 200, sans poser l’opération !",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/dizaines-et-centaines-entieres.webp",
+    "prompt": "a cartoon elevator moving up between floors of a tall colorful tower"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Ajouter 30, c’est ajouter 3 dizaines : 45 + 30 = 75."
+            },
+            {
+              "texte": "Ajouter 200, c’est ajouter 2 centaines : 345 + 200 = 545."
+            },
+            {
+              "texte": "Les autres chiffres ne bougent pas."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter des dizaines",
+              "contenu": [
+                {
+                  "p": "45 + 30 : j’ajoute **3 dizaines**. Les unités ne bougent pas."
+                },
+                {
+                  "calculs": [
+                    "45 + 30 = 75"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 45 75 10 : 45 75"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ajouter des centaines",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "345 + 200 : j’ajoute **2 centaines**."
+                },
+                {
+                  "calculs": [
+                    "345 + 200 = 545"
+                  ]
+                },
+                {
+                  "figures": [
+                    "numeration 545"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Enlever",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "C’est pareil, mais on descend."
+                },
+                {
+                  "calculs": [
+                    "86 − 40 = 46",
+                    "720 − 300 = 420"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "45 + 30, ce n’est pas 48. On ajoute 3 dizaines, pas 3 unités !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "42 + 20 = ?<span class=\"choix\"><span><b>a</b> 62</span><span><b>b</b> 22</span><span><b>c</b> 44</span><span><b>d</b> 64</span></span>",
+            "Zoé a 64 images. Elle en gagne 30. Elle en a combien ?<span class=\"choix\"><span><b>a</b> 84</span><span><b>b</b> 34</span><span><b>c</b> 67</span><span><b>d</b> 94</span></span>",
+            "Un livre a 280 pages. Sami en a lu 100. Il en reste combien ?<span class=\"choix\"><span><b>a</b> 380</span><span><b>b</b> 180</span><span><b>c</b> 270</span><span><b>d</b> 279</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "titre": "Classer les animaux",
+  "accroche": "Plumes, poils, écailles : on range !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/classer-les-animaux.webp",
+    "prompt": "a bird feather, a tuft of fur and fish scales sorted in boxes"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "On classe les animaux par ce qu’ils ont en commun."
+            },
+            {
+              "texte": "Plumes : oiseaux. Poils : mammifères."
+            },
+            {
+              "texte": "Six pattes : insectes."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "On regarde ce qu’ils ont",
+              "contenu": [
+                {
+                  "p": "On classe les animaux selon **ce qu’ils ont** : des plumes, des poils, des écailles, des pattes…"
+                },
+                {
+                  "tableau": [
+                    [
+                      "Il a…",
+                      "C’est un…",
+                      "Exemples"
+                    ],
+                    [
+                      "des plumes",
+                      "oiseau",
+                      "la poule, l’aigle"
+                    ],
+                    [
+                      "des poils, et il allaite",
+                      "mammifère",
+                      "le chien, l’être humain"
+                    ],
+                    [
+                      "des écailles et des nageoires",
+                      "poisson",
+                      "le thon, la truite"
+                    ],
+                    [
+                      "six pattes",
+                      "insecte",
+                      "l’abeille, la fourmi"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image poule ; chien ; poisson ; abeille"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Attention aux pièges",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La baleine vit dans l’eau, mais elle **allaite** ses petits : c’est un mammifère ! La chauve-souris vole, mais elle a des poils."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne classe pas selon le lieu de vie, mais selon ce que l’animal possède."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel animal a des plumes ?<span class=\"choix longs\"><span><b>a</b> le chat</span><span><b>b</b> l’abeille</span><span><b>c</b> la truite</span><span><b>d</b> l’aigle</span></span>",
+            "La baleine vit dans l’eau. C’est pourtant…<span class=\"choix longs\"><span><b>a</b> un oiseau</span><span><b>b</b> un mammifère</span><span><b>c</b> un poisson</span><span><b>d</b> un insecte</span></span>",
+            "Quel animal est l’intrus ?<span class=\"choix longs\"><span><b>a</b> la fourmi</span><span><b>b</b> le canard</span><span><b>c</b> l’aigle</span><span><b>d</b> la poule</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

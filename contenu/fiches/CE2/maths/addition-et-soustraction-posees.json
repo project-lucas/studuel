@@ -1,0 +1,110 @@
+{
+  "titre": "Addition et soustraction posées",
+  "accroche": "Poser une opération : droite, gauche, et la retenue.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/addition-et-soustraction-posees.webp",
+    "prompt": "a pile of colorful tickets next to a small cash box, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "J’aligne les chiffres, unités sous unités, et je calcule en partant de la droite."
+            },
+            {
+              "texte": "Quand je dépasse 9, je pose les unités et je retiens 1 pour la colonne suivante."
+            },
+            {
+              "texte": "Je vérifie une soustraction avec une addition : 623 − 278 = 345."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Poser l’addition",
+              "contenu": [
+                {
+                  "p": "On aligne les chiffres : unités sous unités, dizaines sous dizaines. On calcule en partant de la droite."
+                },
+                {
+                  "calculs": [
+                    "5 + 8 = 13 → 4 + 7 + 1 = 12 → 3 + 2 + 1 = 6",
+                    "345 + 278 = 623"
+                  ]
+                },
+                {
+                  "p": "Quand on dépasse 9, on fait une **retenue**."
+                },
+                {
+                  "figures": [
+                    "blocs 623"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Poser la soustraction",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "calculs": [
+                    "623 − 278 = 345"
+                  ]
+                },
+                {
+                  "p": "Si le chiffre du haut est trop petit, on ajoute 10 en haut. On ajoute 1 au chiffre du bas, à gauche."
+                },
+                {
+                  "figures": [
+                    "schema 623 : 345 ; 278"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "N’oublie pas d’ajouter la retenue au chiffre suivant !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien font 456 + 123 ?<span class=\"choix\"><span><b>a</b> 333</span><span><b>b</b> 569</span><span><b>c</b> 589</span><span><b>d</b> 579</span></span>",
+            "Yanis a 1 250 timbres. Il en reçoit 375. Combien en a-t-il ?<span class=\"choix\"><span><b>a</b> 1 725</span><span><b>b</b> 1 625</span><span><b>c</b> 1 615</span><span><b>d</b> 1 525</span></span>",
+            "Une salle de concert a 1 280 places. 947 sont vendues. Combien en reste-t-il ?<span class=\"choix\"><span><b>a</b> 333</span><span><b>b</b> 233</span><span><b>c</b> 343</span><span><b>d</b> 1 333</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

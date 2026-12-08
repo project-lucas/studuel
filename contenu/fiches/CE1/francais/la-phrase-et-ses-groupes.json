@@ -1,0 +1,107 @@
+{
+  "titre": "La phrase et ses groupes",
+  "accroche": "Qui ? Fait quoi ? Une phrase se découpe !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/la-phrase-et-ses-groupes.webp",
+    "prompt": "a toy train with three colorful wagons, purple, red and green"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le sujet dit de qui on parle : le chat."
+            },
+            {
+              "texte": "Le verbe dit ce qu’il fait : mange."
+            },
+            {
+              "texte": "Le complément donne des détails : une souris."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le sujet",
+              "contenu": [
+                {
+                  "p": "Il dit **de qui on parle**. Pose la question : qui est-ce qui mange ?"
+                },
+                {
+                  "calculs": [
+                    "C’est le chat qui mange."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le verbe",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il dit **ce qu’on fait**. C’est le moteur du train. Sans lui, rien n’avance !"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le complément",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il donne des **détails** : quoi, où, quand."
+                },
+                {
+                  "figures": [
+                    "phrase [Zoé|sujet] [dort|verbe] [dans son lit|complément]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le sujet n’est pas toujours un seul mot. Le gros chien de Tom, c’est un seul groupe !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Le lapin saute. » Quel est le verbe ?<span class=\"choix longs\"><span><b>a</b> Le</span><span><b>b</b> saute</span><span><b>c</b> lapin</span><span><b>d</b> Le lapin</span></span>",
+            "« Le gros chien de Tom dort. » Quel est le sujet ?<span class=\"choix longs\"><span><b>a</b> Tom dort</span><span><b>b</b> Le gros chien de Tom</span><span><b>c</b> Le gros chien</span><span><b>d</b> chien de Tom</span></span>",
+            "« Ma sœur arrive. » Par quoi on peut remplacer le sujet ?<span class=\"choix\"><span><b>a</b> Nous</span><span><b>b</b> Je</span><span><b>c</b> Elle</span><span><b>d</b> Il</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

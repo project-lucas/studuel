@@ -1,0 +1,153 @@
+{
+  "titre": "Les jours et la météo",
+  "accroche": "What’s the weather like today?",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/anglais/les-jours-et-la-meteo.webp",
+    "prompt": "a sun, a cloud with rain drops and a snowflake"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les jours finissent tous par “day”."
+            },
+            {
+              "texte": "“It’s sunny” : il fait soleil. “It’s raining” : il pleut."
+            },
+            {
+              "texte": "En anglais, un jour prend une majuscule."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les jours de la semaine",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“Monday”",
+                      "lundi"
+                    ],
+                    [
+                      "“Tuesday”",
+                      "mardi"
+                    ],
+                    [
+                      "“Wednesday”",
+                      "mercredi"
+                    ],
+                    [
+                      "“Thursday”",
+                      "jeudi"
+                    ],
+                    [
+                      "“Friday”",
+                      "vendredi"
+                    ],
+                    [
+                      "“Saturday”",
+                      "samedi"
+                    ],
+                    [
+                      "“Sunday”",
+                      "dimanche"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le temps qu’il fait",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“It’s sunny.”",
+                      "Il y a du soleil."
+                    ],
+                    [
+                      "“It’s raining.”",
+                      "Il pleut."
+                    ],
+                    [
+                      "“It’s cold.”",
+                      "Il fait froid."
+                    ],
+                    [
+                      "“It’s hot.”",
+                      "Il fait chaud."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Poser la question",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“What’s the weather like?” Quel temps fait-il ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "En anglais, les jours prennent une majuscule : “Monday”."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “Monday” ?<span class=\"choix longs\"><span><b>a</b> lundi</span><span><b>b</b> jeudi</span><span><b>c</b> dimanche</span><span><b>d</b> mardi</span></span>",
+            "“What’s the weather like?” Il y a du soleil. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> It’s raining.</span><span><b>b</b> It’s sunny.</span><span><b>c</b> It’s cold.</span><span><b>d</b> It’s Tuesday.</span></span>",
+            "Que veut dire “weekend” ?<span class=\"choix longs\"><span><b>a</b> le matin</span><span><b>b</b> lundi et mardi</span><span><b>c</b> samedi et dimanche</span><span><b>d</b> les vacances</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

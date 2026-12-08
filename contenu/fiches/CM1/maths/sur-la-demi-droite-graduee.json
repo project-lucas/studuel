@@ -1,0 +1,129 @@
+{
+  "titre": "Sur la demi-droite graduée",
+  "accroche": "Les fractions aussi ont leur place sur une règle.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/sur-la-demi-droite-graduee.webp",
+    "prompt": "a long wooden ruler with a small red arrow pointing at one mark, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je compte les espaces entre les traits, pas les traits."
+            },
+            {
+              "texte": "Si le pas vaut {1/4}, il faut 4 pas pour aller de 0 à 1."
+            },
+            {
+              "texte": "1 + {3/4} se place au 7e pas, car 1 + {3/4} = {7/4}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La demi-droite graduée",
+              "contenu": [
+                {
+                  "p": "Une **demi-droite graduée** commence à 0 et se continue sans fin. Les traits sont régulièrement espacés."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lire le pas",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Entre 0 et 1, il y a 4 espaces égaux : chaque pas vaut **{1/4}**."
+                },
+                {
+                  "figures": [
+                    "droite 0 2 1/4 : 3/4=A 5/4=B"
+                  ]
+                },
+                {
+                  "p": "On compte : 3 pas pour A, donc **{3/4}**. 5 pas pour B, donc **{5/4}**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Entier plus fraction",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un point après 1 peut s’écrire en deux morceaux."
+                },
+                {
+                  "calculs": [
+                    "{5/4} = 1 + {1/4}"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Placer une fraction",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Pour placer {7/4}, on avance de 7 pas d’un quart."
+                },
+                {
+                  "figures": [
+                    "droite 1 2 1/5 : 7/5=A"
+                  ]
+                },
+                {
+                  "p": "Ici, chaque pas vaut {1/5} : le point A est au 2e pas après 1."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On compte les espaces entre les traits, pas les traits. Le premier trait, c’est 0 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Chaque pas vaut {1/4}. Combien de pas faut-il pour aller de 0 à 1 ?<span class=\"choix\"><span><b>a</b> 8</span><span><b>b</b> 4</span><span><b>c</b> 2</span><span><b>d</b> 1</span></span>",
+            "Sur une droite en sixièmes, quelle fraction vient juste après {5/6} ?<span class=\"choix\"><span><b>a</b> {7/6}</span><span><b>b</b> {5/7}</span><span><b>c</b> {6/6}</span><span><b>d</b> {4/6}</span></span>",
+            "Sur une droite graduée en dixièmes, combien de pas faut-il de 0 à 2 ?<span class=\"choix\"><span><b>a</b> 20</span><span><b>b</b> 12</span><span><b>c</b> 10</span><span><b>d</b> 2</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

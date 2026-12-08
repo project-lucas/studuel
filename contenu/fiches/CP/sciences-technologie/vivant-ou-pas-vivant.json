@@ -1,0 +1,99 @@
+{
+  "titre": "Vivant ou pas vivant",
+  "accroche": "Le chat est vivant. Et la voiture ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/vivant-ou-pas-vivant.webp",
+    "prompt": "a happy kitten next to a toy car and a flower"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un être vivant naît, grandit et meurt."
+            },
+            {
+              "texte": "Il mange ou il boit."
+            },
+            {
+              "texte": "Les animaux et les plantes sont vivants."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Il est vivant",
+              "contenu": [
+                {
+                  "p": "Un être vivant **naît**, **grandit** et **meurt**. Il a besoin de manger ou de boire."
+                },
+                {
+                  "figures": [
+                    "image chaton ; arbre ; poisson"
+                  ]
+                },
+                {
+                  "p": "Les animaux, les plantes et toi, vous êtes vivants."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Il n’est pas vivant",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La pierre, l’eau, la table : elles ne naissent pas, elles ne mangent pas."
+                },
+                {
+                  "figures": [
+                    "image voiture ; cle ; livre"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "L’arbre ne court pas, mais il grandit et il boit : il est vivant."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lequel est vivant ?<span class=\"choix longs\"><span><b>a</b> la chaise</span><span><b>b</b> le lapin</span><span><b>c</b> le vélo</span><span><b>d</b> le caillou</span></span>",
+            "De quoi une plante a-t-elle besoin ?<span class=\"choix longs\"><span><b>a</b> de bonbons</span><span><b>b</b> d’eau</span><span><b>c</b> de piles</span><span><b>d</b> de viande</span></span>",
+            "Le poussin devient une poule. Il a…<span class=\"choix\"><span><b>a</b> fondu</span><span><b>b</b> grandi</span><span><b>c</b> roulé</span><span><b>d</b> gelé</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "titre": "Familles de mots, préfixes, suffixes",
+  "accroche": "Un bout devant, un bout derrière : un nouveau mot !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/familles-de-mots-prefixes-suffixes.webp",
+    "prompt": "colorful building blocks stacked together with one extra block on each side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Les mots d’une famille ont le même radical : fleur, fleuriste."
+            },
+            {
+              "texte": "Le préfixe est devant : refaire, défaire, impossible."
+            },
+            {
+              "texte": "Le suffixe est derrière : chanteur, maisonnette, jardinier."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le radical",
+              "contenu": [
+                {
+                  "p": "Les mots d’une **famille** gardent le même **radical** : ici, fleur."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le préfixe : devant",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il s’ajoute devant le radical et change le sens."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Préfixe",
+                      "Sens",
+                      "Exemple"
+                    ],
+                    [
+                      "re",
+                      "encore",
+                      "refaire"
+                    ],
+                    [
+                      "dé",
+                      "le contraire",
+                      "défaire"
+                    ],
+                    [
+                      "in, im",
+                      "le contraire",
+                      "impossible"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le suffixe : derrière",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "**-eur** : celui qui fait. Un chanteur.",
+                    "**-ette** : petit. Une maisonnette.",
+                    "**-ier** : le métier. Un jardinier."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Attention aux faux cousins ! Le chat et le château ne sont pas de la même famille."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot est de la famille de « sable » ?<span class=\"choix\"><span><b>a</b> sabre</span><span><b>b</b> table</span><span><b>c</b> salade</span><span><b>d</b> sablier</span></span>",
+            "« lait — laitier — laine — laiterie » Quel mot n’est pas de la famille ?<span class=\"choix longs\"><span><b>a</b> laiterie</span><span><b>b</b> laine</span><span><b>c</b> laitier</span><span><b>d</b> lait</span></span>",
+            "Quel mot est de la famille de « terre » ?<span class=\"choix longs\"><span><b>a</b> tirer</span><span><b>b</b> terrible</span><span><b>c</b> atterrir</span><span><b>d</b> terminer</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

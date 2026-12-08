@@ -1,0 +1,105 @@
+{
+  "titre": "Additionner",
+  "accroche": "Les dizaines ensemble, les unités ensemble !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/additionner.webp",
+    "prompt": "a yellow school bus seen from the side"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "J’ajoute les unités ensemble."
+            },
+            {
+              "texte": "J’ajoute les dizaines ensemble."
+            },
+            {
+              "texte": "Avec 10 unités, je fabrique une dizaine."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Par paquets de 10",
+              "contenu": [
+                {
+                  "figures": [
+                    "blocs 23",
+                    "blocs 14"
+                  ]
+                },
+                {
+                  "liste": [
+                    "Les dizaines ensemble : 20 + 10 = **30**.",
+                    "Les unités ensemble : 3 + 4 = **7**."
+                  ]
+                },
+                {
+                  "calculs": [
+                    "23 + 14 = 37"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Quand ça dépasse 10",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On calcule 28 + 5. Les unités font 13. Avec 10 unités, on fabrique **une dizaine** !"
+                },
+                {
+                  "calculs": [
+                    "8 + 5 = 13 → 20 + 13 = 33"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On n’ajoute pas une dizaine avec une unité. 22 + 3, c’est 25 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "20 + 30 = ……<span class=\"choix\"><span><b>a</b> 60</span><span><b>b</b> 23</span><span><b>c</b> 5</span><span><b>d</b> 50</span></span>",
+            "23 + 14 = ……<span class=\"choix\"><span><b>a</b> 36</span><span><b>b</b> 47</span><span><b>c</b> 73</span><span><b>d</b> 37</span></span>",
+            "Lina a 27 perles. Elle en trouve 15. Elle a combien de perles ?<span class=\"choix\"><span><b>a</b> 41</span><span><b>b</b> 312</span><span><b>c</b> 32</span><span><b>d</b> 42</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

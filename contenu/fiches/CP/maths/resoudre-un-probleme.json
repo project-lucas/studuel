@@ -1,0 +1,112 @@
+{
+  "titre": "Résoudre un problème",
+  "accroche": "Une petite histoire, une question : à toi !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/resoudre-un-probleme.webp",
+    "prompt": "a magnifying glass over a small notebook"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je lis l’histoire, puis la question."
+            },
+            {
+              "texte": "Je cherche le tout : j’ajoute."
+            },
+            {
+              "texte": "Je cherche une partie : j’enlève."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "On cherche le tout",
+              "contenu": [
+                {
+                  "p": "Tom a 5 billes rouges et 3 billes bleues. Il a combien de billes ?"
+                },
+                {
+                  "figures": [
+                    "schema ? : 5 ; 3"
+                  ]
+                },
+                {
+                  "p": "On cherche **le tout**. On ajoute."
+                },
+                {
+                  "calculs": [
+                    "5 + 3 = 8"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "On cherche une partie",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il y a 10 élèves, dont 6 filles. Il y a combien de garçons ?"
+                },
+                {
+                  "figures": [
+                    "schema 10 : 6 ; ?"
+                  ]
+                },
+                {
+                  "p": "On connaît le tout. On enlève."
+                },
+                {
+                  "calculs": [
+                    "10 − 6 = 4"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Lis bien la question ! C’est elle qui dit quoi chercher."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Il y a 6 chats et 3 chiens. Il y a combien d’animaux ?<span class=\"choix\"><span><b>a</b> 63</span><span><b>b</b> 9</span><span><b>c</b> 3</span><span><b>d</b> 8</span></span>",
+            "Il y a 12 enfants. 5 partent, puis 3 arrivent. Ça fait combien ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 10</span><span><b>c</b> 20</span><span><b>d</b> 4</span></span>",
+            "Sami a 6 billes. Tom en a 4 de moins. Ils ont combien à deux ?<span class=\"choix\"><span><b>a</b> 16</span><span><b>b</b> 8</span><span><b>c</b> 10</span><span><b>d</b> 2</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

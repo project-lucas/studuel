@@ -1,0 +1,106 @@
+{
+  "titre": "Comparer des fractions",
+  "accroche": "Qui a la plus grosse part ?",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/comparer-des-fractions.webp",
+    "prompt": "two chocolate bars side by side, one cut in two big pieces and one cut in four small pieces"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Mêmes parts : le plus grand nombre de parts gagne. {3/4} > {2/4}."
+            },
+            {
+              "texte": "Une seule part : moins on coupe, plus la part est grosse."
+            },
+            {
+              "texte": "{1/2} > {1/3} > {1/4} : le demi est le plus gros."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Une seule part",
+              "contenu": [
+                {
+                  "p": "Plus on coupe, plus les parts sont **petites**."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/2 ; 1/3 ; 1/4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{1/2} > {1/3} > {1/4}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les mêmes parts",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Si les parts ont la même taille, on **compte** les parts."
+                },
+                {
+                  "figures": [
+                    "fraction barre 1/4 ; 3/4"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "{3/4} > {1/4}"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "8 est plus grand que 2. Mais {1/8} est plus petit que {1/2} !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la plus grosse part ?<span class=\"choix\"><span><b>a</b> {1/10}</span><span><b>b</b> {1/2}</span><span><b>c</b> {1/8}</span><span><b>d</b> {1/4}</span></span>",
+            "Quelle fraction est plus grande que {3/5} ?<span class=\"choix\"><span><b>a</b> {3/5}</span><span><b>b</b> {2/5}</span><span><b>c</b> {1/5}</span><span><b>d</b> {4/5}</span></span>",
+            "Zoé a bu {2/8} du jus. Malo en a bu {5/8}. Qui a bu le moins ?<span class=\"choix longs\"><span><b>a</b> Zoé</span><span><b>b</b> Malo</span><span><b>c</b> C’est pareil</span><span><b>d</b> On ne sait pas</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

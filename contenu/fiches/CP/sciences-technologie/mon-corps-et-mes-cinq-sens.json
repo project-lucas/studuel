@@ -1,0 +1,116 @@
+{
+  "titre": "Mon corps et mes cinq sens",
+  "accroche": "Voir, entendre, sentir, goûter, toucher.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/mon-corps-et-mes-cinq-sens.webp",
+    "prompt": "a child face with big eyes and ears, smelling a flower"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "J’ai cinq sens."
+            },
+            {
+              "texte": "Je vois avec mes yeux, j’entends avec mes oreilles."
+            },
+            {
+              "texte": "Je protège mes yeux et mes oreilles."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les cinq sens",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Mon corps",
+                      "Ce que je fais"
+                    ],
+                    [
+                      "les yeux",
+                      "je vois"
+                    ],
+                    [
+                      "les oreilles",
+                      "j’entends"
+                    ],
+                    [
+                      "le nez",
+                      "je sens"
+                    ],
+                    [
+                      "la langue",
+                      "je goûte"
+                    ],
+                    [
+                      "la peau",
+                      "je touche"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image oeil ; oreille ; main"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les parties du corps",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La tête, les bras, les jambes. Le bras se plie au **coude**. La jambe se plie au **genou**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La musique trop forte fait mal aux oreilles. Baisse le son !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Avec quoi entends-tu la musique ?<span class=\"choix longs\"><span><b>a</b> les mains</span><span><b>b</b> les oreilles</span><span><b>c</b> le nez</span><span><b>d</b> les yeux</span></span>",
+            "Ça sent le gâteau ! Quel sens travaille ?<span class=\"choix longs\"><span><b>a</b> la vue</span><span><b>b</b> l’odorat</span><span><b>c</b> l’ouïe</span><span><b>d</b> le toucher</span></span>",
+            "Où est ton genou ?<span class=\"choix longs\"><span><b>a</b> dans le dos</span><span><b>b</b> au milieu de la jambe</span><span><b>c</b> au bout du bras</span><span><b>d</b> sur la tête</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

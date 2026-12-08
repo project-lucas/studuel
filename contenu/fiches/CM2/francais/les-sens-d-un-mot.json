@@ -1,0 +1,135 @@
+{
+  "titre": "Les sens d’un mot",
+  "accroche": "Un même mot peut cacher plusieurs sens.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/les-sens-d-un-mot.webp",
+    "prompt": "a magnifying glass over an open dictionary, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le contexte, c’est la phrase : il décide du sens du mot."
+            },
+            {
+              "texte": "Un synonyme a un sens proche. Un contraire a le sens opposé."
+            },
+            {
+              "texte": "Le sens figuré est une image : il dévore un livre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un mot, plusieurs sens",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Mot",
+                      "Premier sens",
+                      "Autre sens"
+                    ],
+                    [
+                      "souris",
+                      "un animal",
+                      "un objet d’ordinateur"
+                    ],
+                    [
+                      "carte",
+                      "une carte à jouer",
+                      "une carte de France"
+                    ],
+                    [
+                      "pièce",
+                      "une monnaie",
+                      "une salle"
+                    ]
+                  ]
+                },
+                {
+                  "p": "C’est le **contexte**, c’est-à-dire la phrase, qui t’aide à choisir."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Synonymes et contraires",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **synonyme** a un sens proche : content et heureux. Un **contraire** a un sens opposé : grand et petit."
+                },
+                {
+                  "calculs": [
+                    "content = heureux",
+                    "grand ≠ petit"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Sens propre et sens figuré",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Au **sens propre**, le mot dit ce qu’il dit. Au **sens figuré**, il fait une image."
+                },
+                {
+                  "figures": [
+                    "phrase [Tom|sujet] [dévore|verbe] [un livre|COD]."
+                  ]
+                },
+                {
+                  "p": "Tom ne mange pas son livre : il le lit très vite."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Deux synonymes ne se remplacent pas toujours : « un gros chagrin » se dit bien, « un gras chagrin » non."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le contraire de « grand » ?<span class=\"choix\"><span><b>a</b> long</span><span><b>b</b> énorme</span><span><b>c</b> haut</span><span><b>d</b> petit</span></span>",
+            "« Tom dévore un livre. » Cela veut dire que…<span class=\"choix longs\"><span><b>a</b> il le mange</span><span><b>b</b> il le lit très vite</span><span><b>c</b> il le range</span><span><b>d</b> il le déchire</span></span>",
+            "Dans « Il fait la queue à la cantine », « queue » désigne…<span class=\"choix longs\"><span><b>a</b> la queue d’un chat</span><span><b>b</b> le bout d’une casserole</span><span><b>c</b> une file de personnes</span><span><b>d</b> la fin d’un livre</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

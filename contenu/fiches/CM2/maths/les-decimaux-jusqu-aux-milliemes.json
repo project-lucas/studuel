@@ -1,0 +1,137 @@
+{
+  "titre": "Les décimaux jusqu’aux millièmes",
+  "accroche": "Un millième, c’est un tout petit morceau de rien !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-decimaux-jusqu-aux-milliemes.webp",
+    "prompt": "a wooden ruler with a tiny magnifying glass over the millimeter marks"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Après la virgule : dixièmes, centièmes, puis millièmes."
+            },
+            {
+              "texte": "0,125 = {125/1000} : 125 millièmes."
+            },
+            {
+              "texte": "Un millimètre, c’est 0,001 mètre."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Trois rangs après la virgule",
+              "contenu": [
+                {
+                  "p": "Après la virgule, on trouve les **dixièmes**, les **centièmes**, puis les **millièmes**."
+                },
+                {
+                  "figures": [
+                    "numeration 2,345"
+                  ]
+                },
+                {
+                  "p": "2,345 = 2 unités, 3 dixièmes, 4 centièmes et 5 millièmes."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les fractions décimales",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **millième**, c’est une partie sur 1 000."
+                },
+                {
+                  "calculs": [
+                    "0,125 = {125/1000}",
+                    "0,5 = {5/10} et 0,07 = {7/100}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Avec les mesures",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "1 mm = 0,001 m. Donc 2,345 m = 2 m, 3 dm, 4 cm et 5 mm."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Placer sur une droite",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "2,345 est entre 2,34 et 2,35. Il faut une droite plus fine !"
+                },
+                {
+                  "figures": [
+                    "droite 2,34 2,35 0,001 : 2,345"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 5,
+              "titre": "Un zéro ne change rien à la fin",
+              "contenu": [
+                {
+                  "p": "4,50 = 4,5. Mais 4,05 et 4,5 sont deux nombres différents."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "0,07 n’est pas {7/10}, mais {7/100}. 0,008 est {8/1000}."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le chiffre des millièmes dans 7,382 ?<span class=\"choix\"><span><b>a</b> 7</span><span><b>b</b> 2</span><span><b>c</b> 8</span><span><b>d</b> 3</span></span>",
+            "Combien de millimètres font 0,045 m ?<span class=\"choix longs\"><span><b>a</b> 45 mm</span><span><b>b</b> 4,5 mm</span><span><b>c</b> 450 mm</span><span><b>d</b> 4 500 mm</span></span>",
+            "Une balance affiche 1,208 kg. Cela fait :<span class=\"choix longs\"><span><b>a</b> 1 kg 208 g</span><span><b>b</b> 1 kg 28 g</span><span><b>c</b> 1 kg 20 g</span><span><b>d</b> 1 kg 2 080 g</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

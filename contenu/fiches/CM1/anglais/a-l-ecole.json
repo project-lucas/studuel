@@ -1,0 +1,169 @@
+{
+  "titre": "À l’école",
+  "accroche": "In my schoolbag, there is a… surprise!",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/anglais/a-l-ecole.webp",
+    "prompt": "an open blue schoolbag with a ruler, a pencil and a book"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“pen”, “pencil”, “book”, “ruler”, “schoolbag”."
+            },
+            {
+              "texte": "“I’ve got a red pen.” : J’ai un stylo rouge."
+            },
+            {
+              "texte": "“Maths”, “English”, “history”, “PE” (le sport)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dans mon sac",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“pen”",
+                      "un stylo"
+                    ],
+                    [
+                      "“pencil”",
+                      "un crayon"
+                    ],
+                    [
+                      "“book”",
+                      "un livre"
+                    ],
+                    [
+                      "“ruler”",
+                      "une règle"
+                    ],
+                    [
+                      "“rubber”",
+                      "une gomme"
+                    ],
+                    [
+                      "“schoolbag”",
+                      "un cartable"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image crayon ; livre"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "“Have got” : avoir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "liste": [
+                    "“I’ve got a pen.” J’ai un stylo.",
+                    "“She’s got a ruler.” Elle a une règle.",
+                    "“Have you got a rubber?” As-tu une gomme ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les matières",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“maths”",
+                      "les maths"
+                    ],
+                    [
+                      "“history”",
+                      "l’histoire"
+                    ],
+                    [
+                      "“PE”",
+                      "le sport"
+                    ],
+                    [
+                      "“art”",
+                      "le dessin"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "En classe",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "liste": [
+                    "“Open your book.” Ouvre ton livre. “Listen!” Écoute ! “Sit down.” Assieds-toi."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour plusieurs, on ajoute un “s” qu’on entend : “one pen, two pens”."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “book” ?<span class=\"choix longs\"><span><b>a</b> règle</span><span><b>b</b> livre</span><span><b>c</b> stylo</span><span><b>d</b> cartable</span></span>",
+            "Complète “She’s …… a blue schoolbag.”<span class=\"choix\"><span><b>a</b> have</span><span><b>b</b> are</span><span><b>c</b> can</span><span><b>d</b> got</span></span>",
+            "La maîtresse dit : “Open your book.” Que fais-tu ?<span class=\"choix longs\"><span><b>a</b> Je ferme mon livre</span><span><b>b</b> Je range mon stylo</span><span><b>c</b> J’ouvre mon livre</span><span><b>d</b> Je me lève</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

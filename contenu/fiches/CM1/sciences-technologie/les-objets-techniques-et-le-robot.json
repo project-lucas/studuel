@@ -1,0 +1,117 @@
+{
+  "titre": "Les objets techniques et le robot",
+  "accroche": "Un besoin, un objet, et parfois un robot.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/les-objets-techniques-et-le-robot.webp",
+    "prompt": "a round robot vacuum cleaner on a wooden floor"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un objet technique est fabriqué pour répondre à un besoin."
+            },
+            {
+              "texte": "Il fonctionne avec une énergie : électricité, piles, force…"
+            },
+            {
+              "texte": "Un robot a des capteurs, un ordinateur et des moteurs."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un objet pour un besoin",
+              "contenu": [
+                {
+                  "p": "Un **objet technique** est fabriqué par l’humain pour répondre à un **besoin**. Le grille-pain sert à griller du pain : c’est sa **fonction**. Les matériaux sont choisis selon ce que l’objet doit faire. Le fond d’une casserole est en métal, qui conduit bien la chaleur."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Une énergie pour marcher",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Beaucoup d’objets ont besoin d’**énergie**. Le grille-pain utilise l’électricité, la lampe de poche des piles, le vélo la force des jambes."
+                },
+                {
+                  "figures": [
+                    "image velo ; voiture ; avion"
+                  ]
+                },
+                {
+                  "p": "La voiture et l’avion fonctionnent avec un carburant."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le robot",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **robot** est une machine qui agit seule, grâce à un **programme**. Il a trois parties."
+                },
+                {
+                  "etapes": [
+                    "Des **capteurs** perçoivent un obstacle, la lumière ou un bruit.",
+                    "Un **ordinateur** décide d’après le programme.",
+                    "Des **moteurs** font bouger les pièces."
+                  ]
+                },
+                {
+                  "calculs": [
+                    "capteur → ordinateur → moteur"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un robot n’a pas toujours la forme d’un humain : l’aspirateur robot est un vrai robot."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la fonction d’un grille-pain ?<span class=\"choix longs\"><span><b>a</b> Peser le pain</span><span><b>b</b> Couper du pain</span><span><b>c</b> Conserver du pain</span><span><b>d</b> Griller du pain</span></span>",
+            "Que fait l’ordinateur d’un robot ?<span class=\"choix longs\"><span><b>a</b> Il fait tourner les roues</span><span><b>b</b> Il décide d’après le programme</span><span><b>c</b> Il perçoit les obstacles</span><span><b>d</b> Il fournit l’énergie</span></span>",
+            "Un robot-tondeuse s’arrête devant un arbre. Quelle partie a détecté l’arbre ?<span class=\"choix longs\"><span><b>a</b> L’ordinateur</span><span><b>b</b> La pile</span><span><b>c</b> Le capteur</span><span><b>d</b> Le moteur</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

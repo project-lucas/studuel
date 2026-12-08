@@ -1,0 +1,125 @@
+{
+  "titre": "Les probabilités",
+  "accroche": "Quelle bille va sortir du sac ? Le hasard décide.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-probabilites.webp",
+    "prompt": "a small cloth bag with colorful marbles spilling out of it, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Certain : à coup sûr. Impossible : jamais. Possible : peut-être."
+            },
+            {
+              "texte": "Avec 4 billes dont 1 bleue : 1 chance sur 4 de tirer la bleue."
+            },
+            {
+              "texte": "Le hasard n’a pas de mémoire : chaque tirage recommence."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Certain, possible, impossible",
+              "contenu": [
+                {
+                  "liste": [
+                    "un événement **certain** se produit à coup sûr ;",
+                    "un événement **impossible** ne peut jamais se produire ;",
+                    "un événement **possible** peut se produire, mais pas à coup sûr."
+                  ]
+                },
+                {
+                  "figures": [
+                    "sac rouge=5"
+                  ]
+                },
+                {
+                  "p": "Dans ce sac, tirer une bille rouge est certain. Tirer une bille bleue est impossible."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Une chance sur…",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Quand toutes les billes ont autant de chances de sortir, on les compte."
+                },
+                {
+                  "figures": [
+                    "sac rouge=3 ; bleu=1"
+                  ]
+                },
+                {
+                  "p": "Il y a 4 billes. Pour la bleue : **1 chance sur 4**. Pour une rouge : 3 chances sur 4."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La roue",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Sur une roue, on compte les parts de chaque couleur."
+                },
+                {
+                  "figures": [
+                    "roue rouge=1 ; bleu=1 ; vert=2"
+                  ]
+                },
+                {
+                  "p": "Le vert occupe 2 parts sur 4 : 2 chances sur 4."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le hasard n’a pas de mémoire : après trois piles de suite, la pièce a encore 1 chance sur 2 de faire pile."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quand on lance un dé ordinaire, obtenir un 8 est…<span class=\"choix longs\"><span><b>a</b> possible</span><span><b>b</b> impossible</span><span><b>c</b> certain</span><span><b>d</b> très rare</span></span>",
+            "Un sac contient 2 billes rouges et 3 bleues. Quelle chance de tirer une rouge ?<span class=\"choix longs\"><span><b>a</b> 2 chances sur 5</span><span><b>b</b> 1 chance sur 5</span><span><b>c</b> 3 chances sur 5</span><span><b>d</b> 2 chances sur 3</span></span>",
+            "Lina lance un dé. Quelle chance d’obtenir un nombre plus grand que 4 ?<span class=\"choix longs\"><span><b>a</b> 4 chances sur 6</span><span><b>b</b> 2 chances sur 6</span><span><b>c</b> 2 chances sur 4</span><span><b>d</b> 1 chance sur 6</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

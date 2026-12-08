@@ -1,0 +1,102 @@
+{
+  "titre": "Les types de phrases",
+  "accroche": "Raconter, demander ou ordonner : trois types.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/les-types-de-phrases.webp",
+    "prompt": "three round speech bubbles in a row, one with a dot, one with a question mark, one with an exclamation mark"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La phrase déclarative raconte : Il y a des gâteaux."
+            },
+            {
+              "texte": "La phrase interrogative pose une question : Tu en veux ?"
+            },
+            {
+              "texte": "La phrase impérative donne un ordre : Prends-en un !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Raconter",
+              "contenu": [
+                {
+                  "p": "La phrase **déclarative** donne une information. Elle finit par un point."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Demander",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La phrase **interrogative** pose une question. Elle finit par un point d’interrogation. Tu viens ? Est-ce que tu viens ? Viens-tu ? Où vas-tu ?"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Ordonner",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "La phrase **impérative** donne un ordre ou un conseil. Le verbe est au début, sans sujet."
+                },
+                {
+                  "calculs": [
+                    "Range ta chambre !"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un ordre poli peut finir par un point : « Ferme la porte, s’il te plaît. » Il reste impératif."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« Où est ton cartable ? » Quel est le type de cette phrase ?<span class=\"choix longs\"><span><b>a</b> interrogative</span><span><b>b</b> négative</span><span><b>c</b> déclarative</span><span><b>d</b> impérative</span></span>",
+            "Quelle phrase est interrogative ?<span class=\"choix longs\"><span><b>a</b> Il pleure encore.</span><span><b>b</b> Pleure un bon coup.</span><span><b>c</b> Tu pleures depuis hier.</span><span><b>d</b> Pourquoi pleures-tu ?</span></span>",
+            "Mets en question : « Tu aimes les fraises. »<span class=\"choix longs\"><span><b>a</b> Aimes-tu les fraises.</span><span><b>b</b> Tu aimes les fraises !</span><span><b>c</b> Tu aimes-tu les fraises ?</span><span><b>d</b> Aimes-tu les fraises ?</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,136 @@
+{
+  "titre": "Le participe passé avec être",
+  "accroche": "Lina est partie, Tom est parti : le verbe s’accorde.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/francais/le-participe-passe-avec-etre.webp",
+    "prompt": "a pair of small red and blue running shoes side by side, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Avec être, le participe passé s’accorde avec le sujet."
+            },
+            {
+              "texte": "Une fille : -e. Plusieurs : -s. Plusieurs filles : -es."
+            },
+            {
+              "texte": "Avec avoir, on n’accorde pas : Lina a chanté."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les verbes qui prennent être",
+              "contenu": [
+                {
+                  "p": "Quelques verbes se conjuguent avec **être** au passé composé : aller, venir, arriver, partir, tomber, rester, entrer."
+                },
+                {
+                  "calculs": [
+                    "Tom est parti. Nous sommes restés."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le participe passé s’accorde",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Avec **être**, le **participe passé** s’accorde avec le **sujet**, comme un adjectif."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Sujet",
+                      "On ajoute",
+                      "Exemple"
+                    ],
+                    [
+                      "Tom, un garçon",
+                      "rien",
+                      "Tom est tombé"
+                    ],
+                    [
+                      "Lina, une fille",
+                      "-e",
+                      "Lina est tombée"
+                    ],
+                    [
+                      "Tom et Yanis",
+                      "-s",
+                      "ils sont tombés"
+                    ],
+                    [
+                      "Lina et Awa",
+                      "-es",
+                      "elles sont tombées"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "phrase [Les filles|sujet] [sont arrivées|verbe] [en avance|CC]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Des filles et des garçons",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Quand le sujet mélange filles et garçons, on accorde au masculin pluriel : Lina et Tom sont partis."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Avec avoir, le participe passé ne s’accorde pas : « Lina a chanté », jamais « Lina a chantée »."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Tom est …… en retard.<span class=\"choix\"><span><b>a</b> arrivé</span><span><b>b</b> arrivée</span><span><b>c</b> arrivés</span><span><b>d</b> arriver</span></span>",
+            "Dans quelle phrase le participe est-il bien accordé ?<span class=\"choix longs\"><span><b>a</b> Les chats ont restés dehors.</span><span><b>b</b> Les chats sont restés dehors.</span><span><b>c</b> Les chats sont resté dehors.</span><span><b>d</b> Les chats sont restées dehors.</span></span>",
+            "Quel sujet convient à « … sont arrivées » ?<span class=\"choix longs\"><span><b>a</b> Tom et Yanis</span><span><b>b</b> Zoé et Jade</span><span><b>c</b> Lina</span><span><b>d</b> Tom</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) b"
+        }
+      ]
+    }
+  ]
+}

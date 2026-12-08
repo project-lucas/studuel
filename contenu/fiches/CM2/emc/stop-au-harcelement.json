@@ -1,0 +1,121 @@
+{
+  "titre": "Stop au harcèlement",
+  "accroche": "Se taire protège le harceleur. Parler protège.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/emc/stop-au-harcelement.webp",
+    "prompt": "a red stop hand sign shaped like a shield"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le harcèlement : des violences qui se répètent."
+            },
+            {
+              "texte": "C’est un délit : la loi le punit."
+            },
+            {
+              "texte": "J’en parle à un adulte, ou j’appelle le 3018."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le reconnaître",
+              "contenu": [
+                {
+                  "p": "Le **harcèlement**, ce sont des violences qui **se répètent** : moqueries, coups, rumeurs, mise à l’écart. Quand il passe par les écrans, c’est du **cyberharcèlement**. Une dispute, elle, a lieu une fois, entre deux élèves à égalité."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trois rôles",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Rôle",
+                      "Ce qu’il fait"
+                    ],
+                    [
+                      "l’auteur",
+                      "il fait du mal"
+                    ],
+                    [
+                      "la victime",
+                      "elle subit, ce n’est jamais sa faute"
+                    ],
+                    [
+                      "le témoin",
+                      "il voit, et il peut tout changer"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Agir",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le harcèlement est un **délit** : la loi le punit. Racisme, sexisme, moqueries sur un handicap sont interdits aussi."
+                },
+                {
+                  "etapes": [
+                    "Je **parle** à un adulte de confiance.",
+                    "Je garde les **preuves** : je photographie l’écran.",
+                    "J’appelle le **3018** : c’est gratuit et anonyme."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Prévenir un adulte, ce n’est pas rapporter : c’est protéger quelqu’un."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel numéro appeler en cas de harcèlement ?<span class=\"choix\"><span><b>a</b> 1800</span><span><b>b</b> 3030</span><span><b>c</b> 1515</span><span><b>d</b> 3018</span></span>",
+            "Tu reçois des messages méchants chaque soir. Que fais-tu en premier ?<span class=\"choix longs\"><span><b>a</b> Je garde les preuves et j’en parle</span><span><b>b</b> Je n’en parle à personne</span><span><b>c</b> J’efface tout pour oublier</span><span><b>d</b> Je réponds par des insultes</span></span>",
+            "Inès est mise à l’écart tous les jours. Tu es témoin. Quelle est la meilleure idée ?<span class=\"choix longs\"><span><b>a</b> Lui dire de changer</span><span><b>b</b> Attendre que ça passe</span><span><b>c</b> L’inviter à jouer et prévenir</span><span><b>d</b> En rire avec les autres</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

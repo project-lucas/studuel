@@ -1,0 +1,91 @@
+{
+  "titre": "Où vivent les humains",
+  "accroche": "Sur Terre, certains lieux sont très peuplés.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/histoire-geo/ou-vivent-les-humains.webp",
+    "prompt": "a tiny planet Earth with little houses and buildings on it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Nous sommes plus de 8 milliards sur Terre."
+            },
+            {
+              "texte": "Beaucoup de gens vivent en Asie."
+            },
+            {
+              "texte": "En ville, les gens sont très nombreux."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Beaucoup ou peu",
+              "contenu": [
+                {
+                  "p": "Il y a beaucoup de gens en **Asie** et en **Europe**. Il y a peu de gens dans les **déserts**, les hautes **montagnes** et les régions **glacées**."
+                },
+                {
+                  "figures": [
+                    "carte monde-villes"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ville et campagne",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "En **ville** : des immeubles, des magasins, du bruit. À la **campagne** : des champs, des forêts, du calme."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La campagne n’est pas vide : des gens y vivent et y travaillent."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Où y a-t-il le plus d’immeubles ?<span class=\"choix longs\"><span><b>a</b> à la campagne</span><span><b>b</b> en ville</span><span><b>c</b> dans le désert</span><span><b>d</b> en mer</span></span>",
+            "Pourquoi vit-on peu en Antarctique ?<span class=\"choix longs\"><span><b>a</b> il fait trop chaud</span><span><b>b</b> il y a trop de bruit</span><span><b>c</b> il fait trop froid</span><span><b>d</b> il y a trop de monde</span></span>",
+            "Où est-il plus difficile de vivre ?<span class=\"choix longs\"><span><b>a</b> dans le désert</span><span><b>b</b> au bord de la mer</span><span><b>c</b> près d’une rivière</span><span><b>d</b> dans une plaine</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

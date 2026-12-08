@@ -1,0 +1,123 @@
+{
+  "titre": "Le verbe et son sujet",
+  "accroche": "Le verbe obéit toujours à son sujet.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/francais/le-verbe-et-son-sujet.webp",
+    "prompt": "a puppeteer wooden hand holding strings attached to a small wooden puppet"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe s’accorde avec le groupe sujet."
+            },
+            {
+              "texte": "Pour trouver le sujet : c’est… qui ?"
+            },
+            {
+              "texte": "Au présent (-er) : je -e, tu -es, il -e, nous -ons, vous -ez, ils -ent."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le verbe suit son sujet",
+              "contenu": [
+                {
+                  "p": "Il change quand le sujet change : personne et nombre."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Sujet",
+                      "Verbe jouer"
+                    ],
+                    [
+                      "je",
+                      "joue"
+                    ],
+                    [
+                      "tu",
+                      "joues"
+                    ],
+                    [
+                      "il, elle",
+                      "joue"
+                    ],
+                    [
+                      "nous",
+                      "jouons"
+                    ],
+                    [
+                      "vous",
+                      "jouez"
+                    ],
+                    [
+                      "ils, elles",
+                      "jouent"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Trouve le bon sujet",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le sujet peut être loin du verbe. Demande : c’est… qui ?"
+                },
+                {
+                  "figures": [
+                    "phrase [Les chiens de ma voisine|sujet] [aboient|verbe] [fort|complément]."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne t’accorde pas avec le mot juste avant : voisine ne commande pas aboient."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel verbe va avec « nous » ?<span class=\"choix longs\"><span><b>a</b> chantent</span><span><b>b</b> chante</span><span><b>c</b> chantez</span><span><b>d</b> chantons</span></span>",
+            "Quelle phrase est correcte ?<span class=\"choix longs\"><span><b>a</b> Les chats de Lou dorment.</span><span><b>b</b> Les chats de Lou dormez.</span><span><b>c</b> Les chats de Lou dort.</span><span><b>d</b> Les chats de Lou dormons.</span></span>",
+            "Quelle phrase s’écrit bien ?<span class=\"choix longs\"><span><b>a</b> Nous a faim.</span><span><b>b</b> Nous avons faim.</span><span><b>c</b> Nous avez faim.</span><span><b>d</b> Nous ont faim.</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

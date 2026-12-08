@@ -1,0 +1,135 @@
+{
+  "titre": "Tableaux et graphiques",
+  "accroche": "Un bon graphique parle plus vite qu’une liste.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/tableaux-et-graphiques.webp",
+    "prompt": "a notebook page with colorful bars drawn in felt tip pen"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un tableau range des données ; on peut en calculer le total."
+            },
+            {
+              "texte": "Dans un diagramme en barres, la hauteur donne la valeur."
+            },
+            {
+              "texte": "Une courbe montre une évolution ; je regarde toujours l’échelle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le tableau",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Goûter",
+                      "Élèves"
+                    ],
+                    [
+                      "Fruit",
+                      "8"
+                    ],
+                    [
+                      "Gâteau",
+                      "12"
+                    ],
+                    [
+                      "Pain",
+                      "4"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Pour savoir combien d’élèves ont répondu, on additionne."
+                },
+                {
+                  "calculs": [
+                    "8 + 12 + 4 = 24"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le diagramme en barres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Chaque barre représente une valeur. Plus la barre est haute, plus la valeur est grande. On lit la hauteur sur l’échelle, à gauche."
+                },
+                {
+                  "figures": [
+                    "diagramme Fruit=8 ; Gâteau=12 ; Pain=4"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La courbe",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Une **courbe** montre comment une valeur change au cours du temps, comme la température au fil de la journée."
+                },
+                {
+                  "figures": [
+                    "courbe 8h=5 ; 12h=15 ; 16h=20 ; 20h=10"
+                  ]
+                },
+                {
+                  "p": "Il existe aussi le diagramme circulaire : un disque partagé en parts."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Regarde bien l’échelle ! Une graduation peut valoir 1, 2, 5 ou 10. Lis toujours les nombres écrits sur l’axe."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un tableau indique 7 filles et 9 garçons dans une classe. Combien d’élèves y a-t-il ?<span class=\"choix\"><span><b>a</b> 15</span><span><b>b</b> 63</span><span><b>c</b> 16</span><span><b>d</b> 2</span></span>",
+            "9 élèves ont les yeux marron, 6 bleus et 5 verts. Combien n’ont pas les yeux bleus ?<span class=\"choix\"><span><b>a</b> 6</span><span><b>b</b> 11</span><span><b>c</b> 14</span><span><b>d</b> 20</span></span>",
+            "La température passe de 5° à 15° entre 8 h et 12 h. De combien a-t-elle augmenté ?<span class=\"choix\"><span><b>a</b> 15°</span><span><b>b</b> 10°</span><span><b>c</b> 20°</span><span><b>d</b> 5°</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

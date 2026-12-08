@@ -1,0 +1,113 @@
+{
+  "titre": "Respecter les autres",
+  "accroche": "Tous différents, tous importants.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/emc/respecter-les-autres.webp",
+    "prompt": "four hands of different colours joined in a circle"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je suis poli et j’écoute les autres."
+            },
+            {
+              "texte": "Être différent est une richesse."
+            },
+            {
+              "texte": "Le harcèlement est interdit : j’en parle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Être poli",
+              "contenu": [
+                {
+                  "p": "Bonjour, merci, pardon, s’il te plaît. Ces petits mots font plaisir."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Être différent",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Grand ou petit, avec des lunettes, en fauteuil : chacun est différent. C’est une **richesse**. On ne se moque jamais."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dire stop",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Embêter quelqu’un **encore et encore**, c’est du **harcèlement**. C’est interdit par la loi."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Si je vois ça",
+                      "Je peux"
+                    ],
+                    [
+                      "on m’embête",
+                      "le dire à un adulte"
+                    ],
+                    [
+                      "on embête un ami",
+                      "l’aider et le dire"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "« C’était pour rire ! » ne suffit pas, si l’autre ne rit pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que dis-tu quand on te donne quelque chose ?<span class=\"choix\"><span><b>a</b> merci</span><span><b>b</b> non</span><span><b>c</b> rien</span><span><b>d</b> encore</span></span>",
+            "On embête ton ami tous les jours. Que fais-tu ?<span class=\"choix longs\"><span><b>a</b> je pars jouer ailleurs</span><span><b>b</b> je regarde sans bouger</span><span><b>c</b> je préviens un adulte</span><span><b>d</b> je ris avec les autres</span></span>",
+            "Lou oublie sa trousse. Que peux-tu faire ?<span class=\"choix longs\"><span><b>a</b> te moquer</span><span><b>b</b> le dire partout</span><span><b>c</b> cacher la tienne</span><span><b>d</b> lui prêter un crayon</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

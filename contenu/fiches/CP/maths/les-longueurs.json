@@ -1,0 +1,105 @@
+{
+  "titre": "Les longueurs",
+  "accroche": "Long, court : qui gagne ? Prends ta règle !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-longueurs.webp",
+    "prompt": "a yellow wooden ruler and a small green caterpillar lying along it"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Sur la règle, je pars de 0."
+            },
+            {
+              "texte": "Un petit objet se mesure en centimètres."
+            },
+            {
+              "texte": "1 mètre, c’est 100 centimètres."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comparer",
+              "contenu": [
+                {
+                  "p": "On met les rubans au même départ."
+                },
+                {
+                  "figures": [
+                    "traits 4 ; 9 ; 6"
+                  ]
+                },
+                {
+                  "p": "Le ruban B est le plus **long**. Le ruban A est le plus **court**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Mesurer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Avec la règle, on mesure en **centimètres**. On pose le **0** au début du trait."
+                },
+                {
+                  "figures": [
+                    "regle 6"
+                  ]
+                },
+                {
+                  "p": "Ce trait mesure **6 centimètres**. On écrit 6 cm."
+                },
+                {
+                  "p": "Pour une grande chose, on prend le **mètre**. Dans un mètre, il y a **100** centimètres !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Sur la règle, on part de 0, pas de 1."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Une gomme se mesure en…<span class=\"choix longs\"><span><b>a</b> euros</span><span><b>b</b> mètres</span><span><b>c</b> centimètres</span><span><b>d</b> heures</span></span>",
+            "1 mètre et 20 centimètres, c’est combien de centimètres ?<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 20</span><span><b>c</b> 102</span><span><b>d</b> 120</span></span>",
+            "Une fourmi avance de 8 cm, puis de 5 cm. Ça fait…<span class=\"choix\"><span><b>a</b> 13 cm</span><span><b>b</b> 12 cm</span><span><b>c</b> 3 cm</span><span><b>d</b> 85 cm</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

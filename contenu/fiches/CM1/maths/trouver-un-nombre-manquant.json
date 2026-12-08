@@ -1,0 +1,132 @@
+{
+  "titre": "Trouver un nombre manquant",
+  "accroche": "Un nombre est caché : on remonte le calcul.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/trouver-un-nombre-manquant.webp",
+    "prompt": "a small closed wooden treasure box with a keyhole, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour trouver ? dans ? + 7 = 12, je calcule 12 − 7 = 5."
+            },
+            {
+              "texte": "Pour ? × 4 = 20, j’utilise la division : 20 ÷ 4 = 5."
+            },
+            {
+              "texte": "Je vérifie en remettant le nombre dans le calcul."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "L’addition à trou",
+              "contenu": [
+                {
+                  "calculs": [
+                    "? + 7 = 12"
+                  ]
+                },
+                {
+                  "p": "Pour trouver ?, je fais l’opération qui défait l’addition : une soustraction."
+                },
+                {
+                  "calculs": [
+                    "? = 12 − 7 = 5"
+                  ]
+                },
+                {
+                  "figures": [
+                    "boite 5+7"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La multiplication à trou",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "calculs": [
+                    "? × 4 = 20"
+                  ]
+                },
+                {
+                  "p": "Pour défaire la multiplication, je divise : 20 ÷ 4 = 5."
+                },
+                {
+                  "figures": [
+                    "schema 20 : ? ; ? ; ? ; ?"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La soustraction à trou",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "calculs": [
+                    "15 − ? = 9"
+                  ]
+                },
+                {
+                  "p": "Ici, ? est ce qu’on a enlevé. Imagine 15 bonbons dans un bocal : si on en retire quelques-uns et qu’il en reste 9, on en a retiré 15 − 9 = 6."
+                },
+                {
+                  "calculs": [
+                    "15 − 6 = 9"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Dans 15 − ? = 9, ce n’est pas 15 + 9 : le trou vaut 15 − 9 = 6 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "8 + ? = 13<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 5</span><span><b>c</b> 4</span><span><b>d</b> 6</span></span>",
+            "12 − ? = 5<span class=\"choix\"><span><b>a</b> 17</span><span><b>b</b> 7</span><span><b>c</b> 5</span><span><b>d</b> 8</span></span>",
+            "Quel nombre faut-il pour que ? × 5 + 2 = 27 ?<span class=\"choix\"><span><b>a</b> 5</span><span><b>b</b> 4</span><span><b>c</b> 6</span><span><b>d</b> 25</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

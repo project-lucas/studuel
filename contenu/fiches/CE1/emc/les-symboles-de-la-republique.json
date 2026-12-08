@@ -1,0 +1,112 @@
+{
+  "titre": "Les symboles de la République",
+  "accroche": "Marianne, drapeau, devise : la France !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/emc/les-symboles-de-la-republique.webp",
+    "prompt": "a white stone bust wearing a red Phrygian cap, seen from behind"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La devise : Liberté, Égalité, Fraternité."
+            },
+            {
+              "texte": "Marianne est le visage de la République."
+            },
+            {
+              "texte": "La fête nationale est le 14 juillet."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les symboles",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Symbole",
+                      "C’est quoi ?"
+                    ],
+                    [
+                      "le drapeau",
+                      "bleu, blanc, rouge"
+                    ],
+                    [
+                      "La Marseillaise",
+                      "l’hymne"
+                    ],
+                    [
+                      "Marianne",
+                      "une femme au bonnet rouge"
+                    ],
+                    [
+                      "la devise",
+                      "Liberté, Égalité, Fraternité"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "drapeau France"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La devise",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "**Liberté** : je peux penser et croire ce que je veux. **Égalité** : la loi est la même pour tous. **Fraternité** : on s’aide."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La France est une République : elle n’a plus de roi."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle est la devise de la France ?<span class=\"choix longs\"><span><b>a</b> Paix, Travail, Honneur</span><span><b>b</b> Liberté, Force, Amitié</span><span><b>c</b> Égalité, Amour, Joie</span><span><b>d</b> Liberté, Égalité, Fraternité</span></span>",
+            "S’aider les uns les autres, c’est…<span class=\"choix longs\"><span><b>a</b> l’hymne</span><span><b>b</b> l’égalité</span><span><b>c</b> la fraternité</span><span><b>d</b> la liberté</span></span>",
+            "Quelle est la langue de la République ?<span class=\"choix longs\"><span><b>a</b> le français</span><span><b>b</b> l’anglais</span><span><b>c</b> l’italien</span><span><b>d</b> le latin</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

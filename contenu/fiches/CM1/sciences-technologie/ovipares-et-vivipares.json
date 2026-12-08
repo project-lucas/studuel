@@ -1,0 +1,126 @@
+{
+  "titre": "Ovipares et vivipares",
+  "accroche": "Un œuf ou un ventre : comment naissent les animaux ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/ovipares-et-vivipares.webp",
+    "prompt": "a brown hen egg in a small straw nest"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un animal ovipare pond des œufs."
+            },
+            {
+              "texte": "Un animal vivipare porte son petit dans son ventre."
+            },
+            {
+              "texte": "Presque tous les mammifères sont vivipares."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les ovipares",
+              "contenu": [
+                {
+                  "p": "Un animal **ovipare** pond des œufs. Le petit se développe dans l’œuf, hors du corps de sa mère. Les oiseaux, les grenouilles et la plupart des poissons sont ovipares."
+                },
+                {
+                  "figures": [
+                    "cycle œuf ; poussin ; poule"
+                  ]
+                },
+                {
+                  "p": "La poule couve ses œufs pendant environ 21 jours, avant que le poussin sorte."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les vivipares",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un animal **vivipare** porte son petit dans son ventre. Le petit naît déjà formé. Presque tous les mammifères sont vivipares : le chat, la vache, le dauphin, la chauve-souris. Après la naissance, la mère allaite ses petits. Une exception existe : l’ornithorynque, un mammifère d’Australie, pond des œufs."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Qui est qui ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Animal",
+                      "Comment il naît"
+                    ],
+                    [
+                      "la poule",
+                      "un œuf pondu"
+                    ],
+                    [
+                      "la grenouille",
+                      "un œuf pondu"
+                    ],
+                    [
+                      "le chat",
+                      "un petit déjà formé"
+                    ],
+                    [
+                      "le dauphin",
+                      "un petit déjà formé"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Voler ne veut pas dire pondre des œufs. La chauve-souris vole, mais c’est un mammifère vivipare."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un animal ovipare est un animal qui…<span class=\"choix longs\"><span><b>a</b> pond des œufs</span><span><b>b</b> allaite ses petits</span><span><b>c</b> vit toujours dans l’eau</span><span><b>d</b> porte son petit dans son ventre</span></span>",
+            "Les têtards sortent d’œufs pondus dans l’eau par la grenouille. La grenouille est…<span class=\"choix longs\"><span><b>a</b> un oiseau</span><span><b>b</b> vivipare</span><span><b>c</b> un mammifère</span><span><b>d</b> ovipare</span></span>",
+            "Le dauphin vit dans l’eau, comme les poissons. Comment naît son petit ?<span class=\"choix longs\"><span><b>a</b> D’un œuf pondu dans l’eau</span><span><b>b</b> Vivant, du ventre de sa mère</span><span><b>c</b> D’un œuf collé à un rocher</span><span><b>d</b> D’un œuf couvé sur la plage</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

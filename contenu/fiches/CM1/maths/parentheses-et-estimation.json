@@ -1,0 +1,125 @@
+{
+  "titre": "Parenthèses et estimation",
+  "accroche": "Les parenthèses se calculent en premier.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/parentheses-et-estimation.webp",
+    "prompt": "a pocket calculator with large buttons and a blank screen, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je calcule d’abord entre parenthèses : 20 − (5 + 3) = 12."
+            },
+            {
+              "texte": "La multiplication passe avant l’addition : 4 + 3 × 2 = 10."
+            },
+            {
+              "texte": "Estimer, c’est arrondir : 48 × 21 est proche de 50 × 20 = 1 000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La multiplication d’abord",
+              "contenu": [
+                {
+                  "p": "Sans parenthèses, la multiplication passe **avant** l’addition et la soustraction."
+                },
+                {
+                  "calculs": [
+                    "3 + 2 × 2 = 3 + 4 = 7"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les parenthèses",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les **parenthèses** changent l’ordre : on calcule d’abord ce qu’il y a dedans."
+                },
+                {
+                  "calculs": [
+                    "(3 + 2) × 2 = 5 × 2 = 10"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 10 : 5 ; 5"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Estimer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "**Estimer**, c’est arrondir les nombres pour trouver vite un résultat proche. Cela permet de vérifier un calcul."
+                },
+                {
+                  "calculs": [
+                    "48 × 21 ≈ 50 × 20 = 1 000"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 40 60 5 nombres : 48=A"
+                  ]
+                },
+                {
+                  "p": "48 est tout près de 50 : on arrondit à la dizaine."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3 + 2 × 2 ne fait pas 10 : calculer de gauche à droite, c’est se tromper !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "5 + 2 × 3 = ?<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 30</span><span><b>c</b> 11</span><span><b>d</b> 10</span></span>",
+            "4 × (6 − 2) = ?<span class=\"choix\"><span><b>a</b> 22</span><span><b>b</b> 8</span><span><b>c</b> 24</span><span><b>d</b> 16</span></span>",
+            "24 − 3 × 5 = ?<span class=\"choix\"><span><b>a</b> 21</span><span><b>b</b> 105</span><span><b>c</b> 15</span><span><b>d</b> 9</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

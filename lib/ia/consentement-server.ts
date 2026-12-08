@@ -1,7 +1,7 @@
 import type { SupabaseClient } from '@supabase/supabase-js'
 import { cookies } from 'next/headers'
 import { isMissingSchemaObject } from '@/lib/schema-fallback'
-import { COOKIE_IA, COOKIE_IA_DUREE_S, cookieIaVautPour } from '@/lib/ia/consentement'
+import { COOKIE_IA, COOKIE_IA_DUREE_S, cookieIaVautPour, iaFermeeA } from '@/lib/ia/consentement'
 
 // -----------------------------------------------------------------------------
 // L'ACCORD AVANT L'IA, CÔTÉ SERVEUR (20/11/2026, migration 620). Chaque action
@@ -15,14 +15,14 @@ import { COOKIE_IA, COOKIE_IA_DUREE_S, cookieIaVautPour } from '@/lib/ia/consent
 // hérite pas) ; il est effacé au retrait de l'accord et à la déconnexion.
 // -----------------------------------------------------------------------------
 
-/** L'élève a-t-il donné son accord ? Sans réponse lisible de la base : non. */
+/** L'élève a-t-il donné son accord ? Sans réponse lisible de la base : non. Au primaire : jamais. */
 export async function iaConsentie(supabase: SupabaseClient, userId: string): Promise<boolean> {
   const { data, error } = await supabase
     .from('profiles')
-    .select('ia_consentement_le')
+    .select('ia_consentement_le, grade_level')
     .eq('id', userId)
-    .maybeSingle<{ ia_consentement_le: string | null }>()
-  if (!error) return Boolean(data?.ia_consentement_le)
+    .maybeSingle<{ ia_consentement_le: string | null; grade_level: string | null }>()
+  if (!error) return Boolean(data?.ia_consentement_le) && !iaFermeeA(data?.grade_level)
   if (isMissingSchemaObject(error)) return cookieIaVautPour((await cookies()).get(COOKIE_IA)?.value, userId)
   console.error('[ia] accord illisible :', error.message)
   return false

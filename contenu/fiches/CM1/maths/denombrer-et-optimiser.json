@@ -1,0 +1,137 @@
+{
+  "titre": "Dénombrer et optimiser",
+  "accroche": "Combien de menus possibles ? On les compte tous.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/denombrer-et-optimiser.webp",
+    "prompt": "a lunch tray with a sandwich, an apple and a small juice box, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour ne rien oublier, je fais un tableau ou une liste organisée."
+            },
+            {
+              "texte": "2 entrées et 3 plats donnent 2 × 3 = 6 menus."
+            },
+            {
+              "texte": "Optimiser, c’est trouver le moins cher ou le moins de voyages."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Faire un tableau",
+              "contenu": [
+                {
+                  "p": "On range toutes les possibilités, sans en oublier."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Entrée",
+                      "poisson",
+                      "pâtes",
+                      "poulet"
+                    ],
+                    [
+                      "salade",
+                      "menu 1",
+                      "menu 2",
+                      "menu 3"
+                    ],
+                    [
+                      "melon",
+                      "menu 4",
+                      "menu 5",
+                      "menu 6"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Il y a **6 menus** possibles."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Compter avec une multiplication",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Chaque entrée se marie avec les 3 plats. On multiplie."
+                },
+                {
+                  "figures": [
+                    "objets fleur 2x3"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "2 × 3 = 6 menus"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Optimiser",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "**Optimiser**, c’est trouver la meilleure solution : la moins chère, ou celle qui demande le moins de voyages. Pour emmener 17 élèves dans des voitures de 5 places, on fait 17 ÷ 5 = 3, reste 2. Il faut une 4e voiture."
+                },
+                {
+                  "figures": [
+                    "droite 0 20 5 nombres : 17=A"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Sans tableau ni liste, on oublie des cas ou on en compte deux fois !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un sandwich se compose de 1 pain parmi 2 et 1 garniture parmi 3. Combien de sandwichs différents ?<span class=\"choix\"><span><b>a</b> 9</span><span><b>b</b> 5</span><span><b>c</b> 6</span><span><b>d</b> 3</span></span>",
+            "Combien de nombres à deux chiffres avec 3 et 5, chacun utilisé une fois ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 2</span><span><b>c</b> 1</span><span><b>d</b> 6</span></span>",
+            "Un menu : 3 entrées, 2 plats et 2 desserts. Combien de menus ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 10</span><span><b>c</b> 7</span><span><b>d</b> 6</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

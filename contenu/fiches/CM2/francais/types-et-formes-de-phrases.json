@@ -1,0 +1,129 @@
+{
+  "titre": "Types et formes de phrases",
+  "accroche": "Informer, demander, ordonner : trois buts, trois types.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/types-et-formes-de-phrases.webp",
+    "prompt": "a red megaphone next to a small yellow question mark sign on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Trois types : déclaratif, interrogatif, impératif."
+            },
+            {
+              "texte": "Deux formes : négative (ne… pas) et exclamative (!)."
+            },
+            {
+              "texte": "Le type dit ce que fait la phrase, la forme dit comment."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trois types",
+              "contenu": [
+                {
+                  "p": "Le **type** d’une phrase dit ce qu’elle fait."
+                },
+                {
+                  "liste": [
+                    "**déclarative** : elle donne une information. Le ballon est dans le gymnase.",
+                    "**interrogative** : elle pose une question et finit par un point d’interrogation. Où est le ballon ?",
+                    "**impérative** : elle donne un ordre ou un conseil. Passe-moi le ballon."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les formes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La **forme** s’ajoute au type. Une phrase peut être **négative** : elle contient « ne… pas », « ne… plus », « ne… jamais ». Elle peut être **exclamative** : elle exprime une émotion et finit par un point d’exclamation."
+                },
+                {
+                  "figures": [
+                    "phrase [Tom|sujet] [ne|négation] [joue|verbe] [plus|négation] [dans la cour|lieu]."
+                  ]
+                },
+                {
+                  "p": "Attention : devant une voyelle, « ne » devient « n’ » : Tom n’aime pas perdre."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Poser une question de trois façons",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Façon",
+                      "Exemple"
+                    ],
+                    [
+                      "Avec l’intonation",
+                      "Tu viens ?"
+                    ],
+                    [
+                      "Avec « est-ce que »",
+                      "Est-ce que tu viens ?"
+                    ],
+                    [
+                      "Avec l’inversion",
+                      "Viens-tu ?"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Type et forme sont deux choses différentes. « Ne cours pas ! » est impérative ET négative."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le type de la phrase « Range ta chambre. » ?<span class=\"choix longs\"><span><b>a</b> Négatif</span><span><b>b</b> Impératif</span><span><b>c</b> Interrogatif</span><span><b>d</b> Déclaratif</span></span>",
+            "Quelle phrase est impérative ET négative ?<span class=\"choix longs\"><span><b>a</b> Ne cours-tu pas dans le couloir ?</span><span><b>b</b> Cours dans le couloir.</span><span><b>c</b> Ne cours pas dans le couloir.</span><span><b>d</b> Tu ne cours pas dans le couloir.</span></span>",
+            "Quelle phrase interrogative utilise « est-ce que » ?<span class=\"choix longs\"><span><b>a</b> Qui a gagné ?</span><span><b>b</b> Zoé a-t-elle gagné ?</span><span><b>c</b> Zoé a gagné ?</span><span><b>d</b> Est-ce que Zoé a gagné ?</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

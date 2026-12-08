@@ -1,0 +1,137 @@
+{
+  "titre": "Triangles et quadrilatères",
+  "accroche": "Panneaux, fenêtres, cerfs-volants : quelle forme ?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/triangles-et-quadrilateres.webp",
+    "prompt": "a cut out paper kite shaped like a diamond with a long tail, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un triangle a 3 côtés, un quadrilatère en a 4."
+            },
+            {
+              "texte": "Triangle rectangle : un angle droit. Triangle isocèle : deux côtés égaux."
+            },
+            {
+              "texte": "Un carré a 4 côtés égaux et 4 angles droits."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les triangles",
+              "contenu": [
+                {
+                  "p": "Un **triangle** a trois côtés. Selon ses côtés et ses angles, il a un nom :"
+                },
+                {
+                  "liste": [
+                    "le triangle **rectangle** a un angle droit ;",
+                    "le triangle **isocèle** a deux côtés de même longueur ;",
+                    "le triangle **équilatéral** a trois côtés de même longueur."
+                  ]
+                },
+                {
+                  "figures": [
+                    "forme triangle rectangle ; triangle isocèle ; triangle équilatéral"
+                  ]
+                },
+                {
+                  "p": "Un triangle sans rien de particulier est dit quelconque."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lire les codages",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Sur un dessin, les petits traits identiques montrent les côtés de même longueur. Le petit carré montre un angle droit."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les quadrilatères",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **quadrilatère** a quatre côtés."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Figure",
+                      "Comment la reconnaître"
+                    ],
+                    [
+                      "Carré",
+                      "4 côtés égaux, 4 angles droits"
+                    ],
+                    [
+                      "Rectangle",
+                      "4 angles droits"
+                    ],
+                    [
+                      "Losange",
+                      "4 côtés égaux"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "forme carré ; rectangle ; losange"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un losange n’a pas forcément d’angle droit : c’est ce qui le distingue du carré."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de côtés a un quadrilatère ?<span class=\"choix\"><span><b>a</b> 3</span><span><b>b</b> 4</span><span><b>c</b> 6</span><span><b>d</b> 5</span></span>",
+            "Un triangle a des côtés de 5 cm, 5 cm et 3 cm. C’est un triangle…<span class=\"choix longs\"><span><b>a</b> rectangle</span><span><b>b</b> isocèle</span><span><b>c</b> équilatéral</span><span><b>d</b> quelconque</span></span>",
+            "Un quadrilatère a quatre angles droits, deux côtés de 6 cm et deux de 3 cm. C’est un…<span class=\"choix longs\"><span><b>a</b> rectangle</span><span><b>b</b> carré</span><span><b>c</b> trapèze</span><span><b>d</b> losange</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

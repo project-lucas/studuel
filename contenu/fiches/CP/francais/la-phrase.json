@@ -1,0 +1,102 @@
+{
+  "titre": "La phrase",
+  "accroche": "Une majuscule, un point, et une idée !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/la-phrase.webp",
+    "prompt": "a small cartoon train with three wagons and a red caboose"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une phrase commence par une majuscule."
+            },
+            {
+              "texte": "Une phrase finit par un point."
+            },
+            {
+              "texte": "Une phrase veut dire quelque chose."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trois secrets",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Elle commence par une **majuscule**.",
+                    "Elle finit par un **point**.",
+                    "Elle **veut dire** quelque chose."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "L’ordre des mots",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les mots ont une place, comme les wagons."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Ça va",
+                      "Ça ne va pas"
+                    ],
+                    [
+                      "Le lapin saute.",
+                      "Saute lapin le."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le bout de la ligne, ce n’est pas la fin de la phrase. Cherche le point !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Une phrase commence toujours par…<span class=\"choix longs\"><span><b>a</b> une majuscule</span><span><b>b</b> une virgule</span><span><b>c</b> un chiffre</span><span><b>d</b> un point</span></span>",
+            "« Il neige. Zoé sort. Elle fait une boule. » Il y a combien de phrases ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 1</span><span><b>c</b> 3</span><span><b>d</b> 2</span></span>",
+            "« Le lapin mange. » Il y a combien de mots ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 4</span><span><b>c</b> 3</span><span><b>d</b> 1</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) c"
+        }
+      ]
+    }
+  ]
+}

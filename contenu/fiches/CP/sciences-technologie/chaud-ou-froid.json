@@ -1,0 +1,105 @@
+{
+  "titre": "Chaud ou froid",
+  "accroche": "Le thermomètre dit s’il fait chaud ou froid.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/sciences-technologie/chaud-ou-froid.webp",
+    "prompt": "a big red thermometer between a smiling sun and a snowflake"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le thermomètre mesure la température."
+            },
+            {
+              "texte": "Plus le rouge monte, plus il fait chaud."
+            },
+            {
+              "texte": "À 0 degré, l’eau gèle."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire le thermomètre",
+              "contenu": [
+                {
+                  "p": "Le rouge monte : il fait plus chaud. Le rouge descend : il fait plus froid."
+                },
+                {
+                  "figures": [
+                    "thermometre 5 ; 30"
+                  ]
+                },
+                {
+                  "p": "À gauche, 5 degrés : il fait froid. À droite, 30 degrés : il fait chaud."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Zéro degré",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "À **0 degré**, l’eau gèle. Il y a de la glace dehors."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Attention, danger",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le four brûle. La plaque brûle aussi. On ne touche pas !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Toucher ne suffit pas pour savoir. Le thermomètre, lui, ne se trompe pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel objet dit s’il fait chaud ou froid ?<span class=\"choix longs\"><span><b>a</b> le thermomètre</span><span><b>b</b> la règle</span><span><b>c</b> la montre</span><span><b>d</b> la balance</span></span>",
+            "À 0 degré dehors, que devient l’eau ?<span class=\"choix longs\"><span><b>a</b> de la glace</span><span><b>b</b> du sable</span><span><b>c</b> de la fumée</span><span><b>d</b> du jus</span></span>",
+            "Où ranges-tu la glace à la fraise ?<span class=\"choix longs\"><span><b>a</b> dans le four</span><span><b>b</b> au congélateur</span><span><b>c</b> sur la table</span><span><b>d</b> au soleil</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

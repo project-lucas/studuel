@@ -6,6 +6,7 @@ import ModeTicket from '@/components/defi/ModeTicket'
 import SubjectGames from '@/components/reviser/SubjectGames'
 import NiveauOrthographe from '@/components/francais/NiveauOrthographe'
 import NiveauOrthographeCarte from '@/components/francais/NiveauOrthographeCarte'
+import { estPrimaire } from '@/lib/primaire'
 import { billetDictee } from '@/lib/reviser/billets-matiere'
 
 /**
@@ -31,10 +32,13 @@ const MATIERE_TEST_NIVEAU = 'francais'
 export default function TrainingPanel({
   subject,
   premium = false,
+  classe,
 }: {
   subject: { slug: string; name: string }
   /** Abonné Studuel+ : tous les jeux de la matière s'ouvrent. */
   premium?: boolean
+  /** La classe de l'élève : le primaire n'a ni le test d'orthographe ni la dictée du collège. */
+  classe?: string | null
 }) {
   // Le test de niveau prend le panneau entier, comme le combat de boss : neuf
   // questions sans correction ne se lisent pas dans une carte de trois lignes.
@@ -43,7 +47,7 @@ export default function TrainingPanel({
     return <NiveauOrthographe onClose={() => setTestNiveau(false)} />
   }
 
-  const estFrancais = subject.slug === MATIERE_TEST_NIVEAU
+  const estFrancais = subject.slug === MATIERE_TEST_NIVEAU && !estPrimaire(classe)
 
   return (
     <>
@@ -67,7 +71,7 @@ export default function TrainingPanel({
               les autres dossiers serait une porte qui ne s'ouvre pas. */}
           {estFrancais ? <ModeTicket ticket={billetDictee()} /> : null}
 
-          <SubjectGames subject={subject} premium={premium} enTete={false} />
+          <SubjectGames subject={subject} premium={premium} classe={classe} enTete={false} />
         </div>
       </section>
     </>

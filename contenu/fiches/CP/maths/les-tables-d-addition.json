@@ -1,0 +1,117 @@
+{
+  "titre": "Les tables d’addition",
+  "accroche": "Deux dés, un calcul : plus besoin de compter !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-tables-d-addition.webp",
+    "prompt": "two big glossy white dice with round plum dots"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "4 + 3, c’est pareil que 3 + 4."
+            },
+            {
+              "texte": "Je pars du plus grand nombre."
+            },
+            {
+              "texte": "Pour 8 + 5, je passe par 10 : 8 + 2, puis encore 3."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter",
+              "contenu": [
+                {
+                  "figures": [
+                    "objets bille 4+3"
+                  ]
+                },
+                {
+                  "p": "On part du plus grand : 4. Puis on avance de 3 : 5, 6, 7."
+                },
+                {
+                  "calculs": [
+                    "4 + 3 = 7"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dans les deux sens",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "4 + 3 et 3 + 4, c’est **pareil** ! Tu apprends deux calculs d’un coup."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Passer par 10",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour 8 + 5, on remplit d’abord la boîte de 10."
+                },
+                {
+                  "figures": [
+                    "boite 8+5"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "8 + 2 = 10 → 10 + 3 = 13"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour 8 + 3, ne compte pas le 8. On dit : 9, 10, 11."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "4 + 3 = ……<span class=\"choix\"><span><b>a</b> 43</span><span><b>b</b> 8</span><span><b>c</b> 7</span><span><b>d</b> 6</span></span>",
+            "7 + 6 = ……<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 13</span><span><b>c</b> 14</span><span><b>d</b> 76</span></span>",
+            "Tom a 7 billes. Il en gagne 4, puis 2. Il a combien de billes ?<span class=\"choix\"><span><b>a</b> 11</span><span><b>b</b> 12</span><span><b>c</b> 13</span><span><b>d</b> 9</span></span>"
+          ],
+          "reponses": "1) c · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

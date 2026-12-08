@@ -1,0 +1,120 @@
+{
+  "titre": "Comparer, encadrer, ranger",
+  "accroche": "Quel stade est le plus grand ? On compare, on range.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/comparer-encadrer-ranger.webp",
+    "prompt": "three wooden blocks of different heights lined up from smallest to tallest, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Plus de chiffres, plus grand. Sinon, on compare chiffre à chiffre, de gauche à droite."
+            },
+            {
+              "texte": "Croissant : du plus petit au plus grand. Décroissant : l’inverse."
+            },
+            {
+              "texte": "Encadrer 4 628 : 4 000 &lt; 4 628 &lt; 5 000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comparer",
+              "contenu": [
+                {
+                  "p": "Un nombre avec **plus de chiffres** est plus grand : 45 328 > 9 876. Avec le **même nombre de chiffres**, on compare de gauche à droite, au premier chiffre différent."
+                },
+                {
+                  "calculs": [
+                    "45 328 &lt; 45 700 (3 centaines &lt; 7 centaines)"
+                  ]
+                },
+                {
+                  "p": "Les signes : **&lt;** veut dire « plus petit que », **>** veut dire « plus grand que »."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ranger",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "**Croissant** : du plus petit au plus grand. **Décroissant** : du plus grand au plus petit."
+                },
+                {
+                  "figures": [
+                    "droite 0 50000 10000 : 9876=A 45328=B"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Encadrer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "**Encadrer** un nombre, c’est le coincer entre deux nombres ronds qui se suivent."
+                },
+                {
+                  "calculs": [
+                    "45 000 &lt; 45 328 &lt; 46 000"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 45000 46000 100 : 45328=A"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un nombre à 5 chiffres est toujours plus grand qu’un nombre à 4 chiffres : pas besoin de regarder la suite."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel signe convient : 4 520 … 4 502 ?<span class=\"choix\"><span><b>a</b> &lt;</span><span><b>b</b> =</span><span><b>c</b> ≠</span><span><b>d</b> ></span></span>",
+            "Quel nombre est compris entre 45 000 et 46 000 ?<span class=\"choix\"><span><b>a</b> 46 328</span><span><b>b</b> 44 999</span><span><b>c</b> 54 500</span><span><b>d</b> 45 328</span></span>",
+            "Un stade a 38 450 places, un autre 83 450. Lequel est le plus grand ?<span class=\"choix longs\"><span><b>a</b> Le second</span><span><b>b</b> On ne sait pas</span><span><b>c</b> Le premier</span><span><b>d</b> Les deux autant</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

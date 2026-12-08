@@ -1,0 +1,121 @@
+{
+  "titre": "Comparer et ranger",
+  "accroche": "Qui en a le plus ? Regarde les dizaines !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/comparer-et-ranger.webp",
+    "prompt": "a friendly green cartoon crocodile with its mouth wide open"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je regarde d’abord les dizaines."
+            },
+            {
+              "texte": "Si c’est pareil, je regarde les unités."
+            },
+            {
+              "texte": "Le signe s’ouvre vers le plus grand : 34 > 28."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "D’abord les dizaines",
+              "contenu": [
+                {
+                  "figures": [
+                    "blocs 34",
+                    "blocs 28"
+                  ]
+                },
+                {
+                  "p": "34 a **3 dizaines**. 28 a **2 dizaines**. 34 est plus grand !"
+                },
+                {
+                  "calculs": [
+                    "34 > 28"
+                  ]
+                },
+                {
+                  "p": "Le signe, c’est la bouche d’un crocodile. Elle mange le plus grand."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Puis les unités",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "52 et 57 ont 5 dizaines. On regarde les unités : 2 est plus petit que 7."
+                },
+                {
+                  "calculs": [
+                    "52 &lt; 57"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Ranger",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Du plus petit au plus grand :"
+                },
+                {
+                  "calculs": [
+                    "15 → 28 → 34"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "19 a un grand 9. Mais 21 a plus de dizaines : 21 gagne !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le plus grand nombre ?<span class=\"choix\"><span><b>a</b> 50</span><span><b>b</b> 52</span><span><b>c</b> 49</span><span><b>d</b> 25</span></span>",
+            "67 …… 63<span class=\"choix\"><span><b>a</b> ></span><span><b>b</b> =</span><span><b>c</b> +</span><span><b>d</b> &lt;</span></span>",
+            "Range du plus grand au plus petit.<span class=\"choix longs\"><span><b>a</b> 76, 67, 60</span><span><b>b</b> 67, 76, 60</span><span><b>c</b> 76, 60, 67</span><span><b>d</b> 60, 67, 76</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

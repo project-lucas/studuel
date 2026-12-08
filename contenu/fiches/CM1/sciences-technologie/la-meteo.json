@@ -1,0 +1,131 @@
+{
+  "titre": "La météo",
+  "accroche": "Soleil, pluie ou vent : lire le ciel et les instruments.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/la-meteo.webp",
+    "prompt": "a small rain gauge with a transparent measuring tube on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La météo, c’est le temps qu’il fait ici et maintenant."
+            },
+            {
+              "texte": "Thermomètre, pluviomètre, girouette : chacun sa mesure."
+            },
+            {
+              "texte": "L’eau s’évapore, forme des nuages, puis retombe en pluie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le temps qu’il fait",
+              "contenu": [
+                {
+                  "p": "La **météo**, c’est le temps qu’il fait, ici et maintenant : soleil, nuages, pluie, vent, chaud ou froid. Elle peut changer d’une heure à l’autre."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les instruments de mesure",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Instrument",
+                      "Il mesure"
+                    ],
+                    [
+                      "thermomètre",
+                      "la température, en °C"
+                    ],
+                    [
+                      "pluviomètre",
+                      "la pluie tombée, en mm"
+                    ],
+                    [
+                      "girouette",
+                      "d’où vient le vent"
+                    ],
+                    [
+                      "anémomètre",
+                      "la vitesse du vent"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "thermometre 0 ; 20"
+                  ]
+                },
+                {
+                  "p": "À 0 °C, l’eau gèle. À 20 °C, il fait doux."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "D’où vient la pluie ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Le Soleil chauffe l’eau des mers et des rivières : elle s’**évapore**. En montant, elle forme des nuages, faits de minuscules gouttes d’eau ou de glace. Puis elle retombe en pluie."
+                },
+                {
+                  "figures": [
+                    "planche eau"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un vent d’ouest vient de l’ouest : il souffle de l’ouest vers l’est. La girouette pointe vers l’endroit d’où le vent vient."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel instrument mesure la température ?<span class=\"choix longs\"><span><b>a</b> Un pluviomètre</span><span><b>b</b> Une girouette</span><span><b>c</b> Un anémomètre</span><span><b>d</b> Un thermomètre</span></span>",
+            "Un vent d’ouest souffle…<span class=\"choix longs\"><span><b>a</b> de l’ouest vers l’est</span><span><b>b</b> du sud vers le nord</span><span><b>c</b> de l’est vers l’ouest</span><span><b>d</b> du nord vers le sud</span></span>",
+            "La girouette pointe vers l’est. D’où vient le vent ?<span class=\"choix longs\"><span><b>a</b> Du nord</span><span><b>b</b> De l’ouest</span><span><b>c</b> Du sud</span><span><b>d</b> De l’est</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) d"
+        }
+      ]
+    }
+  ]
+}

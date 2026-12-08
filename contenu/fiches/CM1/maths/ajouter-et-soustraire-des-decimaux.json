@@ -1,0 +1,117 @@
+{
+  "titre": "Ajouter et soustraire des décimaux",
+  "accroche": "Aligner les virgules : la clé de la colonne.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/ajouter-et-soustraire-des-decimaux.webp",
+    "prompt": "a small wicker shopping basket with a few fruits and a blank price tag, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Je pose en colonnes : virgule sous virgule."
+            },
+            {
+              "texte": "Je complète avec des zéros : 4,5 devient 4,50."
+            },
+            {
+              "texte": "Je calcule comme avec des entiers, puis je recopie la virgule."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Aligner les virgules",
+              "contenu": [
+                {
+                  "p": "On écrit les nombres en colonnes : unités sous unités, dixièmes sous dixièmes, centièmes sous centièmes. Les **virgules** sont l’une sous l’autre."
+                },
+                {
+                  "figures": [
+                    "numeration 3,45"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Additionner",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On additionne comme des entiers, de droite à gauche, avec les retenues. On recopie la virgule dans le résultat."
+                },
+                {
+                  "calculs": [
+                    "3,45 + 1,80 = 5,25"
+                  ]
+                },
+                {
+                  "figures": [
+                    "droite 0 6 1 nombres : 3,45=A 5,25=B"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Soustraire",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si un nombre a moins de chiffres, on complète avec des zéros : 5 devient 5,00."
+                },
+                {
+                  "calculs": [
+                    "5 − 1,80 = 5,00 − 1,80 = 3,20"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "4,5 + 2,35 ne fait pas 2,80 : on aligne les virgules, pas les derniers chiffres !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "2,5 + 1,3 = ?<span class=\"choix\"><span><b>a</b> 38</span><span><b>b</b> 3,08</span><span><b>c</b> 1,2</span><span><b>d</b> 3,8</span></span>",
+            "Inès paie un cahier à 3,45 € et un stylo à 1,80 €. Total ?<span class=\"choix\"><span><b>a</b> 4,25 €</span><span><b>b</b> 5,15 €</span><span><b>c</b> 5,05 €</span><span><b>d</b> 5,25 €</span></span>",
+            "Un sac pèse 9,3 kg. On en retire 4,75 kg de pommes. Il pèse maintenant :<span class=\"choix longs\"><span><b>a</b> 5,55 kg</span><span><b>b</b> 4,55 kg</span><span><b>c</b> 4,45 kg</span><span><b>d</b> 14,05 kg</span></span>"
+          ],
+          "reponses": "1) d · 2) d · 3) b"
+        }
+      ]
+    }
+  ]
+}

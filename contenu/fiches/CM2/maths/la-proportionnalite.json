@@ -1,0 +1,124 @@
+{
+  "titre": "La proportionnalité",
+  "accroche": "Deux fois plus de pains, deux fois plus à payer.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/la-proportionnalite.webp",
+    "prompt": "a row of identical round loaves of bread on a baker shelf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Si l’un est multiplié par 3, l’autre aussi : c’est proportionnel."
+            },
+            {
+              "texte": "Je peux aussi additionner deux résultats que je connais."
+            },
+            {
+              "texte": "Beaucoup de situations ne sont pas proportionnelles : l’âge, la taille."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Quand c’est proportionnel",
+              "contenu": [
+                {
+                  "p": "Deux grandeurs sont **proportionnelles** quand, si l’une est multipliée par 2, 3 ou 4, l’autre est multipliée par le même nombre. Par exemple : « Si j’achète 3 fois plus de pains, je paie 3 fois plus. »"
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Utiliser « fois plus »",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "12 pains, c’est 3 fois 4 pains. Le prix est donc 3 fois plus grand."
+                },
+                {
+                  "figures": [
+                    "schema ? : 7 ; 7 ; 7"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "4 pains → × 3 → 12 pains",
+                    "3 × 7 € = 21 €"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Additionner deux résultats",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si 3 cahiers coûtent 6 € et si 2 cahiers coûtent 4 €, alors 5 cahiers coûtent 6 € + 4 € = 10 €."
+                },
+                {
+                  "figures": [
+                    "schema ? : 6 ; 4"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "Quand ce n’est pas proportionnel",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "Quand Zoé a 3 ans, sa cousine Jade en a 6. Quand Zoé a 9 ans, Jade n’a pas 18 ans, mais 12 ans. L’âge n’est pas proportionnel."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Si 2 pains coûtent 3 €, 4 pains ne coûtent pas 5 €. On a doublé le nombre de pains, donc on double le prix : 6 €."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un stylo coûte 2 €. Combien coûtent 5 stylos ?<span class=\"choix\"><span><b>a</b> 7 €</span><span><b>b</b> 25 €</span><span><b>c</b> 10 €</span><span><b>d</b> 5 €</span></span>",
+            "2 crêpes demandent 1 œuf. Combien faut-il d’œufs pour 8 crêpes ?<span class=\"choix\"><span><b>a</b> 16</span><span><b>b</b> 6</span><span><b>c</b> 4</span><span><b>d</b> 7</span></span>",
+            "3 billets de cinéma coûtent 21 €, 2 billets coûtent 14 €. Combien coûtent 5 billets ?<span class=\"choix\"><span><b>a</b> 294 €</span><span><b>b</b> 35 €</span><span><b>c</b> 42 €</span><span><b>d</b> 29 €</span></span>"
+          ],
+          "reponses": "1) c · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,140 @@
+{
+  "titre": "Décrire quelqu’un",
+  "accroche": "Tall, short, funny : qui est-ce ?",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/anglais/decrire-quelqu-un.webp",
+    "prompt": "a detective magnifying glass over a hat, glasses and a moustache"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“He is tall.” : avec “be”, la taille et le caractère."
+            },
+            {
+              "texte": "“She has got long hair.” : avec “have got”, les cheveux et les yeux."
+            },
+            {
+              "texte": "L’adjectif se place avant le nom et ne prend jamais de “s”."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Avec “be” : comment il est",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“He is tall.”",
+                      "Il est grand."
+                    ],
+                    [
+                      "“She is short.”",
+                      "Elle est petite."
+                    ],
+                    [
+                      "“They are funny.”",
+                      "Ils sont drôles."
+                    ],
+                    [
+                      "“You are kind.”",
+                      "Tu es gentil."
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Avec “have got” : ce qu’il a",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“She has got long hair.”",
+                      "Elle a les cheveux longs."
+                    ],
+                    [
+                      "“He has got green eyes.”",
+                      "Il a les yeux verts."
+                    ],
+                    [
+                      "“I have got glasses.”",
+                      "J’ai des lunettes."
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image oeil ; chapeau"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La règle de l’adjectif",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "L’adjectif se met **avant** le nom et ne change **jamais** : “a blue eye”, “two blue eyes”."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "On ne dit pas “blues eyes”. C’est le nom qui prend le “s”, pas l’adjectif."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “He is tall” ?<span class=\"choix longs\"><span><b>a</b> Il est gentil</span><span><b>b</b> Il est grand</span><span><b>c</b> Il est petit</span><span><b>d</b> Il est drôle</span></span>",
+            "Quelle phrase anglaise est correcte ?<span class=\"choix longs\"><span><b>a</b> She have got long hair.</span><span><b>b</b> She has got long hair.</span><span><b>c</b> She is got long hair.</span><span><b>d</b> She has got hair long.</span></span>",
+            "“Has she got long hair?” Oui. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> Yes, I have.</span><span><b>b</b> Yes, she can.</span><span><b>c</b> Yes, she has.</span><span><b>d</b> Yes, she is.</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

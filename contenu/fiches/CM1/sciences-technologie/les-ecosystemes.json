@@ -1,0 +1,105 @@
+{
+  "titre": "Les écosystèmes",
+  "accroche": "Dans une mare, tout le monde dépend de tout le monde.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/les-ecosystemes.webp",
+    "prompt": "a small green frog sitting on a water lily leaf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un écosystème réunit un milieu et les êtres vivants qui y vivent."
+            },
+            {
+              "texte": "Dans une chaîne alimentaire, la flèche veut dire « est mangé par »."
+            },
+            {
+              "texte": "Si un maillon disparaît, toute la chaîne est touchée."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Un milieu et ses habitants",
+              "contenu": [
+                {
+                  "p": "Un **écosystème** réunit un milieu et les êtres vivants qui y vivent. Le milieu, c’est l’eau, le sol, la lumière, la température. Une mare, une forêt, une prairie ou l’océan sont des écosystèmes."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Qui mange qui ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une **chaîne alimentaire** montre qui mange qui. La flèche veut dire « est mangé par ». Chaque être vivant en est un **maillon**."
+                },
+                {
+                  "figures": [
+                    "chaine feuille → chenille → mésange → épervier"
+                  ]
+                },
+                {
+                  "p": "Les plantes vertes fabriquent leur matière avec la lumière. Les animaux, eux, doivent manger des plantes ou d’autres animaux."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Tout est lié",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Si les chenilles disparaissent, les mésanges risquent de manquer de nourriture. Toute la chaîne est touchée. Les **décomposeurs**, comme les champignons et les bactéries, transforment les feuilles mortes. Ils redonnent de la matière au sol."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La flèche va vers celui qui mange. Dans « herbe → lapin », c’est le lapin qui mange l’herbe."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Un écosystème, c’est…<span class=\"choix longs\"><span><b>a</b> Seulement des animaux</span><span><b>b</b> Un milieu et ses habitants</span><span><b>c</b> Seulement de l’eau et du sol</span><span><b>d</b> Seulement des plantes</span></span>",
+            "Les champignons et les bactéries qui transforment les feuilles mortes sont des…<span class=\"choix longs\"><span><b>a</b> herbivores</span><span><b>b</b> décomposeurs</span><span><b>c</b> carnivores</span><span><b>d</b> producteurs</span></span>",
+            "Quel être vivant d’une mare est un producteur ?<span class=\"choix longs\"><span><b>a</b> Le nénuphar</span><span><b>b</b> La grenouille</span><span><b>c</b> Le héron</span><span><b>d</b> La libellule</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

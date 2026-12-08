@@ -1,0 +1,133 @@
+{
+  "titre": "Les stratégies de calcul",
+  "accroche": "Calculer vite dans sa tête : les bonnes astuces.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-strategies-de-calcul.webp",
+    "prompt": "a small abacus with colorful beads, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour + 9, j’ajoute 10 et j’enlève 1 : 36 + 9 = 46 − 1 = 45."
+            },
+            {
+              "texte": "Je complète : de 64 à 100, il manque 6 puis 30, soit 36."
+            },
+            {
+              "texte": "Je décompose : 7 × 12 = 7 × 10 + 7 × 2 = 84."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Ajouter 9",
+              "contenu": [
+                {
+                  "p": "Ajouter 9, c’est ajouter 10 puis enlever 1 : on compense."
+                },
+                {
+                  "calculs": [
+                    "36 + 9 = 36 + 10 − 1 = 45"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Compléter",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Pour aller vite, je cherche ce qui manque pour arriver au nombre rond suivant."
+                },
+                {
+                  "figures": [
+                    "boite 7+3"
+                  ]
+                },
+                {
+                  "p": "De 7 à 10, il manque 3. Pareil pour 64 : de 64 à 70, il manque 6, puis de 70 à 100, il manque 30."
+                },
+                {
+                  "figures": [
+                    "droite 60 100 10 nombres : 64=A"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "100 − 64 = 6 + 30 = 36"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Décomposer",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Je coupe un nombre en morceaux faciles, puis je recolle."
+                },
+                {
+                  "calculs": [
+                    "7 × 12 = 7 × 10 + 7 × 2 = 70 + 14 = 84"
+                  ]
+                },
+                {
+                  "p": "Pour multiplier par 5, je multiplie par 10 et je prends la moitié."
+                },
+                {
+                  "calculs": [
+                    "5 × 18 = 180 ÷ 2 = 90"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour + 9, on enlève 1 après avoir ajouté 10 : 36 + 10 + 1 serait faux !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "47 + 9 = ?<span class=\"choix\"><span><b>a</b> 46</span><span><b>b</b> 56</span><span><b>c</b> 55</span><span><b>d</b> 57</span></span>",
+            "7 × 12 = ?<span class=\"choix\"><span><b>a</b> 84</span><span><b>b</b> 82</span><span><b>c</b> 19</span><span><b>d</b> 74</span></span>",
+            "2 × 49 = ?<span class=\"choix\"><span><b>a</b> 98</span><span><b>b</b> 418</span><span><b>c</b> 88</span><span><b>d</b> 100</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

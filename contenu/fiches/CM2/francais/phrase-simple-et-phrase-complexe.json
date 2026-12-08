@@ -1,0 +1,122 @@
+{
+  "titre": "Phrase simple et phrase complexe",
+  "accroche": "Compte les verbes : tu sauras si la phrase est complexe.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/phrase-simple-et-phrase-complexe.webp",
+    "prompt": "one short wooden chain link next to a longer chain of three links"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Phrase simple : un seul verbe conjugué."
+            },
+            {
+              "texte": "Phrase complexe : plusieurs verbes conjugués, donc plusieurs propositions."
+            },
+            {
+              "texte": "On relie par une virgule, un mot comme « et » ou un mot comme « quand »."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La phrase simple",
+              "contenu": [
+                {
+                  "p": "Une **phrase simple** contient **un seul verbe conjugué**. Elle peut être longue, mais elle n’a qu’une **proposition**."
+                },
+                {
+                  "p": "Hier soir, Awa a lu un long roman dans sa chambre."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La phrase complexe",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une **phrase complexe** contient **plusieurs verbes conjugués**, donc plusieurs propositions."
+                },
+                {
+                  "figures": [
+                    "phrase [Tom|sujet] [court|verbe 1], [Lina|sujet] [marche|verbe 2]."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Trois façons de relier les propositions",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Façon",
+                      "Exemple"
+                    ],
+                    [
+                      "La juxtaposition (une virgule)",
+                      "Il pleut, nous restons ici."
+                    ],
+                    [
+                      "La coordination (mais, ou, et, donc, car)",
+                      "Tom court et Lina marche."
+                    ],
+                    [
+                      "La subordination (quand, parce que, que, si)",
+                      "Tom court parce que le bus arrive."
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Une virgule ne rend pas une phrase complexe. Compte toujours les verbes conjugués."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de verbes conjugués y a-t-il dans « Le chat dort sur le canapé. » ?<span class=\"choix\"><span><b>a</b> 3</span><span><b>b</b> 1</span><span><b>c</b> 2</span><span><b>d</b> 0</span></span>",
+            "Quel mot relie les deux propositions de « Tom joue mais Lina lit. » ?<span class=\"choix\"><span><b>a</b> Tom</span><span><b>b</b> joue</span><span><b>c</b> mais</span><span><b>d</b> lit</span></span>",
+            "Combien de verbes conjugués y a-t-il dans « Inès pense que Lou viendra demain. » ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 1</span><span><b>c</b> 0</span><span><b>d</b> 3</span></span>"
+          ],
+          "reponses": "1) b · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "titre": "Se repérer",
+  "accroche": "À gauche, à droite : où est le chat ?",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/se-reperer.webp",
+    "prompt": "a cute orange kitten sitting on a cushion"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Au-dessus, en dessous, à gauche, à droite."
+            },
+            {
+              "texte": "Entre deux objets, c’est au milieu."
+            },
+            {
+              "texte": "Je ne compte pas la case de départ."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Autour du chat",
+              "contenu": [
+                {
+                  "figures": [
+                    "scene 3x3 : chaton b2 ; ballon b3 ; canard b1 ; pomme a2 ; livre c2"
+                  ]
+                },
+                {
+                  "p": "Le ballon est **au-dessus** du chat. Le canard est **en dessous**. La pomme est **à gauche**. Le livre est **à droite**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Avancer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "On suit les flèches, case par case."
+                },
+                {
+                  "figures": [
+                    "chemin 4x3 : a1 D D H"
+                  ]
+                },
+                {
+                  "p": "On part du rond rouge. On va **2 cases à droite**, puis **1 case en haut**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne compte pas la case de départ !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Le contraire de devant, c’est derrière. <b>Vrai ou faux ?</b>",
+            "Le chat est sous la table. Donc la table est sous le chat. <b>Vrai ou faux ?</b>",
+            "2 pas à droite, puis 2 pas à gauche : je reviens au départ. <b>Vrai ou faux ?</b>"
+          ],
+          "reponses": "1) vrai · 2) faux · 3) vrai"
+        }
+      ]
+    }
+  ]
+}

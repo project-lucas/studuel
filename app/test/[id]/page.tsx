@@ -23,6 +23,7 @@ import type { QuestionState } from '@/lib/questions/engine'
 import { getChapterMastery } from '@/lib/mastery-server'
 import { lireBrouillonDuQuiz } from '@/lib/quiz-brouillon-server'
 import { toutLire } from '@/lib/postgrest-pages'
+import { estPrimaire } from '@/lib/primaire'
 import {
   ENTRAINEMENT_MINIMUM,
   ENTRAINEMENT_TAILLE,
@@ -255,6 +256,8 @@ export default async function QuizPage({
           // chrono de la session s'y ajoute à l'écran, en direct.
           tempsTotalSecondes={tempsTotal}
           gradeLevel={quiz.grade_level}
+          // Pas de course contre la montre à six ans (lib/primaire).
+          chrono={!estPrimaire(quiz.grade_level)}
           backHref={backHref}
           // L'écran de fin en XP : ce qui est acquis, et la tentation d'après.
           maitrise={maitrise}

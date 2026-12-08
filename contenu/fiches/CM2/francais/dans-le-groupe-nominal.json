@@ -1,0 +1,141 @@
+{
+  "titre": "Dans le groupe nominal",
+  "accroche": "Le nom commande, les autres suivent.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/dans-le-groupe-nominal.webp",
+    "prompt": "three wooden toy ducks lined up in a row, each wearing a small colored scarf"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le nom noyau donne le genre et le nombre."
+            },
+            {
+              "texte": "Le déterminant et l’adjectif s’accordent avec le nom."
+            },
+            {
+              "texte": "Pluriels particuliers : -x (bijoux) et -al → -aux (chevaux)."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le nom donne le ton",
+              "contenu": [
+                {
+                  "p": "Le nom noyau impose son **genre** (masculin ou féminin) et son **nombre** (singulier ou pluriel). Le déterminant et l’adjectif s’**accordent** avec lui."
+                },
+                {
+                  "figures": [
+                    "phrase [Les|déterminant pluriel] [petites|adjectif féminin pluriel] [souris|nom noyau] [grises|adjectif féminin pluriel] dorment."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le féminin",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "En général, on ajoute **e** : un ami → une amie. Parfois, la fin change : un lion → une lionne."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le pluriel",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "En général, on ajoute **s** : un chat → des chats. Mais il y a des cas particuliers."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Singulier",
+                      "Pluriel"
+                    ],
+                    [
+                      "un bijou",
+                      "des bijoux"
+                    ],
+                    [
+                      "un cheval",
+                      "des chevaux"
+                    ],
+                    [
+                      "un bateau",
+                      "des bateaux"
+                    ],
+                    [
+                      "un nez",
+                      "des nez"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "La méthode",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "etapes": [
+                    "Je trouve le nom noyau.",
+                    "Je repère son genre et son nombre.",
+                    "J’accorde chaque autre mot."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les mots « rouge » ou « jaune » ne changent pas au féminin. Mais au pluriel, ils prennent un s : des fleurs rouges."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel groupe nominal est bien accordé ?<span class=\"choix longs\"><span><b>a</b> des chats noir</span><span><b>b</b> des chats noires</span><span><b>c</b> des chats noirs</span><span><b>d</b> des chat noirs</span></span>",
+            "Quel est le pluriel de « un journal local » ?<span class=\"choix longs\"><span><b>a</b> des journals locaux</span><span><b>b</b> des journaux locals</span><span><b>c</b> des journals locals</span><span><b>d</b> des journaux locaux</span></span>",
+            "Quel est le pluriel de « un animal sauvage » ?<span class=\"choix longs\"><span><b>a</b> des animaux sauvages</span><span><b>b</b> des animaux sauvagent</span><span><b>c</b> des animaux sauvage</span><span><b>d</b> des animals sauvages</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

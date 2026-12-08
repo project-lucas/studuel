@@ -1,0 +1,122 @@
+{
+  "titre": "Les nombres jusqu’à 100",
+  "accroche": "Soixante-dix, quatre-vingts… et enfin 100 !",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/les-nombres-jusqu-a-100.webp",
+    "prompt": "a big golden cartoon trophy cup full of shiny marbles"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "70, c’est 60 et 10."
+            },
+            {
+              "texte": "90, c’est 80 et 10."
+            },
+            {
+              "texte": "100, c’est 10 dizaines."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "De 60 à 79",
+              "contenu": [
+                {
+                  "p": "Après 69, on garde **soixante**. On ajoute 10, 11, 12…"
+                },
+                {
+                  "calculs": [
+                    "60 + 10 = 70",
+                    "60 + 15 = 75"
+                  ]
+                },
+                {
+                  "figures": [
+                    "blocs 75"
+                  ]
+                },
+                {
+                  "p": "75, c’est 7 dizaines et 5 unités."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "De 80 à 99",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Après 89, on garde **quatre-vingt**. On ajoute 10, 11, 12…"
+                },
+                {
+                  "calculs": [
+                    "80 + 10 = 90",
+                    "80 + 13 = 93"
+                  ]
+                },
+                {
+                  "figures": [
+                    "blocs 93"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Et voilà 100 !",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "10 dizaines, ça fait **cent**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Dans 75, on entend soixante. Mais on écrit un 7 !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "60 + 10 = ……<span class=\"choix\"><span><b>a</b> 70</span><span><b>b</b> 61</span><span><b>c</b> 610</span><span><b>d</b> 80</span></span>",
+            "80 + 15 = ……<span class=\"choix\"><span><b>a</b> 85</span><span><b>b</b> 815</span><span><b>c</b> 90</span><span><b>d</b> 95</span></span>",
+            "Je suis entre 70 et 80. J’ai 8 unités. Je suis quel nombre ?<span class=\"choix\"><span><b>a</b> 87</span><span><b>b</b> 88</span><span><b>c</b> 78</span><span><b>d</b> 68</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

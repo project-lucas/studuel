@@ -1,0 +1,117 @@
+{
+  "titre": "Masse et volume",
+  "accroche": "Lourd ou volumineux ? Ce n’est pas la même chose.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/sciences-technologie/masse-et-volume.webp",
+    "prompt": "a small kitchen scale next to a glass measuring jug on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La masse se mesure avec une balance, en g ou en kg."
+            },
+            {
+              "texte": "Le volume se mesure en L ou en mL : 1 L = 1 000 mL."
+            },
+            {
+              "texte": "Un litre d’eau a une masse d’environ 1 kg."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La masse",
+              "contenu": [
+                {
+                  "p": "La **masse** dit « combien ça pèse ». On la mesure avec une **balance**. Ses unités sont le gramme (g) et le kilogramme (kg)."
+                },
+                {
+                  "calculs": [
+                    "1 kg = 1 000 g"
+                  ]
+                },
+                {
+                  "figures": [
+                    "balance 3 kg : 1 kg ; 2 kg"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le volume",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Le **volume** dit « combien de place ça prend ». Pour un liquide, on le mesure avec un verre doseur. Ses unités sont le litre (L) et le millilitre (mL)."
+                },
+                {
+                  "calculs": [
+                    "1 L = 1 000 mL"
+                  ]
+                },
+                {
+                  "figures": [
+                    "verre 1/2 : 1 L"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux grandeurs différentes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un litre d’eau a une masse d’environ 1 kg. Un litre d’huile a une masse plus petite : l’huile est moins lourde que l’eau. Quand on verse un liquide dans un autre récipient, son volume ne change pas."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un grand objet n’est pas forcément lourd. 1 kg de plumes a la même masse que 1 kg de plomb. Mais les plumes prennent bien plus de place."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel instrument mesure la masse d’un objet ?<span class=\"choix longs\"><span><b>a</b> Une balance</span><span><b>b</b> Une règle</span><span><b>c</b> Un chronomètre</span><span><b>d</b> Un verre doseur</span></span>",
+            "Lina verse 1 L d’eau d’une bouteille dans une grande bassine. Que devient son volume ?<span class=\"choix longs\"><span><b>a</b> Il dépend du récipient</span><span><b>b</b> Il devient plus petit</span><span><b>c</b> Il reste le même</span><span><b>d</b> Il devient plus grand</span></span>",
+            "Un sac de sable de 2 kg reçoit 500 g de sable en plus. Quelle est sa masse totale en kilogrammes ?<span class=\"choix\"><span><b>a</b> 2,05 kg</span><span><b>b</b> 2,5 kg</span><span><b>c</b> 7 kg</span><span><b>d</b> 25 kg</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) b"
+        }
+      ]
+    }
+  ]
+}

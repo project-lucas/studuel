@@ -282,7 +282,11 @@ export default function SubjectTemplate({
           <div className="mt-4 flex flex-col gap-3">
             {/* La dictée est un BILLET dans TrainingPanel depuis le 12/10/2026
                 (elle était une carte à part, ici). */}
-            <TrainingPanel subject={data.subject} premium={data.premium ?? false} />
+            <TrainingPanel
+              subject={data.subject}
+              premium={data.premium ?? false}
+              classe={data.gradeLevel}
+            />
           </div>
         )}
       </div>

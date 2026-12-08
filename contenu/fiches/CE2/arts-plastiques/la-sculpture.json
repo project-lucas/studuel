@@ -1,0 +1,101 @@
+{
+  "titre": "La sculpture",
+  "accroche": "Un objet qu’on peut regarder sous tous les angles.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/arts-plastiques/la-sculpture.webp",
+    "prompt": "a small clay figure of a sitting cat on a wooden board"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Une sculpture a du volume : on peut en faire le tour."
+            },
+            {
+              "texte": "On modèle l’argile, on taille la pierre ou le bois."
+            },
+            {
+              "texte": "Rodin a sculpté « Le Penseur »."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Comment fait-on ?",
+              "contenu": [
+                {
+                  "liste": [
+                    "**modeler** : on pétrit l’argile ou la pâte avec les doigts",
+                    "**tailler** : on enlève de la matière à la pierre ou au bois",
+                    "**assembler** : on colle ou on soude des morceaux"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Des sculptures célèbres",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Auguste Rodin, un sculpteur français, a fait « Le Penseur ». La statue de la Liberté, à New York, est un cadeau de la France, offert en 1886."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "À essayer chez toi",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Avec de la pâte à modeler, fais un animal. Tourne-le : il doit être beau de partout."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un tableau se regarde de face. Une sculpture se regarde en tournant autour."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment appelle-t-on une œuvre en volume qu’on peut contourner ?<span class=\"choix longs\"><span><b>a</b> une sculpture</span><span><b>b</b> un paysage</span><span><b>c</b> une affiche</span><span><b>d</b> un portrait</span></span>",
+            "Qui a sculpté « Le Penseur » ?<span class=\"choix longs\"><span><b>a</b> Claude Monet</span><span><b>b</b> Vincent van Gogh</span><span><b>c</b> Pablo Picasso</span><span><b>d</b> Auguste Rodin</span></span>",
+            "Lina veut tourner autour de son œuvre. Elle fait…<span class=\"choix longs\"><span><b>a</b> un croquis</span><span><b>b</b> un tableau</span><span><b>c</b> une sculpture</span><span><b>d</b> une photo</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) c"
+        }
+      ]
+    }
+  ]
+}

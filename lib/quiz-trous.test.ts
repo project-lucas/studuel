@@ -3,6 +3,7 @@ import {
   MARQUE_TROU,
   MAX_CREUX,
   MIN_CREUX,
+  consigneTrou,
   decouperTrou,
   enonceParle,
   estTexteATrou,
@@ -127,5 +128,15 @@ describe('mettreEnFormeTrou', () => {
       consigne: null,
       phrase: 'La capitale de la France est ___.',
     })
+  })
+})
+
+describe('consigneTrou', () => {
+  it('distingue un calcul d’une phrase', () => {
+    expect(consigneTrou('7 + ___ = 10')).toBe('Complète le calcul')
+    expect(consigneTrou('3 × ___ < 20')).toBe('Complète le calcul')
+    expect(consigneTrou('La capitale de la France est ___.')).toBe('Complète la phrase')
+    expect(consigneTrou('La guerre commence en ___, elle finit en 1918.')).toBe('Complète la phrase')
+    expect(consigneTrou('Si f(x) = 3x alors la dérivée vaut ___')).toBe('Complète la phrase')
   })
 })

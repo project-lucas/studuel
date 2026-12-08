@@ -1,0 +1,148 @@
+{
+  "titre": "L’orthographe des mots",
+  "accroche": "a ou à ? on ou ont ? Quelques trucs infaillibles.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/francais/l-orthographe-des-mots.webp",
+    "prompt": "a pencil and an eraser lying next to a small notebook, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "a = avait ; à ne se remplace pas. Et = et puis ; est = était."
+            },
+            {
+              "texte": "On = il ; ont = avaient. Son = mon ; sont = étaient."
+            },
+            {
+              "texte": "Certaines lettres sont muettes : chat, grand, lait."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les trucs de remplacement",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Mot",
+                      "Essai",
+                      "Exemple"
+                    ],
+                    [
+                      "a",
+                      "avait",
+                      "Lina a un chat"
+                    ],
+                    [
+                      "à",
+                      "rien ne marche",
+                      "à l’école"
+                    ],
+                    [
+                      "et",
+                      "et puis",
+                      "Tom et Léo"
+                    ],
+                    [
+                      "est",
+                      "était",
+                      "Il est content"
+                    ],
+                    [
+                      "on",
+                      "il",
+                      "on joue"
+                    ],
+                    [
+                      "ont",
+                      "avaient",
+                      "ils ont faim"
+                    ],
+                    [
+                      "son",
+                      "mon",
+                      "son cartable"
+                    ],
+                    [
+                      "sont",
+                      "étaient",
+                      "ils sont gais"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Ce ou se ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "**Ce** montre quelque chose : ce gâteau. **Se** va avec un verbe : il se lave."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les lettres muettes",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On les écrit, mais on ne les entend pas."
+                },
+                {
+                  "figures": [
+                    "mot cha(t) ; gran(d) ; lai(t)"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Les mots invariables ne changent jamais : toujours, souvent, pourtant. On les apprend par cœur."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lina …… un chat.<span class=\"choix\"><span><b>a</b> as</span><span><b>b</b> a</span><span><b>c</b> ha</span><span><b>d</b> à</span></span>",
+            "Il …… lave les mains.<span class=\"choix\"><span><b>a</b> ce</span><span><b>b</b> se</span><span><b>c</b> c’est</span><span><b>d</b> ses</span></span>",
+            "Quelle phrase écrit bien « a » et « à » ?<span class=\"choix longs\"><span><b>a</b> Il a mal à la tête.</span><span><b>b</b> Il a mal a la tête.</span><span><b>c</b> Il à mal a la tête.</span><span><b>d</b> Il à mal à la tête.</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -20,6 +20,7 @@ import {
   trophyMap,
   type RosterSubject,
 } from '@/lib/defi/roster'
+import { matieresEnPlus } from '@/lib/defi/duel-matieres'
 import type { GameTrophyRow } from '@/lib/trophy-road'
 import PremiumPill from '@/components/defi/PremiumPill'
 import ArenaHud, {
@@ -234,9 +235,9 @@ export default async function OngletDefi() {
       lireMaPlace(supabase),
       supabase
         .from('profiles')
-        .select('is_admin')
+        .select('is_admin, selected_subjects')
         .eq('id', user.id)
-        .maybeSingle<{ is_admin?: boolean }>(),
+        .maybeSingle<{ is_admin?: boolean; selected_subjects?: unknown }>(),
       lireDus(supabase),
     ])
     maPlace = placeLigue
@@ -289,7 +290,19 @@ export default async function OngletDefi() {
       return [{ subject: String(subject), gameId: String(gameId), trophies: value }]
     })
 
-    roster = buildRoster(trophyMap(trophyRows), { classe: classeEleve })
+    // Les matières de sa classe, salons ou non : un CM2 se bat en sciences, un
+    // élève de Terminale en philosophie (lib/defi/duel-matieres).
+    const suivies = Array.isArray(adminRow.data?.selected_subjects)
+      ? adminRow.data.selected_subjects.filter((s): s is string => typeof s === 'string')
+      : []
+    roster = buildRoster(trophyMap(trophyRows), {
+      classe: classeEleve,
+      enPlus: matieresEnPlus(
+        classeEleve,
+        subjectsWithContentAt(catalogSubjects, subjectLevels, classeEleve ?? ''),
+        suivies,
+      ),
+    })
 
     // LE LADDER PAR MATIÈRE. Il se DÉDUIT des compteurs déjà lus : le total
     // d'une matière est la somme de ses jeux, et le rang n'est qu'une lecture

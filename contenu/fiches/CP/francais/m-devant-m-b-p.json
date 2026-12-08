@@ -1,0 +1,96 @@
+{
+  "titre": "m devant m, b, p",
+  "accroche": "La règle secrète de la jambe et de la lampe.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/m-devant-m-b-p.webp",
+    "prompt": "a cute glowing bedside lamp with a star-shaped base"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Devant m, b ou p, la lettre n devient m."
+            },
+            {
+              "texte": "On écrit : une jambe, une lampe, emmener."
+            },
+            {
+              "texte": "Attention au mot bonbon : il garde son n !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La règle",
+              "contenu": [
+                {
+                  "p": "Devant les lettres **m**, **b** et **p**, n se change en **m**."
+                },
+                {
+                  "figures": [
+                    "mot ja[mb]e ; la[mp]e ; ti[mb]re ; po[mp]ier"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Pour s’en souvenir",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les lettres m, b et p sont copines. On ferme la bouche pour les dire !"
+                },
+                {
+                  "figures": [
+                    "image bonbon"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le mot bonbon n’obéit pas. Il garde son n !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment on écrit ? Je saute sur une seule…<span class=\"choix\"><span><b>a</b> jambe</span><span><b>b</b> jamde</span><span><b>c</b> janbe</span><span><b>d</b> jonbe</span></span>",
+            "Comment on écrit ? Je colle sur la lettre un…<span class=\"choix\"><span><b>a</b> tembre</span><span><b>b</b> timbre</span><span><b>c</b> timbe</span><span><b>d</b> tinbre</span></span>",
+            "Comment on écrit ? Boum, boum, je joue du…<span class=\"choix\"><span><b>a</b> tanbour</span><span><b>b</b> tandour</span><span><b>c</b> tambour</span><span><b>d</b> tomdour</span></span>"
+          ],
+          "reponses": "1) a · 2) b · 3) c"
+        }
+      ]
+    }
+  ]
+}

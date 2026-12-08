@@ -1,0 +1,108 @@
+{
+  "titre": "L’adjectif",
+  "accroche": "Le mot qui met de la couleur dans la phrase.",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/l-adjectif.webp",
+    "prompt": "a paint palette with bright color blobs and a small brush"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "L’adjectif dit comment est le nom : un chat noir."
+            },
+            {
+              "texte": "Il est avant ou après le nom : un petit chat noir."
+            },
+            {
+              "texte": "On peut l’enlever, mais c’est moins précis."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "À quoi sert l’adjectif ?",
+              "contenu": [
+                {
+                  "p": "L’**adjectif** dit **comment** est le nom."
+                },
+                {
+                  "figures": [
+                    "phrase un [petit|adjectif] [chat|nom] [noir|adjectif]"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Où se cache-t-il ?",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Il peut être **avant** le nom, ou **après**."
+                },
+                {
+                  "liste": [
+                    "un **grand** sapin",
+                    "un sapin **vert**"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le truc",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On peut enlever l’adjectif. La phrase reste juste, mais elle est moins précise."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne confonds pas. Le bleu, c’est un nom. Un ballon bleu, là, c’est un adjectif !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "« une robe rouge » Quel est l’adjectif ?<span class=\"choix longs\"><span><b>a</b> rouge</span><span><b>b</b> une robe</span><span><b>c</b> robe</span><span><b>d</b> une</span></span>",
+            "« un petit lapin blanc » Il y a combien d’adjectifs ?<span class=\"choix\"><span><b>a</b> 2</span><span><b>b</b> 3</span><span><b>c</b> 0</span><span><b>d</b> 1</span></span>",
+            "Quel nom va avec l’adjectif ? … sucrée.<span class=\"choix longs\"><span><b>a</b> un gâteau</span><span><b>b</b> une fraise</span><span><b>c</b> un jus</span><span><b>d</b> des bonbons</span></span>"
+          ],
+          "reponses": "1) a · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

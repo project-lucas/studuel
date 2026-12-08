@@ -1,0 +1,122 @@
+{
+  "titre": "Les figures",
+  "accroche": "Côtés, sommets, angles droits : les indices !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/maths/les-figures.webp",
+    "prompt": "colorful wooden geometric shape toys: square, triangle, circle"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le carré : 4 côtés pareils et 4 angles droits."
+            },
+            {
+              "texte": "Le rectangle : 4 angles droits, côtés pareils deux par deux."
+            },
+            {
+              "texte": "Le triangle : 3 côtés. Le cercle : aucun côté droit."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les mots à connaître",
+              "contenu": [
+                {
+                  "liste": [
+                    "Un **côté**, c’est un trait de la figure.",
+                    "Un **sommet**, c’est un coin.",
+                    "Un **angle droit**, c’est le coin d’une feuille. On le vérifie avec l’**équerre**."
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le carré et le rectangle",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "",
+                      "Carré",
+                      "Rectangle"
+                    ],
+                    [
+                      "côtés",
+                      "4 côtés pareils",
+                      "pareils deux par deux"
+                    ],
+                    [
+                      "angles",
+                      "4 angles droits",
+                      "4 angles droits"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Le triangle rectangle",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il a **un** angle droit."
+                },
+                {
+                  "figures": [
+                    "forme triangle rectangle"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un carré penché reste un carré !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle figure a 3 côtés ?<span class=\"choix longs\"><span><b>a</b> le carré</span><span><b>b</b> le cercle</span><span><b>c</b> le triangle</span><span><b>d</b> le rectangle</span></span>",
+            "Un triangle rectangle a combien d’angles droits ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 3</span><span><b>c</b> 0</span><span><b>d</b> 1</span></span>",
+            "Avec quoi on trace un cercle ?<span class=\"choix longs\"><span><b>a</b> une règle</span><span><b>b</b> une équerre</span><span><b>c</b> des ciseaux</span><span><b>d</b> un compas</span></span>"
+          ],
+          "reponses": "1) c · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

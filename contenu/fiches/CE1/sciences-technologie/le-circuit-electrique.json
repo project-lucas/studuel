@@ -1,0 +1,96 @@
+{
+  "titre": "Le circuit électrique",
+  "accroche": "Une pile, des fils : la lampe s’allume !",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/sciences-technologie/le-circuit-electrique.webp",
+    "prompt": "a battery, two wires and a glowing light bulb in a loop"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour briller, la lampe doit être reliée à la pile."
+            },
+            {
+              "texte": "Le circuit doit être fermé, comme une boucle."
+            },
+            {
+              "texte": "Les prises de la maison sont dangereuses."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le circuit fermé",
+              "contenu": [
+                {
+                  "p": "L’électricité part de la pile. Elle passe dans la lampe. Puis elle revient à la pile. Le chemin est une **boucle fermée** : la lampe brille."
+                },
+                {
+                  "figures": [
+                    "circuit fermé"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Le circuit ouvert",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "L’**interrupteur** ouvre le chemin. L’électricité ne passe plus : la lampe s’éteint."
+                },
+                {
+                  "figures": [
+                    "circuit ouvert"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Ne touche jamais une prise ni un fil abîmé : c’est très dangereux."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Qu’est-ce qui donne l’électricité à la lampe de poche ?<span class=\"choix longs\"><span><b>a</b> la pile</span><span><b>b</b> la main</span><span><b>c</b> le verre</span><span><b>d</b> le bouton</span></span>",
+            "Lequel marche avec une pile ?<span class=\"choix longs\"><span><b>a</b> la cuillère</span><span><b>b</b> le livre</span><span><b>c</b> la gomme</span><span><b>d</b> la télécommande</span></span>",
+            "L’électricité part de la pile. Où revient-elle ?<span class=\"choix longs\"><span><b>a</b> dans l’eau</span><span><b>b</b> nulle part</span><span><b>c</b> au plafond</span><span><b>d</b> à la pile</span></span>"
+          ],
+          "reponses": "1) a · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

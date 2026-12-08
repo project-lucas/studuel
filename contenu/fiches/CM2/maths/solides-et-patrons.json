@@ -1,0 +1,139 @@
+{
+  "titre": "Solides et patrons",
+  "accroche": "Un dé, une boîte, une balle : des solides partout.",
+  "ajuste": true,
+  "marcel": "Explique-la à quelqu’un !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/solides-et-patrons.webp",
+    "prompt": "a cardboard box unfolded flat on a table next to a small cube"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un solide a des faces, des arêtes et des sommets."
+            },
+            {
+              "texte": "Un cube et un pavé ont 6 faces, 12 arêtes et 8 sommets."
+            },
+            {
+              "texte": "Le patron d’un cube : six carrés qui se replient."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les solides à connaître",
+              "contenu": [
+                {
+                  "figures": [
+                    "solide cube ; pavé ; pyramide ; prisme",
+                    "solide cylindre ; cône ; boule"
+                  ]
+                },
+                {
+                  "p": "Le cube et le pavé ont des faces plates. La pyramide a une base et des faces triangulaires. Le cylindre, le cône et la boule ont une surface courbe."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Faces, arêtes, sommets",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Une **face** est une surface plate. Une **arête** est la ligne où deux faces se rencontrent. Un **sommet** est un coin."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Solide",
+                      "Faces",
+                      "Arêtes",
+                      "Sommets"
+                    ],
+                    [
+                      "Cube",
+                      "6",
+                      "12",
+                      "8"
+                    ],
+                    [
+                      "Pavé",
+                      "6",
+                      "12",
+                      "8"
+                    ],
+                    [
+                      "Pyramide à base carrée",
+                      "5",
+                      "8",
+                      "5"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Sur un dessin en perspective, on voit mal certaines arêtes : on les trace en pointillés."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Les patrons",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Un **patron** est le solide déplié à plat. Le patron d’un cube est fait de six carrés qui se replient sans se chevaucher."
+                },
+                {
+                  "figures": [
+                    "grille 4x3 : a2-d2 b1 b3"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Six carrés ne forment pas toujours un patron. Imagine de les plier : aucun ne doit tomber sur un autre."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de faces a un cube ?<span class=\"choix\"><span><b>a</b> 12</span><span><b>b</b> 6</span><span><b>c</b> 8</span><span><b>d</b> 4</span></span>",
+            "Combien de sommets a une pyramide à base carrée ?<span class=\"choix\"><span><b>a</b> 4</span><span><b>b</b> 6</span><span><b>c</b> 8</span><span><b>d</b> 5</span></span>",
+            "Quel objet a la forme d’un cylindre ?<span class=\"choix longs\"><span><b>a</b> Une boîte de conserve</span><span><b>b</b> Un dé de jeu</span><span><b>c</b> Un ballon de foot</span><span><b>d</b> Un entonnoir</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) a"
+        }
+      ]
+    }
+  ]
+}

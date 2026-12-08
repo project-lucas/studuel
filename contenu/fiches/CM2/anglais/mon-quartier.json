@@ -1,0 +1,159 @@
+{
+  "titre": "Mon quartier",
+  "accroche": "Turn left, go straight on, you’re there!",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/anglais/mon-quartier.webp",
+    "prompt": "a little town map with a red pin"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "“Turn left” : tourne à gauche. “Turn right” : tourne à droite."
+            },
+            {
+              "texte": "“Go straight on” : va tout droit."
+            },
+            {
+              "texte": "“Next to”, “between”, “opposite” : à côté, entre, en face."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Les lieux de la ville",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“school”",
+                      "l’école"
+                    ],
+                    [
+                      "“museum”",
+                      "le musée"
+                    ],
+                    [
+                      "“bakery”",
+                      "la boulangerie"
+                    ],
+                    [
+                      "“park”",
+                      "le parc"
+                    ],
+                    [
+                      "“station”",
+                      "la gare"
+                    ],
+                    [
+                      "“supermarket”",
+                      "le supermarché"
+                    ]
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Donner le chemin",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "En anglais",
+                      "En français"
+                    ],
+                    [
+                      "“Turn left.”",
+                      "Tourne à gauche."
+                    ],
+                    [
+                      "“Turn right.”",
+                      "Tourne à droite."
+                    ],
+                    [
+                      "“Go straight on.”",
+                      "Va tout droit."
+                    ],
+                    [
+                      "“Stop!”",
+                      "Arrête-toi !"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "chemin 5x4 : a1 D D H H D"
+                  ]
+                },
+                {
+                  "p": "Ici, on va tout droit, on tourne à gauche, puis à droite."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Dire où c’est",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "“It’s **next to** the park.” à côté du parc",
+                    "“It’s **between** the school and the bank.” entre l’école et la banque",
+                    "“It’s **opposite** the station.” en face de la gare"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "“Right” veut dire à droite… mais aussi juste : “That’s right!”, c’est juste !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Que veut dire “Turn left” ?<span class=\"choix longs\"><span><b>a</b> Tourne à gauche</span><span><b>b</b> Arrête-toi</span><span><b>c</b> Va tout droit</span><span><b>d</b> Tourne à droite</span></span>",
+            "Complète “Excuse me, …… is the park?”<span class=\"choix\"><span><b>a</b> when</span><span><b>b</b> why</span><span><b>c</b> where</span><span><b>d</b> who</span></span>",
+            "Quelqu’un te demande son chemin. C’est à droite. Que réponds-tu ?<span class=\"choix longs\"><span><b>a</b> That’s right.</span><span><b>b</b> Go straight on.</span><span><b>c</b> Turn left.</span><span><b>d</b> Turn right.</span></span>"
+          ],
+          "reponses": "1) a · 2) c · 3) d"
+        }
+      ]
+    }
+  ]
+}

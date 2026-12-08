@@ -1,6 +1,6 @@
 // DÉPOSER LES FICHES PDF (Cloudflare R2) ET LEURS APERÇUS (Supabase Storage).
 //
-//   node scripts/fiches-deposer.mjs [niveau] [matière] --sans-apercus
+//   node scripts/fiches-deposer.mjs [niveau] [matière] [slug] --sans-apercus
 //       les PDF seuls, vers R2 : pas besoin de la clé service de Supabase
 //   SUPABASE_SERVICE_ROLE_KEY=… node scripts/fiches-deposer.mjs [niveau] [matière]
 //       les PDF et les aperçus
@@ -61,7 +61,7 @@ const variable = (nom) => process.env[nom] ?? variableLocale(nom)
 
 const args = process.argv.slice(2)
 const options = new Set(args.filter((a) => a.startsWith('--')))
-const [niveau, matiere] = args.filter((a) => !a.startsWith('--'))
+const [niveau, matiere, slug] = args.filter((a) => !a.startsWith('--'))
 const avecPdf = !options.has('--sans-pdf')
 const avecApercus = !options.has('--sans-apercus')
 const manquantsSeuls = options.has('--manquants')
@@ -148,7 +148,7 @@ async function deposerFiche({ niveau, matiere, index }) {
   return { nom: `${niveau}/${matiere}/${index.slug}`, fait, manque }
 }
 
-const fiches = listerFiches({ niveau, matiere })
+const fiches = listerFiches({ niveau, matiere, slug })
 if (fiches.length === 0) {
   console.error('Aucune fiche ne correspond.')
   process.exit(1)

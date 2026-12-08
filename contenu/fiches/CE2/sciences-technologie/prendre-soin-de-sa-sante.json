@@ -1,0 +1,105 @@
+{
+  "titre": "Prendre soin de sa santé",
+  "accroche": "Dormir, bouger, se laver, bien manger.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/prendre-soin-de-sa-sante.webp",
+    "prompt": "a moon-shaped pillow, an apple and a toothbrush together"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Dormir environ 10 heures par nuit."
+            },
+            {
+              "texte": "Se laver les mains chasse les microbes."
+            },
+            {
+              "texte": "Bouger une heure par jour, limiter les écrans."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Le sommeil",
+              "contenu": [
+                {
+                  "p": "À ton âge, il faut dormir **environ 10 heures**. Le sommeil **répare** le corps et range les souvenirs."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Les microbes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Les **microbes** sont invisibles. Ils donnent le rhume. On se **lave les mains** avec du savon, on tousse dans son coude, on **se vaccine**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Bouger, limiter les écrans",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Il faut **bouger une heure** par jour. Trop d’écran fatigue les yeux et empêche de dormir."
+                },
+                {
+                  "figures": [
+                    "diagramme Dormir=10 ; Bouger=1 ; Écran=1"
+                  ]
+                },
+                {
+                  "p": "En heures, une journée saine peut ressembler à cela."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Se coucher tard une seule fois fatigue déjà le lendemain."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien d’heures faut-il dormir à ton âge ?<span class=\"choix longs\"><span><b>a</b> environ 2</span><span><b>b</b> environ 15</span><span><b>c</b> environ 5</span><span><b>d</b> environ 10</span></span>",
+            "Lou dort 6 heures, il lui en faut 10. Il lui manque…<span class=\"choix longs\"><span><b>a</b> 6 heures</span><span><b>b</b> 16 heures</span><span><b>c</b> 4 heures</span><span><b>d</b> 2 heures</span></span>",
+            "Tom a un rhume. Que doit-il éviter ?<span class=\"choix longs\"><span><b>a</b> d’éternuer sur les autres</span><span><b>b</b> de boire de l’eau</span><span><b>c</b> de se laver les mains</span><span><b>d</b> de se reposer</span></span>"
+          ],
+          "reponses": "1) d · 2) c · 3) a"
+        }
+      ]
+    }
+  ]
+}

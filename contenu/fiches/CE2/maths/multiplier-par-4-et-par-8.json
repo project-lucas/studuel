@@ -1,0 +1,108 @@
+{
+  "titre": "Multiplier par 4 et par 8",
+  "accroche": "Doubler, doubler encore : l’astuce du × 4 !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/maths/multiplier-par-4-et-par-8.webp",
+    "prompt": "four small bags full of marbles in a row, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Pour × 4, je double deux fois : 15 × 4 = 30 puis 60."
+            },
+            {
+              "texte": "Pour × 8, je double trois fois : 3 × 8 = 6, 12, puis 24."
+            },
+            {
+              "texte": "× 4 est le double du double. × 8 est le double du double du double."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Par 4",
+              "contenu": [
+                {
+                  "p": "Multiplier par 4, c’est doubler, puis doubler encore. Car 4 = 2 × 2. Le double de 15, c’est 30. Le double de 30, c’est 60."
+                },
+                {
+                  "figures": [
+                    "schema ? : 15 ; 15 ; 15 ; 15"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "15 → 30 → 60",
+                    "15 × 4 = 60"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Par 8",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Multiplier par 8, c’est doubler trois fois. Car 8 = 2 × 2 × 2."
+                },
+                {
+                  "figures": [
+                    "objets bille 8x3"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "3 → 6 → 12 → 24",
+                    "3 × 8 = 24"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour × 8, il faut doubler trois fois, pas deux !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel est le double de 35 ?<span class=\"choix\"><span><b>a</b> 65</span><span><b>b</b> 70</span><span><b>c</b> 350</span><span><b>d</b> 75</span></span>",
+            "25 × 4 = ?<span class=\"choix\"><span><b>a</b> 29</span><span><b>b</b> 100</span><span><b>c</b> 80</span><span><b>d</b> 200</span></span>",
+            "Un camion porte 8 caisses de 25 kg. Quelle masse porte-t-il ?<span class=\"choix\"><span><b>a</b> 100 kg</span><span><b>b</b> 160 kg</span><span><b>c</b> 33 kg</span><span><b>d</b> 200 kg</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

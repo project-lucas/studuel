@@ -190,7 +190,9 @@ describe('poids de public/', () => {
   // scripts/flamme-animee.mjs --source assets-sources/profondeur/anime/sceau.mp4).
   // 76 Mo le 03/12/2026 : public/ touchait les 75 Mo ; LE MÉGA COFFRE DES CLÉS
   // (public/images/semaine : la clé, le méga coffre fermé et ouvert, 75 Ko).
-  const TOTAL_MAX_MO = 76
+  // 78 Mo le 08/12/2026 : LE PRIMAIRE (public/images/primaire, 1,4 Mo : les cartes
+  // de géographie et les objets à compter de lib/figures).
+  const TOTAL_MAX_MO = 78
 
   it(`garde public/ sous ${TOTAL_MAX_MO} Mo au total`, () => {
     const totalMo = fichiers.reduce((s, f) => s + f.ko, 0) / 1024

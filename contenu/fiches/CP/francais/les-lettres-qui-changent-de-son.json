@@ -1,0 +1,112 @@
+{
+  "titre": "Les lettres qui changent de son",
+  "accroche": "c, g et s : trois lettres qui se déguisent !",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/les-lettres-qui-changent-de-son.webp",
+    "prompt": "three cartoon theater masks hanging on a ribbon"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "c devant e ou i chante comme s : citron. Sinon : canard."
+            },
+            {
+              "texte": "g devant e ou i chante comme j : girafe. Sinon : gâteau."
+            },
+            {
+              "texte": "s entre deux voyelles chante comme z : rose. Avec deux s : poisson."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La lettre c",
+              "contenu": [
+                {
+                  "figures": [
+                    "mot [c]anard ; [c]itron"
+                  ]
+                },
+                {
+                  "p": "Devant e et i, elle chante comme dans **serpent**."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "La lettre g",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "mot [g]âteau ; [g]irafe"
+                  ]
+                },
+                {
+                  "p": "Devant e et i, elle chante comme dans **jardin**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "La lettre s",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "figures": [
+                    "mot [s]oleil ; ro[s]e ; poi[ss]on"
+                  ]
+                },
+                {
+                  "p": "Entre deux voyelles, elle chante comme dans **zèbre**. Avec deux s, elle siffle !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un poisson et un poison, ce n’est pas pareil. Le poison est dangereux !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quel mot commence comme girafe ?<span class=\"choix\"><span><b>a</b> guitare</span><span><b>b</b> genou</span><span><b>c</b> gomme</span><span><b>d</b> gâteau</span></span>",
+            "Dans quel mot s chante comme dans zèbre ?<span class=\"choix\"><span><b>a</b> tasse</span><span><b>b</b> fusée</span><span><b>c</b> poussin</span><span><b>d</b> salade</span></span>",
+            "Dans quel mot g chante comme dans gâteau ?<span class=\"choix\"><span><b>a</b> nuage</span><span><b>b</b> plage</span><span><b>c</b> girafe</span><span><b>d</b> gomme</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

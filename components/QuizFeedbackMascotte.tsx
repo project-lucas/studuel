@@ -4,6 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import TexteRiche from "@/components/encyclopedie/TexteRiche";
+import TexteFractions from "@/components/ui/TexteFractions";
 import BoutonMarcelQuestion from "@/components/quiz/BoutonMarcelQuestion";
 
 /**
@@ -185,7 +186,7 @@ export default function QuizFeedbackMascotte({
                         fontWeight: 700,
                       }}
                     >
-                      La bonne réponse : {correctAnswer}
+                      La bonne réponse : <TexteFractions texte={correctAnswer} />
                     </p>
                   ) : null}
 

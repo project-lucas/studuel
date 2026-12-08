@@ -1,0 +1,122 @@
+{
+  "titre": "La vitesse et les mouvements",
+  "accroche": "Qui est le plus rapide : le vélo ou le train ?",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/sciences-technologie/la-vitesse-et-les-mouvements.webp",
+    "prompt": "a stopwatch next to a small racing bicycle"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La vitesse dit quelle distance on parcourt en un temps donné."
+            },
+            {
+              "texte": "60 km/h : on parcourt 60 km en une heure."
+            },
+            {
+              "texte": "Un mouvement peut être régulier, accéléré ou ralenti."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Qu’est-ce que la vitesse ?",
+              "contenu": [
+                {
+                  "p": "La **vitesse** dit quelle distance on parcourt en un temps donné. 15 km en une heure, cela s’écrit **15 km/h** et se lit « quinze kilomètres par heure »."
+                },
+                {
+                  "calculs": [
+                    "vitesse = distance ÷ durée"
+                  ]
+                },
+                {
+                  "figures": [
+                    "diagramme À pied=5 ; Vélo=15 ; Voiture en ville=50 ; Cheval au galop=60"
+                  ]
+                },
+                {
+                  "p": "Ces vitesses sont en km/h."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Calculer",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un bus roule à 50 km/h. En 2 heures, il parcourt 2 × 50 = **100 km**. En une demi-heure, il parcourt 50 ÷ 2 = **25 km**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Trois sortes de mouvements",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "liste": [
+                    "**régulier** : la vitesse ne change pas, comme sur un escalier roulant ;",
+                    "**accéléré** : on va de plus en plus vite, comme une luge qui descend ;",
+                    "**ralenti** : on va de moins en moins vite, comme un vélo qui freine."
+                  ]
+                },
+                {
+                  "figures": [
+                    "courbe 0 s=0 ; 1 s=10 ; 2 s=20 ; 3 s=20 ; 4 s=20 ; 5 s=0"
+                  ]
+                },
+                {
+                  "p": "Ce vélo accélère, roule à 20 km/h, puis freine."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Pour comparer deux vitesses, il faut la même durée, ou la même distance."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Une voiture roule à 80 km/h. Quelle distance parcourt-elle en une heure ?<span class=\"choix\"><span><b>a</b> 160 km</span><span><b>b</b> 80 km</span><span><b>c</b> 40 km</span><span><b>d</b> 8 km</span></span>",
+            "Pour calculer une vitesse, on divise la distance par la …….<span class=\"choix\"><span><b>a</b> hauteur</span><span><b>b</b> durée</span><span><b>c</b> masse</span><span><b>d</b> largeur</span></span>",
+            "Tom et Lou courent 100 m. Tom met 18 s, Lou met 20 s. Qui est le plus rapide ?<span class=\"choix longs\"><span><b>a</b> Tom</span><span><b>b</b> on ne peut pas savoir</span><span><b>c</b> Lou</span><span><b>d</b> ils vont aussi vite</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) a"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,126 @@
+{
+  "titre": "Les durées",
+  "accroche": "Heures, minutes, secondes : on compte de 60 en 60.",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/maths/les-durees.webp",
+    "prompt": "a round alarm clock with two bells on a bedside table"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "1 h = 60 min et 1 min = 60 s."
+            },
+            {
+              "texte": "Pour une durée, j’avance par étapes jusqu’à l’heure pleine."
+            },
+            {
+              "texte": "Il n’y a jamais 60 minutes ou plus dans une heure écrite."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Heures, minutes, secondes",
+              "contenu": [
+                {
+                  "calculs": [
+                    "1 h = 60 min",
+                    "1 min = 60 s"
+                  ]
+                },
+                {
+                  "p": "Ici, on compte de 60 en 60, pas de 10 en 10. Pour passer des heures aux minutes : 2 h 30 min = 120 min + 30 min = 150 min."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Lire l’heure",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Sur l’horloge, la petite aiguille donne les heures et la grande donne les minutes."
+                },
+                {
+                  "figures": [
+                    "horloge 14:15 ; 15:50"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Calculer une durée",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "On avance par étapes, jusqu’à une heure pleine."
+                },
+                {
+                  "calculs": [
+                    "14 h 15 → 15 h 00 → 15 h 50"
+                  ]
+                },
+                {
+                  "figures": [
+                    "schema 95 : 45 ; 50"
+                  ]
+                },
+                {
+                  "calculs": [
+                    "45 min + 50 min = 95 min = 1 h 35 min"
+                  ]
+                },
+                {
+                  "p": "Le film dure **1 h 35 min**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Il n’existe pas d’heure avec 75 minutes ! 75 min = 1 h 15 min. Il ne faut pas compter par 100."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Combien de minutes y a-t-il dans une heure ?<span class=\"choix\"><span><b>a</b> 100 min</span><span><b>b</b> 24 min</span><span><b>c</b> 30 min</span><span><b>d</b> 60 min</span></span>",
+            "Un trajet commence à 8 h 20 et finit à 9 h 05. Quelle est sa durée ?<span class=\"choix longs\"><span><b>a</b> 55 min</span><span><b>b</b> 45 min</span><span><b>c</b> 85 min</span><span><b>d</b> 1 h 15 min</span></span>",
+            "Une chanson dure 3 min 20 s. Combien de secondes cela fait-il ?<span class=\"choix\"><span><b>a</b> 320 s</span><span><b>b</b> 260 s</span><span><b>c</b> 80 s</span><span><b>d</b> 200 s</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "titre": "Phrases négatives et exclamatives",
+  "accroche": "Dire non, ou crier de joie !",
+  "ajuste": true,
+  "marcel": "Lis-moi à voix haute !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE1/francais/phrases-negatives-et-exclamatives.webp",
+    "prompt": "a cartoon balloon with a surprised face next to a red crossed circle sign"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La négation encadre le verbe : ne… pas."
+            },
+            {
+              "texte": "On dit aussi : ne… plus, ne… jamais, ne… rien."
+            },
+            {
+              "texte": "La phrase exclamative montre une émotion : Quelle belle fête !"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Dire non",
+              "contenu": [
+                {
+                  "p": "Pour dire non, deux petits mots **encadrent le verbe**."
+                },
+                {
+                  "figures": [
+                    "phrase Tom [ne|négation] mange [pas|négation]."
+                  ]
+                },
+                {
+                  "tableau": [
+                    [
+                      "On dit",
+                      "Ça veut dire"
+                    ],
+                    [
+                      "ne… pas",
+                      "non"
+                    ],
+                    [
+                      "ne… plus",
+                      "c’est fini"
+                    ],
+                    [
+                      "ne… jamais",
+                      "pas une seule fois"
+                    ],
+                    [
+                      "ne… rien",
+                      "aucune chose"
+                    ]
+                  ]
+                },
+                {
+                  "p": "Devant une voyelle, ne devient **n’** : il n’a pas faim."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Montrer une émotion",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La phrase **exclamative** montre la joie, la peur ou la surprise. Elle finit par un point d’exclamation."
+                },
+                {
+                  "calculs": [
+                    "Quel beau dessin !"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "N’oublie pas le ne ! On écrit : je ne veux pas."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Quelle phrase dit non ?<span class=\"choix longs\"><span><b>a</b> Je dors ici.</span><span><b>b</b> Je dors tard.</span><span><b>c</b> Je dors bien.</span><span><b>d</b> Je ne dors pas.</span></span>",
+            "Je n’ai plus de bonbons. Ça veut dire…<span class=\"choix longs\"><span><b>a</b> J’ai tout fini.</span><span><b>b</b> J’en ai beaucoup.</span><span><b>c</b> J’en ai deux.</span><span><b>d</b> J’en veux plus tard.</span></span>",
+            "Le contraire de : Je vois tout, c’est…<span class=\"choix longs\"><span><b>a</b> Je ne vois rien.</span><span><b>b</b> Je ne vois plus.</span><span><b>c</b> Je vois mal.</span><span><b>d</b> Je vois bien.</span></span>"
+          ],
+          "reponses": "1) d · 2) a · 3) a"
+        }
+      ]
+    }
+  ]
+}

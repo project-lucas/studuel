@@ -1,3 +1,4 @@
+import { estPrimaire } from '@/lib/primaire'
 import { describe, expect, it } from 'vitest'
 import { GRADE_LEVELS } from '@/lib/types'
 import { cycleOf } from '@/lib/grades'
@@ -71,8 +72,22 @@ describe('PROGRAMME_PAR_CLASSE', () => {
     // Pas de philosophie avant la Terminale, pas de français en Terminale.
     expect(tout('1re')).not.toContain('philosophie')
     expect(tout('Tle')).not.toContain('francais')
-    // Pas d'histoire-géo en cycle 2.
-    expect(tout('CE2')).not.toContain('histoire-geo')
+    // Le primaire ne montre que ce qui est écrit, et pas la culture générale.
+    for (const g of CLASSES_SCOLAIRES.filter(estPrimaire)) {
+      expect(tout(g), g).toEqual([
+        'francais',
+        'maths',
+        'sciences-technologie',
+        'histoire-geo',
+        'anglais',
+        'emc',
+        'arts-plastiques',
+        'musique',
+      ])
+    }
+    const fiscalite = { slug: 'fiscalite', category: 'culture', levels: ['CE2', '3e'] }
+    expect(estDansLaClasse(fiscalite, 'CE2')).toBe(false)
+    expect(estDansLaClasse(fiscalite, '3e')).toBe(true)
     // Les maths sont au tronc commun de la voie technologique — les siennes
     // (migration 383), comme sa philosophie.
     expect(PROGRAMME_PAR_CLASSE['Tle techno'].obligatoires).toContain('maths-techno')

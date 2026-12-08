@@ -1,0 +1,123 @@
+{
+  "titre": "Les nombres à virgule",
+  "accroche": "Un nombre, une virgule : les parts sont à droite.",
+  "ajuste": true,
+  "marcel": "Colle-moi dans ton cahier !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM1/maths/les-nombres-a-virgule.webp",
+    "prompt": "a wooden ruler with centimeters and millimeters and a small pencil laid on it, on a white background"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La virgule sépare la partie entière de la partie décimale."
+            },
+            {
+              "texte": "Dans 3,45 : 3 unités, 4 dixièmes et 5 centièmes."
+            },
+            {
+              "texte": "3,45 = 3 + {4/10} + {5/100} = {345/100}."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "La virgule",
+              "contenu": [
+                {
+                  "p": "La **virgule** sépare la **partie entière** (les mètres entiers) de la **partie décimale** (ce qui reste)."
+                },
+                {
+                  "figures": [
+                    "numeration 3,45"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dixièmes et centièmes",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Après la virgule, le premier chiffre compte les **dixièmes** et le deuxième les **centièmes**."
+                },
+                {
+                  "calculs": [
+                    "3,45 = 3 + {4/10} + {5/100}"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Sur la droite",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Entre 3 et 4, on place les dixièmes. Le point A est à 3,4."
+                },
+                {
+                  "figures": [
+                    "droite 3 4 0,1 : 3,4=A"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 4,
+              "titre": "En fraction",
+              "teinte": "lavande",
+              "contenu": [
+                {
+                  "p": "3,45 se lit « 3 unités et 45 centièmes ». On l’écrit aussi {345/100}."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "3,4 n’est pas 3,04 : le chiffre juste après la virgule compte les dixièmes !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment lit-on 2,3 ?<span class=\"choix longs\"><span><b>a</b> 2 unités et 3 centièmes</span><span><b>b</b> 2 unités et 3 dixièmes</span><span><b>c</b> 23 unités</span><span><b>d</b> 2 dixièmes et 3 unités</span></span>",
+            "Quelle écriture décimale vaut {7/10} ?<span class=\"choix\"><span><b>a</b> 0,7</span><span><b>b</b> 0,07</span><span><b>c</b> 7,1</span><span><b>d</b> 70</span></span>",
+            "Zoé a sauté 3 m et 8 cm. Combien de mètres cela fait-il ?<span class=\"choix\"><span><b>a</b> 3,008 m</span><span><b>b</b> 3,8 m</span><span><b>c</b> 3,08 m</span><span><b>d</b> 38 m</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) c"
+        }
+      ]
+    }
+  ]
+}

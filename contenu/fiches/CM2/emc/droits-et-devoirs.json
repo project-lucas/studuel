@@ -1,0 +1,125 @@
+{
+  "titre": "Droits et devoirs",
+  "accroche": "Pas de droits sans devoirs.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CM2/emc/droits-et-devoirs.webp",
+    "prompt": "a balanced brass scale with a heart on one side and a book on the other"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Un droit est ce que la loi me permet ou me garantit."
+            },
+            {
+              "texte": "Un devoir est ce que je dois faire : respecter la loi, payer l’impôt."
+            },
+            {
+              "texte": "Les enfants ont leurs droits : une Convention de 1989."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Mes droits",
+              "contenu": [
+                {
+                  "p": "Un **droit**, c’est ce que la loi me garantit. Trois grands textes les protègent."
+                },
+                {
+                  "figures": [
+                    "frise 1789 = Déclaration des droits de l’homme et du citoyen ; 1948 = Déclaration universelle des droits de l’homme ; 1989 = Convention des droits de l’enfant"
+                  ]
+                },
+                {
+                  "p": "Les **enfants** ont le droit d’avoir un nom, d’être soignés, protégés, d’aller à l’école et de jouer."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Mes devoirs",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "Un **devoir**, c’est ce que je dois faire : **respecter la loi** et les droits des autres. Les adultes paient des **impôts**, qui financent les écoles, les hôpitaux, les routes."
+                },
+                {
+                  "tableau": [
+                    [
+                      "Mon droit",
+                      "Mon devoir"
+                    ],
+                    [
+                      "apprendre",
+                      "écouter et laisser apprendre"
+                    ],
+                    [
+                      "m’exprimer",
+                      "ne pas insulter"
+                    ],
+                    [
+                      "un air pur",
+                      "protéger la nature"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Deux sortes de devoirs",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Certains sont dans la **loi** : s’arrêter au feu rouge. D’autres sont **moraux** : aider un voisin, trier ses déchets."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Un droit n’est pas une envie : on a le droit d’être soigné, pas d’avoir une console."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Lequel est un droit de l’enfant ?<span class=\"choix longs\"><span><b>a</b> Choisir le menu</span><span><b>b</b> Aller à l’école</span><span><b>c</b> Se coucher tard</span><span><b>d</b> Avoir un téléphone</span></span>",
+            "Awa a le droit de s’exprimer. Quel devoir va avec ce droit ?<span class=\"choix longs\"><span><b>a</b> Ne pas insulter</span><span><b>b</b> Parler le plus fort</span><span><b>c</b> Toujours dire oui</span><span><b>d</b> Parler en premier</span></span>",
+            "Si plus personne ne payait d’impôts, que se passerait-il ?<span class=\"choix longs\"><span><b>a</b> Les salaires doubleraient</span><span><b>b</b> Les écoles publiques fermeraient</span><span><b>c</b> Les routes seraient neuves</span><span><b>d</b> Les magasins seraient gratuits</span></span>"
+          ],
+          "reponses": "1) b · 2) a · 3) b"
+        }
+      ]
+    }
+  ]
+}

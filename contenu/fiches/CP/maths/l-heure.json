@@ -1,0 +1,99 @@
+{
+  "titre": "L’heure",
+  "accroche": "Deux aiguilles pour lire l’heure.",
+  "ajuste": true,
+  "marcel": "Tu vas voir, c’est facile !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/maths/l-heure.webp",
+    "prompt": "a round red alarm clock with two bells on top"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "La petite aiguille montre les heures."
+            },
+            {
+              "texte": "La grande sur le 12 : l’heure est pile."
+            },
+            {
+              "texte": "12 heures, c’est midi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Lire l’heure",
+              "contenu": [
+                {
+                  "p": "La **petite** aiguille montre les heures. La **grande** est sur le 12 : l’heure est pile !"
+                },
+                {
+                  "figures": [
+                    "horloge 3:00"
+                  ]
+                },
+                {
+                  "p": "La petite est sur le 3. Il est **3 heures**."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Dans la journée",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "figures": [
+                    "horloge 8:00 ; 12:00"
+                  ]
+                },
+                {
+                  "p": "L’horloge A dit 8 heures : on part à l’école. L’horloge B dit 12 heures : c’est **midi**, on mange !"
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "La grande aiguille sur le 12 ne veut pas dire 12 heures. Regarde la petite !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Midi, c’est quelle heure ?<span class=\"choix longs\"><span><b>a</b> 10 heures</span><span><b>b</b> 12 heures</span><span><b>c</b> 2 heures</span><span><b>d</b> 8 heures</span></span>",
+            "Il est 3 heures. Dans 2 heures, il sera…<span class=\"choix longs\"><span><b>a</b> 4 heures</span><span><b>b</b> 1 heure</span><span><b>c</b> 6 heures</span><span><b>d</b> 5 heures</span></span>",
+            "À 8 heures du matin, Tom…<span class=\"choix longs\"><span><b>a</b> prend son goûter</span><span><b>b</b> dort encore</span><span><b>c</b> dîne</span><span><b>d</b> part à l’école</span></span>"
+          ],
+          "reponses": "1) b · 2) d · 3) d"
+        }
+      ]
+    }
+  ]
+}

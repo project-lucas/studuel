@@ -1,0 +1,133 @@
+{
+  "titre": "Le verbe change",
+  "accroche": "Le verbe, c’est un caméléon !",
+  "ajuste": true,
+  "marcel": "Relis-moi avant le contrôle !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CP/francais/le-verbe-change.webp",
+    "prompt": "a cute cartoon chameleon with rainbow colors on a branch"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Le verbe change avec la personne : je chante, nous chantons."
+            },
+            {
+              "texte": "Avec nous : ons. Avec vous : ez."
+            },
+            {
+              "texte": "Le verbe change avec le temps : hier, maintenant, demain."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Il change avec la personne",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Qui ?",
+                      "Le verbe"
+                    ],
+                    [
+                      "je",
+                      "chante"
+                    ],
+                    [
+                      "tu",
+                      "chantes"
+                    ],
+                    [
+                      "elle",
+                      "chante"
+                    ],
+                    [
+                      "nous",
+                      "chantons"
+                    ],
+                    [
+                      "vous",
+                      "chantez"
+                    ],
+                    [
+                      "ils",
+                      "chantent"
+                    ]
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Il change avec le temps",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "calculs": [
+                    "Hier, j’ai chanté. → Maintenant, je chante. → Demain, je chanterai."
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Un truc",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Avec **nous**, on voit souvent **ons**. Avec **vous**, on voit souvent **ez**."
+                },
+                {
+                  "figures": [
+                    "mot nous jou[ons] ; vous jou[ez]"
+                  ]
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Avec ils, on écrit nt à la fin. Mais chut, on ne l’entend pas !"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Nous …… au ballon.<span class=\"choix\"><span><b>a</b> jouez</span><span><b>b</b> jouons</span><span><b>c</b> jouent</span><span><b>d</b> joue</span></span>",
+            "Les oiseaux …….<span class=\"choix longs\"><span><b>a</b> chante</span><span><b>b</b> chantent</span><span><b>c</b> chantes</span><span><b>d</b> chantons</span></span>",
+            "« Il nage. Il a nagé. Il nagera. » Quel mot est toujours le verbe ?<span class=\"choix\"><span><b>a</b> manger</span><span><b>b</b> jouer</span><span><b>c</b> marcher</span><span><b>d</b> nager</span></span>"
+          ],
+          "reponses": "1) b · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

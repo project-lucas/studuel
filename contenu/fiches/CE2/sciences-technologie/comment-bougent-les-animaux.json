@@ -1,0 +1,133 @@
+{
+  "titre": "Comment bougent les animaux",
+  "accroche": "Nager, voler, ramper, sauter.",
+  "ajuste": true,
+  "marcel": "Cache la fiche et récite !",
+  "illustration": {
+    "fichier": "assets-sources/fiches/illustrations/CE2/sciences-technologie/comment-bougent-les-animaux.webp",
+    "prompt": "a bird wing, a fish fin and a rabbit paw as stickers"
+  },
+  "rangs": [
+    {
+      "blocs": [
+        {
+          "type": "copie",
+          "titre": "Je retiens",
+          "lignes": [
+            {
+              "texte": "Chaque animal se déplace à sa façon."
+            },
+            {
+              "texte": "Ses membres sont adaptés : pattes, ailes, nageoires."
+            },
+            {
+              "texte": "Il bouge pour manger, fuir, se reproduire."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 1,
+              "titre": "Cinq façons de bouger",
+              "contenu": [
+                {
+                  "tableau": [
+                    [
+                      "Façon",
+                      "Avec quoi",
+                      "Exemple"
+                    ],
+                    [
+                      "marcher, courir",
+                      "des pattes",
+                      "le chien"
+                    ],
+                    [
+                      "sauter",
+                      "de longues pattes arrière",
+                      "le lapin"
+                    ],
+                    [
+                      "ramper",
+                      "sans pattes",
+                      "le serpent"
+                    ],
+                    [
+                      "nager",
+                      "des nageoires",
+                      "le poisson"
+                    ],
+                    [
+                      "voler",
+                      "des ailes",
+                      "l’oiseau"
+                    ]
+                  ]
+                },
+                {
+                  "figures": [
+                    "image canard ; lapin ; poisson"
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "colonne",
+          "blocs": [
+            {
+              "type": "section",
+              "numero": 2,
+              "titre": "Adapté à son milieu",
+              "teinte": "bleu",
+              "contenu": [
+                {
+                  "p": "La taupe creuse avec ses pattes en forme de pelle. Le canard a les pattes **palmées** : elles poussent l’eau."
+                }
+              ]
+            },
+            {
+              "type": "section",
+              "numero": 3,
+              "titre": "Pourquoi bouger ?",
+              "teinte": "vert",
+              "contenu": [
+                {
+                  "p": "Pour **manger**, pour **fuir**, pour trouver un **abri**."
+                }
+              ]
+            },
+            {
+              "type": "pieges",
+              "titre": "Attention !",
+              "items": [
+                "Le manchot a des ailes, mais il ne vole pas : elles lui servent à nager."
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "blocs": [
+        {
+          "type": "test",
+          "questions": [
+            "Comment se déplace un serpent ?<span class=\"choix longs\"><span><b>a</b> il vole</span><span><b>b</b> il nage sur le dos</span><span><b>c</b> il saute</span><span><b>d</b> il rampe</span></span>",
+            "Quel animal creuse la terre avec ses pattes ?<span class=\"choix longs\"><span><b>a</b> l’aigle</span><span><b>b</b> la taupe</span><span><b>c</b> la truite</span><span><b>d</b> l’abeille</span></span>",
+            "Pourquoi un oiseau migrateur vole-t-il loin ?<span class=\"choix longs\"><span><b>a</b> pour s’amuser</span><span><b>b</b> pour changer de couleur</span><span><b>c</b> pour dormir</span><span><b>d</b> pour trouver de la chaleur</span></span>"
+          ],
+          "reponses": "1) d · 2) b · 3) d"
+        }
+      ]
+    }
+  ]
+}

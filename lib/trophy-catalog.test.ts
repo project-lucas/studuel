@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { JEUX_RETIRES, SALONS } from './jeux/catalog'
+import { JEUX_RETIRES, SALONS, SALONS_PRIMAIRE, SALON_MEMORY } from './jeux/catalog'
 import { PROGRAMME_GAME_ID, programmeSlug } from './jeux/programme'
 import { BAND_SPAN, SEASON_KEEP_FLOOR, TROPHY_BANDS } from './trophy-road'
 import { cheminMigration } from '@/lib/migrations-lecture'
@@ -27,6 +27,9 @@ const SQL_579 = readFileSync(cheminMigration('579_jeu_le_musee.sql'), 'utf8')
 const SQL_609 = readFileSync(cheminMigration('609_jeu_quel_tribunal.sql'), 'utf8')
 const SQL_610 = readFileSync(cheminMigration('610_jeux_voltaire_et_superieur.sql'), 'utf8')
 
+// Les jeux du primaire (09/12/2026) par la 678.
+const SQL_678 = readFileSync(cheminMigration('678_jeux_primaire.sql'), 'utf8')
+
 function pairsOf(sql: string, nom: string): string[] {
   const insert = sql.split('INSERT INTO public.game_catalog')[1]
   if (!insert) throw new Error(`INSERT game_catalog introuvable dans la ${nom}`)
@@ -36,7 +39,7 @@ function pairsOf(sql: string, nom: string): string[] {
 
 /** Les couples (slug de matière, id de jeu) réellement insérés : la 238, puis la 578. */
 function seededPairs(): Set<string> {
-  return new Set([...pairsOf(SQL, '238'), ...pairsOf(SQL_578, '578'), ...pairsOf(SQL_579, '579'), ...pairsOf(SQL_609, '609'), ...pairsOf(SQL_610, '610')])
+  return new Set([...pairsOf(SQL, '238'), ...pairsOf(SQL_578, '578'), ...pairsOf(SQL_579, '579'), ...pairsOf(SQL_609, '609'), ...pairsOf(SQL_610, '610'), ...pairsOf(SQL_678, '678')])
 }
 
 /** Ce que le code attend : les jeux jouables + le Programme dans chaque matière. */
@@ -48,6 +51,10 @@ function expectedPairs(): Set<string> {
       if (game.implemented) pairs.add(`${slug}:${game.id}`)
     }
     pairs.add(`${slug}:${PROGRAMME_GAME_ID}`)
+  }
+  // Au primaire, le Programme de chaque matière vient de la 677.
+  for (const salon of [...SALONS_PRIMAIRE, SALON_MEMORY]) {
+    for (const game of salon.games) pairs.add(`${programmeSlug(salon.subject)}:${game.id}`)
   }
   return pairs
 }
@@ -93,7 +100,9 @@ describe('la liste blanche du serveur suit le catalogue du code', () => {
     // Sport et arts plastiques n'ont qu'un jeu de salon (Muscles express, Le Musée) en plus du Programme.
     // Le supérieur (03/11/2026) commence par un jeu par matière : le modèle
     // de la L1 droit, les suivants au cadrage (docs/CADRAGE-SUPERIEUR.md).
-    const DEUX_SUFFISENT = new Set(['sport', 'arts-plastiques', 'institutions-juridictionnelles', 'droit-penal', 'macroeconomie', 'psycho-cognitive', 'physiologie', 'physiologie-exercice'])
+    // Sciences et EMC (primaire) : deux jeux, leur Programme est dans la 677 ; le Memory est seul.
+    counts.delete('toutes-les-matieres')
+    const DEUX_SUFFISENT = new Set(['sciences-technologie', 'emc', 'sport', 'arts-plastiques', 'institutions-juridictionnelles', 'droit-penal', 'macroeconomie', 'psycho-cognitive', 'physiologie', 'physiologie-exercice'])
     for (const [slug, count] of counts) {
       expect(count, `${slug} n’a que ${count} jeu(x)`).toBeGreaterThanOrEqual(
         DEUX_SUFFISENT.has(slug) ? 2 : 3,

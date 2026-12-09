@@ -197,3 +197,6 @@ Lucas : « tout le programme ». Thèmes officiels des programmes 2026 (EMC : BO
 - **CE2 (3)** : Le bien commun · Le maire et le président · Liberté, Égalité, Fraternité
 - **CM1 (4)** : Le civisme · Voter : la démocratie · Tous égaux · Fraternité et empathie
 - **CM2 (4)** : Être citoyen · Droits et devoirs · La laïcité et les libertés · Stop au harcèlement
+
+## Les jeux du primaire (09/12/2026)
+Dix-sept jeux, un crescendo CP → CM2 par paliers puis la 6e-5e dans l'épreuve ultime. Détail, règles et pièges : `docs/journal/arene.md` (« LES JEUX DU PRIMAIRE »).

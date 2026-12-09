@@ -43,6 +43,26 @@ export type SalonGameId =
   | 'diagnostic-express'
   | 'filiere-effort'
 
+// Les jeux du primaire (09/12/2026) : leurs banques sont dans lib/jeux/primaire.
+export type JeuPrimaireId =
+  | 'calcul-primaire'
+  | 'marchande'
+  | 'dictee-marcel'
+  | 'tri-mots'
+  | 'conjugaison-primaire'
+  | 'faute-primaire'
+  | 'ecoute-touche'
+  | 'phrase-primaire'
+  | 'classe-primaire'
+  | 'corps-humain'
+  | 'frise-primaire'
+  | 'pointe-carte'
+  | 'bon-reflexe'
+  | 'panneaux'
+  | 'melange-couleurs'
+  | 'oreille-dor'
+  | 'memory'
+
 export type SalonGame = {
   id: string
   name: string
@@ -352,23 +372,72 @@ export const SALONS: Salon[] = [
 const SLUG_SUP_PAR_NOM = new Map(MATIERES_SUP.map((m) => [m.nom, m.slug] as const))
 
 /**
- * LE PRIMAIRE (08/12/2026) : les matières qui ont un salon, et les seuls jeux à
- * la portée d'un enfant, classe par classe (la « Conjugaison éclair » commence au subjonctif). Le duel
- * de la matière, lui, se joue à son programme (lib/duel/pool) ;
- * celles sans salon (sciences, EMC, anglais) viennent de lib/defi/duel-matieres.
+ * LE PRIMAIRE (CP → CM2) : ses propres salons, aux jeux pensés pour son âge
+ * (09/12/2026, Lucas : « deux par matière, amusants, crescendo vers le
+ * collège »). Chaque jeu dit à partir de quelle classe il se montre ; le premier
+ * d'une matière est libre (lib/jeux/acces). Les jeux du collège à la portée des
+ * grands (capitales, musée, instruments) y figurent par leur identifiant.
  */
-const CM = ['CM1', 'CM2']
-const SALONS_DU_PRIMAIRE: Record<string, Readonly<Record<string, readonly string[]>>> = {
-  Maths: { 'calcul-mental': ['CE1', 'CE2', ...CM] },
-  Français: {},
-  'Histoire-Géo': { capitales: CM },
-  Musique: { 'classe-instrument': ['CE2', ...CM] },
-  'Arts plastiques': { 'le-musee': CM },
+const CLASSES_PRIMAIRE = ['CP', 'CE1', 'CE2', 'CM1', 'CM2'] as const
+type JeuDuPrimaire = SalonGame & { des: (typeof CLASSES_PRIMAIRE)[number] }
+export type SalonPrimaire = Omit<Salon, 'games'> & { games: JeuDuPrimaire[] }
+
+const jeu = (id: JeuPrimaireId, name: string, emoji: string, tagline: string, des: JeuDuPrimaire['des'] = 'CP'): JeuDuPrimaire => ({ id, name, emoji, tagline, implemented: true, des })
+const duCollege = (id: SalonGameId, des: JeuDuPrimaire['des']): JeuDuPrimaire => {
+  const g = SALONS.flatMap((s) => s.games).find((x) => x.id === id)
+  if (!g) throw new Error(`Jeu inconnu : ${id}`)
+  return { ...g, des }
+}
+
+export const SALONS_PRIMAIRE: readonly SalonPrimaire[] = [
+  { subject: 'Maths', emoji: '🧮', games: [
+    jeu('calcul-primaire', 'Calcul mental éclair', '⚡', 'Compte de tête, du plus petit au plus grand'),
+    jeu('marchande', 'La Marchande', '🪙', 'Pose les pièces et rends la monnaie'),
+  ] },
+  { subject: 'Français', emoji: '📖', games: [
+    jeu('dictee-marcel', 'La Dictée de Marcel', '📣', 'Marcel dit un mot, tu l’écris'),
+    jeu('tri-mots', 'Le Tri des mots', '🧺', 'Chaque mot dans son panier'),
+    jeu('conjugaison-primaire', 'Conjugaison éclair', '⚡', 'Présent, futur, imparfait', 'CE2'),
+    jeu('faute-primaire', 'Chasse à la faute', '🔎', 'Trouve le mot mal écrit', 'CE2'),
+  ] },
+  { subject: 'Anglais', emoji: '🇬🇧', games: [
+    jeu('ecoute-touche', 'Écoute et touche', '👂', 'Marcel dit « cat », touche le chat'),
+    jeu('phrase-primaire', 'Phrase en vrac', '🧩', 'Remets la phrase dans l’ordre', 'CM1'),
+  ] },
+  { subject: 'Sciences', emoji: '🔬', games: [
+    jeu('classe-primaire', 'Classe-moi ça', '🌿', 'Vivant, pas vivant, solide, liquide'),
+    jeu('corps-humain', 'Le Corps humain', '🦴', 'Touche le coude, le cœur, les os'),
+  ] },
+  { subject: 'Histoire-Géo', emoji: '🏰', games: [
+    jeu('frise-primaire', 'La Frise folle', '⏳', 'Remets le temps dans l’ordre'),
+    jeu('pointe-carte', 'Pointe la carte', '📍', 'Continents, fleuves et villes'),
+    duCollege('capitales', 'CM1'),
+  ] },
+  { subject: 'EMC', emoji: '🤝', games: [
+    jeu('bon-reflexe', 'Le Bon Réflexe', '👍', 'Que faire dans cette situation ?'),
+    jeu('panneaux', 'Les Panneaux', '🚸', 'La rue, à pied et à vélo'),
+  ] },
+  { subject: 'Arts plastiques', emoji: '🎨', games: [
+    jeu('melange-couleurs', 'Le Mélange des couleurs', '🎨', 'Mélange les pots, trouve la couleur'),
+    duCollege('le-musee', 'CM1'),
+  ] },
+  { subject: 'Musique', emoji: '🎵', games: [
+    jeu('oreille-dor', 'L’Oreille d’or', '👂', 'Écoute, et devine l’instrument'),
+    duCollege('classe-instrument', 'CE2'),
+  ] },
+]
+
+/** Le Memory n'est d'aucune matière : il n'entre ni dans la roulette du duel, ni dans Réviser. */
+export const SUJET_MEMORY = 'Toutes les matières'
+export const SALON_MEMORY: Salon = {
+  subject: SUJET_MEMORY,
+  emoji: '⭐',
+  games: [jeu('memory', 'Memory', '⭐', 'Retourne les cartes, retrouve les paires')],
 }
 
 /** Vrai si ce salon se montre à un élève de cette classe. */
 export function salonVisiblePour(subject: string, classe?: string | null): boolean {
-  if (estPrimaire(classe)) return Object.hasOwn(SALONS_DU_PRIMAIRE, subject)
+  if (estPrimaire(classe)) return SALONS_PRIMAIRE.some((s) => s.subject === subject)
   const slug = SLUG_SUP_PAR_NOM.get(subject)
   if (!slug) return true
   return typeof classe === 'string' && matieresDeClasse(classe).includes(slug)
@@ -376,12 +445,9 @@ export function salonVisiblePour(subject: string, classe?: string | null): boole
 
 /** Les salons que cette classe voit, dans l'ordre du catalogue. */
 export function salonsPour(classe?: string | null): Salon[] {
-  const visibles = SALONS.filter((s) => salonVisiblePour(s.subject, classe))
-  if (!estPrimaire(classe)) return visibles
-  return visibles.map((s) => ({
-    ...s,
-    games: s.games.filter((g) => SALONS_DU_PRIMAIRE[s.subject]?.[g.id]?.includes(classe ?? '')),
-  }))
+  if (!estPrimaire(classe)) return SALONS.filter((s) => salonVisiblePour(s.subject, classe))
+  const rang = CLASSES_PRIMAIRE.findIndex((c) => c === classe?.trim())
+  return SALONS_PRIMAIRE.map((s) => ({ ...s, games: s.games.filter((g) => CLASSES_PRIMAIRE.indexOf(g.des) <= rang) }))
 }
 
 // LES JEUX RETIRÉS (Lucas, 19/09/2026 : « trop de modes de jeu ») : Duel
@@ -402,7 +468,7 @@ export const JEUX_RETIRES: readonly string[] = [
 export function playableSalonGame(
   id: string,
 ): { salon: Salon; game: SalonGame } | null {
-  for (const salon of SALONS) {
+  for (const salon of [...SALONS, ...SALONS_PRIMAIRE, SALON_MEMORY]) {
     const game = salon.games.find((g) => g.id === id && g.implemented)
     if (game) return { salon, game }
   }

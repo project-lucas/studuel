@@ -107,6 +107,8 @@ export const PROGRAMME_TAGLINE =
 export function programmeSlug(subject: string): string {
   const sup = SLUG_SUP_PAR_NOM.get(subject)
   if (sup) return sup
+  // Le salon « Sciences » du primaire : la matière s'appelle « Sciences et technologie » en base.
+  if (subject === 'Sciences') return 'sciences-technologie'
   return subject
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')

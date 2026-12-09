@@ -22,7 +22,7 @@ import {
   modeScene,
   type GameModeId,
 } from '@/lib/defi-modes'
-import { SALONS, salonsPour } from '@/lib/jeux/catalog'
+import { SALONS, SALON_MEMORY, SUJET_MEMORY, salonsPour } from '@/lib/jeux/catalog'
 import { estPrimaire } from '@/lib/primaire'
 import { formatTeaser, gameFormat } from '@/lib/jeux/formats'
 import { gameBestKey } from '@/lib/jeux/records'
@@ -119,6 +119,10 @@ export const TEINTE_MATIERE: Record<string, TeinteBillet> = {
   Sport: 'corail',
   // Arts plastiques (14/10/2026) : le rose que la matière porte déjà en base.
   'Arts plastiques': 'rose',
+  // Le primaire (09/12/2026).
+  Sciences: 'vert',
+  EMC: 'corail',
+  [SUJET_MEMORY]: 'violet',
   // Le supérieur (03/11/2026) : l'ambre de la boiserie du prétoire.
   'Institutions juridictionnelles': 'ambre',
   'Droit pénal': 'corail',
@@ -163,6 +167,22 @@ const ARENA_EMOJI: Record<GameModeId, string> = {
   boss: '👑',
 }
 
+// Le primaire, 09/12/2026 (Google Flow, assets-sources/primaire/jeux) : une scène
+// et un talon chacun ; les autres jeux du primaire reprennent ceux du collège.
+const JEUX_ILLUSTRES_PRIMAIRE = [
+  'marchande',
+  'dictee-marcel',
+  'tri-mots',
+  'ecoute-touche',
+  'corps-humain',
+  'pointe-carte',
+  'bon-reflexe',
+  'panneaux',
+  'melange-couleurs',
+  'oreille-dor',
+  'memory',
+]
+
 // Scènes plein-fond des billets de jeux (bannières 16:9 du batch 13 des
 // prompts). Ajouter l'id ici dès que la scène est déposée dans
 // public/images/defi/jeux/<id>-scene.webp — repli sur la vignette sinon.
@@ -193,6 +213,7 @@ const GAME_SCENE_IDS = [
   'le-musee',
   // Le supérieur, 03/11/2026 : le prétoire de Quel tribunal ?, balance et maillet au talon.
   'quel-tribunal',
+  ...JEUX_ILLUSTRES_PRIMAIRE,
 ]
 
 // Scènes des jeux de salon (05/11/2026) : REMANIÉES pour rejoindre la famille
@@ -226,6 +247,12 @@ const GAME_SCENE_ALIAS: Record<string, string> = {
   'qui-a-theorise': 'qui-a-compose',
   'diagnostic-express': 'anatomie-express',
   'filiere-effort': 'muscles-express',
+  'calcul-primaire': 'calcul-mental',
+  'conjugaison-primaire': 'conjugaison-eclair',
+  'faute-primaire': 'chasse-faute',
+  'phrase-primaire': 'phrase-en-vrac',
+  'classe-primaire': 'classe-moi-ca',
+  'frise-primaire': 'frise-folle',
 }
 
 export function gameScene(id: string): string | undefined {
@@ -267,6 +294,7 @@ const GAME_TALON_IDS = [
   'le-musee',
   // Le supérieur, 03/11/2026 : balance et maillet (le cadre du Musée en référence).
   'quel-tribunal',
+  ...JEUX_ILLUSTRES_PRIMAIRE,
 ]
 
 /** L'objet du talon d'un jeu de salon, quand il est dessiné. */
@@ -304,7 +332,7 @@ export function subjectGameTickets(
 ): ModeTicket[] {
   // Le primaire n'a que ses jeux à lui ; ailleurs, le salon tel quel (même d'une
   // autre classe : un dossier ouvert montre ses jeux).
-  const salon = (estPrimaire(classe) ? salonsPour(classe) : SALONS).find((s) => s.subject === subject)
+  const salon = (estPrimaire(classe) ? [...salonsPour(classe), SALON_MEMORY] : SALONS).find((s) => s.subject === subject)
   if (!salon) return []
   const teinte = TEINTE_MATIERE[subject] ?? 'violet'
   const vignette = vignetteMatiere(subject)
@@ -354,7 +382,9 @@ export function sectionsMatieres(
   tout = true,
   classe?: string | null,
 ): SectionMatiere[] {
-  return salonsPour(classe).map((s) => {
+  // Le Memory ouvre la feuille du primaire : le jeu préféré des 6-8 ans.
+  const salons = estPrimaire(classe) ? [SALON_MEMORY, ...salonsPour(classe)] : salonsPour(classe)
+  return salons.map((s) => {
     const tickets = subjectGameTickets(s.subject, { premium, classe })
     const libre = tickets.find((t) => t.gameId !== undefined && jeuLibre(t.gameId))
     return {
@@ -393,7 +423,10 @@ function slugify(value: string): string {
 export function salonSubjectFor(subject: {
   slug: string
   name: string
-}): string | null {
+}, classe?: string | null): string | null {
+  if (estPrimaire(classe)) {
+    return salonsPour(classe).find((s) => programmeSlug(s.subject) === subject.slug)?.subject ?? null
+  }
   const byName = SALONS.find((s) => s.subject === subject.name)
   if (byName) return byName.subject
   const slug = slugify(subject.slug || subject.name)

@@ -15,7 +15,8 @@
 // vit à UN endroit, l'écran et l'action serveur l'appellent tous les deux.
 // -----------------------------------------------------------------------------
 
-import { SALONS, type SalonGameId } from '@/lib/jeux/catalog'
+import { SALONS, SALONS_PRIMAIRE, SALON_MEMORY, type JeuPrimaireId, type Salon, type SalonGameId } from '@/lib/jeux/catalog'
+import { estJeuPrimaire } from '@/lib/jeux/primaire/formats'
 
 /** Les cinq modes de l'Arène. */
 export type ArenaEpreuveId = 'blitz' | 'chrono' | 'survie' | 'boss' | 'duel'
@@ -28,7 +29,8 @@ export type ArenaEpreuveId = 'blitz' | 'chrono' | 'survie' | 'boss' | 'duel'
  * façon : contre soi, et contre sa classe, semaine après semaine (migration
  * 355, qui inscrit chaque jeu à `mode_catalog`).
  */
-export type EpreuveId = ArenaEpreuveId | SalonGameId
+export type JeuId = SalonGameId | JeuPrimaireId
+export type EpreuveId = ArenaEpreuveId | JeuId
 
 export type Epreuve = {
   id: EpreuveId
@@ -104,7 +106,7 @@ export const EPREUVE_IDS: readonly ArenaEpreuveId[] = EPREUVES.map((e) => e.id)
 
 /** Une épreuve de salon : une épreuve, plus la matière qui la range. */
 export type EpreuveJeu = Epreuve & {
-  id: SalonGameId
+  id: JeuId
   matiere: string
   matiereEmoji: string
 }
@@ -127,11 +129,12 @@ export const JEU_MIN_MS_PAR_POINT = 1
  * Dérivé du catalogue des salons : un jeu qui y passe `implemented` entre ici
  * de lui-même — et le test du miroir réclame alors sa ligne dans la 355.
  */
-export const EPREUVES_JEUX: readonly EpreuveJeu[] = SALONS.flatMap((salon) =>
+export const EPREUVES_JEUX: readonly EpreuveJeu[] = [...SALONS, ...SALONS_PRIMAIRE, SALON_MEMORY].flatMap((salon) =>
   salon.games
-    .filter((g) => g.implemented)
+    // Un jeu du collège repris au primaire ne compte qu'une fois, dans son salon.
+    .filter((g) => g.implemented && ((SALONS as readonly Salon[]).includes(salon) || estJeuPrimaire(g.id)))
     .map((g) => ({
-      id: g.id as SalonGameId,
+      id: g.id as JeuId,
       nom: g.name,
       unite: { un: 'pt', plusieurs: 'pts' },
       mesure: 'points de la partie, série et primes comprises',
@@ -143,9 +146,9 @@ export const EPREUVES_JEUX: readonly EpreuveJeu[] = SALONS.flatMap((salon) =>
     })),
 )
 
-export const JEU_IDS: readonly SalonGameId[] = EPREUVES_JEUX.map((e) => e.id)
+export const JEU_IDS: readonly JeuId[] = EPREUVES_JEUX.map((e) => e.id)
 
-export function isJeuId(value: unknown): value is SalonGameId {
+export function isJeuId(value: unknown): value is JeuId {
   return typeof value === 'string' && (JEU_IDS as readonly string[]).includes(value)
 }
 

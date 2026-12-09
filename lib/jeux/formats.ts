@@ -11,7 +11,8 @@
 // dans une expédition, on dit « escale »), sa ROBE (thème de couleurs défini en
 // tokens dans globals.css) et son TIMBRE sonore. Tout est pur et testable ; les
 // composants ne font que jouer ce que ce fichier décrit.
-import type { SalonGameId } from '@/lib/jeux/catalog'
+import type { JeuPrimaireId, SalonGameId } from '@/lib/jeux/catalog'
+import { formatPrimaire } from '@/lib/jeux/primaire/formats'
 import type { GameTimbre } from '@/lib/game-audio'
 
 // ------------------------------------------------------------- les mécaniques
@@ -84,8 +85,8 @@ export type PaliersParams = {
 export type ExpeditionParams = {
   /** Nombre d'escales du parcours. */
   stops: number
-  /** Chrono par escale (généreux : ici on ne court pas). */
-  questionSeconds: number
+  /** Chrono par escale (généreux : ici on ne court pas), ou null : aucun, au primaire. */
+  questionSeconds: number | null
 }
 
 export type AscensionParams = {
@@ -174,6 +175,16 @@ export type GameTheme =
   | 'synapse'
   | 'clinique'
   | 'effort'
+  /** Le primaire (09/12/2026, lib/jeux/primaire). */
+  | 'marche'
+  | 'dictee'
+  | 'paniers'
+  | 'squelette'
+  | 'reflexe'
+  | 'route'
+  | 'palette'
+  | 'oreille'
+  | 'memoire'
   /** Le jeu « Programme » (lib/jeux/programme.ts) — hors catalogue des salons. */
   | 'programme'
 
@@ -212,7 +223,7 @@ export type GameLexicon = {
  * `GAME_FORMATS` — il n'a ni banque locale ni robe à lui dans le catalogue —
  * mais il produit bien un `GameFormat`, que les tables de jeu savent jouer.
  */
-export type GameId = SalonGameId | 'programme'
+export type GameId = SalonGameId | JeuPrimaireId | 'programme'
 
 export type GameFormat = {
   id: GameId
@@ -814,7 +825,7 @@ export function formatTeaser(format: GameFormat): string {
 
 /** Le format d'un jeu, ou null si l'id est inconnu. */
 export function gameFormat(id: string): GameFormat | null {
-  return GAME_FORMATS[id as SalonGameId] ?? null
+  return GAME_FORMATS[id as SalonGameId] ?? formatPrimaire(id)
 }
 
 /** La mécanique d'un format (raccourci de lecture pour les composants). */

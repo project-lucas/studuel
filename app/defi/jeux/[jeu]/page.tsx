@@ -3,7 +3,7 @@ import DojoAstuces from '@/components/jeux/DojoAstuces'
 import PalierMap from '@/components/jeux/PalierMap'
 import { playableSalonGame } from '@/lib/jeux/catalog'
 import { gameFormat } from '@/lib/jeux/formats'
-import { palierFloor } from '@/lib/jeux/paliers'
+import { plancherDuJeu } from '@/lib/jeux/primaire/formats'
 import { fetchPalierStandings } from '@/lib/jeux/palier-standing-server'
 import { fetchUltimeStanding } from '@/lib/jeux/ultime-server'
 import { hasUltime } from '@/lib/jeux/ultime'
@@ -15,7 +15,6 @@ import { subjectVignette } from '@/lib/subject-style'
 import { readRowTolerant } from '@/lib/profile-read'
 import { getCurrentUser } from '@/lib/supabase/user'
 import { createClient } from '@/lib/supabase/server'
-import type { GradeLevel } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -81,7 +80,7 @@ export default async function SalonJeuPage({
       subjectEmoji={found.salon.emoji}
       subjectVignette={subjectVignette(programmeSlug(found.salon.subject)) ?? null}
       scene={gameScene(found.game.id) ?? null}
-      floor={palierFloor((profile.grade_level ?? null) as GradeLevel | null)}
+      floor={plancherDuJeu(jeu, profile.grade_level)}
       standings={standings}
       ultime={ultime}
       etoilesPayees={etoilesPayees}

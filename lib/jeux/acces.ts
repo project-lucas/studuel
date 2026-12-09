@@ -10,14 +10,15 @@
 // Pur et testable. Le serveur applique la même règle aux routes du jeu
 // (app/defi/jeux/[jeu]/…) : un lien profond ne contourne pas le verrou.
 
-import { SALONS } from '@/lib/jeux/catalog'
+import { SALONS, SALONS_PRIMAIRE, SALON_MEMORY } from '@/lib/jeux/catalog'
 
 /** Où mène un billet verrouillé : la Boutique, dont Studuel+ ouvre la page. */
 export const LIEN_STUDUEL_PLUS = '/tresor'
 
 /** Le jeu libre de chaque matière : le premier jeu jouable de son salon. */
 export const JEUX_LIBRES: ReadonlySet<string> = new Set(
-  SALONS.flatMap((salon) => {
+  // Au primaire aussi, et le Memory pour tous.
+  [...SALONS, ...SALONS_PRIMAIRE, SALON_MEMORY].flatMap((salon) => {
     const premier = salon.games.find((g) => g.implemented)
     return premier ? [premier.id] : []
   }),

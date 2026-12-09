@@ -6,7 +6,9 @@ import {
   playableSalonGame,
   salonState,
   salonStates,
+  salonsPour,
 } from './catalog'
+import { JEUX_PRIMAIRE } from '@/lib/jeux/primaire/formats'
 import type { ChapterMastery } from '@/lib/mastery'
 
 describe('catalogue des salons', () => {
@@ -32,10 +34,37 @@ describe('catalogue des salons', () => {
   })
 
   it('ne retourne jamais un jeu non implémenté ni inconnu', () => {
-    // « Pointe la carte » reste annoncé sans être construit : c'est le cas que
-    // ce garde-fou protège (un billet « Bientôt » ne doit jamais mener au jeu).
-    expect(playableSalonGame('pointe-carte')).toBeNull()
+    expect(playableSalonGame('orthographe')).toBeNull()
     expect(playableSalonGame('nimporte-quoi')).toBeNull()
+  })
+})
+
+describe('les salons du primaire', () => {
+  const jeux = (classe: string) => salonsPour(classe).map((s) => [s.subject, s.games.map((g) => g.id)] as const)
+
+  it('donne à chaque matière un jeu au CP, et deux dès le CM1', () => {
+    for (const [matiere, ids] of jeux('CP')) expect(ids.length, matiere).toBeGreaterThanOrEqual(1)
+    for (const [matiere, ids] of jeux('CM1')) expect(ids.length, matiere).toBeGreaterThanOrEqual(2)
+  })
+
+  it('n’ajoute que des jeux d’une classe à la suivante', () => {
+    const classes = ['CP', 'CE1', 'CE2', 'CM1', 'CM2']
+    for (let i = 1; i < classes.length; i += 1) {
+      const avant = jeux(classes[i - 1]).flatMap(([, ids]) => ids)
+      expect(jeux(classes[i]).flatMap(([, ids]) => ids)).toEqual(expect.arrayContaining(avant))
+    }
+  })
+
+  it('ne montre rien du primaire au collège', () => {
+    const ids = salonsPour('6e').flatMap((s) => s.games.map((g) => g.id))
+    for (const id of JEUX_PRIMAIRE) expect(ids).not.toContain(id)
+  })
+
+  it('mène à la bonne matière, le Memory à toutes', () => {
+    expect(playableSalonGame('pointe-carte')?.salon.subject).toBe('Histoire-Géo')
+    expect(playableSalonGame('memory')?.salon.subject).toBe('Toutes les matières')
+    // Un jeu du collège repris au primaire garde son salon.
+    expect(playableSalonGame('le-musee')?.salon.games.length).toBe(SALONS.find((s) => s.subject === 'Arts plastiques')?.games.length)
   })
 })
 

@@ -38,9 +38,11 @@ function abonner(rappel: () => void) {
 
 const lirePossible = () => voixFrancaise() !== null
 const possibleServeur = () => false
+const lireAnglais = () => lirePossible() && voixAnglaise() !== null
 
 export function useVoixHaute() {
   const possible = useSyncExternalStore(abonner, lirePossible, possibleServeur)
+  const anglais = useSyncExternalStore(abonner, lireAnglais, possibleServeur)
   const [parle, setParle] = useState(false)
   // Les messages EN COURS. Un message coupé rend son `onerror` en retard, parfois
   // après le départ du suivant : seul un message encore dans cette liste a le
@@ -81,5 +83,5 @@ export function useVoixHaute() {
   // Quitter l'écran fait taire la voix.
   useEffect(() => couper, [couper])
 
-  return { possible, parle, dire, couper }
+  return { possible, anglais, parle, dire, couper }
 }

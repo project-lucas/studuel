@@ -190,9 +190,16 @@ describe('poids de public/', () => {
   // scripts/flamme-animee.mjs --source assets-sources/profondeur/anime/sceau.mp4).
   // 76 Mo le 03/12/2026 : public/ touchait les 75 Mo ; LE MÉGA COFFRE DES CLÉS
   // (public/images/semaine : la clé, le méga coffre fermé et ouvert, 75 Ko).
+  // 77 Mo le 05/12/2026 : LA VEILLÉE (public/images/famille, 1,25 Mo : les icônes
+  // des onze jeux et de l'app du parent, les pièces des plateaux, les catégories
+  // de l'Inventaire, les mises, le trophée et le fond de la carte de résultat —
+  // des webp de 288 px, 20 Ko pièce, tous servis et tenus par les tests de
+  // lib/famille/catalogue.test.ts et lib/famille/images.test.ts).
   // 78 Mo le 08/12/2026 : LE PRIMAIRE (public/images/primaire, 1,4 Mo : les cartes
   // de géographie et les objets à compter de lib/figures).
-  const TOTAL_MAX_MO = 78
+  // 81 Mo le 09/12/2026 : LES JEUX DU PRIMAIRE (public/images/primaire/jeux, les
+  // objets et les planches à toucher ; onze scènes et onze talons de billet).
+  const TOTAL_MAX_MO = 81
 
   it(`garde public/ sous ${TOTAL_MAX_MO} Mo au total`, () => {
     const totalMo = fichiers.reduce((s, f) => s + f.ko, 0) / 1024

@@ -1,5 +1,9 @@
 import { redirect } from 'next/navigation'
 import GameTable from '@/components/jeux/GameTable'
+import TablePrimaire from '@/components/jeux/primaire/TablePrimaire'
+import { gameScene } from '@/lib/defi/modes-catalog'
+import { ultimePrimaire } from '@/lib/jeux/primaire/banques'
+import { estJeuPrimaire, ultimePrimaireParams } from '@/lib/jeux/primaire/formats'
 import { playableSalonGame } from '@/lib/jeux/catalog'
 import { gameFormat } from '@/lib/jeux/formats'
 import { buildUltimePool } from '@/lib/jeux/pools'
@@ -60,6 +64,23 @@ export default async function UltimePage({
   // sans l'avoir méritée — ce n'est pas un accès à protéger, et le classement,
   // lui, ne récompense que ce qui a réellement été joué.
   const seed = `${user.id}:${jeu}:ultime:${nowMs()}`
+
+  if (estJeuPrimaire(jeu)) {
+    const niveaux = ultimePrimaire(jeu, seed, ultimePrimaireParams(jeu).perLevel)
+    return (
+      <TablePrimaire
+        format={format}
+        palier={null}
+        manches={niveaux[0]}
+        niveaux={niveaux}
+        name={found.game.name}
+        subject={found.salon.subject}
+        subjectEmoji={found.salon.emoji}
+        scene={gameScene(jeu) ?? null}
+        voix="bouton"
+      />
+    )
+  }
   const levels = buildUltimePool(jeu, seed)
   if (!levels || levels.length === 0) redirect(`/defi/jeux/${jeu}`)
 

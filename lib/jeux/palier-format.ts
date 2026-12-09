@@ -15,6 +15,7 @@
 // -----------------------------------------------------------------------------
 import { MIN_WAVE_SECONDS, type GameFormat } from '@/lib/jeux/formats'
 import { DEFAULT_PALIER, palierDef, type PalierLevel } from '@/lib/jeux/paliers'
+import { estJeuPrimaire, formatPrimaire } from '@/lib/jeux/primaire/formats'
 import { CALCUL_TIER_BRIEF } from '@/lib/jeux/calcul-mental'
 import { CONJUGAISON_TIER_BRIEF } from '@/lib/jeux/conjugaison-eclair'
 import { INSTRUMENT_TIER_BRIEF } from '@/lib/jeux/classe-instrument'
@@ -65,6 +66,9 @@ function scaleLives(value: number, delta: number): number {
  * tel quel — règle littéraire comprise.
  */
 export function scaleFormat(format: GameFormat, level: PalierLevel): GameFormat {
+  // Un jeu du primaire a ses cinq réglages écrits (CP → CM2), règle d'enfant comprise.
+  const primaire = formatPrimaire(format.id, level)
+  if (primaire) return primaire
   if (level === DEFAULT_PALIER) return format
   const c = COEFS[level]
   const p = format.params
@@ -120,11 +124,10 @@ export function scaleFormat(format: GameFormat, level: PalierLevel): GameFormat 
         mechanic: 'expedition',
         expedition: {
           stops: scaleCount(p.expedition.stops, c.target, 4),
-          questionSeconds: scaleSeconds(
-            p.expedition.questionSeconds,
-            c.tempo,
-            MIN_QUESTION_SECONDS,
-          ),
+          questionSeconds:
+            p.expedition.questionSeconds === null
+              ? null
+              : scaleSeconds(p.expedition.questionSeconds, c.tempo, MIN_QUESTION_SECONDS),
         },
       }
       break
@@ -218,9 +221,9 @@ export function factualRule(format: GameFormat, level: PalierLevel): string {
         'vie',
       )}.`
     case 'expedition':
-      return `${head} ${plural(p.expedition.stops, l.step)}, ${seconds(
-        p.expedition.questionSeconds,
-      )} chacune — rien ne t'élimine.`
+      return `${head} ${plural(p.expedition.stops, l.step)}, ${
+        p.expedition.questionSeconds === null ? 'aucun chrono' : `${seconds(p.expedition.questionSeconds)} chacune`
+      } — rien ne t'élimine.`
     case 'ascension':
       return `${head} ${plural(p.ascension.floors, l.step)} à gravir : +1 par bonne réponse, −${
         p.ascension.fall
@@ -251,6 +254,8 @@ export function factualRule(format: GameFormat, level: PalierLevel): string {
  */
 export function hasTimeRecord(format: GameFormat): boolean {
   const p = format.params
+  // Au primaire, on ne court pas : pas de course au temps.
+  if (estJeuPrimaire(format.id)) return false
   if (p.mechanic === 'sprint') return false
   if (p.mechanic === 'ordre') return p.ordre.globalSeconds === null
   return true

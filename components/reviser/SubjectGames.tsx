@@ -37,7 +37,7 @@ export default function SubjectGames({
    */
   enTete?: boolean
 }) {
-  const salon = salonSubjectFor(subject)
+  const salon = salonSubjectFor(subject, classe)
   const tickets = salon ? subjectGameTickets(salon, { premium, classe }) : []
   const records = useRecords(
     tickets.flatMap((t) => (t.recordKey ? [t.recordKey] : [])),

@@ -41,6 +41,11 @@ const PAR_MATIERE: Record<string, TeinteMatiere> = {
   musique: 'indigo',
   sport: 'corail',
   'arts-plastiques': 'rose',
+  // Le primaire (09/12/2026).
+  sciences: 'vert',
+  'sciences-technologie': 'vert',
+  emc: 'corail',
+  'toutes-les-matieres': 'violet',
   // Le supérieur (03/11/2026) : la L1 droit et son salon, Quel tribunal ?
   'institutions-juridictionnelles': 'ambre',
   // Les autres salons du supérieur (miroir de TEINTE_MATIERE, 25/11/2026).

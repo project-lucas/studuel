@@ -5375,6 +5375,17 @@ export const MIGRATIONS_SANTE: readonly MigrationSante[] = [
     //   select count(*) from public.game_catalog where game_id = 'programme';  → une par matière
     sonde: null,
   },
+  {
+    id: '678',
+    fichier: '678_jeux_primaire.sql',
+    feature:
+      'LES JEUX DU PRIMAIRE (09/12/2026) — `game_catalog` (238) et `mode_catalog` (355) connaissent les dix-sept jeux du CP au CM2 (`SALONS_PRIMAIRE`, lib/jeux/catalog).',
+    siAbsente:
+      'Les jeux se jouent et gardent leurs étoiles, mais `apply_game_trophies` refuse leurs trophées et leurs scores ne se classent pas.',
+    // Non sondable à la clé anonyme. Contrôle à la main :
+    //   select count(*) from public.game_catalog where game_id in ('marchande', 'memory');  → 2
+    sonde: null,
+  },
 ] as const
 
 /** Verdict d'une sonde exécutée. */

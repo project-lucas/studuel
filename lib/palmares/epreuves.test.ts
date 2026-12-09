@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { migrationSql } from '@/lib/migrations-lecture'
 import { JEUX_RETIRES, SALONS } from '@/lib/jeux/catalog'
+import { JEUX_PRIMAIRE } from '@/lib/jeux/primaire/formats'
 import {
   BOSS_POINTS_PAR_COEUR,
   BOSS_POINTS_PAR_COUP,
@@ -148,15 +149,14 @@ describe('scorePlausible', () => {
 describe('les jeux de salon, épreuves eux aussi', () => {
   it('reprend chaque jeu jouable du catalogue des salons, une fois', () => {
     expect(JEU_IDS.length).toBe(
-      SALONS.reduce((n, s) => n + s.games.filter((g) => g.implemented).length, 0),
+      SALONS.reduce((n, s) => n + s.games.filter((g) => g.implemented).length, 0) + JEUX_PRIMAIRE.length,
     )
     expect(new Set(JEU_IDS).size).toBe(JEU_IDS.length)
     expect(JEU_IDS).toContain('calcul-mental')
     expect(JEU_IDS).toContain('chasse-faute')
     // Un jeu retiré (19/09/2026) ne se classe plus.
     expect(JEU_IDS).not.toContain('orthographe')
-    // Un jeu annoncé « bientôt » ne se classe pas.
-    expect(JEU_IDS).not.toContain('pointe-carte')
+    expect(JEU_IDS).toContain('pointe-carte')
   })
 
   it('les jeux ne recouvrent jamais un mode de l’Arène', () => {
@@ -187,7 +187,7 @@ describe('les jeux de salon, épreuves eux aussi', () => {
 
 describe('le miroir SQL des jeux (migration 355)', () => {
   // Les jeux de Musique et de Sport (14/10/2026) entrent à mode_catalog par la 578.
-  const sql = migrationSql('355_palmares_jeux_salon.sql') + migrationSql('578_jeux_musique_sport.sql') + migrationSql('579_jeu_le_musee.sql') + migrationSql('609_jeu_quel_tribunal.sql') + migrationSql('610_jeux_voltaire_et_superieur.sql')
+  const sql = migrationSql('355_palmares_jeux_salon.sql') + migrationSql('578_jeux_musique_sport.sql') + migrationSql('579_jeu_le_musee.sql') + migrationSql('609_jeu_quel_tribunal.sql') + migrationSql('610_jeux_voltaire_et_superieur.sql') + migrationSql('678_jeux_primaire.sql')
 
   it('chaque jeu jouable figure dans mode_catalog avec les bornes communes', () => {
     for (const e of EPREUVES_JEUX) {

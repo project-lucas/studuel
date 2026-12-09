@@ -5,6 +5,7 @@
 // ce qui se lit d'un coup d'œil : la médaille de la semaine, le résumé.
 // -----------------------------------------------------------------------------
 import { standingFor, type Standing } from '@/lib/percentile'
+import { estJeuPrimaire } from '@/lib/jeux/primaire/formats'
 import { EPREUVES, EPREUVES_JEUX, isEpreuveId, type EpreuveId } from '@/lib/palmares/epreuves'
 import { metalDuRang, type Metal } from '@/lib/palmares/echelle'
 
@@ -109,6 +110,8 @@ export type GroupeJeux = {
 export function casesJeux(lignes: readonly LignePalmares[]): GroupeJeux[] {
   const groupes: GroupeJeux[] = []
   for (const e of EPREUVES_JEUX) {
+    // Un jeu du primaire ne prend une case que chez l'enfant qui y a joué.
+    if (estJeuPrimaire(e.id) && !lignes.some((l) => l.mode === e.id)) continue
     let g = groupes.find((x) => x.matiere === e.matiere)
     if (!g) {
       g = { matiere: e.matiere, emoji: e.matiereEmoji, cases: [] }

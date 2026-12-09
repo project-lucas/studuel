@@ -2,6 +2,10 @@ import { redirect } from 'next/navigation'
 import GameTable from '@/components/jeux/GameTable'
 import OrderTable from '@/components/jeux/OrderTable'
 import AnatomyTable from '@/components/jeux/AnatomyTable'
+import TablePrimaire from '@/components/jeux/primaire/TablePrimaire'
+import { banquePrimaire } from '@/lib/jeux/primaire/banques'
+import { plancherDuJeu } from '@/lib/jeux/primaire/formats'
+import { lectureVoix } from '@/lib/primaire'
 import { playableSalonGame } from '@/lib/jeux/catalog'
 import { gameScene } from '@/lib/defi/modes-catalog'
 import {
@@ -15,7 +19,6 @@ import { gameFormat, poolSizeFor } from '@/lib/jeux/formats'
 import { scaleFormat } from '@/lib/jeux/palier-format'
 import {
   DEFAULT_PALIER,
-  palierFloor,
   palierTitle,
   parsePalier,
 } from '@/lib/jeux/paliers'
@@ -27,7 +30,6 @@ import { fetchGameGhost } from '@/lib/jeux/ghost-server'
 import { programmeSlug } from '@/lib/jeux/programme'
 import { subjectVignette } from '@/lib/subject-style'
 import { nowMs } from '@/lib/defi-modes'
-import type { GradeLevel } from '@/lib/types'
 
 export const dynamic = 'force-dynamic'
 
@@ -92,7 +94,7 @@ export default async function SalonPalierPage({
   )
   const paliers = {
     level,
-    floor: palierFloor((profile.grade_level ?? null) as GradeLevel | null),
+    floor: plancherDuJeu(jeu, profile.grade_level),
   }
 
   // Le fantôme : le meilleur score d'un ami sur ce jeu, à battre. Uniquement au
@@ -117,6 +119,24 @@ export default async function SalonPalierPage({
   // « Capitales du monde » et « Anatomie express » sont deux expéditions, mais
   // l'une sert des QCM et l'autre des zones à désigner.
   const kind = poolKind(jeu)
+
+  if (kind === 'primaire') {
+    const manches = banquePrimaire(jeu)?.(seed, size, level) ?? []
+    return (
+      <TablePrimaire
+        format={format}
+        palier={paliers}
+        manches={manches}
+        name={found.game.name}
+        subject={found.salon.subject}
+        subjectEmoji={found.salon.emoji}
+        subjectVignette={subjectVignette(programmeSlug(found.salon.subject)) ?? null}
+        scene={gameScene(found.game.id) ?? null}
+        voix={lectureVoix(profile.grade_level) ?? 'bouton'}
+        ghost={ghost}
+      />
+    )
+  }
 
   if (kind === 'zones') {
     const zoneRounds = buildZonePool(jeu, seed, size, level)

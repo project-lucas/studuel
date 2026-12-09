@@ -59,7 +59,8 @@ describe('cohérence catalogue ↔ banques de questions', () => {
   })
 
   it('rend null pour un id sans aucune banque', () => {
-    expect(poolKind('pointe-carte')).toBeNull()
+    expect(poolKind('orthographe')).toBeNull()
+    expect(poolKind('pointe-carte')).toBe('primaire')
   })
 
   it('sert des zones pour le jeu de désignation, et rien d’autre', () => {

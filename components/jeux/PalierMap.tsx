@@ -20,6 +20,7 @@ import { cn } from '@/lib/utils'
 import { sfx } from '@/lib/sounds'
 import type { GameFormat } from '@/lib/jeux/formats'
 import { hasTimeRecord } from '@/lib/jeux/palier-format'
+import { promessePrimaire } from '@/lib/jeux/primaire/formats'
 import { usePalierProgress } from '@/lib/jeux/use-palier-progress'
 import {
   TOTAL_STARS,
@@ -545,7 +546,7 @@ function PalierRow({
             palier 1 ; à partir du 2, la récompense qui reste à prendre —
             l'éclair (et la gemme, le jour où il y en aura). */}
         <span className="flex items-center justify-between gap-3">
-          <span className="min-w-0 text-sm leading-snug text-muted-foreground">{def.tagline}</span>
+          <span className="min-w-0 text-sm leading-snug text-muted-foreground">{promessePrimaire(format.id, level) ?? def.tagline}</span>
           <span
             aria-hidden="true"
             className={cn(

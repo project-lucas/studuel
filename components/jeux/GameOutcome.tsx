@@ -15,6 +15,7 @@ import { cn } from '@/lib/utils'
 import CarteBilan from '@/components/jeux/CarteBilan'
 import PanneauRecompenses from '@/components/recompenses/PanneauRecompenses'
 import type { Gain } from '@/lib/gains'
+import { estJeuPrimaire } from '@/lib/jeux/primaire/formats'
 import type { GameFormat } from '@/lib/jeux/formats'
 import { runAchieved, runTarget, type GameRun } from '@/lib/jeux/run'
 import type { GameTrophyOutcome } from '@/app/defi/actions'
@@ -120,11 +121,14 @@ export default function GameOutcome({
           'grid size-24 place-items-center rounded-3xl text-5xl',
           won
             ? 'bg-[color:var(--jeu-accent)] shadow-lg'
-            : 'bg-black/6 grayscale',
+            : // Un enfant du primaire n'a pas « perdu » : pas de gris ni de sommeil.
+              estJeuPrimaire(format.id)
+              ? 'bg-card shadow-sm'
+              : 'bg-black/6 grayscale',
         )}
       >
         <span className="animate-in zoom-in duration-500" aria-hidden="true">
-          {won ? format.emoji : '💤'}
+          {won ? format.emoji : estJeuPrimaire(format.id) ? '💪' : '💤'}
         </span>
       </div>
 

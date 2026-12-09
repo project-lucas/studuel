@@ -21,8 +21,11 @@ const slugs = (classe: string | null, suivies?: string[]) => matieresEnPlus(clas
 
 describe('les matières du duel', () => {
   it('ouvre au primaire tout son programme, pas seulement maths et français', () => {
-    expect(slugs('CM2')).toEqual(['anglais', 'emc', 'sciences-technologie'])
-    expect(buildRoster(new Map(), { classe: 'CM2' }).map((r) => r.subject)).toContain('Histoire-Géo')
+    // Toutes ont un salon depuis le 09/12/2026 : plus rien à ajouter.
+    expect(slugs('CM2')).toEqual([])
+    const matieres = buildRoster(new Map(), { classe: 'CM2' }).map((r) => r.subject)
+    for (const m of ['Histoire-Géo', 'Anglais', 'Sciences', 'EMC']) expect(matieres).toContain(m)
+    expect(matieres).not.toContain('Toutes les matières')
   })
 
   it('ajoute au lycée les matières sans salon, jamais une matière déjà là ni une épreuve', () => {

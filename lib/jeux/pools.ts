@@ -3,6 +3,7 @@
 // /defi/jeux/[jeu] ne fasse qu'orchestrer, et surtout pour que la cohérence
 // « tout jeu implémenté a bien un builder » soit TESTABLE (pools.test.ts).
 import type { ModeQuestion } from '@/lib/defi-modes'
+import { estJeuPrimaire } from '@/lib/jeux/primaire/formats'
 import { DEFAULT_PALIER } from '@/lib/jeux/paliers'
 import {
   ULTIME,
@@ -192,12 +193,13 @@ export function buildZonePool(
  * partagent la mécanique `expedition` mais ne servent pas du tout la même
  * matière (des QCM d'un côté, des tirages de plaques de l'autre).
  */
-export type PoolKind = 'qcm' | 'ordre' | 'zones'
+export type PoolKind = 'qcm' | 'ordre' | 'zones' | 'primaire'
 
 export function poolKind(id: string): PoolKind | null {
   if (POOL_BUILDERS[id]) return 'qcm'
   if (ORDER_BUILDERS[id]) return 'ordre'
   if (ZONE_BUILDERS[id]) return 'zones'
+  if (estJeuPrimaire(id)) return 'primaire'
   return null
 }
 

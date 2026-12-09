@@ -29,6 +29,7 @@ import {
   type PalierProgress,
 } from '@/lib/jeux/paliers'
 import type { GameFormat, UltimeParams } from '@/lib/jeux/formats'
+import { estJeuPrimaire, ultimePrimaireParams } from '@/lib/jeux/primaire/formats'
 
 /**
  * Le réglage de l'épreuve. Un seul jeu de valeurs pour tout le monde : c'est
@@ -165,16 +166,20 @@ export function nextCoteTitle(cote: number): CoteTitle | null {
  * dix-sept fois, et l'épreuve cesserait d'être comparable.
  */
 export function ultimeFormat(format: GameFormat): GameFormat {
+  const primaire = estJeuPrimaire(format.id) ? ultimePrimaireParams(format.id) : null
+  const ultime = primaire ?? ULTIME
   return {
     ...format,
-    params: { mechanic: 'ultime', ultime: ULTIME },
-    rule: `Une seule vie. Un niveau tous les ${ULTIME.perLevel} succès, et ça durcit à chaque fois. La première erreur arrête tout — jusqu'où montes-tu ?`,
+    params: { mechanic: 'ultime', ultime },
+    rule: primaire
+      ? 'Une seule vie, et ça grimpe jusqu’au collège ! Jusqu’où montes-tu ?'
+      : `Une seule vie. Un niveau tous les ${ULTIME.perLevel} succès, et ça durcit à chaque fois. La première erreur arrête tout — jusqu'où montes-tu ?`,
     lexicon: {
       ...format.lexicon,
       step: 'niveau',
       steps: 'niveaux',
       win: 'Épreuve ultime',
-      lose: 'Chute au niveau',
+      lose: primaire ? 'Belle grimpée !' : 'Chute au niveau',
     },
   }
 }
@@ -192,5 +197,6 @@ export function ultimeFormat(format: GameFormat): GameFormat {
 export const ULTIME_GAMES: readonly string[] = ['calcul-mental']
 
 export function hasUltime(gameId: string): boolean {
-  return ULTIME_GAMES.includes(gameId)
+  // Les jeux du primaire finissent au collège (lib/jeux/primaire/banques).
+  return ULTIME_GAMES.includes(gameId) || estJeuPrimaire(gameId)
 }

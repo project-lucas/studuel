@@ -1,0 +1,145 @@
+/* Les jeux du primaire (09/12/2026) : le cerne prune et les aplats vifs des
+   icônes de l'app ; une seule animation à la fois, transform et opacité. */
+.cerne { stroke: oklch(0.28 0.1 300); }
+.metal { fill: oklch(0.9 0.015 280); }
+.laiton { fill: oklch(0.85 0.15 88); }
+.argent { fill: oklch(0.9 0.01 280); }
+.cuivre { fill: oklch(0.72 0.12 50); }
+.billet5 { fill: oklch(0.85 0.02 250); }
+.billet10 { fill: oklch(0.76 0.13 28); }
+.billet20 { fill: oklch(0.76 0.11 245); }
+.billet50 { fill: oklch(0.82 0.13 65); }
+.valeur { fill: oklch(0.28 0.1 300); font-family: var(--font-heading); font-weight: 800; }
+
+/* Les panneaux gardent les couleurs de la rue : elles sont ce qu'on apprend. */
+.blanc { fill: white; }
+.rouge { fill: oklch(0.56 0.22 27); }
+.orange { fill: oklch(0.76 0.17 62); }
+.vert { fill: oklch(0.72 0.2 148); }
+.bleu { fill: oklch(0.46 0.18 258); }
+.jaune { fill: oklch(0.86 0.17 92); }
+.nuit { fill: oklch(0.24 0.03 290); }
+.eteint { fill: oklch(0.38 0.02 290); }
+.bordRouge { stroke: oklch(0.56 0.22 27); }
+.traitNuit { stroke: oklch(0.24 0.03 290); color: oklch(0.24 0.03 290); }
+.traitBlanc { stroke: white; color: white; }
+.traitVert { stroke: oklch(0.8 0.2 148); color: oklch(0.8 0.2 148); }
+.traitRouge { stroke: oklch(0.64 0.23 27); color: oklch(0.64 0.23 27); }
+.picto { stroke: oklch(0.24 0.03 290); }
+.pictoBlanc { stroke: white; }
+.lettreBlanche { fill: white; font-weight: 800; font-family: var(--font-sans), sans-serif; }
+.lettreNuit { fill: oklch(0.24 0.03 290); font-weight: 800; font-family: var(--font-sans), sans-serif; }
+
+/* Dans la couche `components` : une classe Tailwind peut encore en changer la forme. */
+@layer components {
+  /* La tuile : ce qu'on touche, partout la même. */
+  .tuile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 3.5rem;
+    border-radius: 1.25rem;
+    border: 2px solid var(--border);
+    border-bottom-width: 5px;
+    background: var(--card);
+    color: var(--foreground);
+    text-align: center;
+    cursor: pointer;
+    touch-action: manipulation;
+    user-select: none;
+    transition: transform 120ms ease-out, opacity 160ms ease-out;
+  }
+  .tuile:active:not(:disabled) { transform: translateY(2px) scale(0.98); }
+  .tuile:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; }
+  .tuile:disabled { cursor: default; }
+  .tuile[data-etat='bon'] { border-color: var(--success); background: color-mix(in oklab, var(--success) 18%, var(--card)); }
+  .tuile[data-etat='rate'] { border-color: var(--destructive); background: color-mix(in oklab, var(--destructive) 14%, var(--card)); }
+  .tuile[data-etat='eteint'] { opacity: 0.4; }
+}
+
+/* Le panier où l'on range. */
+.panier {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  min-height: 6.5rem;
+  padding: 0.5rem 0.35rem 0.8rem;
+  border: 3px solid oklch(0.5 0.1 60);
+  border-radius: 0.9rem 0.9rem 2rem 2rem;
+  background:
+    repeating-linear-gradient(90deg, oklch(0.55 0.1 65 / 0.22) 0 8px, transparent 8px 16px),
+    repeating-linear-gradient(0deg, oklch(0.87 0.08 80) 0 9px, oklch(0.82 0.1 75) 9px 18px);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 140ms ease-out;
+}
+.panier::before {
+  content: '';
+  position: absolute;
+  top: -1.9rem;
+  left: 18%;
+  right: 18%;
+  height: 3rem;
+  border: 6px solid oklch(0.62 0.11 65);
+  border-bottom: 0;
+  border-radius: 999px 999px 0 0;
+  pointer-events: none;
+}
+.panier:active:not(:disabled),
+.panier[data-vise] { transform: scale(1.05); }
+.panier:focus-visible { outline: 3px solid var(--ring); outline-offset: 3px; }
+.panier[data-etat='bon'] { border-color: var(--success); }
+.panier[data-etat='rate'] { border-color: var(--destructive); }
+.panier[data-etat='eteint'] { opacity: 0.45; }
+.etiquette {
+  position: relative;
+  max-width: 100%;
+  padding: 0.2rem 0.5rem;
+  border-radius: 0.7rem;
+  background: var(--card);
+  color: var(--foreground);
+  font-weight: 800;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+.panier[data-etat='bon'] .etiquette { background: var(--success); color: var(--success-foreground); }
+
+/* Le Memory. */
+.retourne {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  perspective: 700px;
+  border: 0;
+  background: none;
+  padding: 0;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.retourne:focus-visible { outline: 3px solid var(--ring); outline-offset: 2px; border-radius: 0.9rem; }
+.faces { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 320ms ease-out; }
+.retourne[data-vue] .faces { transform: rotateY(180deg); }
+.dos,
+.face { position: absolute; inset: 0; overflow: hidden; border-radius: 0.9rem; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.face { display: grid; place-items: center; padding: 0.25rem; transform: rotateY(180deg); border: 3px solid var(--border); background: var(--card); }
+.retourne[data-gagne] .face { border-color: var(--success); background: color-mix(in oklab, var(--success) 14%, var(--card)); }
+
+/* Le bouton qui fait parler Marcel ou l'instrument. */
+.bat { animation: bat 900ms ease-in-out infinite; }
+@keyframes bat {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.06); }
+}
+
+/* L'épingle plantée sur la bonne réponse d'une planche. */
+.epingle { animation: plante 360ms cubic-bezier(0.16, 1, 0.3, 1); }
+@keyframes plante {
+  from { transform: translateY(-40px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faces, .tuile, .panier { transition: none; }
+  .bat, .epingle { animation: none; }
+}
